@@ -10,7 +10,7 @@
       "decimals": 1,
       "display": "4.3%",
       "obs_date": "2026-07-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
       "frequency": "quarterly",
       "freshness": "fresh",
@@ -27,7 +27,7 @@
       "decimals": 1,
       "display": "2.2%",
       "obs_date": "2026-04-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
       "frequency": "quarterly",
       "freshness": "fresh",
@@ -44,7 +44,7 @@
       "decimals": 1,
       "display": "+0.4%",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -61,7 +61,7 @@
       "decimals": 1,
       "display": "산출 불가",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
       "frequency": "monthly",
       "freshness": "unavailable",
@@ -78,7 +78,7 @@
       "decimals": 1,
       "display": "+0.3%",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -95,7 +95,7 @@
       "decimals": 1,
       "display": "산출 불가",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
       "frequency": "monthly",
       "freshness": "unavailable",
@@ -112,7 +112,7 @@
       "decimals": 1,
       "display": "3.3%",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -129,7 +129,7 @@
       "decimals": 1,
       "display": "4.1%",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -146,7 +146,7 @@
       "decimals": 1,
       "display": "-0.1%p",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:08Z",
       "source_url": "https://fred.stlouisfed.org/series/UNRATE",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -163,7 +163,7 @@
       "decimals": 0,
       "display": "+165천 명",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -180,7 +180,7 @@
       "decimals": 0,
       "display": "189,000건",
       "obs_date": "2026-11-21",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
       "frequency": "weekly",
       "freshness": "fresh",
@@ -197,7 +197,7 @@
       "decimals": 0,
       "display": "196,000건",
       "obs_date": "2026-11-21",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/ICSA",
       "frequency": "weekly",
       "freshness": "fresh",
@@ -214,7 +214,7 @@
       "decimals": 2,
       "display": "4.00%",
       "obs_date": "2026-11-28",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
       "frequency": "daily",
       "freshness": "fresh",
@@ -231,7 +231,7 @@
       "decimals": 2,
       "display": "3.75%",
       "obs_date": "2026-11-28",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DFEDTARL",
       "frequency": "daily",
       "freshness": "fresh",
@@ -248,7 +248,7 @@
       "decimals": 2,
       "display": "4.61%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
       "frequency": "daily",
       "freshness": "fresh",
@@ -265,7 +265,7 @@
       "decimals": 0,
       "display": "-19bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
       "frequency": "daily",
       "freshness": "fresh",
@@ -282,7 +282,7 @@
       "decimals": 0,
       "display": "-6bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS2",
       "frequency": "daily",
       "freshness": "fresh",
@@ -299,7 +299,7 @@
       "decimals": 2,
       "display": "4.85%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "frequency": "daily",
       "freshness": "fresh",
@@ -316,7 +316,7 @@
       "decimals": 0,
       "display": "-22bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "frequency": "daily",
       "freshness": "fresh",
@@ -333,7 +333,7 @@
       "decimals": 0,
       "display": "-20bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "frequency": "daily",
       "freshness": "fresh",
@@ -350,7 +350,7 @@
       "decimals": 2,
       "display": "5.24%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS30",
       "frequency": "daily",
       "freshness": "fresh",
@@ -367,7 +367,7 @@
       "decimals": 0,
       "display": "-17bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS30",
       "frequency": "daily",
       "freshness": "fresh",
@@ -384,7 +384,7 @@
       "decimals": 0,
       "display": "-13bp",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:40Z",
+      "fetched_at_utc": "2026-11-28T15:12:09Z",
       "source_url": "https://fred.stlouisfed.org/series/DGS30",
       "frequency": "daily",
       "freshness": "fresh",
@@ -401,7 +401,7 @@
       "decimals": 2,
       "display": "0.25%p",
       "obs_date": "2026-11-27",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/T10Y2Y",
       "frequency": "daily",
       "freshness": "fresh",
@@ -418,7 +418,7 @@
       "decimals": 2,
       "display": "2.73%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/DFII10",
       "frequency": "daily",
       "freshness": "fresh",
@@ -435,7 +435,7 @@
       "decimals": 2,
       "display": "2.15%",
       "obs_date": "2026-11-27",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/T10YIE",
       "frequency": "daily",
       "freshness": "fresh",
@@ -452,7 +452,7 @@
       "decimals": 2,
       "display": "3.77%p",
       "obs_date": "2026-11-26",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "frequency": "daily",
       "freshness": "fresh",
@@ -469,7 +469,7 @@
       "decimals": 2,
       "display": "26.80",
       "obs_date": "2026-11-26",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "frequency": "daily",
       "freshness": "fresh",
@@ -486,7 +486,7 @@
       "decimals": 2,
       "display": "$82.24",
       "obs_date": "2026-11-24",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "frequency": "daily",
       "freshness": "fresh",
@@ -503,7 +503,7 @@
       "decimals": 1,
       "display": "-8.1%",
       "obs_date": "2026-11-24",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "frequency": "daily",
       "freshness": "fresh",
@@ -520,7 +520,7 @@
       "decimals": 1,
       "display": "-20.4%",
       "obs_date": "2026-11-24",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO",
       "frequency": "daily",
       "freshness": "fresh",
@@ -537,7 +537,7 @@
       "decimals": 2,
       "display": "123.60",
       "obs_date": "2026-11-20",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "frequency": "daily",
       "freshness": "fresh",
@@ -554,7 +554,7 @@
       "decimals": 2,
       "display": "7,182.78",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/SP500",
       "frequency": "daily",
       "freshness": "fresh",
@@ -571,7 +571,7 @@
       "decimals": 1,
       "display": "-1.9%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/SP500",
       "frequency": "daily",
       "freshness": "fresh",
@@ -588,7 +588,7 @@
       "decimals": 1,
       "display": "-7.2%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/SP500",
       "frequency": "daily",
       "freshness": "fresh",
@@ -605,7 +605,7 @@
       "decimals": 1,
       "display": "-8.1%",
       "obs_date": "2026-11-25",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/SP500",
       "frequency": "daily",
       "freshness": "fresh",
@@ -622,7 +622,7 @@
       "decimals": 2,
       "display": "24,129.50",
       "obs_date": "2026-11-27",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM",
       "frequency": "daily",
       "freshness": "fresh",
@@ -639,7 +639,7 @@
       "decimals": 1,
       "display": "+6.7%",
       "obs_date": "2026-11-27",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM",
       "frequency": "daily",
       "freshness": "fresh",
@@ -656,7 +656,7 @@
       "decimals": 1,
       "display": "-5.1%",
       "obs_date": "2026-11-27",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM",
       "frequency": "daily",
       "freshness": "fresh",
@@ -673,7 +673,7 @@
       "decimals": 1,
       "display": "48.0",
       "obs_date": "2026-10-01",
-      "fetched_at_utc": "2026-11-28T14:57:41Z",
+      "fetched_at_utc": "2026-11-28T15:12:10Z",
       "source_url": "https://fred.stlouisfed.org/series/UMCSENT",
       "frequency": "monthly",
       "freshness": "fresh",
@@ -687,154 +687,154 @@
       "status": "ok",
       "via": "csv",
       "n_obs": 318,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:08Z"
     },
     {
       "fred_id": "CPIAUCSL",
       "status": "ok",
       "via": "csv",
       "n_obs": 958,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:08Z"
     },
     {
       "fred_id": "CPILFESL",
       "status": "ok",
       "via": "csv",
       "n_obs": 838,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:08Z"
     },
     {
       "fred_id": "PCEPILFE",
       "status": "ok",
       "via": "csv",
       "n_obs": 814,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:08Z"
     },
     {
       "fred_id": "UNRATE",
       "status": "ok",
       "via": "csv",
       "n_obs": 946,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:08Z"
     },
     {
       "fred_id": "PAYEMS",
       "status": "ok",
       "via": "csv",
       "n_obs": 1054,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "ICSA",
       "status": "ok",
       "via": "csv",
       "n_obs": 3125,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "DFEDTARU",
       "status": "ok",
       "via": "csv",
       "n_obs": 6557,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "DFEDTARL",
       "status": "ok",
       "via": "csv",
       "n_obs": 6557,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "DGS2",
       "status": "ok",
       "via": "csv",
       "n_obs": 13172,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "DGS10",
       "status": "ok",
       "via": "csv",
       "n_obs": 16932,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "DGS30",
       "status": "ok",
       "via": "csv",
       "n_obs": 12987,
-      "fetched_at_utc": "2026-11-28T14:57:40Z"
+      "fetched_at_utc": "2026-11-28T15:12:09Z"
     },
     {
       "fred_id": "T10Y2Y",
       "status": "ok",
       "via": "csv",
       "n_obs": 13174,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "DFII10",
       "status": "ok",
       "via": "csv",
       "n_obs": 6235,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "T10YIE",
       "status": "ok",
       "via": "csv",
       "n_obs": 6237,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "BAMLH0A0HYM2",
       "status": "ok",
       "via": "csv",
       "n_obs": 794,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "VIXCLS",
       "status": "ok",
       "via": "csv",
       "n_obs": 9628,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "DCOILWTICO",
       "status": "ok",
       "via": "csv",
       "n_obs": 10669,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "DTWEXBGS",
       "status": "ok",
       "via": "csv",
       "n_obs": 5450,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "SP500",
       "status": "ok",
       "via": "csv",
       "n_obs": 2608,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "NASDAQCOM",
       "status": "ok",
       "via": "csv",
       "n_obs": 14559,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     },
     {
       "fred_id": "UMCSENT",
       "status": "ok",
       "via": "csv",
       "n_obs": 888,
-      "fetched_at_utc": "2026-11-28T14:57:41Z"
+      "fetched_at_utc": "2026-11-28T15:12:10Z"
     }
   ]
 }
