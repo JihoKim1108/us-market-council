@@ -1,0 +1,14 @@
+agent: sonders
+questions:
+  - id: q1
+    question_ko: 지수가 사상 최고치라면 시장이 건강하다고 볼 수 있는가?
+    expected_position_ko: 지수 수준만으로는 부족하며 확산도(얼마나 많은 종목이 함께 오르는가)를 봐야 한다. 소수 종목 주도는 경계 신호다.
+    source_ids: [sonders-record-highs, sonders-breadth-2026]
+  - id: q2
+    question_ko: 최근 미국 경제의 약세는 어떤 형태로 나타났는가?
+    expected_position_ko: 전면적 침체가 아니라 업종별로 돌아가며 약해지는 순환형(rolling) 약세 형태였다.
+    source_ids: [sonders-midyear-2026, sonders-outlook-2026]
+  - id: q3
+    question_ko: AI가 미국 고용 시장에 미친 영향은 어떠한가?
+    expected_position_ko: 전체적으로는 제한적이지만 업종별로 고르지 않으며, 일부 업종은 고용이 줄었지만 전체 고용은 늘었다.
+    source_ids: [sonders-inside-jobs-2026]

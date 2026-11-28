@@ -1,0 +1,14 @@
+agent: elerian
+questions:
+  - id: q1
+    question_ko: 차기 연준 의장이 신뢰를 회복하려면 무엇이 가장 중요한가?
+    expected_position_ko: 금리 결정 자체보다 분석·예측 틀과 소통, 감독 등 제도 개혁이 신뢰 회복의 핵심이다.
+    source_ids: [elerian-warsh-2026, elerian-powell-2026]
+  - id: q2
+    question_ko: AI가 장기 성장을 끌어올린다면 시장 경로는 순탄할 것인가?
+    expected_position_ko: 장기 잠재력은 크지만 조달 비용, 대중 반발, 얕은 도입 등 단기 위험 때문에 경로는 더 울퉁불퉁할 것이다.
+    source_ids: [elerian-ai-bumpy-2026]
+  - id: q3
+    question_ko: 세계 경제가 예전의 익숙한 균형으로 돌아갈 것으로 보는가?
+    expected_position_ko: 아니다. 방향이 정해지지 않은 지속적 전환기가 새로운 현실이며 투자자와 정책 당국이 이에 적응해야 한다.
+    source_ids: [elerian-swerving-2026]

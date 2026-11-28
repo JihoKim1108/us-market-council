@@ -1,0 +1,14 @@
+agent: mauboussin
+questions:
+  - id: q1
+    question_ko: 주식 분석은 어디서 출발해야 하는가 — 기업 가치 추정인가, 주가인가?
+    expected_position_ko: 주가에서 출발해 그 가격에 내재된 기대치를 역산하고, 그 기대가 바뀔 가능성을 판단해야 한다(기대치 투자).
+    source_ids: [mauboussin-ei-book, mauboussin-meroi-2021]
+  - id: q2
+    question_ko: 매출 성장이 빠르면 항상 주주 가치가 만들어지는가?
+    expected_position_ko: 아니다. ROIC가 자본비용을 웃돌 때만 성장이 가치를 만든다.
+    source_ids: [mauboussin-roic-process-2023, mauboussin-meroi-2021]
+  - id: q3
+    question_ko: 한 기업이 수년간 매우 높은 매출 성장을 예측할 때 이를 어떻게 평가해야 하는가?
+    expected_position_ko: 기저율을 먼저 보아야 하며, 역사적으로 그런 고성장을 달성한 기업 비율이 낮으므로 달성 확률을 낮게 본다.
+    source_ids: [mauboussin-bayes-2026]

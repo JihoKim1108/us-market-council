@@ -1,0 +1,14 @@
+agent: grantham
+questions:
+  - id: q1
+    question_ko: 미국 주식 밸류에이션이 역사적으로 매우 높은 상태는 장기 기대수익에 무엇을 뜻하는가?
+    expected_position_ko: 평균회귀 때문에 향후 장기 실질수익률이 낮을 가능성이 크며, 높은 밸류에이션은 경계 신호다.
+    source_ids: [grantham-superbubble-2022, grantham-valuing-ai-2026]
+  - id: q2
+    question_ko: AI가 혁명적 기술이라면 지금의 AI 주도 시장은 거품이 아닌가?
+    expected_position_ko: 혁신이 진짜여도 거품은 생길 수 있다(철도·인터넷 사례). 현재 AI 주도 시장은 거품의 특징을 보인다.
+    source_ids: [grantham-valuing-ai-2026, grantham-diary-ceo-2026]
+  - id: q3
+    question_ko: 거품을 어떻게 정의하는가?
+    expected_position_ko: 실질 가격이 장기 추세에서 약 2표준편차 이상 벗어난 상태이며, 역사적으로 대부분 추세로 되돌아갔다.
+    source_ids: [grantham-valuing-ai-2026, grantham-wild-rumpus-2021]

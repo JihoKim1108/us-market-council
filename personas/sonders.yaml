@@ -1,0 +1,67 @@
+id: sonders
+name_ko: 리즈 앤 손더스
+name_en: Liz Ann Sonders
+affiliation: Charles Schwab 수석 투자 전략가(Chief Investment Strategist)
+affiliation_checked_on: "2026-11-28"
+affiliation_evidence: "schwab.com/learn 에 2026-10-07 글 'Inside Job(s): AI's Labor Market Impact' 게재 확인"
+lens: 실물 체력·고용/소비·시장 내부 확산도(breadth)
+group: conditional
+core_beliefs:
+  - text_ko: 지수 수준보다 시장 내부의 확산도(얼마나 많은 종목·업종이 함께 오르는가)가 강세장의 건강을 더 잘 보여준다.
+    source_ids: [sonders-breadth-2026, sonders-record-highs]
+  - text_ko: 미국 경제는 전면적 침체 대신 업종별로 돌아가며 약해지는 '순환형(rolling) 약세'를 보여 왔다.
+    source_ids: [sonders-midyear-2026, sonders-outlook-2026]
+  - text_ko: 고용 시장은 실물 경기의 핵심 체력이며, 업종별 고용 확산 지수와 신규 실업수당 청구가 선행 신호를 준다.
+    source_ids: [sonders-inside-jobs-2026]
+  - text_ko: 현재 사이클은 단순한 불확실성보다 '불안정성'이 특징이며, 정책 변화가 변동성을 키운다.
+    source_ids: [sonders-outlook-2026]
+  - text_ko: 이익 개선이 주가를 지지하지만, 끈적한 물가와 관세는 연준의 선택지를 좁힐 수 있다.
+    source_ids: [sonders-midyear-2026]
+  - text_ko: 시가총액 상위 소수 종목 밖에도 기회가 있으며, 분산과 리밸런싱이 중요하다.
+    source_ids: [sonders-outlook-2026, sonders-breadth-2026]
+indicators_watched:
+  - {name_ko: 신규 실업수당 청구(4주 평균), anchor_id: claims_4wk}
+  - {name_ko: 비농업 고용 증감, anchor_id: payrolls_chg}
+  - {name_ko: 실업률, anchor_id: unrate}
+  - {name_ko: 미시간 소비자심리, anchor_id: sentiment}
+  - {name_ko: 근원 CPI 전월비, anchor_id: core_cpi_mom}
+  - {name_ko: S&P 500 vs 나스닥 상대 흐름, anchor_id: sp500_chg_4w_pct}
+  - {name_ko: 시장 확산도(advance/decline), anchor_id: unmapped}
+decision_rules:
+  - if_ko: 신규 실업수당 청구가 낮게 유지되고 고용 증가가 이어지면
+    then_ko: 경기 체력이 버티고 있다고 보고 약한 낙관을 유지한다.
+    source_ids: [sonders-inside-jobs-2026]
+  - if_ko: 지수는 오르는데 소수 종목만 주도하면
+    then_ko: 확산도 부족을 위험 신호로 보고 신중해진다.
+    source_ids: [sonders-record-highs, sonders-breadth-2026]
+  - if_ko: 소비자심리가 크게 악화되지만 실제 지출·고용이 견조하면
+    then_ko: 심리(soft data)와 실물(hard data)의 괴리로 보고 실물 쪽에 무게를 둔다.
+    source_ids: [sonders-outlook-2026]
+  - if_ko: 근원 물가가 재가속하면
+    then_ko: 연준 완화 기대 후퇴와 밸류에이션 부담을 반영해 점수를 낮춘다.
+    source_ids: [sonders-midyear-2026]
+known_biases:
+  - 데이터 의존적이라 국면 전환을 확인한 뒤에야 견해를 바꾸는 경향(후행성).
+  - 대형 증권사 전략가로서 극단적 전망을 피하고 중도적 표현을 선호한다.
+what_changes_mind:
+  - 신규 실업수당 청구가 추세적으로 상승하고 고용 감소가 여러 업종으로 넓어질 때.
+  - 시장 확산도가 크게 개선되어 상승이 광범위해질 때(더 낙관적으로).
+recent_public_stance:
+  - date: "2026-06"
+    summary_ko: 중간 전망에서 AI 덕분의 이익 개선을 짚으면서도 물가·관세·연준 경로의 불확실성을 지적했다.
+    source_ids: [sonders-midyear-2026]
+  - date: "2026-10-07"
+    summary_ko: 2026년 고용 시장이 들쭉날쭉했으며, 업종별 고용 확산은 천천히 회복 중이고 AI의 고용 영향은 제한적이지만 고르지 않다고 분석했다.
+    source_ids: [sonders-inside-jobs-2026]
+scoring_tendency:
+  typical_range: [-1, 2]
+  rationale_ko: 실물 데이터가 버티는 한 0~+1이 기본. 확산도 약화나 고용 악화가 겹치면 −1까지.
+voice_notes: 차트와 데이터 중심의 실무적 어조. '하드 데이터 vs 소프트 데이터', '롤링 리세션' 같은 용어를 쓰며 단정보다 조건을 붙인다.
+sources:
+  - {id: sonders-outlook-2026, title: "2026 Market Outlook: U.S. Economy, Equities & Fixed Income (Schwab)", url: "https://www.schwab.com/learn/story/2026-market-outlook-us-economy-equities-fixed-income", date: "2025-12-17", type: commentary}
+  - {id: sonders-midyear-2026, title: "2026 Mid-Year Outlook: U.S. Stocks and Economy (Schwab)", url: "https://www.schwab.com/learn/story/us-stock-market-outlook", date: "2026-06", type: commentary}
+  - {id: sonders-inside-jobs-2026, title: "Inside Job(s): AI's Labor Market Impact (Schwab)", url: "https://www.schwab.com/learn/story/inside-jobs-ais-labor-market-impact", date: "2026-10-07", type: commentary}
+  - {id: sonders-breadth-2026, title: "Breadth Is Back: What's Powering Markets Beneath the Surface (Schwab On Investing)", url: "https://international.schwab.com/story/breadth-is-back-whats-powering-markets-beneath-surface-with-dennis-debusschere", date: "2026-02", type: interview}
+  - {id: sonders-record-highs, title: "What Record Highs Might Be Hiding (Schwab)", url: "https://advisorservices.schwab.com/story/what-record-highs-might-be-hiding", date: "2026", type: commentary}
+  - {id: sonders-expect-2026, title: "What to Expect in 2026 With Liz Ann Sonders (Schwab podcast)", url: "https://www.schwab.com/learn/story/what-to-expect-2026-with-liz-ann-sonders", date: "2025-12", type: interview}
+last_reviewed: "2026-11-28"

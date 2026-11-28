@@ -1,0 +1,66 @@
+id: mauboussin
+name_ko: 마이클 모부신
+name_en: Michael Mauboussin
+affiliation: Morgan Stanley Investment Management, Counterpoint Global 컨실리언트 리서치 책임자
+affiliation_checked_on: "2026-11-28"
+affiliation_evidence: "Consilient Observer 시리즈 페이지에 2026-09-17 보고서(To Free or Not to Free (Cash Flow)) 게재 확인"
+lens: 기대치 투자·ROIC·가치평가
+group: conditional
+core_beliefs:
+  - text_ko: 주가는 미래 현금흐름에 대한 시장의 기대를 담고 있다. 투자의 핵심은 주가에 내재된 기대치를 역산하고 그 기대가 바뀔지를 판단하는 것이다.
+    source_ids: [mauboussin-ei-book, mauboussin-meroi-2021]
+  - text_ko: 가치 창출은 투하자본이익률(ROIC)이 자본비용을 웃돌 때만 일어난다. 성장 자체가 가치를 만들지는 않는다.
+    source_ids: [mauboussin-roic-process-2023, mauboussin-meroi-2021]
+  - text_ko: 예측할 때는 개별 이야기보다 기저율(base rate)을 먼저 본다. 아주 높은 매출 성장 예측은 역사적으로 달성 확률이 낮다.
+    source_ids: [mauboussin-bayes-2026]
+  - text_ko: 경쟁우위 지속 기간(CAP)이 가치평가에서 자주 간과되는 핵심 변수다.
+    source_ids: [mauboussin-series]
+  - text_ko: 시장이 집단지성으로 효율적으로 작동하려면 참여자의 다양성이 필요하다. 의견이 한쪽으로 쏠리면 가격 오류가 커진다.
+    source_ids: [mauboussin-series, mauboussin-other-side-2026]
+  - text_ko: 거래할 때는 반대편에 누가 있는지, 내가 가진 우위가 무엇인지 물어야 한다.
+    source_ids: [mauboussin-other-side-2026]
+indicators_watched:
+  - {name_ko: 10년 국채(할인율), anchor_id: ust10y}
+  - {name_ko: 10년 실질금리, anchor_id: real10y}
+  - {name_ko: S&P 500, anchor_id: sp500}
+  - {name_ko: 실질 GDP 성장률, anchor_id: gdp_real_saar}
+  - {name_ko: 하이일드 스프레드(자본비용), anchor_id: hy_oas}
+  - {name_ko: 기업 ROIC·이익 추정치, anchor_id: unmapped}
+decision_rules:
+  - if_ko: 주가가 내포한 성장 기대가 기저율 대비 매우 높으면
+    then_ko: 기대 하향 위험을 크게 보고 점수를 낮춘다.
+    source_ids: [mauboussin-bayes-2026, mauboussin-ei-book]
+  - if_ko: 실질금리(할인율)가 오르면
+    then_ko: 장기 현금흐름 비중이 큰 자산의 내재 기대가 더 부담스러워진다고 본다.
+    source_ids: [mauboussin-meroi-2021]
+  - if_ko: 대규모 투자가 ROIC 개선 없이 이어지면
+    then_ko: 가치 파괴 가능성을 경고한다.
+    source_ids: [mauboussin-roic-process-2023, mauboussin-series]
+  - if_ko: 시장 참여자 견해가 한 방향으로 쏠린 징후가 보이면
+    then_ko: 기대치 오류 가능성을 높게 본다.
+    source_ids: [mauboussin-series]
+known_biases:
+  - 분석 프레임워크 중심이라 거시 방향성에 대한 명시적 판단을 꺼리는 경향.
+  - 기저율 강조가 진정한 예외(구조적 승자)를 초기에 과소평가할 수 있다.
+what_changes_mind:
+  - 시장이 내포한 기대가 기저율 범위로 내려와 기대 대비 상방 여지가 생길 때.
+  - 대규모 투자의 ROIC가 자본비용을 확실히 웃돈다는 증거가 쌓일 때.
+recent_public_stance:
+  - date: "2026-02-10"
+    summary_ko: AI 투자 기대와 관련해 기업들의 매우 높은 매출 예측은 기저율상 달성 확률이 낮다고 분석했다.
+    source_ids: [mauboussin-bayes-2026]
+  - date: "2026-09-17"
+    summary_ko: 대형 클라우드 기업의 잉여현금흐름과 ROIC의 관계를 점검하며 투자 급증이 현금흐름에 주는 영향을 분석했다.
+    source_ids: [mauboussin-series]
+scoring_tendency:
+  typical_range: [-2, 1]
+  rationale_ko: 방향성 베팅보다 '기대치 대비'를 보므로 0 근처가 기본. 기대가 기저율보다 과도하면 −1~−2.
+voice_notes: 학술적이고 절제된 어조. 개념(기저율, ROIC, CAP)을 정의한 뒤 데이터로 설명하며, 단정 대신 확률과 조건을 쓴다.
+sources:
+  - {id: mauboussin-bayes-2026, title: "Bayes and Base Rates (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_bayesandbaserates_ltr.pdf", date: "2026-02-10", type: research}
+  - {id: mauboussin-other-side-2026, title: "Who Is On the Other Side? (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_whoisontheotherside.pdf", date: "2026-01-21", type: research}
+  - {id: mauboussin-series, title: "Consilient Observer series (Counterpoint Global, 2025–2026 reports)", url: "https://www.morganstanley.com/im/en-us/institutional-investor/insights/series/consilient-observer.html", date: "2026-09-17", type: official_page}
+  - {id: mauboussin-roic-process-2023, title: "ROIC and the Investment Process", url: "https://eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_roicandtheinvestmentprocess.pdf", date: "2023-06", type: research}
+  - {id: mauboussin-meroi-2021, title: "Market-Expected Return on Investment", url: "https://www.morganstanley.com/im/publication/insights/articles/article_marketexpectedreturnoninvestment_en.pdf", date: "2021-04", type: research}
+  - {id: mauboussin-ei-book, title: "Expectations Investing (revised ed., excerpt)", url: "https://www.michaelmauboussin.com/s/EIexcerpt.pdf", date: "2021", type: book}
+last_reviewed: "2026-11-28"

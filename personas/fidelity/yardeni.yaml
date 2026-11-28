@@ -1,0 +1,14 @@
+agent: yardeni
+questions:
+  - id: q1
+    question_ko: 2020년대 미국 경제와 주식시장에 대한 기본 시나리오는 무엇인가?
+    expected_position_ko: 기술 주도 생산성 향상으로 성장과 이익이 좋아지는 '광란의 20년대'가 기본 시나리오다.
+    source_ids: [yardeni-fortune-2026, yardeni-outlook-2026]
+  - id: q2
+    question_ko: 주가를 결정하는 가장 중요한 요인은 무엇인가?
+    expected_position_ko: 기업이익이다. 이익 전망이 오르는 한 강세장은 지속될 수 있다.
+    source_ids: [yardeni-fortune-2026, yardeni-quicktakes]
+  - id: q3
+    question_ko: 강세 시나리오에서 가장 경계할 위험은 무엇인가?
+    expected_position_ko: 주가가 이익보다 지나치게 빨리 오르는 멜트업과 그 뒤의 멜트다운 위험이다.
+    source_ids: [yardeni-yahoo-2026]

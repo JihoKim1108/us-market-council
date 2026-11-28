@@ -36,3 +36,8 @@
 
 ## D-008 CPI 전년비 산출 불가
 - FRED CPIAUCSL·CPILFESL에 2025-10 관측값이 없다(셧다운 공백). 2026-10 전년비는 "산출 불가"로 표시하고 전월비·근원 PCE 전년비를 대신 제공한다. 보간하지 않는다.
+
+## D-009 페르소나 출처 URL 검증
+- 모든 카드 `sources` URL은 WebSearch 결과에서 확보했고 curl(브라우저 UA)로 상태 확인. 200이 아닌 것: morganstanley.com·eatonvance.com(Mauboussin 5건), international/advisorservices.schwab.com(2건), macromicro(1건) → 403(봇 차단, 검색 엔진 색인으로 실재 확인). 404였던 2건(principles.com 세계질서, Oaktree 책 페이지)은 공식 페이지/도서 페이지로 교체.
+- 직접 인용은 Marks `On Bubble Watch`의 4단어 구절 1건만 카드에 등록(검색 결과 원문 스니펫에서 확인). 나머지는 모두 의역. 출력물의 따옴표 인용은 이 목록에 있을 때만 허용된다.
+- 소속 확인 방법: 각 인물의 2026년 공개물(본인 기관 사이트·칼럼 페이지)의 게시 사실로 현역 활동을 확인하고 `affiliation_evidence`에 근거를 적었다. El-Erian의 Queens' College 직책 등 확인하지 못한 직함은 넣지 않았다.

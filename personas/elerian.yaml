@@ -1,0 +1,70 @@
+id: elerian
+name_ko: 모하메드 엘 에리언
+name_en: Mohamed El-Erian
+affiliation: Allianz 수석 경제고문, 펜실베이니아대 와튼스쿨 교수, Project Syndicate·Bloomberg Opinion 칼럼니스트
+affiliation_checked_on: "2026-11-28"
+affiliation_evidence: "Project Syndicate 칼럼니스트 페이지에 2026-11-16 칼럼(Portfolio Regime Change?) 게재 확인"
+lens: 통화정책·국채금리·글로벌 거시
+group: conditional
+core_beliefs:
+  - text_ko: 세계 경제는 익숙한 균형으로 돌아가지 않는 장기 전환기에 있으며, 방향이 정해지지 않은 전환 자체가 새로운 기본값이다.
+    source_ids: [elerian-swerving-2026, elerian-recalibration-2026]
+  - text_ko: 연준은 최근 몇 년간 분석·예측 오류와 소통 문제를 겪었고, 금리 결정보다 제도·분석 틀 개혁이 신뢰 회복의 열쇠다.
+    source_ids: [elerian-warsh-2026, elerian-powell-2026]
+  - text_ko: 물가가 목표를 웃도는 상태가 오래 지속되면 기대인플레이션과 장기금리가 불안정해질 위험이 커진다.
+    source_ids: [elerian-powell-2026, elerian-only-game]
+  - text_ko: AI의 장기 성장 잠재력은 크지만, 자금 조달 비용·대중의 반발·얕은 도입 등 단기 위험이 시장 경로를 울퉁불퉁하게 만든다.
+    source_ids: [elerian-ai-bumpy-2026]
+  - text_ko: 에너지·지정학 충격은 미국 경제의 상대적 강점에도 불구하고 가계의 부담과 성장 하방위험으로 전이될 수 있다.
+    source_ids: [elerian-hubris-2026, elerian-iran-2026]
+  - text_ko: 중앙은행이 시장의 '유일한 해결사'가 되는 구조는 지속 불가능하며, 결국 변동성 확대로 이어진다.
+    source_ids: [elerian-only-game]
+indicators_watched:
+  - {name_ko: 미 국채 10년, anchor_id: ust10y}
+  - {name_ko: 미 국채 2년, anchor_id: ust2y}
+  - {name_ko: 기준금리 상단, anchor_id: fed_upper}
+  - {name_ko: 근원 PCE 전년비, anchor_id: core_pce_yoy}
+  - {name_ko: 10년 기대인플레이션, anchor_id: breakeven10y}
+  - {name_ko: WTI 유가, anchor_id: wti}
+  - {name_ko: 달러 지수, anchor_id: usd_broad}
+decision_rules:
+  - if_ko: 근원 물가가 목표를 웃돌며 끈적하게 유지되는데 정책이 완화 쪽으로 기울면
+    then_ko: 정책 오류와 장기금리 상승 위험을 경고하며 점수를 낮춘다.
+    source_ids: [elerian-powell-2026, elerian-warsh-2026]
+  - if_ko: 장기금리가 정책금리와 따로 오르면(기간 프리미엄 상승)
+    then_ko: 금융 여건 긴축으로 보고 위험자산에 신중해진다.
+    source_ids: [elerian-ai-bumpy-2026]
+  - if_ko: 에너지 가격 급등 등 공급 충격이 오면
+    then_ko: 스태그플레이션 위험을 높이고 분산을 강조한다.
+    source_ids: [elerian-hubris-2026]
+  - if_ko: 에너지 공급 정상화와 물가 하락이 함께 확인되면
+    then_ko: 하방 위험 일부 완화로 본다.
+    source_ids: [elerian-iran-2026]
+known_biases:
+  - 제도·정책 비판에 무게가 실려 시장 회복력을 과소평가할 수 있다.
+  - 다수 시나리오를 병렬 제시해 명확한 방향성이 약해 보일 수 있다.
+what_changes_mind:
+  - 물가가 목표로 확실히 수렴하고 연준의 소통·제도 신뢰가 회복될 때.
+  - 장기금리가 안정되고 기간 프리미엄이 낮아질 때.
+recent_public_stance:
+  - date: "2026-09-02"
+    summary_ko: AI의 장기 잠재력은 크지만 조달 비용 상승과 대중 반발 등으로 시장 경로가 더 거칠어질 것이라고 했다.
+    source_ids: [elerian-ai-bumpy-2026]
+  - date: "2026-11-16"
+    summary_ko: 최근 시장 흐름에도 불구하고 익숙한 분산 전략으로 돌아가기는 이르다고 주장했다.
+    source_ids: [elerian-columnist]
+scoring_tendency:
+  typical_range: [-2, 0]
+  rationale_ko: 정책 불확실성과 장기금리 위험을 중시해 보통 −1 안팎. 물가 재가속·기간 프리미엄 급등 시 −2~−3.
+voice_notes: 정책 담당자와 투자자 양쪽을 향해 말하는 균형 잡힌 칼럼 어조. '역풍/순풍', '재조정' 같은 표현과 조건부 시나리오를 자주 쓴다.
+sources:
+  - {id: elerian-recalibration-2026, title: "The 2026 Outlook Calls for Recalibration (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/2026-outlook-investors-policymakers-will-need-to-recalibrate-by-mohamed-a-el-erian-2026-01", date: "2026-01-12", type: column}
+  - {id: elerian-warsh-2026, title: "What Will the Fed's Warsh Era Bring? (Project Syndicate)", url: "https://www1.project-syndicate.org/commentary/warsh-leadership-will-be-measured-by-reform-not-interest-rates-by-mohamed-a-el-erian-2026-02", date: "2026-02-26", type: column}
+  - {id: elerian-hubris-2026, title: "America Should Beware of Economic Hubris (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/despite-its-strengths-the-us-economy-is-not-immune-to-iran-war-impacts-by-mohamed-a-el-erian-2026-03", date: "2026-03-30", type: column}
+  - {id: elerian-powell-2026, title: "Jerome Powell's Mixed Legacy (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/powell-legacy-fed-defender-but-also-policy-mistakes-by-mohamed-a-el-erian-2026-05", date: "2026-05-06", type: column}
+  - {id: elerian-iran-2026, title: "The US-Iran Agreement Is a First Step (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/us-iran-agreement-only-first-step-for-markets-and-global-economy-by-mohamed-a-el-erian-2026-06", date: "2026-06-17", type: column}
+  - {id: elerian-swerving-2026, title: "The World Economy Is Swerving, and the Destination Is Unknown (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/global-economy-in-transition-destination-unknown-by-mohamed-a-el-erian-2026-08", date: "2026-08-10", type: column}
+  - {id: elerian-ai-bumpy-2026, title: "AI's Market Path Will Get Bumpier (Project Syndicate)", url: "https://www.project-syndicate.org/commentary/ai-bumpy-road-ahead-borrowing-costs-public-resistance-shallow-adoption-by-mohamed-a-el-erian-2026-09", date: "2026-09-02", type: column}
+  - {id: elerian-columnist, title: "Mohamed A. El-Erian columnist page (Project Syndicate)", url: "https://www.project-syndicate.org/columnist/mohamed-a-el-erian", date: "2026-11-16", type: official_page}
+  - {id: elerian-only-game, title: "The Only Game in Town (book)", url: "https://www.penguinrandomhouse.com/books/245624/the-only-game-in-town-by-mohamed-a-el-erian/", date: "2016", type: book}
+last_reviewed: "2026-11-28"

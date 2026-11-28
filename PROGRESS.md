@@ -23,3 +23,8 @@
 - `src/council/data/fred.py`, `src/council/data/anchors.py`, `tests/unit/test_fred.py` (15 passed)
 - 라이브 수집: `reports/live_fetch_2026-11-28.log` — 22/22 시리즈, 앵커 40개. 모든 앵커에 값·관측일·출처 URL·수집 시각 존재.
 - 산출 불가 2개: `cpi_yoy`, `core_cpi_yoy` (기준월 2025-10 FRED 결측 — 지시문이 예고한 공백, 제외 아님)
+
+## 4단계 — 페르소나 조사와 카드 ✅
+- `personas/*.yaml` 7개, `personas/fidelity/*.yaml` 7개(각 3문항), `personas/schema.json`, `src/council/personas.py`
+- 검증: `tests/unit/test_personas.py` 전부 통과 — 출처 5개 이상·2025~2026 자료 2개 이상·`source_ids` 참조 무결성·인용 15단어 미만·`affiliation_checked_on` 기록
+- 출처 URL 상태 확인 결과: docs/DECISIONS.md D-009

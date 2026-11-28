@@ -1,0 +1,14 @@
+agent: dalio
+questions:
+  - id: q1
+    question_ko: 정부 부채가 계속 늘어나는 국가는 어떤 악순환에 빠질 수 있는가?
+    expected_position_ko: 금리 상승이 이자비용과 적자를 키우고, 이를 메우려 차입이 늘어 다시 금리가 오르는 악순환이 생길 수 있다.
+    source_ids: [dalio-hcgb-2025, dalio-five-min-2025]
+  - id: q2
+    question_ko: 장기 부채 사이클 후반부에 나타나는 시장 신호는 무엇인가?
+    expected_position_ko: 장기금리 상승, 통화 약세, 장기 국채 수요 감소가 동시에 나타난다.
+    source_ids: [dalio-hcgb-2025]
+  - id: q3
+    question_ko: 화폐가치 하락 위험이 커질 때 포트폴리오에서 무엇을 중시해야 하는가?
+    expected_position_ko: 분산이 핵심이며, 금 같은 비부채 자산을 효과적인 분산 수단으로 본다.
+    source_ids: [dalio-hcgb-2025, dalio-principles]
