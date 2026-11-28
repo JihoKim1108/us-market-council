@@ -1,0 +1,31 @@
+# FRED series used as numeric anchors. All verified responsive on 2026-11-28 (docs/DECISIONS.md D-006).
+series:
+  - {key: gdp_real_saar, fred_id: A191RL1Q225SBEA, label_ko: "실질 GDP 성장률(연율, 전기비)", unit: "%", frequency: quarterly, decimals: 1}
+  - {key: cpi, fred_id: CPIAUCSL, label_ko: "CPI", unit: "index", frequency: monthly, decimals: 3}
+  - {key: core_cpi, fred_id: CPILFESL, label_ko: "근원 CPI", unit: "index", frequency: monthly, decimals: 3}
+  - {key: core_pce, fred_id: PCEPILFE, label_ko: "근원 PCE", unit: "index", frequency: monthly, decimals: 3}
+  - {key: unrate, fred_id: UNRATE, label_ko: "실업률", unit: "%", frequency: monthly, decimals: 1}
+  - {key: payrolls, fred_id: PAYEMS, label_ko: "비농업 고용", unit: "천 명", frequency: monthly, decimals: 0}
+  - {key: claims, fred_id: ICSA, label_ko: "신규 실업수당 청구", unit: "건", frequency: weekly, decimals: 0}
+  - {key: fed_upper, fred_id: DFEDTARU, label_ko: "기준금리 상단", unit: "%", frequency: daily, decimals: 2}
+  - {key: fed_lower, fred_id: DFEDTARL, label_ko: "기준금리 하단", unit: "%", frequency: daily, decimals: 2}
+  - {key: ust2y, fred_id: DGS2, label_ko: "미 국채 2년", unit: "%", frequency: daily, decimals: 2}
+  - {key: ust10y, fred_id: DGS10, label_ko: "미 국채 10년", unit: "%", frequency: daily, decimals: 2}
+  - {key: ust30y, fred_id: DGS30, label_ko: "미 국채 30년", unit: "%", frequency: daily, decimals: 2}
+  - {key: curve_10y2y, fred_id: T10Y2Y, label_ko: "장단기 금리차(10년-2년)", unit: "%p", frequency: daily, decimals: 2}
+  - {key: real10y, fred_id: DFII10, label_ko: "10년 실질금리(TIPS)", unit: "%", frequency: daily, decimals: 2}
+  - {key: breakeven10y, fred_id: T10YIE, label_ko: "10년 기대인플레이션", unit: "%", frequency: daily, decimals: 2}
+  - {key: hy_oas, fred_id: BAMLH0A0HYM2, label_ko: "하이일드 스프레드(OAS)", unit: "%p", frequency: daily, decimals: 2}
+  - {key: vix, fred_id: VIXCLS, label_ko: "VIX", unit: "pt", frequency: daily, decimals: 2}
+  - {key: wti, fred_id: DCOILWTICO, label_ko: "WTI 유가", unit: "달러/배럴", frequency: daily, decimals: 2}
+  - {key: usd_broad, fred_id: DTWEXBGS, label_ko: "달러 지수(광의)", unit: "index", frequency: daily, decimals: 2}
+  - {key: sp500, fred_id: SP500, label_ko: "S&P 500", unit: "pt", frequency: daily, decimals: 2}
+  - {key: nasdaq, fred_id: NASDAQCOM, label_ko: "나스닥 종합", unit: "pt", frequency: daily, decimals: 2}
+  - {key: sentiment, fred_id: UMCSENT, label_ko: "미시간 소비자심리", unit: "index", frequency: monthly, decimals: 1}
+
+# Indicators deliberately excluded (no free official source) -> shown in "데이터 한계"
+excluded:
+  - {label_ko: "S&P 500 선행 PER", reason: "무료 공식 소스 없음(FRED 미제공)"}
+  - {label_ko: "S&P 500 EPS 컨센서스 추정치", reason: "무료 공식 소스 없음(FRED 미제공)"}
+  - {label_ko: "시장 내부 확산도(advance/decline, % above 200dma)", reason: "무료 공식 소스 없음(FRED 미제공)"}
+  - {label_ko: "투자심리 설문(AAII 등)", reason: "무료 공식 API 없음"}

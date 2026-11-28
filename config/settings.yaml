@@ -1,0 +1,97 @@
+# US Market Council runtime settings. Change backend/models here (REQ-10).
+backend: claude_cli            # claude_cli | anthropic_api | mock | data_only
+claude_cli_path: /opt/homebrew/bin/claude
+claude_cli_fallback_paths:
+  - ~/.local/bin/claude
+  - /opt/homebrew/bin/claude
+  - /usr/local/bin/claude
+  - ~/.claude/local/claude
+inject_keychain_token: true    # local only: read macOS keychain if env token missing
+keychain_service: us-market-council-claude-oauth
+call_timeout_seconds: 600
+
+models:
+  agent: sonnet
+  brief: sonnet
+  cio: opus
+  judge: sonnet
+  fallback: sonnet             # used when cio (opus) call fails
+
+anthropic_model_ids:           # alias -> API model id for anthropic_api backend
+  sonnet: claude-sonnet-5-5
+  opus: claude-opus-5-5
+  haiku: claude-haiku-5-5
+
+concurrency: 3
+
+retries:
+  llm_max_attempts: 3          # transient errors (rate_limit / overloaded / timeout)
+  backoff_base_seconds: 2.0
+  schema_max_attempts: 3       # invalid JSON / schema violation
+  number_regenerations: 2      # numeric validator re-generation attempts
+
+schedule:
+  cron_utc: "17 23 * * 5"
+  label_ko: "매주 토요일 08:17 KST"
+
+brief:
+  enabled: true
+  window_days_min: 7
+  window_days_max: 14
+  min_events: 5
+  max_events: 12
+
+fred:
+  base_url: "https://fred.stlouisfed.org/graph/fredgraph.csv"
+  api_url: "https://api.stlouisfed.org/fred/series/observations"
+  user_agent: "us-market-council/0.1 (+https://github.com/JihoKim1108/us-market-council) python-httpx/0.28"
+  timeout_seconds: 40
+  max_attempts: 3
+  backoff_base_seconds: 2.0
+
+freshness:                     # allowed lag measured from END of observation period
+  daily_business_days: 5
+  weekly_days: 14
+  monthly_days: 45
+  quarterly_days: 120
+
+validator:
+  constants:                   # policy conventions allowed in narrative (not data claims)
+    - {value: 2, unit: "%", reason: "연준 물가 목표 2%"}
+    - {value: 25, unit: "bp", reason: "연준 정책 조정 단위"}
+    - {value: 50, unit: "bp", reason: "연준 정책 조정 단위"}
+    - {value: 75, unit: "bp", reason: "연준 정책 조정 단위"}
+
+score_scale:
+  "-5": "강한 경계 — 침체·금융 스트레스가 임박했다고 보고 최대 방어 포지션"
+  "-3": "경계 — 하방 위험이 상방보다 크며 위험자산 비중 축소"
+  "-1": "약한 경계 — 조건부 신중, 선별적 접근"
+  "0": "중립 — 상·하방 위험이 균형"
+  "1": "약한 낙관 — 완만한 확장, 선별적 위험 감수"
+  "3": "낙관 — 성장·이익 개선이 위험을 압도"
+  "5": "강한 낙관 — 강한 성장 국면, 적극적 위험자산 확대"
+
+stance_bands:                  # committee mean -> label (fixed rule, REQ-07)
+  - {max: -3.0, label: "강한 방어"}
+  - {max: -1.0, label: "방어 우위"}
+  - {max: -0.25, label: "신중한 중립"}
+  - {max: 0.25, label: "중립"}
+  - {max: 1.0, label: "조건부 낙관"}
+  - {max: 3.0, label: "낙관 우위"}
+  - {max: 5.0, label: "강한 낙관"}
+
+agreement:                     # 7x7 matrix rule (see docs/METHODOLOGY.md)
+  explicit_agree: 1.0
+  explicit_disagree: -1.0
+  distance_weight: 0.5         # weight of score-distance term
+  max_distance: 10
+
+agents: [yardeni, sonders, mauboussin, elerian, marks, dalio, grantham]
+
+paths:
+  runs_dir: data/runs
+  db_path: data/council.sqlite
+  mock_runs_dir: data/runs_mock
+  mock_db_path: data/council_mock.sqlite
+  site_dir: site_dist
+  reports_dir: reports

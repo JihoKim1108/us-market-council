@@ -12,3 +12,14 @@
 - 리포 이름 `JihoKim1108/us-market-council` 사용 가능
 - 일괄 질문 답: public / 토 08:17 KST(`17 23 * * 5`) / 맥락 브리프 사용 / CIO opus (모두 기본값)
 - 사용자 질문 횟수: 0단계 1회 (이후 0회 유지 목표, REQ-20)
+
+## 1단계 — 기술 스파이크 ✅
+- 증거: `docs/DECISIONS.md` D-001~D-006. 로컬 CLI 로그인 만료 → 키체인 토큰 subprocess 주입으로 성공. `--json-schema`+`--tools ""` 동작, opus 동작, WebSearch/WebFetch 동작. FRED 22개 시리즈 모두 200.
+
+## 2단계 — 스캐폴드 ✅
+- `make setup && make test` 성공 (1 passed). 커밋 1b4f565.
+
+## 3단계 — 데이터 계층 ✅
+- `src/council/data/fred.py`, `src/council/data/anchors.py`, `tests/unit/test_fred.py` (15 passed)
+- 라이브 수집: `reports/live_fetch_2026-11-28.log` — 22/22 시리즈, 앵커 40개. 모든 앵커에 값·관측일·출처 URL·수집 시각 존재.
+- 산출 불가 2개: `cpi_yoy`, `core_cpi_yoy` (기준월 2025-10 FRED 결측 — 지시문이 예고한 공백, 제외 아님)
