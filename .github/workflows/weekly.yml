@@ -24,9 +24,8 @@ jobs:
   council:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      uploaded: ${{ steps.upload.outcome == 'success' }}
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -115,14 +114,10 @@ jobs:
         if: always()
 
       - uses: actions/upload-pages-artifact@v5
+        id: upload
         if: always()
         with:
           path: site_dist
-
-      - name: Deploy to GitHub Pages
-        id: deploy
-        if: always()
-        uses: actions/deploy-pages@v5
 
       - name: Fail job if LLM stage failed
         if: always()
@@ -133,3 +128,18 @@ jobs:
             echo "::error::council run exited with ${code:-unknown}; partial results were published with a banner"
             exit 1
           fi
+
+  # Separate job (official pattern): the artifact is visible to deploy-pages only after
+  # the upload job step finished. Runs even when the council job failed, so partial
+  # results are published with a banner while the workflow still reports failure.
+  deploy:
+    needs: council
+    if: ${{ always() && needs.council.outputs.uploaded == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5

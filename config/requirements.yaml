@@ -64,7 +64,7 @@ REQ-12:
 REQ-13:
   title: GitHub Actions 주간·수동 실행, Pages 배포, 공개 URL 200 + 최신 날짜
   checks:
-    - {type: file_contains, path: .github/workflows/weekly.yml, contains: ["17 23 * * 5", "workflow_dispatch", "deploy-pages"]}
+    - {type: file_contains, path: .github/workflows/weekly.yml, contains: ["17 23 * * 5", "workflow_dispatch", "deploy-pages", "needs: council"]}
     - {type: remote, field: actions_run_success}
     - {type: remote, field: pages_http_200_with_date}
 REQ-14:

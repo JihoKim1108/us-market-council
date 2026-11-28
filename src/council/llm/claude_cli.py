@@ -81,12 +81,22 @@ def parse_response(stdout: str, returncode: int, stderr: str) -> RawResult:
     if isinstance(data, list):  # stream-like array: take the final result element
         data = next((d for d in reversed(data) if isinstance(d, dict) and d.get("type") == "result"), {})
     result_text = str(data.get("result") or "")
+    subtype = str(data.get("subtype") or "")
+    if "structured_output" in subtype:
+        # The CLI gave up on its own structured-output retries: hand the text to our
+        # schema-retry loop (JSON extraction + pydantic + feedback) instead of failing.
+        return RawResult(data=None, text=result_text, usage=_usage(data))
     if data.get("is_error") or returncode != 0:
         msg = result_text or data.get("subtype") or stderr[-500:] or f"exit {returncode}"
         raise classify_error(f"{msg} {data.get('subtype', '')}")(f"claude CLI error: {msg}")
+    structured = data.get("structured_output")
+    return RawResult(data=structured if isinstance(structured, dict) else None, text=result_text, usage=_usage(data))
+
+
+def _usage(data: dict) -> Usage:
     u = data.get("usage") or {}
     model_usage = data.get("modelUsage") or {}
-    usage = Usage(
+    return Usage(
         model=",".join(model_usage.keys()),
         input_tokens=int(u.get("input_tokens") or 0),
         output_tokens=int(u.get("output_tokens") or 0),
@@ -96,8 +106,6 @@ def parse_response(stdout: str, returncode: int, stderr: str) -> RawResult:
         duration_ms=int(data.get("duration_ms") or 0),
         attempts=1,
     )
-    structured = data.get("structured_output")
-    return RawResult(data=structured if isinstance(structured, dict) else None, text=result_text, usage=usage)
 
 
 class ClaudeCLIBackend(Backend):

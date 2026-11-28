@@ -168,3 +168,12 @@ def test_backend_switch_is_one_setting(monkeypatch):
     assert debate.get_backend("mock").name == "mock"
     assert debate.get_backend("claude_cli").name == "claude_cli"
     assert debate.get_backend("anthropic_api").name == "anthropic_api"
+
+
+def test_cli_structured_output_retries_exhausted_goes_to_schema_retry():
+    exhausted = json.dumps({"type": "result", "subtype": "error_max_structured_output_retries", "is_error": True,
+                            "result": "", "usage": {"input_tokens": 1, "output_tokens": 1}, "total_cost_usd": 0.0})
+    b = make_cli([exhausted, cli_ok(structured={"answer_ko": "복구"})])
+    parsed, usage = b.complete("s", "u", FidelityAnswer, "sonnet")
+    assert parsed.answer_ko == "복구" and usage.attempts == 2
+    assert "스키마 검증에 실패" in b.runner.calls[1][1]["input"]
