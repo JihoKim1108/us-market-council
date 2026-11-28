@@ -1,0 +1,9 @@
+yardeni      pass=True {'consistent': 3, 'partially': 0, 'inconsistent': 0, 'error': 0}
+sonders      pass=True {'consistent': 2, 'partially': 1, 'inconsistent': 0, 'error': 0}
+mauboussin   pass=True {'consistent': 3, 'partially': 0, 'inconsistent': 0, 'error': 0}
+elerian      pass=True {'consistent': 3, 'partially': 0, 'inconsistent': 0, 'error': 0}
+marks        pass=True {'consistent': 3, 'partially': 0, 'inconsistent': 0, 'error': 0}
+dalio        pass=True {'consistent': 3, 'partially': 0, 'inconsistent': 0, 'error': 0}
+grantham     pass=True {'consistent': 2, 'partially': 1, 'inconsistent': 0, 'error': 0}
+pass 7/7, consistent rate 0.905 -> /Users/jiho/프로젝트/us-market-council/reports/fidelity_2026-11-28_144933_initial.json
+exit=0

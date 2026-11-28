@@ -1,0 +1,13 @@
+2026-11-28 23:32:29,609 WARNING council.debate: 맥락 브리프 partial: None
+2026-11-28 23:36:56,931 WARNING council.debate: cio/cio: 구조 검증 문제 ["consensus[0]: marks 는 R3에서 ['dalio'] 와 불일치를 표명", "consensus[0]: elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "consensus[0]: mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명"]
+2026-11-28 23:36:56,931 WARNING council.debate: CIO 합의 '신용시장은 아직 스트레스를 가격에 넣지 않았다' 코드 검증 실패: ["marks 는 R3에서 ['dalio'] 와 불일치를 표명", "elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명"]
+2026-11-28 23:36:56,931 WARNING council.debate: CIO 합의 '높은 장기금리와 실질금리, 끈적한 물가가 주식 밸류에이션의 상단을 누른다' 코드 검증 실패: ["elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "marks 는 R3에서 ['dalio'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명"]
+2026-11-28 23:36:56,931 WARNING council.debate: CIO 합의 '실물 데이터에서는 침체 신호가 보이지 않는다' 코드 검증 실패: ["sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "elerian 는 R3에서 ['dalio'] 와 불일치를 표명"]
+{"run_date": "2026-11-28", "backend": "claude_cli", "status": "ok_with_warnings", "exit_code": 0, "validation": {"initial_violations": 0, "final_violations": 0, "regenerations": 2, "quotes_removed": 0, "schema_retries": 0}, "agents_ok": ["dalio", "elerian", "grantham", "marks", "mauboussin", "sonders", "yardeni"]}
+WARN 맥락 브리프 partial: None
+WARN cio/cio: 구조 검증 문제 ["consensus[0]: marks 는 R3에서 ['dalio'] 와 불일치를 표명", "consensus[0]: elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "consensus[0]: mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명"]
+WARN CIO 합의 '신용시장은 아직 스트레스를 가격에 넣지 않았다' 코드 검증 실패: ["marks 는 R3에서 ['dalio'] 와 불일치를 표명", "elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명"]
+WARN CIO 합의 '높은 장기금리와 실질금리, 끈적한 물가가 주식 밸류에이션의 상단을 누른다' 코드 검증 실패: ["elerian 는 R3에서 ['dalio'] 와 불일치를 표명", "marks 는 R3에서 ['dalio'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명"]
+WARN CIO 합의 '실물 데이터에서는 침체 신호가 보이지 않는다' 코드 검증 실패: ["sonders 는 R3에서 ['dalio', 'elerian', 'mauboussin'] 와 불일치를 표명", "mauboussin 는 R3에서 ['dalio'] 와 불일치를 표명", "elerian 는 R3에서 ['dalio'] 와 불일치를 표명"]
+site built: /Users/jiho/프로젝트/us-market-council/site_dist (4 pages)
+exit=0

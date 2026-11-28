@@ -1,0 +1,63 @@
+2026-11-28 23:07:03,156 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,175 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,194 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,240 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,291 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,315 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,336 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,365 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,404 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,447 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,491 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,534 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,568 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,679 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,706 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,759 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,775 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,835 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,877 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,901 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500 "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,921 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM "HTTP/1.1 200 OK"
+2026-11-28 23:07:03,966 INFO httpx: HTTP Request: GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=UMCSENT "HTTP/1.1 200 OK"
+fetched 22/22 series, 40 anchors -> /Users/jiho/프로젝트/us-market-council/data/runs_mock/2026-11-28/anchors.json
+  gdp_real_saar                          4.3%  2026-07-01 fresh
+  gdp_real_saar_prev                     2.2%  2026-04-01 fresh
+  cpi_mom                               +0.4%  2026-10-01 fresh
+  cpi_yoy                               산출 불가  2026-10-01 unavailable
+  core_cpi_mom                          +0.3%  2026-10-01 fresh
+  core_cpi_yoy                          산출 불가  2026-10-01 unavailable
+  core_pce_yoy                           3.3%  2026-10-01 fresh
+  unrate                                 4.1%  2026-10-01 fresh
+  unrate_chg                           -0.1%p  2026-10-01 fresh
+  payrolls_chg                        +165천 명  2026-10-01 fresh
+  claims                             189,000건  2026-11-21 fresh
+  claims_4wk                         196,000건  2026-11-21 fresh
+  fed_upper                             4.00%  2026-11-28 fresh
+  fed_lower                             3.75%  2026-11-28 fresh
+  ust2y                                 4.61%  2026-11-25 fresh
+  ust2y_chg_1w_bp                       -19bp  2026-11-25 fresh
+  ust2y_chg_4w_bp                        -6bp  2026-11-25 fresh
+  ust10y                                4.85%  2026-11-25 fresh
+  ust10y_chg_1w_bp                      -22bp  2026-11-25 fresh
+  ust10y_chg_4w_bp                      -20bp  2026-11-25 fresh
+  ust30y                                5.24%  2026-11-25 fresh
+  ust30y_chg_1w_bp                      -17bp  2026-11-25 fresh
+  ust30y_chg_4w_bp                      -13bp  2026-11-25 fresh
+  curve_10y2y                          0.25%p  2026-11-27 fresh
+  real10y                               2.73%  2026-11-25 fresh
+  breakeven10y                          2.15%  2026-11-27 fresh
+  hy_oas                               3.77%p  2026-11-26 fresh
+  vix                                   26.80  2026-11-26 fresh
+  wti                                  $82.24  2026-11-24 fresh
+  wti_chg_1w_pct                        -8.1%  2026-11-24 fresh
+  wti_chg_4w_pct                       -20.4%  2026-11-24 fresh
+  usd_broad                            123.60  2026-11-20 fresh
+  sp500                              7,182.78  2026-11-25 fresh
+  sp500_chg_1w_pct                      -1.9%  2026-11-25 fresh
+  sp500_chg_4w_pct                      -7.2%  2026-11-25 fresh
+  sp500_from_52w_high_pct               -8.1%  2026-11-25 fresh
+  nasdaq                            24,129.50  2026-11-27 fresh
+  nasdaq_chg_1w_pct                     +6.7%  2026-11-27 fresh
+  nasdaq_chg_4w_pct                     -5.1%  2026-11-27 fresh
+  sentiment                              48.0  2026-10-01 fresh

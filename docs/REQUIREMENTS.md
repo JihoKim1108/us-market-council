@@ -5,7 +5,7 @@
 | ID | 요구사항 | 최소 검증 방법 |
 |---|---|---|
 | REQ-01 | 새 디렉터리와 새 리포만 사용. 기존 리포, 전역 설정, 디렉터리 밖 파일은 변경 없음 | `scripts/check_isolation.py`(전역 git 설정 해시 전후 비교), 리포 생성 기록 |
-| REQ-02 | FRED에서 키 없이 수집, 지표마다 값·단위·관측일·수집 시각(UTC)·출처 URL·신선도 저장 | `tests/unit/test_fred.py`(실제 CSV fixture), 라이브 수집 로그 `reports/live_fetch_2026-11-28.log` |
+| REQ-02 | FRED에서 키 없이 수집, 지표마다 값·단위·관측일·수집 시각(UTC)·출처 URL·신선도 저장 | `tests/unit/test_fred.py`(실제 CSV fixture), 라이브 수집 로그 `reports/live_fetch_2026-11-28.txt` |
 | REQ-03 | 서술 속 숫자가 앵커 표와 일치. 불일치 시 재생성, 그래도 실패하면 표시 | `tests/unit/test_validate.py`(음성 fixture 100% 검출), E2E 재생성·표시 테스트 |
 | REQ-04 | 7인 카드: 출처 5개 이상, 2025~2026 자료 2개 이상, 최근 입장, 인용 규칙 | `tests/unit/test_personas.py` |
 | REQ-05 | 충실도 테스트: 1인당 3문항 이상, LLM 판정 통과율 기록 | `reports/fidelity_*.json` |

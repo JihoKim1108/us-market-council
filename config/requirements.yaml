@@ -15,7 +15,7 @@ REQ-02:
   title: FRED 키 없는 수집, 값·단위·관측일·수집시각·출처·신선도 저장
   checks:
     - {type: pytest, nodes: [tests/unit/test_fred.py]}
-    - {type: file_contains, path: reports/live_fetch_2026-11-28.log, contains: ["fetched 22/22 series"]}
+    - {type: file_contains, path: reports/live_fetch_2026-11-28.txt, contains: ["fetched 22/22 series"]}
 REQ-03:
   title: 서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시
   checks:
