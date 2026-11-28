@@ -1,1 +1,2 @@
 https://github.com/JihoKim1108/us-market-council
+{"createdAt":"2026-11-28T14:50:49Z","defaultBranchRef":{"name":"main"},"url":"https://github.com/JihoKim1108/us-market-council","visibility":"PUBLIC"}

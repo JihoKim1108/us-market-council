@@ -4,6 +4,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -54,7 +55,11 @@ def check(c: dict) -> tuple[str, str]:
         p = ROOT / c["path"]
         if not p.exists():
             return "pending-final", f"{c['path']} is written in the final step"
-        miss = [s for s in c["contains"] if s not in p.read_text(encoding="utf-8")]
+        text = p.read_text(encoding="utf-8")
+        miss = [s for s in c["contains"] if s not in text]
+        holes = re.findall(r"__[A-Z][A-Z_]+__", text)
+        if holes:
+            return "fail", f"{c['path']} has unfilled template markers {sorted(set(holes))}"
         return ("fail", f"{c['path']} missing {miss}") if miss else ("pass", f"{c['path']} complete")
     if t == "glob_json":
         files = sorted(glob.glob(str(ROOT / c["glob"])))

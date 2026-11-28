@@ -1,0 +1,32 @@
+{
+  "status": "partial",
+  "as_of": "2026-11-28",
+  "events": [
+    {
+      "date": "2026-11-18",
+      "title_ko": "10월 FOMC 의사록 공개: 금리 인상 여부를 두고 팽팽했던 동결",
+      "summary_ko": "연준은 10월 회의에서 기준금리를 3.75~4%로 동결했지만, 위원 2명은 25bp 인상을 주장했고 동결 지지자 일부도 '박빙의 결정'이었다고 봤다. 거의 모든 참석자가 앞으로 금리 인상이 필요하다고 판단했고, 일부는 물가가 악화되면 12월에 25bp 초과 인상도 검토할 수 있다고 했다. 다음 회의는 12월 8~9일이다.",
+      "category": "연준",
+      "source_url": "https://bankingjournal.aba.com/2026/11/fomc-minutes-show-close-call-over-possible-rate-hike/",
+      "source_name": "ABA Banking Journal"
+    },
+    {
+      "date": "2026-11-18",
+      "title_ko": "앤트로픽, 공모가 83달러로 IPO 확정…역대 최대 규모",
+      "summary_ko": "앤트로픽은 공모가를 제시 범위(70~78달러)보다 높은 83달러로 정했고, 계획했던 8억 2,500만 주보다 많은 9억 8,000만 주를 팔아 813억 달러를 조달했다. 주식은 11월 19일 나스닥에서 'ANT'라는 티커로 거래를 시작한다.",
+      "category": "AI 투자",
+      "source_url": "https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/",
+      "source_name": "TechCrunch"
+    },
+    {
+      "date": "2026-11-17",
+      "title_ko": "엔비디아 3분기 실적: 매출 1,158억 달러, 4분기 가이던스 1,300억 달러",
+      "summary_ko": "엔비디아는 10월 25일 마감 분기 매출이 전년 대비 103% 늘어난 1,158억 달러라고 발표했다. 데이터센터 매출은 1,076억 달러였고, 4분기 매출은 1,300억 달러 안팎(±3%)으로 제시했는데 중국 데이터센터 매출은 반영하지 않았다. 젠슨 황의 사임 이후 콜레트 크레스가 임시 CEO로 실적을 발표했다.",
+      "category": "기업 실적",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "source_name": "NVIDIA Investor Relations"
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

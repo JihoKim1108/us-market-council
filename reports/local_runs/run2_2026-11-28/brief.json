@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "as_of": "2026-11-28",
+  "events": [
+    {
+      "date": "2026-11-27",
+      "title_ko": "추수감사절 주간 마감: AI·반도체주 반등, 다우 주간 +3.4%",
+      "summary_ko": "단축 거래된 금요일 S&P500은 1.6%, 나스닥은 2.3% 올랐고, 주간 기준으로는 다우 3.4%, S&P500 1.7%, 나스닥 1% 상승했다. AI 수익성 우려가 누그러지고 젠슨 황의 CEO 복귀가 알려지며 반도체주가 반등했으나 필라델피아 반도체지수는 주간으로는 하락했다.",
+      "category": "AI 투자",
+      "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html",
+      "source_name": "Yahoo Finance"
+    },
+    {
+      "date": "2026-11-27",
+      "title_ko": "3분기 GDP 4.3%로 상향 수정, 10년물 금리 4.92%",
+      "summary_ko": "미국 3분기 GDP 수정치가 4.3% 성장으로 올라가면서 10년물 국채금리가 약 4.92%까지 상승했다. 트럼프 대통령은 이 수치를 '가짜'라고 주장하며 조사를 요구했지만 근거는 제시하지 않았다.",
+      "category": "물가·고용",
+      "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html",
+      "source_name": "Yahoo Finance"
+    },
+    {
+      "date": "2026-11-27",
+      "title_ko": "호르무즈·사우디 공격 속 브렌트유 90달러 안팎",
+      "summary_ko": "후티의 사우디 에너지 시설 공격과 호르무즈 해협 내 이란의 선박 공격이 유가를 떠받쳐 브렌트유는 배럴당 약 90~91달러 선에서 거래됐다. 미국 원유 재고는 3주 연속 늘어 상승 폭을 제한했고, OPEC 회의가 11월 29일로 예정돼 있다.",
+      "category": "에너지",
+      "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-firday-november-27-dow-sp-500-nasdaq-black-friday-holiday-091152065.html",
+      "source_name": "Yahoo Finance"
+    },
+    {
+      "date": "2026-11-19",
+      "title_ko": "앤트로픽, 나스닥 상장(ANT)… 사상 최대 IPO",
+      "summary_ko": "공모가는 희망 범위(70~78달러)를 웃도는 83달러였고, 첫 거래가는 111.50달러, 종가는 97.17달러였다. 사모 투자 포함 조달액이 1,070억 달러 이상으로 6월 스페이스X 상장을 넘어 사상 최대이며, 기업가치는 약 1.5조 달러로 평가됐다.",
+      "category": "AI 투자",
+      "source_url": "https://www.stlpr.org/npr/2026-11-19/investors-scramble-for-a-piece-of-ai-giant-anthropic-in-blockbuster-ipo",
+      "source_name": "NPR (St. Louis Public Radio)"
+    },
+    {
+      "date": "2026-11-18",
+      "title_ko": "10월 FOMC 의사록 공개: 금리 인상 여부 '박빙'",
+      "summary_ko": "의사록에 따르면 기준금리(3.75~4.00%)는 동결됐으나 2명이 25bp 인상을 주장했고, 동결 지지자 일부도 접전이었다고 했다. 거의 모든 참석자가 향후 인상이 필요하다고 봤고, 일부는 인플레 지표가 나쁘면 12월(8~9일)에 25bp 초과 인상도 가능하다고 했다.",
+      "category": "연준",
+      "source_url": "https://bankingjournal.aba.com/2026/11/fomc-minutes-show-close-call-over-possible-rate-hike/",
+      "source_name": "ABA Banking Journal"
+    },
+    {
+      "date": "2026-11-17",
+      "title_ko": "엔비디아 3분기(FY27) 실적, 시장 예상 상회",
+      "summary_ko": "엔비디아는 매출 약 1,158억 달러, 주당순이익 2.68달러를 기록해 예상치(약 1,090억 달러, 2.49달러)를 웃돌았다. 정규장 종가 155.39달러였던 주가는 시간외에서 최고 161달러대까지 올랐다.",
+      "category": "기업 실적",
+      "source_url": "https://www.shacknews.com/article/151384/nvidia-nvda-q3-2027-earnings-results",
+      "source_name": "Shacknews"
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

@@ -10,7 +10,7 @@ core_beliefs:
   - text_ko: 2020년대는 기술 주도 생산성 향상이 성장과 이익을 끌어올리는 '광란의 20년대(Roaring 2020s)'가 될 가능성이 높다.
     source_ids: [yardeni-roaring-decades-2026, yardeni-fortune-2026, yardeni-outlook-2026]
   - text_ko: 주가는 결국 기업이익을 따라간다. 이익 전망이 오르는 한 강세장은 이어질 수 있다.
-    source_ids: [yardeni-cheaper-2026, yardeni-fortune-2026, yardeni-quicktakes]
+    source_ids: [yardeni-cheaper-2026, yardeni-femo-2026, yardeni-valuation-dives-2026, yardeni-quicktakes]
   - text_ko: 미국 경제는 금리 인상과 충격에도 침체를 피하는 회복력을 보여 왔다. 침체 예측은 반복적으로 빗나갔다.
     source_ids: [yardeni-yahoo-2025, yardeni-quicktakes]
   - text_ko: 강세 기본 시나리오에서도 과열(멜트업) 뒤 급락(멜트다운) 위험을 별도 시나리오로 관리해야 한다.
@@ -63,6 +63,8 @@ sources:
   - {id: yardeni-yahoo-2025, title: "Ed Yardeni sees S&P 500 reaching 7,700 next year (Yahoo Finance)", url: "https://finance.yahoo.com/news/ed-yardeni-sees-sp-500-reaching-7700-next-year-says-profits-and-growth-will-remain-resilient-191946146.html", date: "2025-12", primary: false, type: interview_coverage}
   - {id: yardeni-outlook-2026, title: "Yardeni Research 2026: Another Year of Living Audaciously (MacroMicro summary)", url: "https://en.macromicro.me/blog/yardeni-research-2026-another-year-of-living-audaciously", date: "2025-12", primary: false, type: interview_coverage}
   - {id: yardeni-meltup-2026, title: "MARKET CALL: Raising Our 2026 S&P 500 Target Range Due To Earnings-Led Meltup (Yardeni QuickTakes)", url: "https://www.yardeniquicktakes.com/market-call-raising-our-2026-s-p-500-target-range-due-to-earnings-led-meltup/", date: "2026-05-10", primary: true, type: commentary}
-  - {id: yardeni-roaring-decades-2026, title: "US MARKET CALL: Roaring Decades (Yardeni QuickTakes)", url: "https://yardeni.com/research/quicktakes/2026/08/15/us-market-call-roaring-decades", date: "2026-08-15", primary: true, type: commentary}
+  - {id: yardeni-roaring-decades-2026, title: "US MARKET CALL: Roaring Decades (Yardeni QuickTakes)", url: "https://yardeni.com/research/quicktakes/2026/08/15/us-market-call-roaring-decades", date: "2026-08-16", primary: true, type: commentary}
   - {id: yardeni-cheaper-2026, title: "US MARKET CALL: Stocks Getting Cheaper As Earnings Outpace Prices (Yardeni QuickTakes)", url: "https://yardeni.com/research/quicktakes/2026/08/22/us-market-call-stocks-getting-cheaper-as-earnings-outpace-prices", date: "2026-08-22", primary: true, type: commentary}
+  - {id: yardeni-femo-2026, title: "Raising Our S&P 500 Earnings & Price Targets Outlook Due To FEMO (Yardeni QuickTakes)", url: "https://www.yardeniquicktakes.com/raising-our-s-p-500-earnings-price-targets-outlook-due-to-femo-fabulous-earnings-momentum/", date: "2026-08-12", primary: true, type: commentary}
+  - {id: yardeni-valuation-dives-2026, title: "US MARKETS CALL: S&P 500 Valuation Dives As Earnings Soar (Yardeni QuickTakes)", url: "https://www.yardeniquicktakes.com/us-markets-call-s-p-500-valuation-dives-as-earnings-soar/", date: "2026-11-07", primary: true, type: commentary}
 last_reviewed: "2026-11-28"

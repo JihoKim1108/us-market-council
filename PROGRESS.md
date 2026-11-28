@@ -56,3 +56,10 @@
 - 수정: CLI 구조화 출력 소진을 자체 스키마 재시도로 넘김(+테스트), 배포를 별도 `deploy` 잡으로 분리(`needs: council`, `if: always()`).
 - Actions 2차(https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440): **success** (council·deploy), claude_cli, status ok, 7/7, 스키마 재시도 1회로 복구.
 - 공개 URL https://jihokim1108.github.io/us-market-council/ → HTTP 200, 본문에 2026-11-28 포함 (`reports/remote_verification.json`)
+
+## 9단계 — 문서·독립 감사·최종 보고 ✅
+- 문서: README.md, docs/RUNBOOK.md, docs/METHODOLOGY.md, docs/DECISIONS.md(D-000~D-018), docs/REQUIREMENTS.md, REPORT.md
+- 독립 감사 1차: 18 ✅ / REQ-04 ❌ / REQ-18 대기 → 1차 출처 규칙 강제·보강(D-018)
+- Actions 3차(https://github.com/JihoKim1108/us-market-council/actions/runs/46158552054) success — 공개 게시본
+- 재감사: REQ-04 ✅, REQ-18 ❌(REPORT.md 템플릿 표시 잔존) → 작성 완료, 템플릿 표시 검사 추가, 야데니 1차 글 추가
+- 최종 `make verify` 통과(`reports/verify_final.txt`)

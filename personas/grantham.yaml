@@ -64,5 +64,5 @@ sources:
   - {id: grantham-superbubble-2022, title: "Entering the Superbubble's Final Act (GMO)", url: "https://www.gmo.com/americas/research-library/entering-the-superbubbles-final-act/", date: "2022-08-31", primary: true, type: letter}
   - {id: grantham-wild-rumpus-2022, title: "Let the Wild Rumpus Begin (GMO)", url: "https://www.gmo.com/americas/research-library/let-the-wild-rumpus-begin/", date: "2022-01-20", primary: true, type: letter}
   - {id: grantham-last-dance-2021, title: "Waiting for the Last Dance (GMO)", url: "https://www.gmo.com/americas/research-library/waiting-for-the-last-dance/", date: "2021-01-05", primary: true, type: letter}
-  - {id: grantham-gmo-library, title: "Jeremy Grantham research library page (GMO)", url: "https://www.gmo.com/europe/research-library/?author=6ea661dd-d145-4253-9121-8c1bfd686cb7", date: "2026", primary: true, type: official_page}
+  - {id: grantham-gmo-library, title: "Jeremy Grantham research library page (GMO)", url: "https://www.gmo.com/europe/research-library/?author=6ea661dd-d145-4253-9121-8c1bfd686cb7", date: "2026", primary: false, type: official_page}
 last_reviewed: "2026-11-28"
