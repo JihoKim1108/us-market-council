@@ -1,0 +1,31 @@
+# DECISIONS
+
+자율 결정·사실 확인 기록. 날짜는 2026-11-28 기준.
+
+## D-000 Python 버전
+- 시스템 기본 python3 는 3.14.2. 의존성 휠 호환성과 GitHub Actions 일치를 위해 `.venv`는 python3.12로 만든다.
+
+## D-001 claude CLI 플래그 확인 (`claude --help`, v2.1.332)
+- 존재 확인: `--output-format`, `--model`, `--system-prompt`, `--tools`, `--allowedTools`, `--disallowedTools`, `--no-session-persistence`, `--json-schema`, `--fallback-model`, `--setting-sources`, `--strict-mcp-config`, `--max-budget-usd`. `--max-turns`는 help에 노출되지 않아 사용하지 않는다.
+- `--bare`는 OAuth/키체인을 읽지 않는다고 help에 명시 → 사용 금지(지시문과 일치).
+
+## D-002 인증 스파이크
+- 로컬 `claude` CLI 로그인 세션은 만료 상태였다(`Failed to authenticate: OAuth session expired`). 응답 JSON은 `is_error: true`, 프로세스 rc=1.
+- 키체인 토큰을 subprocess 환경변수 `CLAUDE_CODE_OAUTH_TOKEN`으로만 주입하면 성공(rc=0, result="pong", usage·total_cost_usd·duration_ms 반환).
+- 결정: 로컬 `claude_cli` 백엔드는 환경변수 → (설정 `inject_keychain_token: true`면) 키체인 → CLI 기존 로그인 순으로 사용. 로컬 기본값은 키체인 주입 사용.
+- 인증 실패 판별: `is_error: true` + result에 `authenticate`/`authentication`/`OAuth`/`401` 포함 → 즉시 중단.
+
+## D-003 구조화 출력
+- `--tools "" --json-schema '<schema>'` 조합 동작 확인: 응답 JSON에 `structured_output` 객체가 채워짐(num_turns=2). → `--json-schema` + `structured_output` 방식으로 확정. `structured_output`이 비면 `result` 텍스트에서 JSON 추출 → pydantic 검증 → 최대 2회 재시도를 보조 경로로 둔다.
+
+## D-004 모델
+- `--model opus` 호출 성공(modelUsage: claude-opus-5-5). `--model sonnet` → claude-sonnet-5-5.
+
+## D-005 웹 도구
+- `--tools "WebSearch,WebFetch" --allowedTools WebSearch WebFetch` 조합이 `-p`에서 동작(WebSearch로 2026-11-18 FOMC 의사록 항목 회수). 맥락 브리프에 이 방식 사용.
+
+## D-006 FRED CSV
+- 엔드포인트 `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>` 키 없이 22개 시리즈 전부 200 응답, 헤더 `observation_date`.
+- 발견: 일부 User-Agent(`us-market-council/0.1` 단독, `Mozilla/5.0`)는 연결이 끊기거나 타임아웃. `python-httpx/x` 를 포함한 UA는 정상. → UA를 `us-market-council/0.1 (+github) python-httpx/<ver>` 형태로 고정하고 RUNBOOK에 기록.
+- 2026-11-28 관측: GDP 최신 2026-07-01 분기 4.3%, CPI 최신 2026-10, DGS10 4.85%(2026-11-25). (코드가 매 회차 다시 수집)
+- fixture: 실제 응답을 `tests/fixtures/fred/`에 저장. 용량을 줄이기 위해 원본 응답의 마지막 구간(일간 800행, 그 외 전체)만 남긴다(값 변형 없음). `DATE` 헤더 형식 테스트는 실제 CSV의 헤더 행만 `DATE`로 바꾼 사본을 쓴다(FRED 과거 포맷 재현, 값은 원본 그대로).

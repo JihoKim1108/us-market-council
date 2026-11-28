@@ -1,0 +1,14 @@
+.venv/
+site_dist/
+.env*
+*.log
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+data/runs_mock/
+data/council_mock.sqlite
+.DS_Store
+reports/tmp/
