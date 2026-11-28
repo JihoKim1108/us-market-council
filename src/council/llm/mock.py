@@ -144,7 +144,10 @@ class MockBackend(Backend):
         r1_out = meta["own_r1"]
         out = {"final_score": own, "changed": False,
                "reason_ko": "받은 반박을 검토했지만 핵심 근거가 유지되어 점수를 유지한다.",
-               "falsifiers": r1_out["falsifiers"], "agrees_with": agrees[:6], "disagrees_with": dis[:6]}
+               "falsifiers": r1_out["falsifiers"], "agrees_with": agrees[:6], "disagrees_with": dis[:6],
+               "responses": [{"from_agent": src, "claim_id": cid, "verdict": "부분 수용",
+                              "note_ko": "지적한 위험은 인정하지만 핵심 판단은 유지한다."}
+                             for src, cid in dict.fromkeys(tuple(k) for k in meta.get("received", []))]}
         return R3Output.model_validate(out).model_dump()
 
     def _cio(self, meta) -> dict:

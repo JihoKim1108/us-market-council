@@ -99,6 +99,13 @@ class Relation(Strict):
     reason_ko: str
 
 
+class RebuttalResponse(Strict):
+    from_agent: str
+    claim_id: str
+    verdict: Literal["수용", "부분 수용", "불수용"]
+    note_ko: str = Field(description="1문장: 무엇을 받아들였거나 왜 거절했는지")
+
+
 class R3Output(Strict):
     final_score: int = Field(ge=-5, le=5)
     changed: bool
@@ -106,6 +113,7 @@ class R3Output(Strict):
     falsifiers: list[Falsifier] = Field(min_length=2, max_length=4)
     agrees_with: list[Relation] = Field(max_length=6)
     disagrees_with: list[Relation] = Field(max_length=6)
+    responses: list[RebuttalResponse] = Field(max_length=8, description="받은 반박마다 정확히 1개")
 
 
 # ---------------------------------------------------------------- CIO

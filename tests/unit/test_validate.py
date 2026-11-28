@@ -116,3 +116,14 @@ def test_consensus_requires_positive_alignment():
 
 def test_consensus_rejects_unknown_agent():
     assert consensus_problems({"supporting_agents": ["a", "b", "c", "zz"]}, _r3())
+
+
+def test_response_problems():
+    from council.validate import response_problems
+    rec = [("b", "c2"), ("m", "c2")]
+    ok = [{"from_agent": "b", "claim_id": "c2"}, {"from_agent": "m", "claim_id": "c2"}]
+    assert response_problems(ok, rec) == []
+    assert any("누락" in p for p in response_problems(ok[:1], rec))
+    assert any("2개" in p for p in response_problems(ok + ok[:1], rec))
+    assert any("받지 않은" in p for p in response_problems(ok + [{"from_agent": "z", "claim_id": "c1"}], rec))
+    assert response_problems([], []) == []

@@ -82,6 +82,8 @@ def fmt_kst(iso_utc: str | None) -> str:
 def score_str(s: int | float | None) -> str:
     if s is None:
         return "-"
+    if s == 0:
+        return "0"
     return f"{s:+d}" if isinstance(s, int) else f"{s:+.2f}"
 
 
@@ -135,6 +137,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
             "bar_score": final if final is not None else o1["score"],
             "falsifiers": (o3 or o1)["falsifiers"],
             "path": decision_path(o1, o3, r2.get(aid), amap),
+            "thread": debate_thread(aid, r1, r2, r3, amap),
             "sources": card["sources"], "affiliation": card["affiliation"],
             "checks": ((run.get("r1") or {}).get("checks") or {}).get(aid, {}),
         })
@@ -195,6 +198,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
+        "debate_map": debate_map((run.get("r2") or {}).get("pairing") or {}, r1, r2, r3),
     }
 
 
@@ -221,6 +225,85 @@ def decision_path(o1: dict, o3: dict | None, o2: dict | None, amap: dict) -> dic
     }
 
 
+SENT_RE = re.compile(r"(?<=[.!?。])\s+")
+
+
+def split_lead(text: str | None, n: int = 2) -> dict:
+    """First n sentences shown, the rest folded behind "전체 보기"."""
+    parts = [x for x in SENT_RE.split((text or "").strip()) if x]
+    return {"lead": " ".join(parts[:n]), "rest": " ".join(parts[n:])}
+
+
+VERDICT_TONE = {"수용": "pos", "부분 수용": "warn", "불수용": "neg"}
+
+
+def debate_thread(aid: str, r1: dict, r2: dict, r3: dict, amap: dict) -> dict:
+    """Claim-centred view of one agent's debate: each R1 claim with the rebuttals it
+    received (and, when R3 recorded them, how each was answered), the rebuttals the
+    agent sent (with the target claim's text) and the R3 conclusion."""
+    o1, o3 = r1[aid], r3.get(aid) or {}
+    responses = {(x["from_agent"], x["claim_id"]): x for x in o3.get("responses", []) or []}
+    claim_no = {c["claim_id"]: i + 1 for i, c in enumerate(o1["claims"])}
+    claims = [{"no": i + 1, "claim_id": c["claim_id"], "text": c["text_ko"], "rebuttals": []}
+              for i, c in enumerate(o1["claims"])]
+    orphan = []
+    for src in r1:
+        for rb in (r2.get(src) or {}).get("rebuttals", []):
+            if rb["target_agent"] != aid:
+                continue
+            resp = responses.get((src, rb["target_claim_id"]))
+            item = {"from": src, **split_lead(rb["argument_ko"]),
+                    "evidence": [(amap.get(x) or {}).get("label_ko", x) for x in rb["evidence_anchor_ids"]],
+                    "response": ({"verdict": resp["verdict"], "note": resp["note_ko"],
+                                  "tone": VERDICT_TONE.get(resp["verdict"], "neu")} if resp else None)}
+            if rb["target_claim_id"] in claim_no:
+                claims[claim_no[rb["target_claim_id"]] - 1]["rebuttals"].append(item)
+            else:
+                orphan.append(item)
+    sent = []
+    for rb in (r2.get(aid) or {}).get("rebuttals", []):
+        tgt = rb["target_agent"]
+        tclaims = {c["claim_id"]: (i + 1, c["text_ko"]) for i, c in enumerate((r1.get(tgt) or {}).get("claims", []))}
+        no, ttext = tclaims.get(rb["target_claim_id"], (None, ""))
+        sent.append({"to": tgt, "target_no": no, "target_text": ttext, **split_lead(rb["argument_ko"])})
+    received_n = sum(len(c["rebuttals"]) for c in claims) + len(orphan)
+    return {"claims": claims, "orphan": orphan, "sent": sent,
+            "concessions": (r2.get(aid) or {}).get("concessions_ko", []),
+            "received_n": received_n, "has_responses": "responses" in o3,
+            "r3": split_lead(o3.get("reason_ko"), 2) if o3 else None,
+            "thesis": split_lead(o1["core_thesis_ko"], 2)}
+
+
+def debate_map(pairing: dict, r1: dict, r2: dict, r3: dict) -> list[dict]:
+    """Who rebutted whom (claim numbers) per R2 pair, with each side's score move."""
+    ranked = pairing.get("ranked") or []
+    if not ranked:
+        return []
+    n = len(ranked)
+    groups = [[ranked[i], ranked[n - 1 - i]] for i in range(n // 2)]
+    if pairing.get("median_agent"):
+        groups.append([pairing["median_agent"]])
+
+    def score(a):
+        s1 = r1[a]["score"] if a in r1 else None
+        s3 = r3[a]["final_score"] if a in r3 else None
+        return {"agent": a, "r1": s1, "r3": s3, "moved": s1 is not None and s3 is not None and s1 != s3}
+
+    out = []
+    for g in groups:
+        edges = []
+        for src in g:
+            by_target: dict[str, list[int]] = {}
+            for rb in (r2.get(src) or {}).get("rebuttals", []):
+                nos = [i + 1 for i, c in enumerate((r1.get(rb["target_agent"]) or {}).get("claims", []))
+                       if c["claim_id"] == rb["target_claim_id"]]
+                by_target.setdefault(rb["target_agent"], []).extend(nos)
+            for tgt, nos in by_target.items():
+                edges.append({"src": src, "tgt": tgt, "claims": sorted(set(nos))})
+        out.append({"members": [score(a) for a in g], "edges": edges, "median": len(g) == 1})
+    return out
+
+
 def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> str:
     meta, stats = run.get("run_meta") or {}, run.get("stats") or {}
     cio = (run.get("cio") or {}).get("output")
@@ -235,8 +318,8 @@ def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> st
         r3 = ((run.get("r3") or {}).get("outputs") or {}).get(a)
         r1 = ((run.get("r1") or {}).get("outputs") or {}).get(a)
         if r1:
-            lines.append(f"- {names[a]}: R1 {r1['score']:+d} → R3 {r3['final_score']:+d}" if r3 else
-                         f"- {names[a]}: R1 {r1['score']:+d}")
+            lines.append(f"- {names[a]}: R1 {score_str(r1['score'])} → R3 {score_str(r3['final_score'])}" if r3 else
+                         f"- {names[a]}: R1 {score_str(r1['score'])}")
     lines += ["", "## 앵커"]
     for aid in CORE_ANCHORS:
         if aid in amap:
@@ -336,7 +419,7 @@ def trend_svg(points: list[dict]) -> str:
 # ------------------------------------------------------------------ structure check
 REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
                 "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
-                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-decision-path", "sec-compare", "sec-matrix", "site-footer",
+                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-debate-map", "sec-compare", "sec-matrix", "site-footer",
                 "disclaimer", "usage-summary"]
 
 

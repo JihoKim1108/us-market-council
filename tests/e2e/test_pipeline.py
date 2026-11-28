@@ -44,6 +44,11 @@ def test_full_mock_e2e(tmp_path):
     ranked = pairing["ranked"]
     assert pairing["targets"][ranked[0]] == [ranked[6]] and pairing["targets"][ranked[2]] == [ranked[4]]
     assert {rb["target_agent"] for rb in r2["outputs"][ranked[3]]["rebuttals"]} == {ranked[0], ranked[6]}
+    # every received rebuttal is answered exactly once in R3 (structured acceptance)
+    for agent, out in r3.items():
+        received = {(src, rb["target_claim_id"]) for src, o in r2["outputs"].items() for rb in o["rebuttals"]
+                    if rb["target_agent"] == agent}
+        assert {(x["from_agent"], x["claim_id"]) for x in out["responses"]} == received
     # CIO used opus alias by default, agents sonnet
     assert {c["model"] for c in backend.calls if c["stage"] == "cio"} == {"opus"}
     assert {c["model"] for c in backend.calls if c["stage"] == "r1"} == {"sonnet"}

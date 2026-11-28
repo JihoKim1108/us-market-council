@@ -28,15 +28,22 @@
     a.addEventListener("click", function () { var d = document.querySelector("details.all-anchors"); if (d) d.open = true; });
   });
 
-  document.querySelectorAll(".path-btn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var id = b.dataset.path;
-      document.querySelectorAll(".path-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
-      document.querySelectorAll("[data-path-panel]").forEach(function (p) {
-        p.classList.toggle("active", p.getAttribute("data-path-panel") === id);
-      });
+  function selectThread(id, scroll) {
+    document.querySelectorAll(".thread-btn").forEach(function (x) { x.classList.toggle("active", x.dataset.thread === id); });
+    document.querySelectorAll("[data-thread-panel]").forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-thread-panel") === id);
+    });
+    if (scroll) { var el = document.getElementById("sec-compare"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  document.querySelectorAll(".thread-btn").forEach(function (b) { b.addEventListener("click", function () { selectThread(b.dataset.thread, false); }); });
+  document.querySelectorAll(".to-thread").forEach(function (l) {
+    l.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var t = document.getElementById("tab-compare"); if (t) t.click();
+      selectThread(l.dataset.thread, true);
     });
   });
+  document.querySelectorAll(".map-agent").forEach(function (b) { b.addEventListener("click", function () { selectThread(b.dataset.thread, true); }); });
 
   var btn = document.getElementById("copy-summary");
   var md = document.getElementById("summary-md");

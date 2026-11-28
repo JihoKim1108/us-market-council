@@ -19,7 +19,7 @@
     "title": "서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent -> .................................                                        [100%]"
+      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent -> ..................................                                       [100%]"
     ]
   },
   "REQ-04": {
@@ -77,7 +77,7 @@
     "title": "대시보드 3탭·추가 섹션·아카이브·방법론·한국어·모바일 폭",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> .......                                                                  [100%]",
+      "pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> ..........                                                               [100%]",
       "`.venv/bin/python -m council site --backend mock --check` -> SITE CHECK OK: all required sections present and non-empty",
       "reports/screens/site_dist_mock_report.json contains required text"
     ]
@@ -103,7 +103,7 @@
     "title": "비밀값 노출 없음",
     "state": "pass",
     "evidence": [
-      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 254 files + git history, 1 secret value(s) compared in memory"
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 255 files + git history, 1 secret value(s) compared in memory"
     ]
   },
   "REQ-15": {

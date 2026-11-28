@@ -43,5 +43,58 @@ def test_decision_path_joins_anchor_values():
     assert decision_path(o1, None, None, {})["r3_x"] is None
 
 
-def test_decision_path_section_in_required_ids():
-    assert "sec-decision-path" in REQUIRED_IDS
+def test_tab2_sections_in_required_ids():
+    assert "sec-debate-map" in REQUIRED_IDS and "sec-compare" in REQUIRED_IDS
+
+
+def _rounds():
+    r1 = {"a": {"score": 2, "core_thesis_ko": "하나. 둘. 셋.", "evidence": [], "falsifiers": [],
+                "claims": [{"claim_id": "c1", "text_ko": "A의 주장1"}, {"claim_id": "c2", "text_ko": "A의 주장2"}]},
+          "b": {"score": -2, "core_thesis_ko": "x.", "evidence": [], "falsifiers": [],
+                "claims": [{"claim_id": "c1", "text_ko": "B의 주장1"}]},
+          "m": {"score": 0, "core_thesis_ko": "y.", "evidence": [], "falsifiers": [],
+                "claims": [{"claim_id": "c1", "text_ko": "M의 주장1"}]}}
+    r2 = {"b": {"rebuttals": [{"target_agent": "a", "target_claim_id": "c2", "argument_ko": "첫 문장. 둘째. 셋째.",
+                               "evidence_anchor_ids": ["ust10y"]}], "concessions_ko": []},
+          "a": {"rebuttals": [{"target_agent": "b", "target_claim_id": "c1", "argument_ko": "반박.",
+                               "evidence_anchor_ids": ["ust10y"]}], "concessions_ko": ["인정"]},
+          "m": {"rebuttals": [{"target_agent": "a", "target_claim_id": "c2", "argument_ko": "중앙 반박.",
+                               "evidence_anchor_ids": ["ust10y"]},
+                              {"target_agent": "b", "target_claim_id": "c1", "argument_ko": "중앙 반박2.",
+                               "evidence_anchor_ids": ["ust10y"]}], "concessions_ko": []}}
+    r3 = {"a": {"final_score": 1, "reason_ko": "낮춤. 이유.", "agrees_with": [], "disagrees_with": [],
+                "responses": [{"from_agent": "b", "claim_id": "c2", "verdict": "수용", "note_ko": "받아들임"},
+                              {"from_agent": "m", "claim_id": "c2", "verdict": "불수용", "note_ko": "거절"}]},
+          "b": {"final_score": -2, "reason_ko": "유지.", "agrees_with": [], "disagrees_with": []},
+          "m": {"final_score": 0, "reason_ko": "유지.", "agrees_with": [], "disagrees_with": []}}
+    return r1, r2, r3
+
+
+def test_debate_thread_attaches_rebuttals_to_claims():
+    from council.site.build import debate_thread
+    r1, r2, r3 = _rounds()
+    t = debate_thread("a", r1, r2, r3, {"ust10y": {"label_ko": "미 국채 10년"}})
+    assert [len(c["rebuttals"]) for c in t["claims"]] == [0, 2]
+    first = t["claims"][1]["rebuttals"][0]
+    assert first["from"] == "b" and first["lead"] == "첫 문장. 둘째." and first["rest"] == "셋째."
+    assert first["evidence"] == ["미 국채 10년"]
+    assert first["response"]["verdict"] == "수용" and first["response"]["tone"] == "pos"
+    assert t["claims"][1]["rebuttals"][1]["response"]["verdict"] == "불수용"
+    assert t["sent"] == [{"to": "b", "target_no": 1, "target_text": "B의 주장1", "lead": "반박.", "rest": ""}]
+    assert t["received_n"] == 2 and t["has_responses"] and t["concessions"] == ["인정"]
+    old = debate_thread("b", r1, r2, r3, {})          # run recorded before responses existed
+    assert not old["has_responses"] and old["claims"][0]["rebuttals"][0]["response"] is None
+
+
+def test_debate_map_pairs_and_median():
+    from council.site.build import debate_map
+    r1, r2, r3 = _rounds()
+    m = debate_map({"ranked": ["a", "m", "b"], "median_agent": "m"}, r1, r2, r3)
+    assert [x["agent"] for x in m[0]["members"]] == ["a", "b"] and m[0]["members"][0]["moved"]
+    assert {(e["src"], e["tgt"], tuple(e["claims"])) for e in m[0]["edges"]} == {("a", "b", (1,)), ("b", "a", (2,))}
+    assert m[1]["median"] and {e["tgt"] for e in m[1]["edges"]} == {"a", "b"}
+
+
+def test_zero_score_has_no_sign():
+    from council.site.build import score_str
+    assert score_str(0) == "0" and score_str(2) == "+2" and score_str(-1) == "-1"

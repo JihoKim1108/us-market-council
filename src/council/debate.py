@@ -24,7 +24,7 @@ from council.prompts import render
 from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
 from council.store import RunStore
 from council.validate import (NumberValidator, anchor_id_problems, conflict_problems, consensus_problems,
-                              enforce_quotes, mark_unverified, threshold_candidates)
+                              enforce_quotes, mark_unverified, response_problems, threshold_candidates)
 
 log = logging.getLogger(__name__)
 
@@ -264,7 +264,9 @@ def run_r3(ctx: Ctx, r1: dict, r2: dict) -> tuple[dict, dict]:
 
     def one(agent: str):
         received = [(src, rb) for src, out in r2.items() for rb in out["rebuttals"] if rb["target_agent"] == agent]
-        rtext = "\n".join(f"- {src} → {rb['target_claim_id']}: {rb['argument_ko']}" for src, rb in received) or "받은 반박 없음"
+        rtext = "\n".join(f"- from_agent={src}, claim_id={rb['target_claim_id']}: {rb['argument_ko']}"
+                          for src, rb in received) or "받은 반박 없음"
+        received_keys = [(src, rb["target_claim_id"]) for src, rb in received]
         others = "\n".join(r1_summary(a, r1[a]) for a in present if a != agent)
         user = render("r3", run_date=ctx.run_date, anchors_table=ctx.table,
                       own_r1=json.dumps(r1[agent], ensure_ascii=False, indent=1), rebuttals_text=rtext,
@@ -279,14 +281,17 @@ def run_r3(ctx: Ctx, r1: dict, r2: dict) -> tuple[dict, dict]:
             bad = (ag | dg) - (set(present) - {agent})
             if bad:
                 probs.append(f"알 수 없거나 자기 자신인 에이전트: {sorted(bad)}")
+            probs += response_problems([x.model_dump() for x in p.responses], received_keys)
             return probs
 
         thr = list(r1[agent]["falsifiers"]) + [f for src, _rb in received for f in r1.get(src, {}).get("falsifiers", [])]
         return agent, validated_call(
             ctx, "r3", agent, system_for(agent), user, R3Output, ctx.models["agent"],
             meta={"card": all_cards()[agent], "anchors": ctx.anchors, "own_r1": r1[agent],
-                  "r1_scores": {a: r1[a]["score"] for a in present}},
-            semantic=sem, extra_thresholds=thr, enums={"anchor_id": ctx.anchor_ids})
+                  "r1_scores": {a: r1[a]["score"] for a in present}, "received": received_keys},
+            semantic=sem, extra_thresholds=thr,
+            enums={"anchor_id": ctx.anchor_ids, "from_agent": sorted({k[0] for k in received_keys}) or [agent],
+                   "claim_id": sorted({k[1] for k in received_keys}) or ["c1"]})
 
     outputs, checks = {}, {}
     with ThreadPoolExecutor(max_workers=int(settings()["concurrency"])) as ex:

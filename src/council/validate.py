@@ -383,3 +383,20 @@ def conflict_problems(item: dict, agents: set[str]) -> list[str]:
     if (a | b) - agents:
         probs.append(f"알 수 없는 에이전트: {sorted((a | b) - agents)}")
     return probs
+
+
+def response_problems(responses: list[dict], received: list[tuple[str, str]]) -> list[str]:
+    """R3 must answer every received rebuttal exactly once and nothing else."""
+    want = list(dict.fromkeys(received))
+    got = [(r["from_agent"], r["claim_id"]) for r in responses]
+    probs = []
+    for k in want:
+        n = got.count(k)
+        if n == 0:
+            probs.append(f"responses: {k[0]} 의 {k[1]} 반박에 대한 수용 여부 누락")
+        elif n > 1:
+            probs.append(f"responses: {k[0]} 의 {k[1]} 반박에 응답이 {n}개(1개여야 함)")
+    for k in dict.fromkeys(got):
+        if k not in want:
+            probs.append(f"responses: 받지 않은 반박 {k[0]}/{k[1]} 에 응답함")
+    return probs
