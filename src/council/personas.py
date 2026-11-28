@@ -48,9 +48,16 @@ def card_problems(card: dict[str, Any], valid_anchor_ids: set[str] | None = None
         problems.append("duplicate source ids")
     if len(src_ids) < 5:
         problems.append("fewer than 5 sources")
-    recent = [s for s in card["sources"] if str(s["date"])[:4] in ("2025", "2026")]
+    primary = [s for s in card["sources"] if s.get("primary")]
+    if len(primary) < 5:
+        problems.append(f"fewer than 5 primary sources ({len(primary)})")
+    recent = [s for s in primary if str(s["date"])[:4] in ("2025", "2026")]
     if len(recent) < 2:
-        problems.append("fewer than 2 sources dated 2025-2026")
+        problems.append("fewer than 2 primary sources dated 2025-2026")
+    primary_ids = {s["id"] for s in primary}
+    for i, st in enumerate(card["recent_public_stance"]):
+        if not set(st["source_ids"]) & primary_ids:
+            problems.append(f"recent_public_stance[{i}] cites no primary source")
     known = set(src_ids)
     def check_refs(where: str, ids: list[str]) -> None:
         for sid in ids:

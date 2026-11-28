@@ -11,4 +11,4 @@ questions:
   - id: q3
     question_ko: 거품을 어떻게 정의하는가?
     expected_position_ko: 실질 가격이 장기 추세에서 약 2표준편차 이상 벗어난 상태이며, 역사적으로 대부분 추세로 되돌아갔다.
-    source_ids: [grantham-valuing-ai-2026, grantham-wild-rumpus-2021]
+    source_ids: [grantham-valuing-ai-2026, grantham-wild-rumpus-2022]

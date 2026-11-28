@@ -181,11 +181,16 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
     trend = [{"date": r["run_date"], "mean": (r.get("stats") or {}).get("r3", {}).get("mean")} for r in all_runs]
 
     md = summary_markdown(run, order, names, amap)
+    wall = "-"
+    if meta.get("started_at_utc") and meta.get("finished_at_utc"):
+        t0 = datetime.strptime(meta["started_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
+        t1 = datetime.strptime(meta["finished_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
+        wall = f"{(t1 - t0).total_seconds() / 60:.1f}"
     return {
         "base": base, "run": run, "meta": meta, "anchors": anchors, "core": core, "fed_lower": fed_lower,
         "agents": agents, "names": names, "r1": r1, "r2": r2, "r3": r3, "cio": cio, "cio_checks": cio_doc.get("checks"),
         "stats": stats, "brief": brief, "fc": fc, "usage": usage, "watch": watch, "matrix": matrix,
-        "banners": banners, "limits": limits, "agents_run": agents_run, "summary_md": md, "trend": trend,
+        "banners": banners, "limits": limits, "wall_minutes": wall, "agents_run": agents_run, "summary_md": md, "trend": trend,
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},

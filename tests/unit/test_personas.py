@@ -20,8 +20,11 @@ def test_card_valid(agent, amap):
 @pytest.mark.parametrize("agent", AGENTS)
 def test_card_source_counts(agent):
     card = all_cards()[agent]
-    assert len(card["sources"]) >= 5
-    assert sum(1 for s in card["sources"] if str(s["date"])[:4] in ("2025", "2026")) >= 2
+    primary = [s for s in card["sources"] if s["primary"]]
+    assert len(primary) >= 5
+    assert sum(1 for s in primary if str(s["date"])[:4] in ("2025", "2026")) >= 2
+    pids = {s["id"] for s in primary}
+    assert all(set(st["source_ids"]) & pids for st in card["recent_public_stance"])
     assert card["affiliation_checked_on"]
     assert all(b["source_ids"] for b in card["core_beliefs"])
 
@@ -51,3 +54,12 @@ def test_problem_detector_catches_bad_card():
     bad = dict(all_cards()["marks"])
     bad["core_beliefs"] = [dict(b, source_ids=["nope"]) for b in bad["core_beliefs"]]
     assert any("unknown source id" in p for p in card_problems(bad))
+
+
+def test_problem_detector_requires_primary_sources():
+    import copy
+    card = copy.deepcopy(all_cards()["yardeni"])
+    for src in card["sources"]:
+        if src["id"].startswith("yardeni-meltup"):
+            src["primary"] = False
+    assert any("primary" in p for p in card_problems(card))

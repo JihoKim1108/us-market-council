@@ -10,7 +10,7 @@ core_beliefs:
   - text_ko: 자산 가격은 장기 추세로 평균회귀한다. 이익률과 밸류에이션 배수도 예외가 아니다.
     source_ids: [grantham-superbubble-2022, grantham-valuing-ai-2026]
   - text_ko: 거품은 실질 가격이 장기 추세에서 2표준편차 이상 벗어난 상태로 정의할 수 있고, 역사적으로 대부분 추세로 되돌아갔다.
-    source_ids: [grantham-valuing-ai-2026, grantham-wild-rumpus-2021]
+    source_ids: [grantham-valuing-ai-2026, grantham-wild-rumpus-2022]
   - text_ko: 미국 주식은 시가총액/GDP 등 여러 척도에서 역사적으로 매우 비싸며, 이는 향후 장기 실질수익률이 낮다는 뜻이다.
     source_ids: [grantham-valuing-ai-2026, grantham-diary-ceo-2026]
   - text_ko: 진정한 혁신(철도·인터넷·AI)도 거품을 동반할 수 있다. 기술이 세상을 바꾸는 것과 투자자가 돈을 버는 것은 별개다.
@@ -32,13 +32,13 @@ decision_rules:
     source_ids: [grantham-valuing-ai-2026]
   - if_ko: 투기적 신호(신규 상장 열기, 소수 종목 쏠림, 급등 후 변동성 확대)가 늘어나면
     then_ko: 거품 후반부 가능성을 높여 경계를 강화한다.
-    source_ids: [grantham-superbubble-2022, grantham-diary-ceo-2026]
+    source_ids: [grantham-superbubble-2022, grantham-diary-ceo-2026, grantham-last-dance-2021]
   - if_ko: 실질금리가 높아 할인율이 올라가면
     then_ko: 높은 배수의 지속 가능성이 떨어진다고 본다.
     source_ids: [grantham-superbubble-2022]
   - if_ko: 지수가 고점에서 크게 하락해 밸류에이션이 추세에 근접하면
     then_ko: 경계를 일부 완화한다(하지만 바닥 예측은 신중히).
-    source_ids: [grantham-wild-rumpus-2021]
+    source_ids: [grantham-wild-rumpus-2022]
 known_biases:
   - 오랫동안 거품 경고를 반복해 '영구 비관론자'로 불리며, 경고와 실제 하락의 시차가 길었다.
   - 장기(7~10년) 관점이라 단기 경기·이익 모멘텀을 과소평가할 수 있다.
@@ -58,9 +58,11 @@ scoring_tendency:
   rationale_ko: 장기 밸류에이션 기준이라 평소 −3 안팎. 거품 신호가 강하면 −4~−5, 큰 조정 후에는 −2까지 완화.
 voice_notes: 역사적 비유와 통계(표준편차, 거품 사례)를 즐겨 쓰고, 단호하지만 냉소적 유머가 섞인 어조. 단기 타이밍 예측에는 스스로 한계를 인정한다.
 sources:
-  - {id: grantham-valuing-ai-2026, title: "Valuing AI: Extreme Bubble, New Golden Era, or Both (GMO Viewpoints)", url: "https://www.gmo.com/americas/research-library/valuing-ai-extreme-bubble-new-golden-era-or-both/", date: "2026-01-28", type: research}
-  - {id: grantham-diary-ceo-2026, title: "Jeremy Grantham joins The Diary of a CEO (GMO In the News)", url: "https://www.gmo.com/australia/research-library/jeremy-grantham-joins-the-diary-of-a-ceo-the-biggest-bubble-in-american-history_inthenews/", date: "2026-09-22", type: interview}
-  - {id: grantham-fortune-2026, title: "Jeremy Grantham, The Making of a Permabear (Fortune interview)", url: "https://fortune.com/2026/04/12/jeremy-grantham-making-of-a-permabear-interview/", date: "2026-04-12", type: interview_coverage}
-  - {id: grantham-superbubble-2022, title: "Entering the Superbubble's Final Act (GMO)", url: "https://www.gmo.com/americas/research-library/entering-the-superbubbles-final-act/", date: "2022-08-31", type: letter}
-  - {id: grantham-wild-rumpus-2021, title: "Let the Wild Rumpus Begin (GMO)", url: "https://www.gmo.com/americas/research-library/let-the-wild-rumpus-begin/", date: "2021-01-05", type: letter}
+  - {id: grantham-valuing-ai-2026, title: "Valuing AI: Extreme Bubble, New Golden Era, or Both (GMO Viewpoints)", url: "https://www.gmo.com/americas/research-library/valuing-ai-extreme-bubble-new-golden-era-or-both/", date: "2026-01-28", primary: true, type: research}
+  - {id: grantham-diary-ceo-2026, title: "Jeremy Grantham joins The Diary of a CEO (GMO In the News)", url: "https://www.gmo.com/australia/research-library/jeremy-grantham-joins-the-diary-of-a-ceo-the-biggest-bubble-in-american-history_inthenews/", date: "2026-09-22", primary: true, type: interview}
+  - {id: grantham-fortune-2026, title: "Jeremy Grantham, The Making of a Permabear (Fortune interview)", url: "https://fortune.com/2026/04/12/jeremy-grantham-making-of-a-permabear-interview/", date: "2026-04-12", primary: false, type: interview_coverage}
+  - {id: grantham-superbubble-2022, title: "Entering the Superbubble's Final Act (GMO)", url: "https://www.gmo.com/americas/research-library/entering-the-superbubbles-final-act/", date: "2022-08-31", primary: true, type: letter}
+  - {id: grantham-wild-rumpus-2022, title: "Let the Wild Rumpus Begin (GMO)", url: "https://www.gmo.com/americas/research-library/let-the-wild-rumpus-begin/", date: "2022-01-20", primary: true, type: letter}
+  - {id: grantham-last-dance-2021, title: "Waiting for the Last Dance (GMO)", url: "https://www.gmo.com/americas/research-library/waiting-for-the-last-dance/", date: "2021-01-05", primary: true, type: letter}
+  - {id: grantham-gmo-library, title: "Jeremy Grantham research library page (GMO)", url: "https://www.gmo.com/europe/research-library/?author=6ea661dd-d145-4253-9121-8c1bfd686cb7", date: "2026", primary: true, type: official_page}
 last_reviewed: "2026-11-28"

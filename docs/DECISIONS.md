@@ -61,3 +61,23 @@
 - Action 버전: `gh api repos/actions/<name>/releases/latest`로 확인 — checkout v7.0.1, setup-python v7.1.0, setup-node v7.1.0, configure-pages v6.0.0, upload-pages-artifact v5.0.0, deploy-pages v5.0.1 → 메이저 태그로 고정.
 - Claude Code 설치: 공식 문서(code.claude.com/docs/en/setup) 확인 — 네이티브 설치 `curl -fsSL https://claude.ai/install.sh | bash`(바이너리 `~/.local/bin/claude`)가 권장, npm은 deprecated(Node 22+). 워크플로는 네이티브 설치 + 실패 시 npm 대체.
 - Secret `CLAUDE_CODE_OAUTH_TOKEN`: 키체인 값을 파이프로 `gh secret set`에 전달, `gh secret list`로 이름만 확인(2026-11-28T14:50:57Z).
+
+## D-014 Actions 1차 실패 대응
+- CLI가 자체 구조화 출력 재시도를 소진하면 `subtype: error_max_structured_output_retries`를 반환한다. 이를 실패로 끝내지 않고 결과 텍스트를 자체 스키마 재시도 루프(JSON 추출 + 검증 피드백)로 넘긴다. Actions 2차에서 실제로 1회 발생해 복구됨(`schema_retries: 1`).
+- `deploy-pages`를 업로드와 같은 잡에서 돌리면 방금 올린 아티팩트를 조회하지 못했다(Found 0 artifacts, 실제로는 업로드 완료). 공식 패턴대로 별도 `deploy` 잡(`needs: council`, `if: always() && uploaded`)으로 분리. council 잡이 실패해도 부분 결과는 배포되고 워크플로는 실패로 표시된다.
+
+## D-015 Playwright 설치 위치
+- 전역 캐시(~/Library/Caches) 대신 `PLAYWRIGHT_BROWSERS_PATH=.venv/ms-playwright`로 브라우저를 프로젝트 `.venv` 안에만 설치(headless shell). 스크린샷 스크립트 `scripts/screenshots.py`가 이 경로를 기본값으로 쓴다.
+
+## D-016 증거 로그 커밋
+- `.gitignore`의 `*.log` 규칙 때문에 실행 로그가 커밋되지 않아, 증거용 로그는 `reports/*.txt`로 저장해 커밋한다(유출 스캔 대상에 포함).
+
+## D-017 숫자 검증기 한계(인지된 것)
+- 값 기준 대조라서 다른 앵커와 우연히 같은 값(예: 나스닥 4주 −5.1%와 다른 맥락의 "5.1%")은 통과한다. 단위 종류(%·bp·건수) 호환 검사로 일부 줄였다. 라이브 3회·Actions 2회 실행에서 최초 생성 단계의 숫자 위반은 0건이었다.
+
+## D-018 독립 감사 후 수정 (B8)
+- 감사 지적 REQ-04: "1차 출처 5개 이상"이 스키마·테스트로 강제되지 않았고, 야데니는 1차 출처 2개(나머지는 언론 보도), 그랜섬은 4개였다. → 출처마다 `primary`(필수) 필드 추가, `card_problems`가 1차 출처 5개 이상·그중 2025~2026년 2개 이상·각 최근 입장이 1차 출처 1개 이상 인용을 검사. 야데니 QuickTakes 1차 글 3건(2026-05-10, 08-15, 08-22), 그랜섬 GMO 서한·저자 페이지 2건, 달리오 LinkedIn 글(2026-08-21)·X 글(2026-10) 추가. 보도만 근거였던 최근 입장 2건(야데니 2025-12, 달리오 2026-03-14) 삭제.
+- 확인 중 발견: 그랜섬 GMO 서한 날짜 오기 수정(Let the Wild Rumpus Begin 2022-01-20, Waiting for the Last Dance 2021-01-05 — 페이지 본문으로 확인).
+- 감사 지적: 대시보드 하단 "총 소요"는 호출 시간 합계였음 → "LLM 호출 시간 합계"와 run_meta 기준 "실제 실행 시간"을 나눠 표시.
+- 감사가 지적했지만 고치지 않고 한계로 기록한 것: (1) 충실도 판정자가 같은 모델 계열(sonnet), (2) 합의 규칙을 라이브 1회차 이후 바꿈(D-012, 원 규칙은 데이터상 실현 불가능), (3) 분리된 deploy 잡에서 "부분 결과 배포 + 잡 실패" 경로는 라이브로 재현하지 않음(테스트와 Actions 1차 실패로 잡 실패 표시만 실증), (4) 브리프 사건 다수가 같은 출처 URL을 공유.
+- 충실도 관련 사실관계: 기록된 충실도 실행 전 수정은 `render()` 인자명 충돌 버그(첫 시도는 LLM 호출 전에 TypeError로 중단, 판정 결과 없음)와 위원 명단 추가뿐이며, 판정 기준·질문·기대 입장은 바꾸지 않았다.

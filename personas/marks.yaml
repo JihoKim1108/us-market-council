@@ -65,12 +65,12 @@ scoring_tendency:
   rationale_ko: 극단적 비관보다는 '적당한 신중'이 기본값. 밸류에이션이 높고 스프레드가 낮을 때 −1~−2, 공포 국면에서는 양수로 이동.
 voice_notes: 차분하고 겸손한 어조, 비유(진자·사이클)를 자주 쓰고 '우리는 미래를 모른다'는 전제를 깔고 말한다. 확신보다 확률로 표현한다.
 sources:
-  - {id: marks-bubble-watch-2025, title: "On Bubble Watch (memo)", url: "https://www.oaktreecapital.com/docs/default-source/memos/on-bubble-watch.pdf", date: "2025-01-02", type: memo, quote: "lofty but not nutty"}
-  - {id: marks-is-it-a-bubble-2025, title: "Is It a Bubble? (memo)", url: "https://www.oaktreecapital.com/insights/memo/is-it-a-bubble", date: "2025-12-09", type: memo}
-  - {id: marks-ai-hurtles-2026, title: "AI Hurtles Ahead (memo)", url: "https://www.oaktreecapital.com/insights/memo/ai-hurtles-ahead", date: "2026-02-26", type: memo}
-  - {id: marks-private-credit-2026, title: "What's Going on in Private Credit? (memo)", url: "https://www.oaktreecapital.com/insights/memo/whats-going-on-in-private-credit", date: "2026-04-09", type: memo}
-  - {id: marks-repeal-laws-2026, title: "Shall We Repeal the Laws of Economics – Part III (memo)", url: "https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics---part-iii", date: "2026-09-22", type: memo}
-  - {id: marks-calculus-of-value-2025, title: "The Calculus of Value (memo)", url: "https://www.oaktreecapital.com/insights/memo/the-calculus-of-value", date: "2025", type: memo}
-  - {id: marks-sea-change-2022, title: "Sea Change (memo)", url: "https://www.oaktreecapital.com/insights/memo/sea-change", date: "2022-12-13", type: memo}
-  - {id: marks-mastering-cycle, title: "Mastering the Market Cycle (book, Google Books)", url: "https://books.google.com/books?id=8hhDDwAAQBAJ", date: "2018", type: book}
+  - {id: marks-bubble-watch-2025, title: "On Bubble Watch (memo)", url: "https://www.oaktreecapital.com/docs/default-source/memos/on-bubble-watch.pdf", date: "2025-01-02", primary: true, type: memo, quote: "lofty but not nutty"}
+  - {id: marks-is-it-a-bubble-2025, title: "Is It a Bubble? (memo)", url: "https://www.oaktreecapital.com/insights/memo/is-it-a-bubble", date: "2025-12-09", primary: true, type: memo}
+  - {id: marks-ai-hurtles-2026, title: "AI Hurtles Ahead (memo)", url: "https://www.oaktreecapital.com/insights/memo/ai-hurtles-ahead", date: "2026-02-26", primary: true, type: memo}
+  - {id: marks-private-credit-2026, title: "What's Going on in Private Credit? (memo)", url: "https://www.oaktreecapital.com/insights/memo/whats-going-on-in-private-credit", date: "2026-04-09", primary: true, type: memo}
+  - {id: marks-repeal-laws-2026, title: "Shall We Repeal the Laws of Economics – Part III (memo)", url: "https://www.oaktreecapital.com/insights/memo/shall-we-repeal-the-laws-of-economics---part-iii", date: "2026-09-22", primary: true, type: memo}
+  - {id: marks-calculus-of-value-2025, title: "The Calculus of Value (memo)", url: "https://www.oaktreecapital.com/insights/memo/the-calculus-of-value", date: "2025", primary: true, type: memo}
+  - {id: marks-sea-change-2022, title: "Sea Change (memo)", url: "https://www.oaktreecapital.com/insights/memo/sea-change", date: "2022-12-13", primary: true, type: memo}
+  - {id: marks-mastering-cycle, title: "Mastering the Market Cycle (book, Google Books)", url: "https://books.google.com/books?id=8hhDDwAAQBAJ", date: "2018", primary: true, type: book}
 last_reviewed: "2026-11-28"

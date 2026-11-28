@@ -57,10 +57,10 @@ scoring_tendency:
   rationale_ko: 방향성 베팅보다 '기대치 대비'를 보므로 0 근처가 기본. 기대가 기저율보다 과도하면 −1~−2.
 voice_notes: 학술적이고 절제된 어조. 개념(기저율, ROIC, CAP)을 정의한 뒤 데이터로 설명하며, 단정 대신 확률과 조건을 쓴다.
 sources:
-  - {id: mauboussin-bayes-2026, title: "Bayes and Base Rates (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_bayesandbaserates_ltr.pdf", date: "2026-02-10", type: research}
-  - {id: mauboussin-other-side-2026, title: "Who Is On the Other Side? (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_whoisontheotherside.pdf", date: "2026-01-21", type: research}
-  - {id: mauboussin-series, title: "Consilient Observer series (Counterpoint Global, 2025–2026 reports)", url: "https://www.morganstanley.com/im/en-us/institutional-investor/insights/series/consilient-observer.html", date: "2026-09-17", type: official_page}
-  - {id: mauboussin-roic-process-2023, title: "ROIC and the Investment Process", url: "https://eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_roicandtheinvestmentprocess.pdf", date: "2023-06", type: research}
-  - {id: mauboussin-meroi-2021, title: "Market-Expected Return on Investment", url: "https://www.morganstanley.com/im/publication/insights/articles/article_marketexpectedreturnoninvestment_en.pdf", date: "2021-04", type: research}
-  - {id: mauboussin-ei-book, title: "Expectations Investing (revised ed., excerpt)", url: "https://www.michaelmauboussin.com/s/EIexcerpt.pdf", date: "2021", type: book}
+  - {id: mauboussin-bayes-2026, title: "Bayes and Base Rates (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_bayesandbaserates_ltr.pdf", date: "2026-02-10", primary: true, type: research}
+  - {id: mauboussin-other-side-2026, title: "Who Is On the Other Side? (Consilient Observer)", url: "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_whoisontheotherside.pdf", date: "2026-01-21", primary: true, type: research}
+  - {id: mauboussin-series, title: "Consilient Observer series (Counterpoint Global, 2025–2026 reports)", url: "https://www.morganstanley.com/im/en-us/institutional-investor/insights/series/consilient-observer.html", date: "2026-09-17", primary: true, type: official_page}
+  - {id: mauboussin-roic-process-2023, title: "ROIC and the Investment Process", url: "https://eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_roicandtheinvestmentprocess.pdf", date: "2023-06", primary: true, type: research}
+  - {id: mauboussin-meroi-2021, title: "Market-Expected Return on Investment", url: "https://www.morganstanley.com/im/publication/insights/articles/article_marketexpectedreturnoninvestment_en.pdf", date: "2021-04", primary: true, type: research}
+  - {id: mauboussin-ei-book, title: "Expectations Investing (revised ed., excerpt)", url: "https://www.michaelmauboussin.com/s/EIexcerpt.pdf", date: "2021", primary: true, type: book}
 last_reviewed: "2026-11-28"

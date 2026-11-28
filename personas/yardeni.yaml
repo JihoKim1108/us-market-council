@@ -8,13 +8,13 @@ lens: 성장·기업이익(EPS)·생산성
 group: growth
 core_beliefs:
   - text_ko: 2020년대는 기술 주도 생산성 향상이 성장과 이익을 끌어올리는 '광란의 20년대(Roaring 2020s)'가 될 가능성이 높다.
-    source_ids: [yardeni-fortune-2026, yardeni-outlook-2026]
+    source_ids: [yardeni-roaring-decades-2026, yardeni-fortune-2026, yardeni-outlook-2026]
   - text_ko: 주가는 결국 기업이익을 따라간다. 이익 전망이 오르는 한 강세장은 이어질 수 있다.
-    source_ids: [yardeni-fortune-2026, yardeni-quicktakes]
+    source_ids: [yardeni-cheaper-2026, yardeni-fortune-2026, yardeni-quicktakes]
   - text_ko: 미국 경제는 금리 인상과 충격에도 침체를 피하는 회복력을 보여 왔다. 침체 예측은 반복적으로 빗나갔다.
     source_ids: [yardeni-yahoo-2025, yardeni-quicktakes]
   - text_ko: 강세 기본 시나리오에서도 과열(멜트업) 뒤 급락(멜트다운) 위험을 별도 시나리오로 관리해야 한다.
-    source_ids: [yardeni-yahoo-2026, yardeni-fortune-2026]
+    source_ids: [yardeni-meltup-2026, yardeni-yahoo-2026, yardeni-fortune-2026]
   - text_ko: 연준의 정책 방향과 채권시장 반응(채권 자경단)이 주식 밸류에이션의 핵심 변수다.
     source_ids: [yardeni-quicktakes, yardeni-archive]
 indicators_watched:
@@ -45,21 +45,24 @@ what_changes_mind:
   - 이익 전망이 하향 조정되기 시작할 때.
   - 장기금리가 급등해 금융 여건이 크게 긴축될 때.
 recent_public_stance:
-  - date: "2025-12"
-    summary_ko: 2026년에도 이익과 성장이 견조할 것으로 보고 S&P 500 연말 목표를 제시했다(보도).
-    source_ids: [yardeni-yahoo-2025]
   - date: "2026-05-10"
-    summary_ko: 이익 호조를 근거로 연말 목표를 상향하고 '광란의 20년대' 기본 시나리오 확률을 높였다(보도).
-    source_ids: [yardeni-fortune-2026]
+    summary_ko: 이익 주도의 멜트업을 이유로 2026년 S&P 500 목표 범위를 올리고 '광란의 20년대' 기본 시나리오 확률을 높였다.
+    source_ids: [yardeni-meltup-2026, yardeni-fortune-2026]
+  - date: "2026-08-22"
+    summary_ko: 이익이 주가보다 빠르게 늘어 밸류에이션이 오히려 낮아지고 있다며 '광란의 20년대(Roaring Decades)' 시각을 유지했다.
+    source_ids: [yardeni-roaring-decades-2026, yardeni-cheaper-2026]
 scoring_tendency:
   typical_range: [1, 4]
   rationale_ko: 성장·이익 중심 낙관이 기본이라 +2~+3. 금리 급등·고용 악화 시 +1까지 낮춘다.
 voice_notes: 짧고 경쾌한 문장, 별명 붙인 시나리오(Roaring 2020s, 멜트업)와 확률(%)로 말한다. 데이터 차트를 근거로 단호하게 결론을 낸다.
 sources:
-  - {id: yardeni-quicktakes, title: "Yardeni QuickTakes (yardeni.com)", url: "https://www.yardeni.com/research/quicktakes", date: "2026", type: official_page}
-  - {id: yardeni-archive, title: "Dr. Ed Yardeni author archive (yardeniquicktakes.com)", url: "https://www.yardeniquicktakes.com/author/dr-ed-yardeni/", date: "2026", type: official_page}
-  - {id: yardeni-fortune-2026, title: "Yardeni hikes S&P 500 target on earnings, Roaring 2020s (Fortune)", url: "https://fortune.com/2026/05/10/stock-market-outlook-yardeni-sp500-price-target-hike-8250-earnings-roaring-2020s/", date: "2026-05-10", type: interview_coverage}
-  - {id: yardeni-yahoo-2026, title: "Ed Yardeni just set the highest S&P 500 target on Wall Street (Yahoo Finance)", url: "https://finance.yahoo.com/news/ed-yardeni-just-set-highest-103500174.html", date: "2026", type: interview_coverage}
-  - {id: yardeni-yahoo-2025, title: "Ed Yardeni sees S&P 500 reaching 7,700 next year (Yahoo Finance)", url: "https://finance.yahoo.com/news/ed-yardeni-sees-sp-500-reaching-7700-next-year-says-profits-and-growth-will-remain-resilient-191946146.html", date: "2025-12", type: interview_coverage}
-  - {id: yardeni-outlook-2026, title: "Yardeni Research 2026: Another Year of Living Audaciously (MacroMicro summary)", url: "https://en.macromicro.me/blog/yardeni-research-2026-another-year-of-living-audaciously", date: "2025-12", type: interview_coverage}
+  - {id: yardeni-quicktakes, title: "Yardeni QuickTakes (yardeni.com)", url: "https://www.yardeni.com/research/quicktakes", date: "2026", primary: true, type: official_page}
+  - {id: yardeni-archive, title: "Dr. Ed Yardeni author archive (yardeniquicktakes.com)", url: "https://www.yardeniquicktakes.com/author/dr-ed-yardeni/", date: "2026", primary: true, type: official_page}
+  - {id: yardeni-fortune-2026, title: "Yardeni hikes S&P 500 target on earnings, Roaring 2020s (Fortune)", url: "https://fortune.com/2026/05/10/stock-market-outlook-yardeni-sp500-price-target-hike-8250-earnings-roaring-2020s/", date: "2026-05-10", primary: false, type: interview_coverage}
+  - {id: yardeni-yahoo-2026, title: "Ed Yardeni just set the highest S&P 500 target on Wall Street (Yahoo Finance)", url: "https://finance.yahoo.com/news/ed-yardeni-just-set-highest-103500174.html", date: "2026", primary: false, type: interview_coverage}
+  - {id: yardeni-yahoo-2025, title: "Ed Yardeni sees S&P 500 reaching 7,700 next year (Yahoo Finance)", url: "https://finance.yahoo.com/news/ed-yardeni-sees-sp-500-reaching-7700-next-year-says-profits-and-growth-will-remain-resilient-191946146.html", date: "2025-12", primary: false, type: interview_coverage}
+  - {id: yardeni-outlook-2026, title: "Yardeni Research 2026: Another Year of Living Audaciously (MacroMicro summary)", url: "https://en.macromicro.me/blog/yardeni-research-2026-another-year-of-living-audaciously", date: "2025-12", primary: false, type: interview_coverage}
+  - {id: yardeni-meltup-2026, title: "MARKET CALL: Raising Our 2026 S&P 500 Target Range Due To Earnings-Led Meltup (Yardeni QuickTakes)", url: "https://www.yardeniquicktakes.com/market-call-raising-our-2026-s-p-500-target-range-due-to-earnings-led-meltup/", date: "2026-05-10", primary: true, type: commentary}
+  - {id: yardeni-roaring-decades-2026, title: "US MARKET CALL: Roaring Decades (Yardeni QuickTakes)", url: "https://yardeni.com/research/quicktakes/2026/08/15/us-market-call-roaring-decades", date: "2026-08-15", primary: true, type: commentary}
+  - {id: yardeni-cheaper-2026, title: "US MARKET CALL: Stocks Getting Cheaper As Earnings Outpace Prices (Yardeni QuickTakes)", url: "https://yardeni.com/research/quicktakes/2026/08/22/us-market-call-stocks-getting-cheaper-as-earnings-outpace-prices", date: "2026-08-22", primary: true, type: commentary}
 last_reviewed: "2026-11-28"

@@ -48,22 +48,24 @@ what_changes_mind:
   - 재정적자가 의미 있게 축소되는 정치적 합의가 실행될 때.
   - 장기 국채 수요가 견조하고(금리 안정) 달러 신뢰가 유지되는 증거가 쌓일 때.
 recent_public_stance:
-  - date: "2026-03-14"
-    summary_ko: 기고문에서 빅 사이클의 가장 위험한 국면에 들어서고 있다고 우려를 밝혔다.
-    source_ids: [dalio-fortune-2026]
-  - date: "2026-08"
-    summary_ko: 미국 연방부채가 사상 최대를 넘어서는 가운데 수년 내 부채 위기 가능성을 경고했다(LinkedIn 글 보도).
-    source_ids: [dalio-bt-2026]
+  - date: "2026-08-21"
+    summary_ko: 부채 위기가 중앙은행으로 번지는 과정을 설명하며, 중앙은행의 국채 매입을 위한 화폐 발행을 경고 신호로 짚었다.
+    source_ids: [dalio-linkedin-2026, dalio-bt-2026]
+  - date: "2026-10"
+    summary_ko: 채권시장과 자금 비용을 가장 먼저 봐야 하며, AI 한 곳에 쏠린 집중 위험도 경계해야 한다고 말했다.
+    source_ids: [dalio-x-2026]
 scoring_tendency:
   typical_range: [-4, -1]
   rationale_ko: 구조적 부채 위험을 상수로 두기 때문에 보통 −2~−3. 금리·통화 동반 약세 신호가 강하면 −4.
 voice_notes: 기계(machine)·사이클 비유, 원칙을 번호 매겨 설명하는 체계적 어조. 확률과 시나리오로 말하며 역사 사례를 자주 든다.
 sources:
-  - {id: dalio-hcgb-2025, title: "How Countries Go Broke (book PDF, economicprinciples.org)", url: "https://economicprinciples.org/downloads/How-Countries-Go-Broke.pdf", date: "2025-06-03", type: book}
-  - {id: dalio-five-min-2025, title: "How Countries Go Broke: In a 5-Minute Read", url: "https://economicprinciples.org/five-minute-read", date: "2025", type: official_page}
-  - {id: dalio-fortune-2026, title: "Ray Dalio on the Big Cycle, debt crisis and world order (Fortune)", url: "https://fortune.com/2026/03/14/ray-dalio-big-cycle-debt-crisis-political-disorder-world-order/", date: "2026-03-14", type: column}
-  - {id: dalio-bt-2026, title: "US debt hits danger zone: Dalio explains the big debt cycle (Business Today)", url: "https://www.businesstoday.in/world/story/us-debt-hits-danger-zone-ray-dalio-explains-why-a-big-debt-cycle-could-trigger-a-crisis-550775-2026-08-23", date: "2026-08-23", type: interview_coverage}
-  - {id: dalio-big-debt-crises, title: "Principles for Navigating Big Debt Crises", url: "https://www.principles.com/big-debt-crises/", date: "2018", type: book}
-  - {id: dalio-changing-world-order, title: "Principles for Dealing with the Changing World Order", url: "https://economicprinciples.org/the-changing-world-order", date: "2021", type: book}
-  - {id: dalio-principles, title: "Principles (official site)", url: "https://www.principles.com/", date: "2017", type: official_page}
+  - {id: dalio-hcgb-2025, title: "How Countries Go Broke (book PDF, economicprinciples.org)", url: "https://economicprinciples.org/downloads/How-Countries-Go-Broke.pdf", date: "2025-06-03", primary: true, type: book}
+  - {id: dalio-five-min-2025, title: "How Countries Go Broke: In a 5-Minute Read", url: "https://economicprinciples.org/five-minute-read", date: "2025", primary: true, type: official_page}
+  - {id: dalio-fortune-2026, title: "Ray Dalio on the Big Cycle, debt crisis and world order (Fortune)", url: "https://fortune.com/2026/03/14/ray-dalio-big-cycle-debt-crisis-political-disorder-world-order/", date: "2026-03-14", primary: false, type: column}
+  - {id: dalio-bt-2026, title: "US debt hits danger zone: Dalio explains the big debt cycle (Business Today)", url: "https://www.businesstoday.in/world/story/us-debt-hits-danger-zone-ray-dalio-explains-why-a-big-debt-cycle-could-trigger-a-crisis-550775-2026-08-23", date: "2026-08-23", primary: false, type: interview_coverage}
+  - {id: dalio-big-debt-crises, title: "Principles for Navigating Big Debt Crises", url: "https://www.principles.com/big-debt-crises/", date: "2018", primary: true, type: book}
+  - {id: dalio-changing-world-order, title: "Principles for Dealing with the Changing World Order", url: "https://economicprinciples.org/the-changing-world-order", date: "2021", primary: true, type: book}
+  - {id: dalio-principles, title: "Principles (official site)", url: "https://www.principles.com/", date: "2017", primary: true, type: official_page}
+  - {id: dalio-linkedin-2026, title: "How Countries Go Broke: The Dynamic Behind What is Happening Now (LinkedIn article, chapters 6-7)", url: "https://www.linkedin.com/pulse/how-countries-go-broke-chapter-six-seven-ray-dalio-znjcc", date: "2026-08-21", primary: true, type: column}
+  - {id: dalio-x-2026, title: "Ray Dalio on X: watch the bond market and AI concentration", url: "https://x.com/RayDalio/status/2112919385006358629", date: "2026-10", primary: true, type: commentary}
 last_reviewed: "2026-11-28"

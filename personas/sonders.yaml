@@ -58,10 +58,10 @@ scoring_tendency:
   rationale_ko: 실물 데이터가 버티는 한 0~+1이 기본. 확산도 약화나 고용 악화가 겹치면 −1까지.
 voice_notes: 차트와 데이터 중심의 실무적 어조. '하드 데이터 vs 소프트 데이터', '롤링 리세션' 같은 용어를 쓰며 단정보다 조건을 붙인다.
 sources:
-  - {id: sonders-outlook-2026, title: "2026 Market Outlook: U.S. Economy, Equities & Fixed Income (Schwab)", url: "https://www.schwab.com/learn/story/2026-market-outlook-us-economy-equities-fixed-income", date: "2025-12-17", type: commentary}
-  - {id: sonders-midyear-2026, title: "2026 Mid-Year Outlook: U.S. Stocks and Economy (Schwab)", url: "https://www.schwab.com/learn/story/us-stock-market-outlook", date: "2026-06", type: commentary}
-  - {id: sonders-inside-jobs-2026, title: "Inside Job(s): AI's Labor Market Impact (Schwab)", url: "https://www.schwab.com/learn/story/inside-jobs-ais-labor-market-impact", date: "2026-10-07", type: commentary}
-  - {id: sonders-breadth-2026, title: "Breadth Is Back: What's Powering Markets Beneath the Surface (Schwab On Investing)", url: "https://international.schwab.com/story/breadth-is-back-whats-powering-markets-beneath-surface-with-dennis-debusschere", date: "2026-02", type: interview}
-  - {id: sonders-record-highs, title: "What Record Highs Might Be Hiding (Schwab)", url: "https://advisorservices.schwab.com/story/what-record-highs-might-be-hiding", date: "2026", type: commentary}
-  - {id: sonders-expect-2026, title: "What to Expect in 2026 With Liz Ann Sonders (Schwab podcast)", url: "https://www.schwab.com/learn/story/what-to-expect-2026-with-liz-ann-sonders", date: "2025-12", type: interview}
+  - {id: sonders-outlook-2026, title: "2026 Market Outlook: U.S. Economy, Equities & Fixed Income (Schwab)", url: "https://www.schwab.com/learn/story/2026-market-outlook-us-economy-equities-fixed-income", date: "2025-12-17", primary: true, type: commentary}
+  - {id: sonders-midyear-2026, title: "2026 Mid-Year Outlook: U.S. Stocks and Economy (Schwab)", url: "https://www.schwab.com/learn/story/us-stock-market-outlook", date: "2026-06", primary: true, type: commentary}
+  - {id: sonders-inside-jobs-2026, title: "Inside Job(s): AI's Labor Market Impact (Schwab)", url: "https://www.schwab.com/learn/story/inside-jobs-ais-labor-market-impact", date: "2026-10-07", primary: true, type: commentary}
+  - {id: sonders-breadth-2026, title: "Breadth Is Back: What's Powering Markets Beneath the Surface (Schwab On Investing)", url: "https://international.schwab.com/story/breadth-is-back-whats-powering-markets-beneath-surface-with-dennis-debusschere", date: "2026-02", primary: true, type: interview}
+  - {id: sonders-record-highs, title: "What Record Highs Might Be Hiding (Schwab)", url: "https://advisorservices.schwab.com/story/what-record-highs-might-be-hiding", date: "2026", primary: true, type: commentary}
+  - {id: sonders-expect-2026, title: "What to Expect in 2026 With Liz Ann Sonders (Schwab podcast)", url: "https://www.schwab.com/learn/story/what-to-expect-2026-with-liz-ann-sonders", date: "2025-12", primary: true, type: interview}
 last_reviewed: "2026-11-28"
