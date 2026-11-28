@@ -8,12 +8,15 @@
     "judge": "sonnet",
     "fallback": "sonnet"
   },
-  "commit_sha": "5458bdcb31cccd59837cb66ce35086d33cc7387f",
-  "started_at_utc": "2026-11-28T14:42:09Z",
-  "finished_at_utc": "2026-11-28T14:45:45Z",
-  "status": "ok",
-  "exit_code": 0,
-  "warnings": [],
+  "commit_sha": "89693a686504c2eed15ff5c3d0a309ef0ea7ba7a",
+  "started_at_utc": "2026-11-28T14:52:15Z",
+  "finished_at_utc": "2026-11-28T14:55:29Z",
+  "status": "partial",
+  "exit_code": 1,
+  "warnings": [
+    "r1/grantham: 호출 실패 — claude CLI error: error_max_structured_output_retries",
+    "일부 에이전트 결과 누락: ['grantham']"
+  ],
   "validation": {
     "initial_violations": 0,
     "final_violations": 0,
@@ -24,7 +27,6 @@
   "agents_ok": [
     "dalio",
     "elerian",
-    "grantham",
     "marks",
     "mauboussin",
     "sonders",
