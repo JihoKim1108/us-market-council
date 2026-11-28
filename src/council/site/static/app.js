@@ -28,6 +28,16 @@
     a.addEventListener("click", function () { var d = document.querySelector("details.all-anchors"); if (d) d.open = true; });
   });
 
+  document.querySelectorAll(".path-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.dataset.path;
+      document.querySelectorAll(".path-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+      document.querySelectorAll("[data-path-panel]").forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute("data-path-panel") === id);
+      });
+    });
+  });
+
   var btn = document.getElementById("copy-summary");
   var md = document.getElementById("summary-md");
   var status = document.getElementById("copy-status");

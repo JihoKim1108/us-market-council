@@ -25,3 +25,23 @@ def test_required_ids_cover_spec():
     for i in ("sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio", "sec-falsifier-check",
               "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "disclaimer", "usage-summary", "copy-summary"):
         assert i in REQUIRED_IDS
+
+
+def test_decision_path_joins_anchor_values():
+    from council.site.build import decision_path, track_x
+    amap = {"ust10y": {"label_ko": "미 국채 10년", "display": "4.85%"}}
+    o1 = {"score": -2, "evidence": [{"anchor_id": "ust10y", "interpretation_ko": "높다"}],
+          "falsifiers": [{"anchor_id": "ust10y", "op": ">", "threshold": 5.1, "horizon_weeks": 4, "meaning_ko": "m"}]}
+    o3 = {"final_score": -1, "falsifiers": [{"anchor_id": "ust10y", "op": ">=", "threshold": 5.2, "horizon_weeks": 8,
+                                            "meaning_ko": "m"}]}
+    o2 = {"rebuttals": [{"target_agent": "marks"}, {"target_agent": "marks"}]}
+    p = decision_path(o1, o3, o2, amap)
+    assert p["evidence"][0]["display"] == "4.85%" and p["evidence"][0]["why"] == "높다"
+    assert p["falsifiers"][0]["threshold"] == 5.2 and p["falsifiers"][0]["current"] == "4.85%"   # R3 final wins
+    assert p["targets"] == ["marks"]
+    assert (p["r1_x"], p["r3_x"]) == (track_x(-2), track_x(-1)) == (228, 284)
+    assert decision_path(o1, None, None, {})["r3_x"] is None
+
+
+def test_decision_path_section_in_required_ids():
+    assert "sec-decision-path" in REQUIRED_IDS

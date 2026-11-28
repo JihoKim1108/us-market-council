@@ -10,6 +10,11 @@ on:
         type: choice
         options: [claude_cli, anthropic_api, data_only]
         default: claude_cli
+      mode:
+        description: "full = run the council; site_only = rebuild and redeploy the site from committed data"
+        type: choice
+        options: [full, site_only]
+        default: full
 
 permissions:
   contents: write
@@ -47,6 +52,7 @@ jobs:
           node-version: "22"
 
       - name: Install Claude Code (native installer, npm fallback)
+        if: ${{ github.event.inputs.mode != 'site_only' }}
         run: |
           set -euo pipefail
           if ! curl -fsSL https://claude.ai/install.sh | bash; then
@@ -76,10 +82,12 @@ jobs:
           echo "Backend: \`$B\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Doctor
+        if: ${{ github.event.inputs.mode != 'site_only' }}
         run: python -m council doctor --backend ${{ steps.backend.outputs.backend }}
 
       - name: Run council
         id: run
+        if: ${{ github.event.inputs.mode != 'site_only' }}
         continue-on-error: true
         run: |
           set +e
@@ -89,7 +97,7 @@ jobs:
           exit $code
 
       - name: Commit run results
-        if: always() && steps.backend.outputs.backend != 'mock'
+        if: always() && steps.backend.outputs.backend != 'mock' && github.event.inputs.mode != 'site_only'
         run: |
           git config user.name "us-market-council-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -120,7 +128,7 @@ jobs:
           path: site_dist
 
       - name: Fail job if LLM stage failed
-        if: always()
+        if: always() && github.event.inputs.mode != 'site_only'
         run: |
           code="${{ steps.run.outputs.code }}"
           echo "Run exit code: ${code:-missing}" >> "$GITHUB_STEP_SUMMARY"

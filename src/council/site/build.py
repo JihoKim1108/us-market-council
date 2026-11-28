@@ -134,6 +134,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
             "delta": (final - o1["score"]) if final is not None else None,
             "bar_score": final if final is not None else o1["score"],
             "falsifiers": (o3 or o1)["falsifiers"],
+            "path": decision_path(o1, o3, r2.get(aid), amap),
             "sources": card["sources"], "affiliation": card["affiliation"],
             "checks": ((run.get("r1") or {}).get("checks") or {}).get(aid, {}),
         })
@@ -194,6 +195,29 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
+    }
+
+
+def track_x(score: int | None) -> float:
+    """x position on the -5..+5 decision track (viewBox 0..680, track 60..620)."""
+    return 60 + (0 if score is None else score + 5) * 56
+
+
+def decision_path(o1: dict, o3: dict | None, o2: dict | None, amap: dict) -> dict:
+    """Everything an agent chose, in order, joined with the run's own anchor values."""
+    def anchor(aid: str) -> dict:
+        a = amap.get(aid) or {}
+        return {"anchor_id": aid, "label": a.get("label_ko", aid), "display": a.get("display", "앵커 없음")}
+
+    fals = []
+    for f in (o3 or o1)["falsifiers"]:
+        a = anchor(f["anchor_id"])
+        fals.append({**f, "label": a["label"], "current": a["display"]})
+    targets = list(dict.fromkeys(rb["target_agent"] for rb in (o2 or {}).get("rebuttals", [])))
+    return {
+        "evidence": [{**anchor(e["anchor_id"]), "why": e["interpretation_ko"]} for e in o1["evidence"]],
+        "r1_x": track_x(o1["score"]), "r3_x": track_x(o3["final_score"]) if o3 else None,
+        "targets": targets, "falsifiers": fals,
     }
 
 
@@ -312,7 +336,7 @@ def trend_svg(points: list[dict]) -> str:
 # ------------------------------------------------------------------ structure check
 REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
                 "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
-                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "site-footer",
+                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-decision-path", "sec-compare", "sec-matrix", "site-footer",
                 "disclaimer", "usage-summary"]
 
 

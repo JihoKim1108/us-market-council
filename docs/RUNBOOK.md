@@ -24,6 +24,12 @@ gh run watch --exit-status
 ```
 선택지: `claude_cli`(기본), `anthropic_api`, `data_only`. `mock`은 공개 발행 금지라 선택지에 없다.
 
+사이트 템플릿만 바꿨을 때(토론을 다시 돌리지 않고 커밋된 회차 데이터로 재배포):
+```bash
+gh workflow run weekly.yml -f mode=site_only
+```
+`site_only`는 Claude Code 설치·doctor·토론·데이터 커밋을 건너뛰고 사이트 빌드·유출 스캔·Pages 배포만 한다. 정기 실행은 항상 `full`이다.
+
 ## 모델·일정 변경
 
 - 모델: `config/settings.yaml`의 `models` (`agent`, `brief`, `cio`, `judge`, `fallback`). 별칭(`sonnet`, `opus`)을 쓴다. `anthropic_api`용 실제 모델 ID는 `anthropic_model_ids`.

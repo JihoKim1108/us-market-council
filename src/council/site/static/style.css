@@ -97,7 +97,18 @@ details summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
 svg.trend { width: 100%; height: auto; }
 svg .zero { stroke: var(--muted); stroke-dasharray: 4 4; } svg .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 svg circle { fill: var(--accent); } svg text { fill: var(--fg); font-size: 11px; } svg .svg-axis { fill: var(--muted); }
+.path-panel { display: none; } .path-panel.active { display: block; }
+.path-steps { list-style: none; padding: 0; margin: 0; }
+.path-steps > li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.step-lab { font-size: 13px; color: var(--muted); font-weight: 600; }
+svg.track { width: 100%; max-width: 680px; height: auto; display: block; }
+svg .t-line { stroke: var(--line); stroke-width: 3; } svg .t-zero { stroke: var(--muted); }
+svg .t-lab { fill: var(--muted); font-size: 12px; }
+svg .t-r1 { fill: none; stroke: var(--fg); stroke-width: 2; } svg .t-r3 { fill: var(--accent); }
 @media (max-width: 640px) {
+  .path-steps > li { grid-template-columns: 1fr; gap: 4px; }
+  svg .t-lab { display: none; }
+  svg.track { max-width: 100%; height: 40px; }
   .srow { grid-template-columns: 1fr; gap: 6px; }
   .navlinks a { margin-left: 0; margin-right: 12px; }
   .tab { flex: 1 1 100%; text-align: left; }

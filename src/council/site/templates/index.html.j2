@@ -181,6 +181,38 @@
 </div>
 
 <div id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare">
+<section id="sec-decision-path" class="card-section">
+  <h2>에이전트별 판단 경로</h2>
+  {% if agents_run %}
+  <p class="muted">에이전트가 저장한 선택을 순서대로 보여 줍니다: 고른 근거(앵커) → R1 점수 → 반박 대상 → R3 점수와 변경 이유 → 공감·충돌 → 반증 조건. 모델 내부 추론이 아니라 출력에 기록된 선택입니다.</p>
+  <div class="switcher" role="group" aria-label="판단 경로 에이전트 선택">{% for a in agents %}<button type="button" class="chip-btn path-btn{% if loop.first %} active{% endif %}" data-path="{{ a.id }}">{{ a.name_ko }}</button>{% endfor %}</div>
+  {% for a in agents %}
+  <article class="path-panel{% if loop.first %} active{% endif %}" data-path-panel="{{ a.id }}" aria-label="{{ a.name_ko }} 판단 경로">
+    <p class="persona-note">{{ a.name_ko }} · {{ persona_note }}</p>
+    <ol class="path-steps">
+      <li><span class="step-lab">1. 고른 근거</span>
+        <div>{% for e in a.path.evidence %}<span class="chip" title="{{ e.why }}"><code>{{ e.anchor_id }}</code> {{ e.label }} {{ e.display }}</span>{% endfor %}</div></li>
+      <li><span class="step-lab">2. R1 → R3 점수</span>
+        <div><svg viewBox="0 0 680 64" class="track" role="img" aria-label="R1 {{ a.score_r1|score }}, R3 {{ a.score_r3|score }}">
+          <line x1="60" y1="30" x2="620" y2="30" class="t-line"/><line x1="340" y1="18" x2="340" y2="42" class="t-zero"/>
+          <text x="60" y="58" text-anchor="middle" class="t-lab">-5</text><text x="340" y="58" text-anchor="middle" class="t-lab">0</text><text x="620" y="58" text-anchor="middle" class="t-lab">+5</text>
+          <circle cx="{{ a.path.r1_x }}" cy="30" r="7" class="t-r1"/><text x="{{ a.path.r1_x }}" y="12" text-anchor="middle" class="t-lab">R1 {{ a.score_r1|score }}</text>
+          {% if a.path.r3_x is not none %}<circle cx="{{ a.path.r3_x }}" cy="30" r="6" class="t-r3"/>{% if a.path.r3_x != a.path.r1_x %}<text x="{{ a.path.r3_x }}" y="12" text-anchor="middle" class="t-lab">R3 {{ a.score_r3|score }}</text>{% endif %}{% endif %}
+        </svg>
+        <span class="muted">R1 {{ a.score_r1|score }} → R3 {{ a.score_r3|score }} ({{ '유지' if a.delta == 0 else ('상향' if (a.delta or 0) > 0 else '하향') }}) · 속이 빈 원 R1, 채운 원 R3</span></div></li>
+      <li><span class="step-lab">3. R2 반박 대상</span>
+        <div>{% for t in a.path.targets %}<span class="chip disagree">→ {{ names.get(t, t) }}</span>{% else %}<span class="muted">없음</span>{% endfor %}
+        {% if a.received %} <span class="muted">· 받은 반박 {{ a.received|length }}건</span>{% endif %}</div></li>
+      <li><span class="step-lab">4. R3 변경 이유</span><div>{{ a.r3.reason_ko if a.r3 else 'R3 결과 없음' }}</div></li>
+      <li><span class="step-lab">5. 공감 · 충돌</span>
+        <div>{% if a.r3 %}{% for x in a.r3.agrees_with %}<span class="chip agree" title="{{ x.reason_ko }}">공감 · {{ names[x.agent] }}</span>{% endfor %}{% for x in a.r3.disagrees_with %}<span class="chip disagree" title="{{ x.reason_ko }}">충돌 · {{ names[x.agent] }}</span>{% endfor %}{% endif %}</div></li>
+      <li><span class="step-lab">6. 반증 조건</span>
+        <div><ul class="mono-list">{% for f in a.path.falsifiers %}<li><code>{{ f.anchor_id }} {{ f.op }} {{ f.threshold }}</code> · 현재 {{ f.current }} · {{ f.horizon_weeks }}주</li>{% endfor %}</ul></div></li>
+    </ol>
+  </article>
+  {% endfor %}
+  {% else %}<p class="empty-note">에이전트 미실행 — 판단 경로가 없습니다.</p>{% endif %}
+</section>
 <section id="sec-compare" class="card-section">
   <h2>7인 에이전트 상세 비교 (R1 · R2 · R3)</h2>
   {% if agents_run %}
