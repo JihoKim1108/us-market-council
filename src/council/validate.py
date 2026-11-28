@@ -350,8 +350,11 @@ def anchor_id_problems(obj: BaseModel, valid: set[str]) -> list[str]:
 
 
 def consensus_problems(item: dict, r3: dict[str, dict], min_support: int = 4) -> list[str]:
-    """A consensus item needs >= min_support known agents, none of whom lists another
-    supporter in R3 `disagrees_with`."""
+    """A consensus item needs >= min_support known agents, and every supporter must
+    (a) list at least one co-supporter in its R3 `agrees_with` (positive alignment) and
+    (b) not list a majority of the co-supporters in its R3 `disagrees_with`.
+    (R3 relations describe overall stance, so a single overall disagreement does not
+    by itself contradict agreement on one specific point; see docs/DECISIONS.md D-012.)"""
     sup = list(dict.fromkeys(item.get("supporting_agents", [])))
     probs: list[str] = []
     unknown = [a for a in sup if a not in r3]
@@ -360,11 +363,15 @@ def consensus_problems(item: dict, r3: dict[str, dict], min_support: int = 4) ->
     sup = [a for a in sup if a in r3]
     if len(sup) < min_support:
         probs.append(f"지지 에이전트 {len(sup)}명 (최소 {min_support}명 필요)")
+        return probs
     for a in sup:
-        dis = {x["agent"] for x in r3[a].get("disagrees_with", [])}
-        clash = sorted(dis & set(sup))
-        if clash:
-            probs.append(f"{a} 는 R3에서 {clash} 와 불일치를 표명")
+        others = set(sup) - {a}
+        agr = {x["agent"] for x in r3[a].get("agrees_with", [])} & others
+        dis = {x["agent"] for x in r3[a].get("disagrees_with", [])} & others
+        if not agr:
+            probs.append(f"{a} 는 R3에서 다른 지지자 누구와도 공감을 표명하지 않음")
+        if len(dis) * 2 > len(others):
+            probs.append(f"{a} 는 R3에서 다른 지지자 과반 {sorted(dis)} 와 불일치를 표명")
     return probs
 
 

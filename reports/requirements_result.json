@@ -1,0 +1,158 @@
+{
+  "REQ-01": {
+    "title": "새 디렉터리·새 리포만 사용, 전역 설정·디렉터리 밖 파일 변경 없음",
+    "state": "pending-remote",
+    "evidence": [
+      "`.venv/bin/python scripts/check_isolation.py` -> isolation: global git config hash unchanged (aa3528f2e4cc)",
+      "reports/remote_verification.json not yet written (GitHub step)"
+    ]
+  },
+  "REQ-02": {
+    "title": "FRED 키 없는 수집, 값·단위·관측일·수집시각·출처·신선도 저장",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_fred.py -> ...............                                                          [100%]",
+      "reports/live_fetch_2026-11-28.log contains required text"
+    ]
+  },
+  "REQ-03": {
+    "title": "서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent -> .................................                                        [100%]"
+    ]
+  },
+  "REQ-04": {
+    "title": "페르소나 카드(출처 5+, 2025~2026 2+, 최근 입장, 인용 규칙)",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_personas.py tests/unit/test_validate.py::test_quote_rule_removes_unregistered_quotes -> ...............................                                          [100%]"
+    ]
+  },
+  "REQ-05": {
+    "title": "페르소나 충실도 테스트(1인당 3문항 이상, LLM 판정 기록)",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_personas.py::test_fidelity_set tests/unit/test_fidelity.py -> .........                                                                [100%]",
+      "reports/fidelity_2026-11-28_144933_initial.json (pass 7/7, consistent rate 0.905)"
+    ]
+  },
+  "REQ-06": {
+    "title": "토론 프로토콜 R1 블라인드 → R2 짝 반박 → R3 수정 → CIO",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/e2e/test_pipeline.py::test_full_mock_e2e -> .                                                                        [100%]",
+      "data/runs/2026-11-28 (claude_cli, ok, agents 7)"
+    ]
+  },
+  "REQ-07": {
+    "title": "통계·동의 행렬·합의 검증은 코드가 계산",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_stats.py tests/unit/test_validate.py::test_consensus_needs_four_supporters tests/unit/test_validate.py::test_consensus_rejects_mutual_disagreement -> ................                                                         [100%]"
+    ]
+  },
+  "REQ-08": {
+    "title": "기계 판독형 반증 조건 저장·다음 회차 자동 점검",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_falsifiers.py tests/e2e/test_pipeline.py::test_second_run_checks_previous_falsifiers -> ...                                                                      [100%]"
+    ]
+  },
+  "REQ-09": {
+    "title": "맥락 브리프(날짜·출처 필수), 실패해도 진행 + 배너",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_brief.py tests/e2e/test_pipeline.py::test_brief_failure_banner -> .....                                                                    [100%]"
+    ]
+  },
+  "REQ-10": {
+    "title": "LLM 백엔드 3종 설정 한 줄 교체",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_backends.py tests/e2e/test_pipeline.py::test_full_mock_e2e -> ................                                                         [100%]"
+    ]
+  },
+  "REQ-11": {
+    "title": "대시보드 3탭·추가 섹션·아카이브·방법론·한국어·모바일 폭",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> .....                                                                    [100%]",
+      "`.venv/bin/python -m council site --backend mock --check` -> SITE CHECK OK: all required sections present and non-empty",
+      "reports/screens/site_dist_mock_report.json contains required text"
+    ]
+  },
+  "REQ-12": {
+    "title": "회차별 JSON 아카이브 + SQLite 기록",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_store.py -> ..                                                                       [100%]",
+      "data/runs/2026-11-28 (claude_cli, ok, agents 7)"
+    ]
+  },
+  "REQ-13": {
+    "title": "GitHub Actions 주간·수동 실행, Pages 배포, 공개 URL 200 + 최신 날짜",
+    "state": "pending-remote",
+    "evidence": [
+      ".github/workflows/weekly.yml contains required text",
+      "reports/remote_verification.json not yet written (GitHub step)",
+      "reports/remote_verification.json not yet written (GitHub step)"
+    ]
+  },
+  "REQ-14": {
+    "title": "비밀값 노출 없음",
+    "state": "pass",
+    "evidence": [
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 213 files + git history, 1 secret value(s) compared in memory"
+    ]
+  },
+  "REQ-15": {
+    "title": "make verify 전체 통과, 스텁·TODO 없음",
+    "state": "pass",
+    "evidence": [
+      "`.venv/bin/python scripts/check_no_stubs.py` -> check_no_stubs: OK (0 hits)",
+      "executed as last step of `make verify` (all earlier steps passed)"
+    ]
+  },
+  "REQ-16": {
+    "title": "로컬 라이브 1회 + Actions 라이브 1회 성공",
+    "state": "pending-remote",
+    "evidence": [
+      "data/runs/2026-11-28 (claude_cli, ok, agents 7)",
+      "reports/remote_verification.json not yet written (GitHub step)"
+    ]
+  },
+  "REQ-17": {
+    "title": "호출별 토큰·비용·시간 기록, 대시보드 하단 표시",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/e2e/test_pipeline.py::test_full_mock_e2e tests/unit/test_store.py::test_save_reload_and_sqlite tests/unit/test_backends.py::test_cli_structured_output_and_usage -> ...                                                                      [100%]"
+    ]
+  },
+  "REQ-18": {
+    "title": "README·RUNBOOK·METHODOLOGY·DECISIONS·REPORT",
+    "state": "pending-final",
+    "evidence": [
+      "README.md contains required text",
+      "docs/RUNBOOK.md contains required text",
+      "docs/METHODOLOGY.md contains required text",
+      "docs/DECISIONS.md contains required text",
+      "REPORT.md is written in the final step"
+    ]
+  },
+  "REQ-19": {
+    "title": "재시도·백오프, 부분 결과 발행, 실패 시 잡 실패",
+    "state": "pass",
+    "evidence": [
+      "pytest tests/unit/test_backends.py::test_cli_rate_limit_retried_with_backoff tests/unit/test_backends.py::test_cli_auth_error_not_retried tests/e2e/test_pipeline.py::test_one_agent_schema_violation_repeated_gives_partial tests/e2e/test_pipeline.py::test_auth_failure_aborts_immediately tests/e2e/test_pipeline.py::test_transient_error_retried tests/e2e/test_pipeline.py::test_fred_series_failure tests/e2e/test_pipeline.py::test_cio_fallback_model -> .......                                                                  [100%]",
+      ".github/workflows/weekly.yml contains required text"
+    ]
+  },
+  "REQ-20": {
+    "title": "0단계 이후 사용자 질문 0회",
+    "state": "pass",
+    "evidence": [
+      "PROGRESS.md contains required text"
+    ]
+  }
+}

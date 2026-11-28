@@ -15,5 +15,5 @@ def env() -> Environment:
                        keep_trailing_newline=True, autoescape=False)
 
 
-def render(name: str, **ctx) -> str:
-    return env().get_template(f"{name}.md").render(**ctx)
+def render(_template: str, **ctx) -> str:
+    return env().get_template(f"{_template}.md").render(**ctx)

@@ -188,7 +188,8 @@ def scale_text() -> dict:
 
 def system_for(agent: str) -> str:
     card = all_cards()[agent]
-    return render("agent_system", card=card, card_text=card_prompt_text(card), scale=scale_text())
+    return render("agent_system", card=card, card_text=card_prompt_text(card), scale=scale_text(),
+                  roster=[(a, all_cards()[a]["name_ko"]) for a in agent_ids()])
 
 
 # ------------------------------------------------------------------ rounds

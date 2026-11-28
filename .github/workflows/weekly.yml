@@ -1,0 +1,135 @@
+name: weekly-council
+
+on:
+  schedule:
+    - cron: "17 23 * * 5"   # Sat 08:17 KST
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: "LLM backend"
+        type: choice
+        options: [claude_cli, anthropic_api, data_only]
+        default: claude_cli
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-council
+  cancel-in-progress: false
+
+jobs:
+  council:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      DISABLE_AUTOUPDATER: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code (native installer, npm fallback)
+        run: |
+          set -euo pipefail
+          if ! curl -fsSL https://claude.ai/install.sh | bash; then
+            echo "native installer failed; falling back to npm"
+            npm install -g @anthropic-ai/claude-code@latest
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[dev]'
+
+      - name: Select backend
+        id: backend
+        run: |
+          B="${{ github.event.inputs.backend || 'claude_cli' }}"
+          if [ "$B" = "claude_cli" ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN}" ]; then
+            echo "::warning::CLAUDE_CODE_OAUTH_TOKEN secret missing -> data_only mode (no agents, no mock publication)"
+            B=data_only
+          fi
+          if [ "$B" = "anthropic_api" ] && [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::warning::ANTHROPIC_API_KEY secret missing -> data_only mode"
+            B=data_only
+          fi
+          echo "backend=$B" >> "$GITHUB_OUTPUT"
+          echo "Backend: \`$B\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Doctor
+        run: python -m council doctor --backend ${{ steps.backend.outputs.backend }}
+
+      - name: Run council
+        id: run
+        continue-on-error: true
+        run: |
+          set +e
+          python -m council run --backend ${{ steps.backend.outputs.backend }} --no-site
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Commit run results
+        if: always() && steps.backend.outputs.backend != 'mock'
+        run: |
+          git config user.name "us-market-council-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runs data/council.sqlite
+          if git diff --cached --quiet; then
+            echo "no data changes"
+          else
+            git commit -m "data: weekly run $(date -u +%Y-%m-%d) [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Build site
+        if: always()
+        run: python -m council site --check
+
+      - name: Leak scan (tree, history, site)
+        if: always()
+        run: python scripts/leak_scan.py
+
+      - uses: actions/configure-pages@v6
+        if: always()
+
+      - uses: actions/upload-pages-artifact@v5
+        if: always()
+        with:
+          path: site_dist
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        if: always()
+        uses: actions/deploy-pages@v5
+
+      - name: Fail job if LLM stage failed
+        if: always()
+        run: |
+          code="${{ steps.run.outputs.code }}"
+          echo "Run exit code: ${code:-missing}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${code:-1}" != "0" ]; then
+            echo "::error::council run exited with ${code:-unknown}; partial results were published with a banner"
+            exit 1
+          fi

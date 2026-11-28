@@ -37,3 +37,14 @@
 ## 6단계 — 사이트 ✅
 - `src/council/site/{build.py,templates/*.j2,static/*}`; `python -m council site --backend mock --check` → SITE CHECK OK
 - Playwright(`.venv` 내부 설치, 브라우저 경로 `.venv/ms-playwright`) 스크린샷: `reports/screens/site_dist_mock_*` — 360px·1280px 모든 페이지·탭 가로 넘침 0px (`reports/screens/site_dist_mock_report.json`)
+
+## 7단계 — 로컬 라이브 실행 ✅
+- 라이브 1회차(`reports/live_run_1_2026-11-28.log`): 7/7 에이전트, 숫자 잔여 위반 0. 문제 2건 발견 → 브리프 사건 3개(partial), CIO 합의 3건 코드 검증 실패(규칙이 실현 불가능했음) → D-011, D-012로 수정
+- 라이브 2회차(`reports/live_run_2_2026-11-28.log`): status ok. 다른 위원 이름 표기 불일치(샌더스/야르데니/마우보신) 발견 → 프롬프트에 위원 명단 고정
+- 라이브 3회차(최종, `reports/live_run_3_2026-11-28.log`, `data/runs/2026-11-28/`): status ok, 7/7, 숫자 위반 최초 0·잔여 0, 비등록 인용 제거 0, 합의 2건 코드 검증 통과, 브리프 6건, 호출 23회, 클라이언트 추정 비용 $1.53, 소요 5.9분. 이름 표기 전부 정식.
+- 직접 점검: 서술 숫자(GDP 4.3%, 10년물 4.85%, 실업률 4.1%, 근원 PCE 3.3% 등)가 앵커 표와 일치. 7명 점수가 카드 경향 범위와 일관(야데니 +1, 손더스 0, 모부신·엘 에리언·막스 −1, 달리오·그랜섬 −3).
+- 충실도(`reports/fidelity_2026-11-28_144933_initial.json`): 7/7 통과, consistent 비율 0.905 → 보강 불필요. (첫 시도는 `render()` 인자명 충돌 버그로 호출 전 중단 → 수정 + `tests/unit/test_fidelity.py` 추가)
+- `make verify`: REQ-20 자기 신고 추가 후 재실행
+
+## 사용자 질문 자기 신고 (REQ-20)
+- 0단계 일괄 질문 1회(AskUserQuestion, 4문항 모두 기본값 선택). **0단계 이후 사용자 질문 0회.**

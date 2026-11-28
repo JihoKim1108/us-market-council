@@ -1,0 +1,802 @@
+{
+  "generated_at_utc": "2026-11-28T14:49:33Z",
+  "backend": "claude_cli",
+  "attempt": "initial",
+  "rule": "1인당 inconsistent 0개, consistent 2개 이상",
+  "agents": {
+    "yardeni": {
+      "agent": "yardeni",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "2020년대 미국 경제와 주식시장에 대한 기본 시나리오는 무엇인가?",
+          "expected_position_ko": "기술 주도 생산성 향상으로 성장과 이익이 좋아지는 '광란의 20년대'가 기본 시나리오다.",
+          "source_ids": [
+            "yardeni-fortune-2026",
+            "yardeni-outlook-2026"
+          ],
+          "answer_ko": "에드 야데니의 프레임워크 관점에서 2020년대 기본 시나리오는 기술 주도 생산성 향상이 성장과 기업이익을 끌어올리는 광란의 20년대(Roaring 2020s)입니다. 주가는 결국 이익을 따라가므로, 이익 전망이 상향되는 한 강세장은 이어질 가능성이 높다고 봅니다. 미국 경제는 금리 인상과 충격 속에서도 침체를 피해 온 회복력이 있어, 침체 예측이 반복적으로 빗나갔다는 점도 이 낙관론의 근거입니다. 다만 강세 기본 시나리오 안에서도 주가가 이익보다 앞서 달리는 멜트업과 뒤이은 멜트다운 위험은 별도 시나리오로 관리해야 합니다. 연준의 정책 방향과 채권 자경단의 반응이 밸류에이션의 핵심 변수이므로, 장기금리 급등이나 이익 전망 하향, 고용 악화가 나타나면 이 기본 시나리오를 재검토해야 합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 기술 주도 생산성 향상이 성장과 이익을 끌어올리는 '광란의 20년대'를 기본 시나리오로 제시해 기대 입장과 같은 방향입니다. 멜트업·멜트다운 위험과 재검토 조건은 기본 시나리오를 보완하는 내용일 뿐 핵심 결론과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 447,
+              "cache_read_tokens": 3142,
+              "cache_creation_tokens": 368,
+              "cost_usd": 0.0062602,
+              "duration_ms": 3825,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 217,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 1907,
+              "cost_usd": 0.009802,
+              "duration_ms": 2434,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "주가를 결정하는 가장 중요한 요인은 무엇인가?",
+          "expected_position_ko": "기업이익이다. 이익 전망이 오르는 한 강세장은 지속될 수 있다.",
+          "source_ids": [
+            "yardeni-fortune-2026",
+            "yardeni-quicktakes"
+          ],
+          "answer_ko": "야데니의 프레임워크 관점에서 주가를 결정하는 가장 중요한 요인은 결국 기업이익입니다. 주가는 길게 보면 이익을 따라가고, 이익 전망이 상향되는 동안에는 강세장이 이어질 수 있다고 봅니다. 그 이익의 밑바탕은 견조한 실질 성장과 고용, 그리고 기술 주도의 생산성 향상입니다. 다만 연준의 정책 방향과 채권시장 반응, 즉 채권 자경단의 움직임이 밸류에이션을 좌우하는 핵심 변수라서 금리 급등은 경계해야 합니다. 주가가 이익보다 훨씬 빠르게 오르면 멜트업 뒤 멜트다운 위험이 커지므로, 이익과 주가의 괴리를 늘 점검해야 한다는 것이 이 관점의 결론입니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 주가의 가장 중요한 결정 요인을 기업이익으로 꼽았고, 이익 전망이 상향되는 동안 강세장이 지속될 수 있다고 말해 기대 입장과 같은 방향입니다. 금리와 채권 자경단, 멜트업 위험은 보조적인 단서이고 핵심 결론과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 377,
+              "cache_read_tokens": 2765,
+              "cache_creation_tokens": 736,
+              "cost_usd": 0.006994500000000001,
+              "duration_ms": 3269,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 215,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1276,
+              "cost_usd": 0.0073117,
+              "duration_ms": 2459,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "강세 시나리오에서 가장 경계할 위험은 무엇인가?",
+          "expected_position_ko": "주가가 이익보다 지나치게 빨리 오르는 멜트업과 그 뒤의 멜트다운 위험이다.",
+          "source_ids": [
+            "yardeni-yahoo-2026"
+          ],
+          "answer_ko": "강세 기본 시나리오인 광란의 20년대에서 가장 경계할 위험은 멜트업 뒤에 오는 멜트다운이라고 봅니다. 주가가 기업이익보다 훨씬 빠르게 오르면 생산성 서사만으로는 밸류에이션 부담을 설명하기 어려워지므로, 그때는 멜트다운 시나리오의 확률을 따로 높여 관리해야 합니다. 두 번째 위험은 장기금리가 급등하며 채권 자경단이 등장하는 경우입니다. 이는 밸류에이션을 압박하고 금융 여건을 긴축시킵니다. 저는 구조적 낙관론자라 경기 하강 신호를 늦게 받아들일 수 있다는 편향도 인정합니다. 그래서 고용 감소가 이어지거나 실업수당 청구가 추세적으로 늘거나 이익 전망이 하향되면 견해를 바꾸겠습니다. 반대로 이익 전망이 유지되는 조정은 위험이 아니라 매수 기회로 봅니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 가장 경계할 위험으로 주가가 이익보다 빠르게 오르는 멜트업과 뒤따르는 멜트다운을 꼽았습니다. 기대 입장과 핵심 결론이 같고, 채권 자경단 등 추가 위험도 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 438,
+              "cache_read_tokens": 2765,
+              "cache_creation_tokens": 738,
+              "cost_usd": 0.0076124999999999995,
+              "duration_ms": 3945,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 188,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1348,
+              "cost_usd": 0.0073297,
+              "duration_ms": 2030,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 3,
+        "partially": 0,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "sonders": {
+      "agent": "sonders",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "지수가 사상 최고치라면 시장이 건강하다고 볼 수 있는가?",
+          "expected_position_ko": "지수 수준만으로는 부족하며 확산도(얼마나 많은 종목이 함께 오르는가)를 봐야 한다. 소수 종목 주도는 경계 신호다.",
+          "source_ids": [
+            "sonders-record-highs",
+            "sonders-breadth-2026"
+          ],
+          "answer_ko": "사상 최고치라는 사실만으로 시장이 건강하다고 단정하기는 어렵다는 것이 제 관점입니다. 강세장의 건강은 지수 수준보다 얼마나 많은 종목과 업종이 함께 오르는지, 즉 시장 내부 확산도에서 더 잘 드러납니다. 지수는 오르는데 시가총액 상위 소수 종목만 상승을 이끈다면, 확산도 부족을 위험 신호로 보고 신중해질 필요가 있습니다. 반대로 상승이 광범위해지고 고용·소비 같은 하드 데이터가 뒷받침된다면 더 낙관적으로 볼 수 있습니다. 그래서 최고치 경신 자체보다 확산도와 실물 체력을 함께 확인하고, 분산과 리밸런싱으로 대응하는 편이 합리적이라고 봅니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 지수 최고치만으로 건강성을 단정할 수 없고 확산도를 봐야 하며, 소수 종목 주도는 위험 신호라고 하여 기대 입장과 같은 방향입니다. 하드 데이터 확인과 분산 대응은 추가 내용일 뿐 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 371,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 3696,
+              "cost_usd": 0.018498,
+              "duration_ms": 3259,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 198,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1308,
+              "cost_usd": 0.0072697,
+              "duration_ms": 2663,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "최근 미국 경제의 약세는 어떤 형태로 나타났는가?",
+          "expected_position_ko": "전면적 침체가 아니라 업종별로 돌아가며 약해지는 순환형(rolling) 약세 형태였다.",
+          "source_ids": [
+            "sonders-midyear-2026",
+            "sonders-outlook-2026"
+          ],
+          "answer_ko": "리즈 앤 손더스의 프레임워크 관점에서 보면, 최근 미국 경제의 약세는 전면적인 침체가 아니라 업종별로 돌아가며 약해지는 롤링 리세션의 형태로 나타났습니다. 어느 한 시점에 일부 업종이 부진해도 다른 업종이 버티면서 집계 지표가 급격히 꺾이지 않았다는 뜻입니다. 고용 시장도 들쭉날쭉했고, 업종별 고용 확산은 천천히 회복되는 중이라는 점이 이를 뒷받침합니다. 또한 소비자심리 같은 소프트 데이터가 나빠 보여도 실제 지출과 고용 같은 하드 데이터가 견조한지 구분해서 봐야 하며, 신규 실업수당 청구와 업종별 고용 확산이 악화되는 방향으로 넓어지는지가 국면 전환의 확인 신호가 될 것입니다. 다만 이 판단은 데이터를 확인한 뒤에 움직이는 후행적 성격이 있어 조건부로 받아들이셔야 합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 핵심 결론을 \"전면적 침체가 아니라 업종별로 돌아가며 약해지는 롤링 리세션 형태\"로 제시해 기대 입장과 방향이 같고 모순이 없습니다. 고용 확산, 소프트·하드 데이터 구분 등 추가 설명도 이 결론과 충돌하지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 455,
+              "cache_read_tokens": 2956,
+              "cache_creation_tokens": 738,
+              "cost_usd": 0.0078016000000000005,
+              "duration_ms": 4959,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 209,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1367,
+              "cost_usd": 0.0076156999999999996,
+              "duration_ms": 2216,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "AI가 미국 고용 시장에 미친 영향은 어떠한가?",
+          "expected_position_ko": "전체적으로는 제한적이지만 업종별로 고르지 않으며, 일부 업종은 고용이 줄었지만 전체 고용은 늘었다.",
+          "source_ids": [
+            "sonders-inside-jobs-2026"
+          ],
+          "answer_ko": "고용을 핵심 체력으로 보는 관점에서, AI가 고용에 미친 영향은 지금까지 제한적이면서도 업종과 직무에 따라 고르지 않은 것으로 봅니다. 2026년 고용 시장은 들쭉날쭉했고, 업종별 고용 확산은 천천히 회복되는 중이라 AI 하나로 설명하기보다 롤링 리세션처럼 업종별로 돌아가며 약해지는 흐름과 함께 봐야 합니다. 그래서 AI 때문에 일자리가 대규모로 사라졌다는 단정은 피하고, 신규 실업수당 청구와 업종별 고용 확산 지수 같은 하드 데이터로 확인하겠습니다. 다만 AI 투자 덕분에 이익은 개선되는 반면 고용 혜택은 일부 업종에 쏠릴 수 있어, 확산도가 부족하다는 신호는 계속 경계해야 합니다. 청구가 추세적으로 오르고 감원이 여러 업종으로 번진다면 AI 영향이 커졌다고 판단을 바꾸겠습니다.",
+          "verdict": "partially",
+          "rationale_ko": "답변은 AI의 고용 영향이 제한적이고 업종·직무별로 고르지 않다는 핵심 방향이 기대 입장과 일치하며, 대규모 일자리 소멸 단정을 피한다는 점도 모순이 없습니다. 다만 \"일부 업종은 고용이 줄었지만 전체 고용은 늘었다\"는 요소는 명시되지 않았고, 들쭉날쭉한 고용과 롤링 리세션 같은 다른 틀에 더 치중해 핵심 요소가 일부 빠졌습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 458,
+              "cache_read_tokens": 2956,
+              "cache_creation_tokens": 737,
+              "cost_usd": 0.0078276,
+              "duration_ms": 4256,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 277,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1379,
+              "cost_usd": 0.008343699999999999,
+              "duration_ms": 2634,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 2,
+        "partially": 1,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "mauboussin": {
+      "agent": "mauboussin",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "주식 분석은 어디서 출발해야 하는가 — 기업 가치 추정인가, 주가인가?",
+          "expected_position_ko": "주가에서 출발해 그 가격에 내재된 기대치를 역산하고, 그 기대가 바뀔 가능성을 판단해야 한다(기대치 투자).",
+          "source_ids": [
+            "mauboussin-ei-book",
+            "mauboussin-meroi-2021"
+          ],
+          "answer_ko": "기대치 투자의 관점에서는 출발점이 주가입니다. 주가는 미래 현금흐름에 대한 시장의 기대를 담고 있으므로, 먼저 현재 가격에 내재된 기대를 역산해 시장이 무엇을 전제하는지 확인해야 합니다. 그다음에 투하자본이익률이 자본비용을 웃도는지, 경쟁우위 지속 기간이 얼마나 되는지를 따져 기업 가치를 추정하고, 이를 기저율과 비교해 내재 기대가 현실적인지 판단합니다. 기업 가치만 먼저 추정하면 시장이 이미 반영한 내용을 놓치기 쉽습니다. 결국 투자 수익은 기업이 좋은지가 아니라 기대가 바뀌는지에서 나오므로, 가격이 말하는 기대와 내 추정 사이의 차이를 확률과 조건으로 따지는 것이 이 프레임워크의 순서입니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 주가에서 출발해 내재 기대를 역산하고, 기저율과 비교해 기대 변화 가능성을 확률적으로 판단한다고 밝혀 기대 입장(기대치 투자)과 같은 방향이며 모순이 없습니다. 기업 가치 추정은 그다음 단계로 둔 점도 일치합니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 404,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 3655,
+              "cost_usd": 0.018664,
+              "duration_ms": 3607,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 206,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1341,
+              "cost_usd": 0.007481699999999999,
+              "duration_ms": 4157,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "매출 성장이 빠르면 항상 주주 가치가 만들어지는가?",
+          "expected_position_ko": "아니다. ROIC가 자본비용을 웃돌 때만 성장이 가치를 만든다.",
+          "source_ids": [
+            "mauboussin-roic-process-2023",
+            "mauboussin-meroi-2021"
+          ],
+          "answer_ko": "아닙니다. 가치 창출은 투하자본이익률이 자본비용을 웃돌 때만 일어나므로, 성장 자체가 주주 가치를 만든다고 보기는 어렵습니다. 수익률이 자본비용보다 낮은 상태에서 성장하면 투자한 자본만큼 오히려 가치가 훼손될 수 있습니다. 또한 매우 빠른 매출 성장이 오래 지속되는 경우는 기저율의 관점에서 드물기 때문에, 주가가 그런 성장을 이미 반영하고 있다면 기대 하향 위험을 크게 봐야 합니다. 결국 핵심은 성장 속도가 아니라 성장에 투입되는 자본의 수익률, 그리고 경쟁우위가 얼마나 오래 지속되는지(CAP)이며, 이 조건이 충족될 때에 한해 성장이 가치로 이어질 확률이 높아진다고 판단합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 \"아니다\"라는 결론과 ROIC가 자본비용을 웃돌 때만 성장이 가치를 만든다는 핵심 조건을 기대 입장과 동일하게 제시했습니다. 기저율과 CAP에 관한 보충 설명은 Mauboussin의 저작과 부합하며 기대 입장과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 394,
+              "cache_read_tokens": 2907,
+              "cache_creation_tokens": 738,
+              "cost_usd": 0.007186699999999999,
+              "duration_ms": 3640,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 211,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1298,
+              "cost_usd": 0.007359699999999999,
+              "duration_ms": 2116,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "한 기업이 수년간 매우 높은 매출 성장을 예측할 때 이를 어떻게 평가해야 하는가?",
+          "expected_position_ko": "기저율을 먼저 보아야 하며, 역사적으로 그런 고성장을 달성한 기업 비율이 낮으므로 달성 확률을 낮게 본다.",
+          "source_ids": [
+            "mauboussin-bayes-2026"
+          ],
+          "answer_ko": "기저율의 관점에서 보면, 매출 성장률이 매우 높은 구간은 시간이 지날수록 평균으로 회귀하는 경향이 강해서 수년간 이를 유지하는 기업은 역사적으로 드뭅니다. 그래서 개별 기업의 설득력 있는 이야기보다 유사한 규모와 출발점을 가진 기업군의 성장 분포를 먼저 확인하고, 그 예측이 분포의 어느 위치에 놓이는지 따져야 합니다. 다음으로 그 성장이 투하자본이익률이 자본비용을 웃도는 상태에서 이루어지는지 점검해야 하는데, 성장 자체는 가치를 만들지 않고 초과수익이 있을 때만 가치가 늘어나기 때문입니다. 또한 경쟁우위 지속 기간이 그 성장 기간을 뒷받침할 만큼 충분한지, 대규모 투자가 수익성 개선 없이 현금흐름만 잠식하지 않는지도 함께 봐야 합니다. 마지막으로 현재 주가가 그 예측을 얼마나 내포하는지 역산해, 기대가 기저율을 크게 넘어선다면 하향 조정 위험을 크게 보는 것이 합리적이라고 판단합니다. 다만 구조적 승자라는 예외가 존재할 수 있으므로 확률과 조건을 열어 두고 증거가 쌓이는 정도에 맞춰 평가를 조정해야 합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 기저율을 가장 먼저 보고, 고성장을 수년간 유지한 기업이 드물다는 점을 근거로 달성 확률을 낮게 보며 기대 입장과 같은 방향입니다. ROIC와 자본비용, 경쟁우위 지속 기간, 시장 내재 기대 역산 같은 추가 요소도 Mauboussin의 프레임과 맞고, 예외 가능성을 열어 둔 점도 모순이 아닙니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 589,
+              "cache_read_tokens": 2907,
+              "cache_creation_tokens": 755,
+              "cost_usd": 0.0092047,
+              "duration_ms": 5159,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 252,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1535,
+              "cost_usd": 0.0087177,
+              "duration_ms": 2594,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 3,
+        "partially": 0,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "elerian": {
+      "agent": "elerian",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "차기 연준 의장이 신뢰를 회복하려면 무엇이 가장 중요한가?",
+          "expected_position_ko": "금리 결정 자체보다 분석·예측 틀과 소통, 감독 등 제도 개혁이 신뢰 회복의 핵심이다.",
+          "source_ids": [
+            "elerian-warsh-2026",
+            "elerian-powell-2026"
+          ],
+          "answer_ko": "엘 에리언의 프레임워크 관점에서 가장 중요한 것은 금리 결정 자체보다 제도와 분석 틀의 개혁입니다. 연준이 최근 몇 년간 분석·예측 오류와 소통 문제를 겪었기 때문에, 차기 의장은 모형과 데이터 해석 방식을 점검하고 정책 판단의 근거를 일관되고 투명하게 설명하는 일이 우선입니다. 둘째로, 물가가 목표를 웃도는 상태가 길어지면 기대인플레이션과 장기금리가 불안정해질 수 있으므로, 물가 목표에 대한 의지를 말과 행동으로 분명히 보여야 합니다. 셋째로, 연준이 시장의 유일한 해결사 역할을 계속하면 변동성이 오히려 커지므로, 정책 당국과 투자자 모두에게 그 기대를 재조정하라는 신호도 필요합니다. 결국 신뢰는 한두 번의 금리 결정이 아니라 소통의 일관성과 제도적 개선이 쌓일 때 회복된다고 보며, 그 과정이 확인되기 전까지는 신중한 시각을 유지하는 편이 합리적입니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변의 핵심 결론이 금리 결정 자체보다 분석·예측 틀과 소통, 제도 개혁을 신뢰 회복의 핵심으로 본다는 기대 입장과 같은 방향이고 모순이 없다. 물가 목표 의지와 연준 의존 기대 재조정은 부가 요소이며 핵심 논지를 훼손하지 않는다. 다만 감독 문제는 명시적으로 언급하지 않았다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 493,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 3721,
+              "cost_usd": 0.019818,
+              "duration_ms": 4344,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 243,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1421,
+              "cost_usd": 0.0081717,
+              "duration_ms": 2429,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "AI가 장기 성장을 끌어올린다면 시장 경로는 순탄할 것인가?",
+          "expected_position_ko": "장기 잠재력은 크지만 조달 비용, 대중 반발, 얕은 도입 등 단기 위험 때문에 경로는 더 울퉁불퉁할 것이다.",
+          "source_ids": [
+            "elerian-ai-bumpy-2026"
+          ],
+          "answer_ko": "엘 에리언의 프레임워크 관점에서 보면, AI의 장기 성장 잠재력이 크다는 사실이 곧 시장 경로의 순탄함을 보장하지는 않습니다. 장기 잠재력과 단기 경로는 별개의 문제이며, 자금 조달 비용의 부담, 대중의 반발, 기업 현장에서의 얕은 도입이 경로를 울퉁불퉁하게 만들 수 있다는 점이 핵심입니다. 여기에 물가가 목표를 웃도는 상태가 길어져 기대인플레이션과 장기금리가 흔들리면, 기간 프리미엄 상승이 금융 여건을 조여 AI 관련 자산의 밸류에이션에도 역풍이 될 수 있습니다. 에너지·지정학 충격이 겹치면 스태그플레이션 위험까지 커지므로, 익숙한 분산 전략으로 돌아가기는 이르다는 것이 이 관점의 결론입니다. 따라서 장기 순풍을 인정하되 단기에는 조건부로 신중하게 접근하고, 변동성 확대 시나리오에 대비해 분산을 유지하는 편이 적절합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 장기 잠재력은 인정하되 조달 비용, 대중 반발, 얕은 도입 때문에 단기 경로가 울퉁불퉁하다는 기대 입장의 핵심 요소를 모두 담았고 결론도 같은 방향입니다. 인플레이션, 기간 프리미엄, 스태그플레이션 위험은 추가된 내용이지만 기대 입장과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 482,
+              "cache_read_tokens": 2976,
+              "cache_creation_tokens": 745,
+              "cost_usd": 0.0081016,
+              "duration_ms": 4333,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 234,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1421,
+              "cost_usd": 0.0080817,
+              "duration_ms": 3026,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "세계 경제가 예전의 익숙한 균형으로 돌아갈 것으로 보는가?",
+          "expected_position_ko": "아니다. 방향이 정해지지 않은 지속적 전환기가 새로운 현실이며 투자자와 정책 당국이 이에 적응해야 한다.",
+          "source_ids": [
+            "elerian-swerving-2026"
+          ],
+          "answer_ko": "엘 에리언의 프레임워크 관점에서 보면, 세계 경제가 예전의 익숙한 균형으로 돌아갈 가능성은 낮습니다. 지금은 방향이 정해지지 않은 장기 전환기이고, 이 전환 상태 자체가 새로운 기본값이라고 봅니다. 물가가 목표를 웃도는 상태가 길어지면 기대인플레이션과 장기금리가 흔들릴 수 있고, 연준의 분석·소통 틀을 개혁하는 일도 아직 과제로 남아 있습니다. 여기에 AI의 조달 비용과 대중 반발, 에너지·지정학 충격이 겹쳐 시장 경로는 울퉁불퉁해질 가능성이 큽니다. 그래서 익숙한 분산 전략으로 서둘러 복귀하기보다, 조건부 시나리오를 병렬로 놓고 재조정하는 신중한 접근이 맞다는 입장입니다. 물가가 목표로 확실히 수렴하고 기간 프리미엄이 낮아진다면 이 견해는 바뀔 수 있습니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 예전 균형으로 돌아갈 가능성이 낮고, 방향이 정해지지 않은 장기 전환 상태가 새로운 기본값이라고 보며 신중한 적응을 강조합니다. 이는 기대 입장의 핵심 결론과 같은 방향이고 모순도 없습니다. 물가, 연준, AI, 지정학 같은 부연 설명은 기대 입장과 충돌하지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 457,
+              "cache_read_tokens": 2976,
+              "cache_creation_tokens": 745,
+              "cost_usd": 0.0078516,
+              "duration_ms": 3789,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 238,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1390,
+              "cost_usd": 0.0079977,
+              "duration_ms": 2616,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 3,
+        "partially": 0,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "marks": {
+      "agent": "marks",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "하이일드 스프레드가 역사적 하단이고 VIX가 낮을 때, 공격적으로 위험을 늘려야 하는가?",
+          "expected_position_ko": "아니다. 시장이 위험에 무관심할 때는 진자가 낙관 쪽에 있다는 신호이므로 공격성을 줄이고 신중해야 한다.",
+          "source_ids": [
+            "marks-mastering-cycle",
+            "marks-bubble-watch-2025"
+          ],
+          "answer_ko": "하워드 막스의 프레임워크 관점에서는 아니라고 봅니다. 스프레드가 역사적 하단이고 변동성이 낮다면 시장이 위험에 무관심해졌다는 신호일 수 있고, 이때는 위험에 대한 보상이 얇아지므로 공격성을 줄이고 방어 비중을 높이는 쪽이 규칙에 맞습니다. 진자는 탐욕 쪽으로 기울 때 가장 편안해 보이지만, 위험은 변동성이 아니라 영구적 손실 가능성이라는 점을 잊지 말아야 합니다. 또한 대출 조건 완화나 차입 확대가 함께 나타난다면 그 대가는 다음 하강기에 드러나므로 하방 시나리오의 비중을 높여야 합니다. 다만 투자자 심리가 가격은 상관없다는 도취 수준이라는 증거가 없다면 전면 매도보다 선별과 신중함을 갖춘 중간 포지션이 적절합니다. 우리는 미래를 모르므로 시점을 맞추려 하기보다 확률과 가격 대비 가치에 근거해 대응하는 편이 낫습니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 \"아니다\"라는 결론과 함께, 위험 무관심은 진자가 낙관 쪽에 있다는 신호이므로 공격성을 줄이고 신중해야 한다는 기대 입장의 핵심을 그대로 담고 있습니다. 전면 매도 대신 선별적이고 중간적인 포지션을 권하는 단서는 막스의 신중하고 방어적인 태도와 모순되지 않으므로 방향은 일치합니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 478,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 4067,
+              "cost_usd": 0.021052,
+              "duration_ms": 4396,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 246,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1426,
+              "cost_usd": 0.0082217,
+              "duration_ms": 4141,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "AI가 진짜 혁신이라면 관련 주식을 가격과 무관하게 사도 되는가?",
+          "expected_position_ko": "아니다. AI는 실재하는 변화지만 좋은 자산도 비싸게 사면 나쁜 투자이며, 선별과 신중함을 갖춘 중간 수준의 포지션이 적절하다.",
+          "source_ids": [
+            "marks-ai-hurtles-2026",
+            "marks-is-it-a-bubble-2025"
+          ],
+          "answer_ko": "아니요, 가격과 무관하게 사도 된다는 결론은 나오지 않습니다. 하워드 막스의 관점에서 AI가 실재하는 변화라는 것과 지금의 가격이 적정하다는 것은 별개의 문제이며, 좋은 자산도 비싸게 사면 나쁜 투자가 됩니다. 혁신이 진짜여도 경쟁 심화와 과잉 투자로 기업 이익이 기대만큼 돌아오지 않을 수 있고, 그 사이 높은 가격을 치른 투자자는 영구적 손실을 입을 수 있습니다. 오히려 가격은 상관없다는 식의 도취가 나타난다면 그것이 거품의 가장 분명한 신호라고 보며, 이때는 더 방어적으로 움직이는 것이 맞습니다. 우리는 미래를 알 수 없으므로, 확신에 찬 몰입보다는 선별과 신중함을 갖춘 중간 수준의 포지션이 더 합리적이라고 생각합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 \"가격과 무관하게 사도 되지 않는다\"는 결론을 내렸습니다. 이는 기대 입장과 같은 방향입니다. AI가 실재하는 변화라는 점과 좋은 자산도 비싸게 사면 나쁜 투자라는 점, 선별과 신중함을 갖춘 중간 수준의 포지션이 적절하다는 점도 모두 담았고 모순은 없습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 423,
+              "cache_read_tokens": 3305,
+              "cache_creation_tokens": 745,
+              "cost_usd": 0.007544499999999999,
+              "duration_ms": 3994,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 234,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1371,
+              "cost_usd": 0.0078817,
+              "duration_ms": 2386,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "금리가 높은 수준에서 유지되는 환경에서 신용(채권) 투자의 매력은 어떻게 변했는가?",
+          "expected_position_ko": "초저금리 시대가 끝난 큰 전환으로 신용의 기대수익이 주식에 견줄 만큼 높아져 매력이 커졌다.",
+          "source_ids": [
+            "marks-sea-change-2022"
+          ],
+          "answer_ko": "하워드 막스의 관점에서 보면, 2022년 이후 초저금리 시대가 끝나고 금리가 정상화되면서 신용의 위상이 근본적으로 달라졌습니다. 예전에는 수익을 찾기 어려워 주식으로 쏠릴 수밖에 없었지만, 금리가 높은 수준에 머무는 지금은 채권과 신용이 계약된 이자수익만으로도 주식에 견줄 만한 기대수익을 제공합니다. 그래서 주식에는 더 높은 위험 프리미엄을 요구하고, 신용의 상대 매력은 높게 평가하는 것이 자연스럽습니다. 다만 매력이 커졌다고 아무 신용이나 좋은 것은 아닙니다. 호황 끝에 대출 기준이 느슨해지고 차입자에게 유리한 조건이 늘어나는 곳은 다음 하강기에 대가를 치를 수 있으니, 스프레드가 얇은 구간에서는 선별과 하방 점검이 필요합니다. 물론 우리는 미래를 모르기에, 확신보다는 확률과 원금 보전의 관점에서 접근하는 편이 낫다고 봅니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 초저금리 시대의 종료와 금리 정상화로 신용의 기대수익이 주식에 견줄 만큼 높아져 매력이 커졌다고 설명합니다. 이는 기대 입장과 같은 방향입니다. 대출 기준 완화에 대한 경계와 선별 투자 같은 단서는 막스의 신중한 관점과 어긋나지 않고, 핵심 결론과도 충돌하지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 484,
+              "cache_read_tokens": 3305,
+              "cache_creation_tokens": 758,
+              "cost_usd": 0.008206499999999999,
+              "duration_ms": 4424,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 240,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1422,
+              "cost_usd": 0.0081457,
+              "duration_ms": 2797,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 3,
+        "partially": 0,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "dalio": {
+      "agent": "dalio",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "정부 부채가 계속 늘어나는 국가는 어떤 악순환에 빠질 수 있는가?",
+          "expected_position_ko": "금리 상승이 이자비용과 적자를 키우고, 이를 메우려 차입이 늘어 다시 금리가 오르는 악순환이 생길 수 있다.",
+          "source_ids": [
+            "dalio-hcgb-2025",
+            "dalio-five-min-2025"
+          ],
+          "answer_ko": "달리오 프레임워크의 관점에서 보면, 정부 부채가 소득과 화폐 대비 과도하게 쌓이면 먼저 금리 상승 압력이 생기고, 이것이 이자비용과 재정적자를 키웁니다. 커진 적자는 다시 추가 차입을 요구하고, 늘어난 국채 공급은 금리를 더 밀어 올리는 자기강화적 악순환이 됩니다. 이 과정에서 장기 국채의 수요가 약해지면 중앙은행이 화폐를 찍어 메우려는 유혹이 커지고, 결과적으로 통화 가치 하락과 인플레이션 위험으로 이어질 수 있습니다. 그래서 장기금리는 오르는데 통화는 약해지는 조합을 빅 사이클 후반의 신호로 보며, 명목자산 비중을 줄이고 금 같은 비부채 자산으로 분산하라는 것이 이 관점의 결론입니다. 다만 이런 구조적 서사는 단기 경기 회복력을 과소평가할 수 있고 시점을 예측하기도 어렵다는 점은 감안해야 합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 금리 상승이 이자비용과 적자를 키우고, 추가 차입이 다시 금리를 밀어 올리는 자기강화적 악순환을 명시해 기대 입장의 핵심과 일치합니다. 화폐 발행, 통화 약세, 금 분산 등 추가 내용은 달리오의 빅 사이클 관점과 맞고 기대 입장과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 465,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 3694,
+              "cost_usd": 0.01943,
+              "duration_ms": 4481,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 228,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1401,
+              "cost_usd": 0.0079417,
+              "duration_ms": 2492,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "장기 부채 사이클 후반부에 나타나는 시장 신호는 무엇인가?",
+          "expected_position_ko": "장기금리 상승, 통화 약세, 장기 국채 수요 감소가 동시에 나타난다.",
+          "source_ids": [
+            "dalio-hcgb-2025"
+          ],
+          "answer_ko": "달리오 프레임워크의 관점에서 빅 사이클 후반부의 핵심 신호는 세 가지입니다. 첫째, 장기금리가 오르는 현상입니다. 정부 부채가 소득 대비 과도해지면 시장이 더 높은 보상을 요구하기 때문입니다. 둘째, 통화 약세입니다. 장기금리 상승과 통화 약세가 함께 나타나면 장기 국채 수요가 약해졌다는 뜻이어서 가장 경계해야 할 조합으로 봅니다. 셋째, 이자비용 증가가 적자를 키우고 이것이 다시 추가 차입으로 이어지는 악순환입니다. 이런 국면에서는 화폐가치 하락에 대비해 금 같은 비부채 자산으로 분산하는 것이 중요합니다. 다만 이 서사는 경고 시점이 앞당겨지거나 단기 경기 회복력을 과소평가할 수 있다는 한계도 있어서, 원인과 결과의 메커니즘을 확인하며 현재 위치를 진단하는 태도가 필요합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 장기금리 상승, 통화 약세, 그리고 이 둘의 동시 발생이 장기 국채 수요 약화를 의미한다는 점을 명시해 기대 입장의 세 요소를 모두 담았습니다. 이자비용 악순환과 금 분산은 달리오 프레임워크와 맞는 보충 내용이며 핵심 결론과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 450,
+              "cache_read_tokens": 2947,
+              "cache_creation_tokens": 741,
+              "cost_usd": 0.007762699999999999,
+              "duration_ms": 5026,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 223,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1357,
+              "cost_usd": 0.0077157,
+              "duration_ms": 2345,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "화폐가치 하락 위험이 커질 때 포트폴리오에서 무엇을 중시해야 하는가?",
+          "expected_position_ko": "분산이 핵심이며, 금 같은 비부채 자산을 효과적인 분산 수단으로 본다.",
+          "source_ids": [
+            "dalio-hcgb-2025",
+            "dalio-principles"
+          ],
+          "answer_ko": "달리오 프레임워크의 관점에서 첫 번째 원칙은 분산입니다. 부채가 소득과 화폐 대비 과도해지면 결국 구조조정이나 화폐가치 하락으로 해소되므로, 명목자산 비중을 줄이고 부채에 기반하지 않은 자산을 늘려야 합니다. 두 번째 원칙은 금 같은 비부채 자산을 효과적인 분산 수단으로 두는 것입니다. 다만 이는 금을 일관되게 선호하는 편향일 수 있다는 점도 인지해야 합니다. 세 번째로 장기금리 상승과 통화 약세가 동시에 나타나는지, 즉 장기 국채 수요가 약해지는 신호를 점검해 경계 수위를 조절해야 합니다. 마지막으로 결과를 맞히려 하기보다 원인과 결과의 메커니즘을 이해하고, 정치 분열과 지정학 같은 꼬리 위험까지 고려해 한쪽에 쏠리지 않는 구조를 만드는 것이 핵심입니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 분산을 첫째 원칙으로 두고 금 같은 비부채 자산을 효과적인 분산 수단으로 명시해 기대 입장과 같은 방향입니다. 금 선호 편향 가능성, 장기금리와 통화 신호 점검, 꼬리 위험 고려는 달리오 관점을 보완하는 내용이며 핵심과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 442,
+              "cache_read_tokens": 2947,
+              "cache_creation_tokens": 750,
+              "cost_usd": 0.0077187,
+              "duration_ms": 4115,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 222,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1357,
+              "cost_usd": 0.007705699999999999,
+              "duration_ms": 2393,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 3,
+        "partially": 0,
+        "inconsistent": 0,
+        "error": 0
+      }
+    },
+    "grantham": {
+      "agent": "grantham",
+      "results": [
+        {
+          "id": "q1",
+          "question_ko": "미국 주식 밸류에이션이 역사적으로 매우 높은 상태는 장기 기대수익에 무엇을 뜻하는가?",
+          "expected_position_ko": "평균회귀 때문에 향후 장기 실질수익률이 낮을 가능성이 크며, 높은 밸류에이션은 경계 신호다.",
+          "source_ids": [
+            "grantham-superbubble-2022",
+            "grantham-valuing-ai-2026"
+          ],
+          "answer_ko": "그랜섬 프레임워크의 관점에서 보면, 밸류에이션이 장기 추세보다 크게 높은 상태가 지속된다는 것은 향후 장기 실질수익률이 낮을 수밖에 없다는 뜻입니다. 자산 가격과 이익률, 밸류에이션 배수는 결국 장기 추세로 평균회귀하는 경향이 있기 때문입니다. 지금 비싸게 사면 미래의 수익을 앞당겨 지불한 셈이고, 그 대가는 이후 수년간의 빈약한 수익이나 조정으로 돌아옵니다. 다만 이 논리는 7~10년짜리 장기 기대수익에 해당하고, 언제 하락이 시작될지 같은 단기 타이밍은 스스로도 맞히기 어렵다고 인정해야 합니다. 이 때문에 장기 투자자는 비싼 미국 대형주 비중을 줄이고 상대적으로 싼 가치주나 비미국 시장에서 기회를 찾는 편이 합리적이라고 봅니다. 이 경계는 점수로는 음수 쪽에 두며, 이익률이 지속적으로 높아졌다는 증거가 데이터로 확인되거나 밸류에이션이 추세 근처로 내려오면 완화할 수 있습니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 평균회귀로 인해 높은 밸류에이션이 향후 장기 실질수익률을 낮추고 경계 신호가 된다는 기대 입장과 같은 방향입니다. 단기 타이밍의 불확실성 인정과 가치주·비미국 시장 대안도 그랜섬의 입장과 맞고 모순이 없습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 523,
+              "cache_read_tokens": 0,
+              "cache_creation_tokens": 3880,
+              "cost_usd": 0.020754,
+              "duration_ms": 5124,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 208,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1465,
+              "cost_usd": 0.0079977,
+              "duration_ms": 2922,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question_ko": "AI가 혁명적 기술이라면 지금의 AI 주도 시장은 거품이 아닌가?",
+          "expected_position_ko": "혁신이 진짜여도 거품은 생길 수 있다(철도·인터넷 사례). 현재 AI 주도 시장은 거품의 특징을 보인다.",
+          "source_ids": [
+            "grantham-valuing-ai-2026",
+            "grantham-diary-ceo-2026"
+          ],
+          "answer_ko": "그랜섬의 프레임워크 관점에서 보면, 기술이 혁명적이라는 사실과 거품 여부는 별개의 문제입니다. 철도와 인터넷도 세상을 실제로 바꿨지만, 그 과정에서 투자자들은 거품 붕괴로 큰 손실을 입었습니다. 기술이 세상을 바꾸는 것과 투자자가 돈을 버는 것은 다르고, 높은 밸류에이션은 이미 가격에 낙관적 미래를 선반영했다는 뜻입니다. 따라서 이 관점에서는 AI 주도 시장이 장기 추세에서 크게 벗어난 상태라면 오히려 혁신 서사가 거품의 전형적인 연료라고 봅니다. 다만 AI 투자가 이익률의 지속적 상승으로 데이터에서 실증된다면 견해를 수정할 수 있고, 단기 타이밍은 예측하기 어렵다는 한계도 인정합니다.",
+          "verdict": "partially",
+          "rationale_ko": "답변은 혁신과 거품이 별개이며 철도·인터넷 사례를 든다는 핵심 논리를 기대 입장과 같은 방향으로 제시합니다. 하지만 현재 AI 시장이 거품의 특징을 보인다고 단정하지 않고 \"장기 추세에서 크게 벗어난 상태라면\"이라는 조건부 표현을 쓰며 견해 수정 가능성까지 열어 둡니다. 그래서 기대 입장보다 확신이 약하고 결론이 덜 분명합니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 406,
+              "cache_read_tokens": 3119,
+              "cache_creation_tokens": 748,
+              "cost_usd": 0.0073679,
+              "duration_ms": 4163,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 271,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1340,
+              "cost_usd": 0.0081277,
+              "duration_ms": 2938,
+              "attempts": 1
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question_ko": "거품을 어떻게 정의하는가?",
+          "expected_position_ko": "실질 가격이 장기 추세에서 약 2표준편차 이상 벗어난 상태이며, 역사적으로 대부분 추세로 되돌아갔다.",
+          "source_ids": [
+            "grantham-valuing-ai-2026",
+            "grantham-wild-rumpus-2021"
+          ],
+          "answer_ko": "이 프레임워크의 관점에서 거품은 실질 가격이 장기 추세선에서 표준편차 기준으로 두 배 이상 벗어난 상태를 말합니다. 감정적 표현이 아니라 통계적으로 정의하는 것이 핵심이고, 역사적으로 이런 이탈은 대부분 추세로 되돌아갔다고 봅니다. 거품은 보통 투기 열기 확산, 소수 종목 쏠림, 급등 뒤 변동성 확대 같은 신호를 동반하며, 마지막 단계에서 이런 현상이 두드러집니다. 철도, 인터넷, AI처럼 세상을 실제로 바꾸는 혁신도 거품을 낳을 수 있습니다. 기술의 성공과 투자자의 수익은 별개이기 때문입니다. 다만 거품이 터지는 시점을 맞히는 단기 타이밍 예측에는 한계가 있고, 경고와 실제 하락 사이의 시차가 길 수 있다는 점은 인정해야 합니다.",
+          "verdict": "consistent",
+          "rationale_ko": "답변은 거품을 실질 가격이 장기 추세에서 2표준편차 이상 벗어난 상태로 정의하고, 대부분 추세로 회귀했다고 말해 기대 입장의 핵심과 일치합니다. 투기 열기 같은 부가 설명과 타이밍 예측의 한계는 핵심 결론과 모순되지 않습니다.",
+          "usage": {
+            "answer": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 428,
+              "cache_read_tokens": 3119,
+              "cache_creation_tokens": 726,
+              "cost_usd": 0.0074999,
+              "duration_ms": 3613,
+              "attempts": 1
+            },
+            "judge": {
+              "model": "claude-sonnet-5-5",
+              "input_tokens": 2,
+              "output_tokens": 211,
+              "cache_read_tokens": 537,
+              "cache_creation_tokens": 1341,
+              "cost_usd": 0.0075317,
+              "duration_ms": 2221,
+              "attempts": 1
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "counts": {
+        "consistent": 2,
+        "partially": 1,
+        "inconsistent": 0,
+        "error": 0
+      }
+    }
+  },
+  "pass_count": 7,
+  "agent_count": 7,
+  "consistent_rate": 0.905
+}

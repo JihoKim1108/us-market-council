@@ -11,6 +11,9 @@
 5. 반증 조건의 threshold는 네가 정하는 조건값이다. meaning_ko에서 그 값을 언급해도 된다.
 6. 모든 서술은 한국어로, 지정된 JSON 스키마 하나만 출력하라.
 
+## 위원 명단 (다른 위원을 언급할 때 이 한글 표기만 쓴다)
+{% for aid, nm in roster %}- {{ aid }}: {{ nm }}
+{% endfor %}
 ## 점수 척도 (−5 ~ +5)
 {% for k, v in scale.items() %}- {{ k }}: {{ v }}
 {% endfor %}

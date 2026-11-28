@@ -27,7 +27,7 @@ REQ-04:
 REQ-05:
   title: 페르소나 충실도 테스트(1인당 3문항 이상, LLM 판정 기록)
   checks:
-    - {type: pytest, nodes: ["tests/unit/test_personas.py::test_fidelity_set"]}
+    - {type: pytest, nodes: ["tests/unit/test_personas.py::test_fidelity_set", tests/unit/test_fidelity.py]}
     - {type: glob_json, glob: "reports/fidelity_*.json", require: {backend: claude_cli}, min_field: {agent_count: 7}}
 REQ-06:
   title: 토론 프로토콜 R1 블라인드 → R2 짝 반박 → R3 수정 → CIO

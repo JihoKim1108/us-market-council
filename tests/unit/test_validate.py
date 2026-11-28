@@ -87,10 +87,12 @@ def test_quote_rule_removes_unregistered_quotes():
     assert removed == ["가격은 중요하지 않다"]
 
 
-def _r3(dis=None):
+def _r3(dis=None, agr=None):
     agents = ["a", "b", "c", "d", "e"]
-    return {x: {"final_score": 0, "agrees_with": [], "disagrees_with": [{"agent": y, "reason_ko": "."} for y in (dis or {}).get(x, [])]}
-            for x in agents}
+    default_agr = {"a": ["b"], "b": ["a"], "c": ["d"], "d": ["c"], "e": ["a"]}
+    agr = default_agr if agr is None else agr
+    rel = lambda m, x: [{"agent": y, "reason_ko": "."} for y in m.get(x, [])]  # noqa: E731
+    return {x: {"final_score": 0, "agrees_with": rel(agr, x), "disagrees_with": rel(dis or {}, x)} for x in agents}
 
 
 def test_consensus_needs_four_supporters():
@@ -98,9 +100,18 @@ def test_consensus_needs_four_supporters():
     assert consensus_problems({"supporting_agents": ["a", "b", "c"]}, _r3())
 
 
+def test_consensus_allows_single_overall_disagreement():
+    assert consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3({"a": ["d"]})) == []
+
+
 def test_consensus_rejects_mutual_disagreement():
-    probs = consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3({"a": ["d"]}))
-    assert any("불일치" in p for p in probs)
+    probs = consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3({"a": ["c", "d"]}))
+    assert any("과반" in p for p in probs)
+
+
+def test_consensus_requires_positive_alignment():
+    probs = consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3(agr={"a": ["b"], "b": ["a"], "c": ["d"]}))
+    assert any("d 는 R3에서 다른 지지자 누구와도 공감" in p for p in probs)
 
 
 def test_consensus_rejects_unknown_agent():

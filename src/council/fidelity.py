@@ -23,7 +23,8 @@ def passes(verdicts: list[str]) -> bool:
 
 def run_agent(backend: Backend, agent: str, models: dict) -> dict[str, Any]:
     card = all_cards()[agent]
-    system = render("agent_system", card=card, card_text=card_prompt_text(card), scale=settings()["score_scale"])
+    system = render("agent_system", card=card, card_text=card_prompt_text(card), scale=settings()["score_scale"],
+                    roster=[(a, all_cards()[a]["name_ko"]) for a in agent_ids()])
     results = []
     for q in load_fidelity(agent)["questions"]:
         try:

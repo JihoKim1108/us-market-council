@@ -169,7 +169,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         banners.append(("warn", f"미검증 수치 {val['final_violations']}건이 '⚠ 미검증 수치'로 표시되어 있습니다."))
     unverified_cons = [c for c in ((cio_doc.get("checks") or {}).get("consensus") or []) if not c["verified"]]
     if unverified_cons:
-        banners.append(("warn", f"CIO 합의 {len(unverified_cons)}건이 코드 검증(지지자 4명 이상·상호 모순 없음)을 통과하지 못했습니다."))
+        banners.append(("warn", f"CIO 합의 {len(unverified_cons)}건이 코드 검증(지지자 4명 이상·R3 관계와 모순 없음)을 통과하지 못했습니다."))
 
     limits = {
         "excluded": indicators().get("excluded", []),
