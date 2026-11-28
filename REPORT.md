@@ -7,6 +7,7 @@
 - 공개 대시보드: https://jihokim1108.github.io/us-market-council/
 - 리포: https://github.com/JihoKim1108/us-market-council
 - 마지막 Actions 실행(성공, 공개 게시본): https://github.com/JihoKim1108/us-market-council/actions/runs/46158552054
+- 사이트만 재배포(판단 경로 섹션 추가, 토론 재실행 없음): https://github.com/JihoKim1108/us-market-council/actions/runs/46200943387
 - 이전 Actions 실행: [46157285440](https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440) 성공 · [46156817686](https://github.com/JihoKim1108/us-market-council/actions/runs/46156817686) 실패(원인 수정, D-014)
 
 ## REQ 표
@@ -45,7 +46,7 @@
 - **3차 감사(최종)**: REQ-04 ✅, REQ-18 ✅ (커밋 be9900c 기준). 경미한 잔여 지적: 공개 사이트 출처 목록은 다음 실행 때 갱신, 달리오 LinkedIn 글은 봇 차단으로 감사자가 열람 불가(규칙은 그 글 없이도 충족).
 - **2차 후속 조치**: 이 절 작성, `check_no_stubs`·`check_requirements`가 문서의 미완성 템플릿 표시를 실패로 잡도록 보강, 야데니 날짜 있는 1차 글 2건 추가(2026-08-12, 2026-11-07 — 게시 시각 확인), 그랜섬 필터 페이지를 비1차로 변경, 야데니 글 날짜 2026-08-16(UTC 게시일)로 정정, 로컬 1~3회차 원자료를 `reports/local_runs/`에 커밋.
 - 최종 1차 출처 수(날짜 있는 1차 출처): 야데니 7(5), 손더스 6(5), 모부신 6(5), 엘 에리언 9(8), 막스 8(6), 달리오 7(3), 그랜섬 5(5).
-- 이 출처 보강은 카드(`personas/*.yaml`)와 방법론 페이지에 반영되며, 공개 사이트의 출처 목록은 다음 Actions 실행(정기 실행 포함) 때 갱신된다. 이번 공개 회차의 토론은 보강 전 카드로 실행되었다(카드의 신념·판단 규칙 내용은 바뀌지 않음).
+- 이 출처 보강은 카드(`personas/*.yaml`)와 방법론 페이지에 반영되었고, `site_only` 재배포(실행 46200943387)로 공개 사이트 출처 목록도 갱신되었다. 이번 공개 회차의 토론은 보강 전 카드로 실행되었다(카드의 신념·판단 규칙 내용은 바뀌지 않음).
 
 
 ## 이번 회차 요약 (2026-11-28, Actions 실행 46158552054 — 공개 사이트 게시본)

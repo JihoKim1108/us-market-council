@@ -63,3 +63,7 @@
 - Actions 3차(https://github.com/JihoKim1108/us-market-council/actions/runs/46158552054) success — 공개 게시본
 - 재감사: REQ-04 ✅, REQ-18 ❌(REPORT.md 템플릿 표시 잔존) → 작성 완료, 템플릿 표시 검사 추가, 야데니 1차 글 추가
 - 최종 `make verify` 통과(`reports/verify_final.txt`)
+
+## 후속 — 판단 경로 시각화 (사용자 요청)
+- 탭 2 상단 `sec-decision-path`: 에이전트별 근거 앵커 → R1 → 반박 대상 → R3·이유 → 공감·충돌 → 반증 조건(현재 값). 테스트 `test_decision_path_joins_anchor_values`, 360/1280px 넘침 0.
+- 워크플로 `mode: site_only` 추가 → 실행 https://github.com/JihoKim1108/us-market-council/actions/runs/46200943387 성공(토론·데이터 커밋 건너뜀). 공개 페이지에 섹션·7개 패널·보강된 방법론 출처 반영 확인.
