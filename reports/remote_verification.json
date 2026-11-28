@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-11-28T15:01:26Z",
+  "repo_created": true,
+  "repo_created_evidence": "https://github.com/JihoKim1108/us-market-council (PUBLIC, created 2026-11-28T14:50:49Z)",
+  "actions_run_success": true,
+  "actions_run_success_evidence": "https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 conclusion=success event=workflow_dispatch",
+  "actions_live_run_success": true,
+  "actions_live_run_success_evidence": "https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 backend=claude_cli status=ok",
+  "pages_http_200_with_date": true,
+  "pages_http_200_with_date_evidence": "GET https://jihokim1108.github.io/us-market-council/ -> HTTP 200, contains 2026-11-28: True (attempts 1)"
+}

@@ -1,0 +1,39 @@
+.venv/bin/python -m pytest -q
+........................................................................ [ 54%]
+.............................................................            [100%]
+.venv/bin/python scripts/check_no_stubs.py
+check_no_stubs: OK (0 hits)
+.venv/bin/python -m council run --backend mock --strict
+{"run_date": "2026-11-28", "backend": "mock", "status": "ok", "exit_code": 0, "validation": {"initial_violations": 0, "final_violations": 0, "regenerations": 0, "quotes_removed": 0, "schema_retries": 0}, "agents_ok": ["dalio", "elerian", "grantham", "marks", "mauboussin", "sonders", "yardeni"]}
+STRICT OK: schema + numeric validation passed for all agents and CIO
+site built: /Users/jiho/프로젝트/us-market-council/site_dist_mock (4 pages)
+.venv/bin/python -m council site --backend mock --check
+site built: /Users/jiho/프로젝트/us-market-council/site_dist_mock (4 pages)
+SITE CHECK OK: all required sections present and non-empty
+.venv/bin/python scripts/leak_scan.py
+leak_scan: OK — scanned 218 files + git history, 1 secret value(s) compared in memory
+COUNCIL_IN_VERIFY=1 .venv/bin/python scripts/check_requirements.py
+| REQ | 상태 | 요구사항 | 증거 |
+|---|---|---|---|
+| REQ-01 | ✅ | 새 디렉터리·새 리포만 사용, 전역 설정·디렉터리 밖 파일 변경 없음 | ✅ `.venv/bin/python scripts/check_isolation.py` -> isolation: global git config hash unchanged (aa3528f2e4cc)<br>✅ remote repo_created: https://github.com/JihoKim1108/us-market-council (PUBLIC, created 2026-11-28T14:50:49Z) |
+| REQ-02 | ✅ | FRED 키 없는 수집, 값·단위·관측일·수집시각·출처·신선도 저장 | ✅ pytest tests/unit/test_fred.py -> ...............                                                          [100%]<br>✅ reports/live_fetch_2026-11-28.txt contains required text |
+| REQ-03 | ✅ | 서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시 | ✅ pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent -> .................................                                        [100%] |
+| REQ-04 | ✅ | 페르소나 카드(출처 5+, 2025~2026 2+, 최근 입장, 인용 규칙) | ✅ pytest tests/unit/test_personas.py tests/unit/test_validate.py::test_quote_rule_removes_unregistered_quotes -> ...............................                                          [100%] |
+| REQ-05 | ✅ | 페르소나 충실도 테스트(1인당 3문항 이상, LLM 판정 기록) | ✅ pytest tests/unit/test_personas.py::test_fidelity_set tests/unit/test_fidelity.py -> .........                                                                [100%]<br>✅ reports/fidelity_2026-11-28_144933_initial.json (pass 7/7, consistent rate 0.905) |
+| REQ-06 | ✅ | 토론 프로토콜 R1 블라인드 → R2 짝 반박 → R3 수정 → CIO | ✅ pytest tests/e2e/test_pipeline.py::test_full_mock_e2e -> .                                                                        [100%]<br>✅ data/runs/2026-11-28 (claude_cli, ok, agents 7) |
+| REQ-07 | ✅ | 통계·동의 행렬·합의 검증은 코드가 계산 | ✅ pytest tests/unit/test_stats.py tests/unit/test_validate.py::test_consensus_needs_four_supporters tests/unit/test_validate.py::test_consensus_rejects_mutual_disagreement -> ................                                                         [100%] |
+| REQ-08 | ✅ | 기계 판독형 반증 조건 저장·다음 회차 자동 점검 | ✅ pytest tests/unit/test_falsifiers.py tests/e2e/test_pipeline.py::test_second_run_checks_previous_falsifiers -> ...                                                                      [100%] |
+| REQ-09 | ✅ | 맥락 브리프(날짜·출처 필수), 실패해도 진행 + 배너 | ✅ pytest tests/unit/test_brief.py tests/e2e/test_pipeline.py::test_brief_failure_banner -> .....                                                                    [100%] |
+| REQ-10 | ✅ | LLM 백엔드 3종 설정 한 줄 교체 | ✅ pytest tests/unit/test_backends.py tests/e2e/test_pipeline.py::test_full_mock_e2e -> .................                                                        [100%] |
+| REQ-11 | ✅ | 대시보드 3탭·추가 섹션·아카이브·방법론·한국어·모바일 폭 | ✅ pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> .....                                                                    [100%]<br>✅ `.venv/bin/python -m council site --backend mock --check` -> SITE CHECK OK: all required sections present and non-empty<br>✅ reports/screens/site_dist_mock_report.json contains required text |
+| REQ-12 | ✅ | 회차별 JSON 아카이브 + SQLite 기록 | ✅ pytest tests/unit/test_store.py -> ..                                                                       [100%]<br>✅ data/runs/2026-11-28 (claude_cli, ok, agents 7) |
+| REQ-13 | ✅ | GitHub Actions 주간·수동 실행, Pages 배포, 공개 URL 200 + 최신 날짜 | ✅ .github/workflows/weekly.yml contains required text<br>✅ remote actions_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 conclusion=success event=workflow_dispatch<br>✅ remote pages_http_200_with_date: GET https://jihokim1108.github.io/us-market-council/ -> HTTP 200, contains 2026-11-28: True (attempts 1) |
+| REQ-14 | ✅ | 비밀값 노출 없음 | ✅ `.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 218 files + git history, 1 secret value(s) compared in memory |
+| REQ-15 | ✅ | make verify 전체 통과, 스텁·TODO 없음 | ✅ `.venv/bin/python scripts/check_no_stubs.py` -> check_no_stubs: OK (0 hits)<br>✅ executed as last step of `make verify` (all earlier steps passed) |
+| REQ-16 | ✅ | 로컬 라이브 1회 + Actions 라이브 1회 성공 | ✅ data/runs/2026-11-28 (claude_cli, ok, agents 7)<br>✅ remote actions_live_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 backend=claude_cli status=ok |
+| REQ-17 | ✅ | 호출별 토큰·비용·시간 기록, 대시보드 하단 표시 | ✅ pytest tests/e2e/test_pipeline.py::test_full_mock_e2e tests/unit/test_store.py::test_save_reload_and_sqlite tests/unit/test_backends.py::test_cli_structured_output_and_usage -> ...                                                                      [100%] |
+| REQ-18 | ⏳ pending-final | README·RUNBOOK·METHODOLOGY·DECISIONS·REPORT | ✅ README.md contains required text<br>✅ docs/RUNBOOK.md contains required text<br>✅ docs/METHODOLOGY.md contains required text<br>✅ docs/DECISIONS.md contains required text<br>⏳ REPORT.md is written in the final step |
+| REQ-19 | ✅ | 재시도·백오프, 부분 결과 발행, 실패 시 잡 실패 | ✅ pytest tests/unit/test_backends.py::test_cli_rate_limit_retried_with_backoff tests/unit/test_backends.py::test_cli_auth_error_not_retried tests/e2e/test_pipeline.py::test_one_agent_schema_violation_repeated_gives_partial tests/e2e/test_pipeline.py::test_auth_failure_aborts_immediately tests/e2e/test_pipeline.py::test_transient_error_retried tests/e2e/test_pipeline.py::test_fred_series_failure tests/e2e/test_pipeline.py::test_cio_fallback_model -> .......                                                                  [100%]<br>✅ .github/workflows/weekly.yml contains required text |
+| REQ-20 | ✅ | 0단계 이후 사용자 질문 0회 | ✅ PROGRESS.md contains required text |
+
+check_requirements: 20/20 not failing; failing: none

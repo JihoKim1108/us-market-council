@@ -1,10 +1,10 @@
 {
   "REQ-01": {
     "title": "새 디렉터리·새 리포만 사용, 전역 설정·디렉터리 밖 파일 변경 없음",
-    "state": "pending-remote",
+    "state": "pass",
     "evidence": [
       "`.venv/bin/python scripts/check_isolation.py` -> isolation: global git config hash unchanged (aa3528f2e4cc)",
-      "reports/remote_verification.json not yet written (GitHub step)"
+      "remote repo_created: https://github.com/JihoKim1108/us-market-council (PUBLIC, created 2026-11-28T14:50:49Z)"
     ]
   },
   "REQ-02": {
@@ -12,7 +12,7 @@
     "state": "pass",
     "evidence": [
       "pytest tests/unit/test_fred.py -> ...............                                                          [100%]",
-      "reports/live_fetch_2026-11-28.log contains required text"
+      "reports/live_fetch_2026-11-28.txt contains required text"
     ]
   },
   "REQ-03": {
@@ -70,7 +70,7 @@
     "title": "LLM 백엔드 3종 설정 한 줄 교체",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_backends.py tests/e2e/test_pipeline.py::test_full_mock_e2e -> ................                                                         [100%]"
+      "pytest tests/unit/test_backends.py tests/e2e/test_pipeline.py::test_full_mock_e2e -> .................                                                        [100%]"
     ]
   },
   "REQ-11": {
@@ -92,18 +92,18 @@
   },
   "REQ-13": {
     "title": "GitHub Actions 주간·수동 실행, Pages 배포, 공개 URL 200 + 최신 날짜",
-    "state": "pending-remote",
+    "state": "pass",
     "evidence": [
       ".github/workflows/weekly.yml contains required text",
-      "reports/remote_verification.json not yet written (GitHub step)",
-      "reports/remote_verification.json not yet written (GitHub step)"
+      "remote actions_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 conclusion=success event=workflow_dispatch",
+      "remote pages_http_200_with_date: GET https://jihokim1108.github.io/us-market-council/ -> HTTP 200, contains 2026-11-28: True (attempts 1)"
     ]
   },
   "REQ-14": {
     "title": "비밀값 노출 없음",
     "state": "pass",
     "evidence": [
-      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 213 files + git history, 1 secret value(s) compared in memory"
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 218 files + git history, 1 secret value(s) compared in memory"
     ]
   },
   "REQ-15": {
@@ -116,10 +116,10 @@
   },
   "REQ-16": {
     "title": "로컬 라이브 1회 + Actions 라이브 1회 성공",
-    "state": "pending-remote",
+    "state": "pass",
     "evidence": [
       "data/runs/2026-11-28 (claude_cli, ok, agents 7)",
-      "reports/remote_verification.json not yet written (GitHub step)"
+      "remote actions_live_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440 backend=claude_cli status=ok"
     ]
   },
   "REQ-17": {

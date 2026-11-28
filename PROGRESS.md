@@ -48,3 +48,11 @@
 
 ## 사용자 질문 자기 신고 (REQ-20)
 - 0단계 일괄 질문 1회(AskUserQuestion, 4문항 모두 기본값 선택). **0단계 이후 사용자 질문 0회.**
+
+## 8단계 — GitHub 배포 ✅
+- 리포: https://github.com/JihoKim1108/us-market-council (public, `reports/repo_create_2026-11-28.txt`)
+- Secret `CLAUDE_CODE_OAUTH_TOKEN` 등록(키체인 → 파이프), Pages `build_type=workflow` 활성화
+- Actions 1차(https://github.com/JihoKim1108/us-market-council/actions/runs/46156817686): 실패 — (1) 그랜섬 R1에서 CLI `error_max_structured_output_retries` → partial, (2) 같은 잡 안에서 deploy-pages가 막 올린 아티팩트를 못 찾음. 잡은 의도대로 실패 상태로 표시됨(REQ-19 실증).
+- 수정: CLI 구조화 출력 소진을 자체 스키마 재시도로 넘김(+테스트), 배포를 별도 `deploy` 잡으로 분리(`needs: council`, `if: always()`).
+- Actions 2차(https://github.com/JihoKim1108/us-market-council/actions/runs/46157285440): **success** (council·deploy), claude_cli, status ok, 7/7, 스키마 재시도 1회로 복구.
+- 공개 URL https://jihokim1108.github.io/us-market-council/ → HTTP 200, 본문에 2026-11-28 포함 (`reports/remote_verification.json`)
