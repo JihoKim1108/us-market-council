@@ -1,20 +1,20 @@
 {
   "r1": {
-    "n": 6,
-    "mean": -0.83,
+    "n": 7,
+    "mean": -1.14,
     "median": -1.0,
-    "stdev": 1.57,
+    "stdev": 1.64,
     "min": -3,
     "max": 2,
     "range": 5
   },
   "r3": {
-    "n": 6,
-    "mean": -0.5,
+    "n": 7,
+    "mean": -1.0,
     "median": -1.0,
-    "stdev": 1.26,
-    "min": -2,
-    "max": 2,
+    "stdev": 1.2,
+    "min": -3,
+    "max": 1,
     "range": 4
   },
   "r1_scores": {
@@ -23,30 +23,33 @@
     "mauboussin": -1,
     "elerian": -2,
     "marks": -1,
-    "dalio": -3
+    "dalio": -3,
+    "grantham": -3
   },
   "r3_scores": {
-    "yardeni": 2,
+    "yardeni": 1,
     "sonders": 0,
     "mauboussin": -1,
     "elerian": -1,
     "marks": -1,
-    "dalio": -2
+    "dalio": -2,
+    "grantham": -3
   },
   "drift": {
     "per_agent": {
-      "yardeni": 0,
+      "yardeni": -1,
       "sonders": 0,
       "mauboussin": 0,
       "elerian": 1,
       "marks": 0,
-      "dalio": 1
+      "dalio": 1,
+      "grantham": 0
     },
-    "n_changed": 2,
-    "mean_abs_shift": 0.33,
-    "mean_shift": 0.33
+    "n_changed": 3,
+    "mean_abs_shift": 0.43,
+    "mean_shift": 0.14
   },
-  "stance_label_ko": "신중한 중립",
+  "stance_label_ko": "방어 우위",
   "agreement": {
     "agents": [
       "yardeni",
@@ -54,91 +57,107 @@
       "mauboussin",
       "elerian",
       "marks",
-      "dalio"
+      "dalio",
+      "grantham"
     ],
     "matrix": {
       "yardeni": {
         "yardeni": 1.0,
-        "sonders": 0.3,
-        "mauboussin": 0.2,
-        "elerian": -0.3,
-        "marks": -0.05,
-        "dalio": -0.4
+        "sonders": 0.4,
+        "mauboussin": 0.55,
+        "elerian": -0.2,
+        "marks": 0.3,
+        "dalio": -0.3,
+        "grantham": -0.4
       },
       "sonders": {
-        "yardeni": 0.3,
+        "yardeni": 0.4,
         "sonders": 1.0,
         "mauboussin": 0.9,
-        "elerian": 0.4,
-        "marks": 0.9,
-        "dalio": 0.05
+        "elerian": 0.65,
+        "marks": 0.65,
+        "dalio": 0.3,
+        "grantham": -0.05
       },
       "mauboussin": {
-        "yardeni": 0.2,
-        "sonders": 0.9,
-        "mauboussin": 1.0,
-        "elerian": 1.0,
-        "marks": 1.0,
-        "dalio": 0.4
-      },
-      "elerian": {
-        "yardeni": -0.3,
-        "sonders": 0.4,
-        "mauboussin": 1.0,
-        "elerian": 1.0,
-        "marks": 0.75,
-        "dalio": 0.4
-      },
-      "marks": {
-        "yardeni": -0.05,
+        "yardeni": 0.55,
         "sonders": 0.9,
         "mauboussin": 1.0,
         "elerian": 0.75,
         "marks": 1.0,
-        "dalio": 0.4
+        "dalio": 0.15,
+        "grantham": 0.05
+      },
+      "elerian": {
+        "yardeni": -0.2,
+        "sonders": 0.65,
+        "mauboussin": 0.75,
+        "elerian": 1.0,
+        "marks": 1.0,
+        "dalio": 0.4,
+        "grantham": 0.3
+      },
+      "marks": {
+        "yardeni": 0.3,
+        "sonders": 0.65,
+        "mauboussin": 1.0,
+        "elerian": 1.0,
+        "marks": 1.0,
+        "dalio": 0.65,
+        "grantham": 0.3
       },
       "dalio": {
-        "yardeni": -0.4,
-        "sonders": 0.05,
-        "mauboussin": 0.4,
+        "yardeni": -0.3,
+        "sonders": 0.3,
+        "mauboussin": 0.15,
         "elerian": 0.4,
-        "marks": 0.4,
-        "dalio": 1.0
+        "marks": 0.65,
+        "dalio": 1.0,
+        "grantham": 0.65
+      },
+      "grantham": {
+        "yardeni": -0.4,
+        "sonders": -0.05,
+        "mauboussin": 0.05,
+        "elerian": 0.3,
+        "marks": 0.3,
+        "dalio": 0.65,
+        "grantham": 1.0
       }
     },
     "rule": "explicit(a,b) = mean of a's view of b and b's view of a, where agrees_with = +1,\n    disagrees_with = -1, not mentioned = 0.\n    proximity(a,b) = 1 - 2 * |score_a - score_b| / max_distance   (max_distance=10)\n    M = (1 - w) * explicit + w * proximity, w = distance_weight (0.5). Diagonal = 1.",
     "most_aligned": [
       [
-        "mauboussin",
+        "elerian",
         "marks",
         1.0
       ],
       [
         "mauboussin",
-        "elerian",
+        "marks",
         1.0
       ],
       [
         "sonders",
-        "marks",
+        "mauboussin",
         0.9
       ]
     ],
     "most_opposed": [
       [
         "yardeni",
-        "dalio",
+        "grantham",
         -0.4
       ],
       [
         "yardeni",
-        "elerian",
+        "dalio",
         -0.3
       ],
       [
         "yardeni",
-        "marks",
-        -0.05
+        "elerian",
+        -0.2
       ]
     ]
   },
@@ -148,7 +167,8 @@
     "mauboussin",
     "marks",
     "elerian",
-    "dalio"
+    "dalio",
+    "grantham"
   ],
   "ranking_r3": [
     "yardeni",
@@ -156,6 +176,7 @@
     "mauboussin",
     "elerian",
     "marks",
-    "dalio"
+    "dalio",
+    "grantham"
   ]
 }
