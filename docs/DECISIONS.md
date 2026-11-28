@@ -54,3 +54,10 @@
 ## D-012 CIO 합의 검증 규칙 재정의
 - 최초 규칙("지지자끼리 R3 disagrees_with 관계가 한 쌍도 없어야 함")으로 라이브 1회차를 검증하니, R3 관계가 전체 스탠스 기준이라 4인 이상의 무충돌 그룹이 **존재하지 않아** 어떤 주제별 합의도 통과할 수 없었다(코드로 전수 탐색 확인).
 - 새 규칙: 지지자 4명 이상 + 각 지지자는 (a) 다른 지지자 1명 이상에 R3 공감, (b) 다른 지지자 과반에 R3 불일치 표명 금지. 1회차 CIO 합의 3건에 적용하면 3건 모두 '손더스가 다른 지지자 과반과 불일치'로 여전히 실패 → 규칙이 실제 모순만 잡는 것을 확인. CIO 프롬프트에 규칙을 명시하고 재실행.
+
+## D-013 GitHub push 경로
+- `gh repo create`가 만든 SSH remote로 push 시 권한 오류(로컬 SSH 키가 이 계정에 매핑되지 않음). `gh auth setup-git`은 전역 git 설정을 바꾸므로 쓰지 않았다.
+- 대신 remote를 HTTPS로 바꾸고, **리포 로컬** `.git/config`에만 `credential.https://github.com.helper = !gh auth git-credential`을 설정. 전역 설정 해시 변화 없음(aa3528f2e4cc 확인).
+- Action 버전: `gh api repos/actions/<name>/releases/latest`로 확인 — checkout v7.0.1, setup-python v7.1.0, setup-node v7.1.0, configure-pages v6.0.0, upload-pages-artifact v5.0.0, deploy-pages v5.0.1 → 메이저 태그로 고정.
+- Claude Code 설치: 공식 문서(code.claude.com/docs/en/setup) 확인 — 네이티브 설치 `curl -fsSL https://claude.ai/install.sh | bash`(바이너리 `~/.local/bin/claude`)가 권장, npm은 deprecated(Node 22+). 워크플로는 네이티브 설치 + 실패 시 npm 대체.
+- Secret `CLAUDE_CODE_OAUTH_TOKEN`: 키체인 값을 파이프로 `gh secret set`에 전달, `gh secret list`로 이름만 확인(2026-11-28T14:50:57Z).
