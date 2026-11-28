@@ -1,0 +1,382 @@
+"""Build the static dashboard from the run archive (REQ-11)."""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from council.config import agent_ids, indicators, settings
+from council.personas import all_cards
+from council.store import RUN_FILES, RunStore
+
+HERE = Path(__file__).parent
+KST = timezone(timedelta(hours=9))
+
+DISCLAIMER = ("투자 권유 아님 · 에이전트 출력은 공개 저작 기반 프레임워크를 적용한 AI 생성물이며 "
+              "해당 인물의 실제 견해가 아님 · 데이터: FRED")
+PERSONA_NOTE = "공개 저작 기반 프레임워크 적용 · 본인 견해 아님"
+
+GROUPS = {
+    "growth": {"label": "성장·수급 우호", "css": "g-growth"},
+    "conditional": {"label": "선별·조건부 경계", "css": "g-cond"},
+    "valuation": {"label": "밸류에이션·금리·구조 경계", "css": "g-val"},
+}
+
+CORE_ANCHORS = ["gdp_real_saar", "core_pce_yoy", "unrate", "payrolls_chg", "fed_upper", "ust10y", "hy_oas", "vix",
+                "sp500"]
+
+# (anchor_id, [(upper_bound_exclusive_or_None, badge, tone)]) — fixed rules, documented in methodology
+BADGE_RULES: dict[str, list[tuple[float | None, str, str]]] = {
+    "gdp_real_saar": [(0, "위축", "neg"), (1, "정체", "warn"), (2.5, "완만한 성장", "neu"), (None, "강세/확장", "pos")],
+    "core_pce_yoy": [(2.2, "목표 근접", "pos"), (3.0, "목표 상회", "warn"), (None, "고물가", "neg")],
+    "cpi_mom": [(0.25, "안정", "pos"), (0.35, "다소 높음", "warn"), (None, "가속", "neg")],
+    "core_cpi_mom": [(0.25, "안정", "pos"), (0.35, "다소 높음", "warn"), (None, "가속", "neg")],
+    "unrate": [(4.0, "완전고용권", "pos"), (4.6, "완만한 둔화", "neu"), (None, "고용 악화", "neg")],
+    "payrolls_chg": [(0, "고용 감소", "neg"), (100, "둔화", "warn"), (None, "견조", "pos")],
+    "claims_4wk": [(225000, "하방 경직", "pos"), (275000, "경계", "warn"), (None, "악화", "neg")],
+    "claims": [(225000, "하방 경직", "pos"), (275000, "경계", "warn"), (None, "악화", "neg")],
+    "fed_upper": [(2.5, "완화적", "pos"), (4.0, "중립권", "neu"), (None, "긴축적", "warn")],
+    "ust10y": [(3.5, "완화적", "pos"), (4.5, "중립권", "neu"), (None, "고금리 부담", "warn")],
+    "ust2y": [(3.0, "완화적", "pos"), (4.5, "중립권", "neu"), (None, "고금리 부담", "warn")],
+    "ust30y": [(4.0, "완화적", "pos"), (5.0, "중립권", "neu"), (None, "고금리 부담", "warn")],
+    "real10y": [(1.0, "완화적", "pos"), (2.0, "중립", "neu"), (None, "긴축적 실질금리", "warn")],
+    "curve_10y2y": [(0, "역전", "warn"), (0.5, "평탄", "neu"), (None, "정상화", "pos")],
+    "breakeven10y": [(2.0, "낮음", "neu"), (2.6, "안정", "pos"), (None, "기대인플레 상승", "warn")],
+    "hy_oas": [(3.5, "신용 낙관", "warn"), (5.0, "보통", "neu"), (None, "신용 스트레스", "neg")],
+    "vix": [(15, "안도", "pos"), (25, "보통", "neu"), (30, "경계", "warn"), (None, "공포", "neg")],
+    "sp500_from_52w_high_pct": [(-20, "약세장", "neg"), (-10, "깊은 조정", "warn"), (-5, "조정", "neu"),
+                                (None, "고점 근처", "pos")],
+    "sentiment": [(60, "심리 위축", "warn"), (80, "보통", "neu"), (None, "양호", "pos")],
+}
+
+
+def badge_for(anchor_id: str, value: float | None) -> dict | None:
+    rules = BADGE_RULES.get(anchor_id)
+    if value is None or not rules:
+        return None
+    for ub, label, tone in rules:
+        if ub is None or value < ub:
+            return {"label": label, "tone": tone}
+    return None
+
+
+def initials(name_en: str) -> str:
+    parts = [p for p in re.split(r"[\s\-]+", name_en) if p]
+    return (parts[0][0] + parts[-1][0]).upper() if len(parts) > 1 else name_en[:2].upper()
+
+
+def fmt_kst(iso_utc: str | None) -> str:
+    if not iso_utc:
+        return "-"
+    dt = datetime.strptime(iso_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return dt.astimezone(KST).strftime("%Y-%m-%d %H:%M KST")
+
+
+def score_str(s: int | float | None) -> str:
+    if s is None:
+        return "-"
+    return f"{s:+d}" if isinstance(s, int) else f"{s:+.2f}"
+
+
+def load_run(store: RunStore, run_date: str) -> dict[str, Any]:
+    d = {name[:-5]: store.load(run_date, name, default={}) for name in RUN_FILES}
+    d["run_date"] = run_date
+    return d
+
+
+def heat_color(v: float) -> str:
+    # -1 -> red, 0 -> neutral, +1 -> green (text value is always shown too)
+    if v >= 0:
+        return f"rgba(22, 163, 74, {0.12 + 0.6 * v:.2f})"
+    return f"rgba(220, 38, 38, {0.12 + 0.6 * -v:.2f})"
+
+
+def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str, Any]:
+    cards = all_cards()
+    meta = run.get("run_meta") or {}
+    anchors = (run.get("anchors") or {}).get("anchors", [])
+    amap = {a["anchor_id"]: a for a in anchors}
+    r1 = (run.get("r1") or {}).get("outputs") or {}
+    r2 = (run.get("r2") or {}).get("outputs") or {}
+    r3 = (run.get("r3") or {}).get("outputs") or {}
+    cio_doc = run.get("cio") or {}
+    cio = cio_doc.get("output")
+    stats = run.get("stats") or {}
+    brief = run.get("brief") or {}
+    fc = run.get("falsifier_check") or {}
+    usage = run.get("usage") or {}
+    agents_run = bool(r1)
+
+    for a in anchors:
+        a["badge"] = badge_for(a["anchor_id"], a["value"])
+    core = [amap[i] for i in CORE_ANCHORS if i in amap]
+    fed_lower = amap.get("fed_lower")
+
+    order = sorted(r1, key=lambda a: (-r1[a]["score"], agent_ids().index(a))) if r1 else []
+    agents = []
+    for aid in order:
+        card = cards[aid]
+        o1, o3 = r1[aid], r3.get(aid)
+        final = o3["final_score"] if o3 else None
+        received = [(src, rb) for src, out in r2.items() for rb in out["rebuttals"] if rb["target_agent"] == aid]
+        agents.append({
+            "id": aid, "name_ko": card["name_ko"], "name_en": card["name_en"], "lens": card["lens"],
+            "initials": initials(card["name_en"]), "group": GROUPS[card.get("group", "conditional")],
+            "r1": o1, "r2": r2.get(aid), "r3": o3, "received": received,
+            "score_r1": o1["score"], "score_r3": final,
+            "delta": (final - o1["score"]) if final is not None else None,
+            "bar_score": final if final is not None else o1["score"],
+            "falsifiers": (o3 or o1)["falsifiers"],
+            "sources": card["sources"], "affiliation": card["affiliation"],
+            "checks": ((run.get("r1") or {}).get("checks") or {}).get(aid, {}),
+        })
+    names = {a: cards[a]["name_ko"] for a in agent_ids()}
+
+    watch = []
+    for w in (cio or {}).get("watchlist", []):
+        a = amap.get(w["anchor_id"])
+        cur = a["value"] if a else None
+        watch.append({**w, "current": a["display"] if a else "앵커 없음", "label": a["label_ko"] if a else w["anchor_id"],
+                      "distance": (None if cur is None else round(w["threshold"] - cur, a["decimals"] + 1)),
+                      "unit": a["unit"] if a else ""})
+
+    matrix = None
+    if stats.get("agreement"):
+        ag = stats["agreement"]
+        mag = [a for a in order if a in ag["agents"]]
+        matrix = {"agents": mag, "rows": [[(ag["matrix"][a][b], heat_color(ag["matrix"][a][b])) for b in mag] for a in mag],
+                  "rule": ag["rule"]}
+
+    banners = []
+    status = meta.get("status")
+    if meta.get("backend") == "mock":
+        banners.append(("danger", "테스트 데이터: mock 백엔드 결과입니다. 실제 분석이 아니며 공개용이 아닙니다."))
+    if status == "data_only" or not agents_run:
+        banners.append(("warn", "에이전트 미실행: 이번 회차는 데이터 전용 모드입니다(앵커 표와 반증 점검만 제공)."))
+    if status in ("partial", "failed") and agents_run:
+        banners.append(("warn", "부분 결과: 일부 LLM 단계가 실패했습니다. 아래 경고를 확인하세요."))
+    if brief.get("status") not in ("ok", None) and agents_run:
+        banners.append(("warn", f"맥락 브리프 {brief.get('status')}: {brief.get('error') or '사건 수 부족'}"))
+    val = meta.get("validation") or {}
+    if val.get("final_violations"):
+        banners.append(("warn", f"미검증 수치 {val['final_violations']}건이 '⚠ 미검증 수치'로 표시되어 있습니다."))
+    unverified_cons = [c for c in ((cio_doc.get("checks") or {}).get("consensus") or []) if not c["verified"]]
+    if unverified_cons:
+        banners.append(("warn", f"CIO 합의 {len(unverified_cons)}건이 코드 검증(지지자 4명 이상·상호 모순 없음)을 통과하지 못했습니다."))
+
+    limits = {
+        "excluded": indicators().get("excluded", []),
+        "unavailable": [a for a in anchors if a["freshness"] == "unavailable"],
+        "stale": [a for a in anchors if a["freshness"] == "stale"],
+        "warnings": meta.get("warnings", []),
+    }
+
+    trend = [{"date": r["run_date"], "mean": (r.get("stats") or {}).get("r3", {}).get("mean")} for r in all_runs]
+
+    md = summary_markdown(run, order, names, amap)
+    return {
+        "base": base, "run": run, "meta": meta, "anchors": anchors, "core": core, "fed_lower": fed_lower,
+        "agents": agents, "names": names, "r1": r1, "r2": r2, "r3": r3, "cio": cio, "cio_checks": cio_doc.get("checks"),
+        "stats": stats, "brief": brief, "fc": fc, "usage": usage, "watch": watch, "matrix": matrix,
+        "banners": banners, "limits": limits, "agents_run": agents_run, "summary_md": md, "trend": trend,
+        "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
+        "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
+        "pairing": (run.get("r2") or {}).get("pairing") or {},
+    }
+
+
+def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> str:
+    meta, stats = run.get("run_meta") or {}, run.get("stats") or {}
+    cio = (run.get("cio") or {}).get("output")
+    lines = [f"# 미국 시장 7인 AI 에이전트 주간 브리핑 ({run['run_date']})", ""]
+    if cio:
+        lines += [f"**국면**: {cio['regime_label_ko']}", f"**한 줄 결론**: {cio['one_line_summary_ko']}", ""]
+    if stats.get("r3", {}).get("mean") is not None:
+        s = stats["r3"]
+        lines.append(f"위원회 R3 평균 {s['mean']:+.2f} · 중앙값 {s['median']:+.1f} · 표준편차 {s['stdev']:.2f} "
+                     f"({stats.get('stance_label_ko', '')})")
+    for a in order:
+        r3 = ((run.get("r3") or {}).get("outputs") or {}).get(a)
+        r1 = ((run.get("r1") or {}).get("outputs") or {}).get(a)
+        if r1:
+            lines.append(f"- {names[a]}: R1 {r1['score']:+d} → R3 {r3['final_score']:+d}" if r3 else
+                         f"- {names[a]}: R1 {r1['score']:+d}")
+    lines += ["", "## 앵커"]
+    for aid in CORE_ANCHORS:
+        if aid in amap:
+            a = amap[aid]
+            lines.append(f"- {a['label_ko']}: {a['display']} ({a['obs_date']})")
+    if cio:
+        lines += ["", "## 합의"] + [f"- {c['title_ko']}: {c['detail_ko']}" for c in cio["consensus"]]
+        lines += ["", "## 충돌"] + [f"- {c['axis_title_ko']}: {c['detail_ko']}" for c in cio["conflicts"]]
+    lines += ["", f"_{DISCLAIMER}_"]
+    return "\n".join(lines)
+
+
+def env() -> Environment:
+    e = Environment(loader=FileSystemLoader(str(HERE / "templates")), autoescape=select_autoescape(["html", "j2"]),
+                    trim_blocks=True, lstrip_blocks=True)
+    e.filters["score"] = score_str
+    e.filters["kst"] = fmt_kst
+    e.filters["names_of"] = lambda ids, names: ", ".join(names.get(i, i) for i in ids)
+    e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
+    e.globals["now_kst"] = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    return e
+
+
+def build_site(store: RunStore, out: Path) -> list[Path]:
+    out = Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "static").mkdir(parents=True)
+    for f in (HERE / "static").iterdir():
+        shutil.copy2(f, out / "static" / f.name)
+    (out / ".nojekyll").write_text("")
+    e = env()
+    dates = store.list_runs()
+    runs = [load_run(store, d) for d in dates]
+    pages: list[Path] = []
+    latest = runs[-1] if runs else None
+    if latest:
+        vm = view_model(latest, runs, base="")
+        p = out / "index.html"
+        p.write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        pages.append(p)
+    else:
+        p = out / "index.html"
+        p.write_text(e.get_template("empty.html.j2").render(base="", disclaimer=DISCLAIMER), encoding="utf-8")
+        pages.append(p)
+    for r in runs:
+        vm = view_model(r, runs, base="../../")
+        d = out / "runs" / r["run_date"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        pages.append(d / "index.html")
+        data_dir = out / "data" / "runs" / r["run_date"]
+        data_dir.mkdir(parents=True, exist_ok=True)
+        for name in RUN_FILES:
+            src = store.run_dir(r["run_date"]) / name
+            if src.exists():
+                shutil.copy2(src, data_dir / name)
+    arch = [{"date": r["run_date"], "status": (r.get("run_meta") or {}).get("status"),
+             "backend": (r.get("run_meta") or {}).get("backend"),
+             "mean": (r.get("stats") or {}).get("r3", {}).get("mean"),
+             "median": (r.get("stats") or {}).get("r3", {}).get("median"),
+             "regime": ((r.get("cio") or {}).get("output") or {}).get("regime_label_ko")} for r in reversed(runs)]
+    common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
+    p = out / "archive.html"
+    p.write_text(e.get_template("archive.html.j2").render(runs=arch, chart=trend_svg(list(reversed(arch))), **common),
+                 encoding="utf-8")
+    pages.append(p)
+    p = out / "methodology.html"
+    p.write_text(e.get_template("methodology.html.j2").render(
+        cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
+        excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
+        groups=GROUPS, **common), encoding="utf-8")
+    pages.append(p)
+    return pages
+
+
+def trend_svg(points: list[dict]) -> str:
+    pts = [(p["date"], p["mean"]) for p in points if p["mean"] is not None]
+    w, h, pad = 640, 160, 28
+    if not pts:
+        return ('<svg viewBox="0 0 640 60" role="img" aria-label="평균 점수 추이 데이터 없음">'
+                '<text x="10" y="35">아직 에이전트 회차가 없습니다.</text></svg>')
+    n = len(pts)
+    def x(i): return pad + (w - 2 * pad) * (i / (n - 1) if n > 1 else 0.5)
+    def y(v): return pad + (h - 2 * pad) * (5 - v) / 10
+    path = " ".join(f"{'M' if i == 0 else 'L'}{x(i):.1f},{y(v):.1f}" for i, (_, v) in enumerate(pts))
+    dots = "".join(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="4"><title>{html.escape(d)}: {v:+.2f}</title></circle>'
+                   f'<text x="{x(i):.1f}" y="{y(v) - 8:.1f}" text-anchor="middle" class="svg-val">{v:+.2f}</text>'
+                   for i, (d, v) in enumerate(pts))
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="위원회 평균 점수 추이" class="trend">'
+            f'<line x1="{pad}" x2="{w - pad}" y1="{y(0):.1f}" y2="{y(0):.1f}" class="zero"/>'
+            f'<text x="2" y="{y(5) + 4:.1f}" class="svg-axis">+5</text><text x="6" y="{y(0) + 4:.1f}" class="svg-axis">0</text>'
+            f'<text x="2" y="{y(-5) + 4:.1f}" class="svg-axis">-5</text>'
+            f'<path d="{path}" class="line"/>{dots}</svg>')
+
+
+# ------------------------------------------------------------------ structure check
+REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
+                "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
+                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "site-footer",
+                "disclaimer", "usage-summary"]
+
+
+class _IdText(HTMLParser):
+    def __init__(self, ids: list[str]):
+        super().__init__()
+        self.ids = set(ids)
+        self.stack: list[tuple[str, str | None]] = []
+        self.text: dict[str, list[str]] = {i: [] for i in ids}
+        self.found: set[str] = set()
+        self.meta_viewport = False
+        self.lang = None
+    VOID = {"br", "img", "meta", "link", "input", "hr", "source", "area", "col", "embed", "wbr", "circle", "line", "path"}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "meta" and a.get("name") == "viewport":
+            self.meta_viewport = True
+        if tag in self.VOID:
+            return
+        i = a.get("id")
+        if i in self.ids:
+            self.found.add(i)
+        self.stack.append((tag, i))
+
+    def handle_startendtag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta" and a.get("name") == "viewport":
+            self.meta_viewport = True
+        if a.get("id") in self.ids:
+            self.found.add(a["id"])
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        for k in range(len(self.stack) - 1, -1, -1):
+            if self.stack[k][0] == tag:
+                del self.stack[k:]
+                break
+
+    def handle_data(self, data):
+        if data.strip():
+            for _, i in self.stack:
+                if i in self.ids:
+                    self.text[i].append(data.strip())
+
+
+def check_page(path: Path, required: list[str]) -> list[str]:
+    p = _IdText(required)
+    p.feed(path.read_text(encoding="utf-8"))
+    probs = [f"{path.name}: missing #{i}" for i in required if i not in p.found]
+    probs += [f"{path.name}: #{i} is empty" for i in required if i in p.found and i != "copy-summary"
+              and len(" ".join(p.text[i])) < 10]
+    if not p.meta_viewport:
+        probs.append(f"{path.name}: missing viewport meta")
+    if p.lang != "ko":
+        probs.append(f"{path.name}: html lang is not ko")
+    return probs
+
+
+def check_site(out: Path) -> list[str]:
+    out = Path(out)
+    probs = []
+    if not (out / "index.html").exists():
+        return ["index.html missing"]
+    probs += check_page(out / "index.html", REQUIRED_IDS)
+    probs += check_page(out / "archive.html", ["site-footer", "disclaimer", "archive-list", "archive-chart"])
+    probs += check_page(out / "methodology.html", ["site-footer", "disclaimer", "m-data", "m-protocol",
+                                                     "m-validation", "m-sources", "m-limits"])
+    return probs

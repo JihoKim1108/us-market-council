@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}US Market Council{% endblock %}</title>
+<link rel="stylesheet" href="{{ base }}static/style.css">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% block watermark %}{% endblock %}
+<nav class="topnav" aria-label="사이트">
+  <a href="{{ base }}index.html" class="brand">US Market Council</a>
+  <span class="navlinks"><a href="{{ base }}index.html">최신 회차</a><a href="{{ base }}archive.html">아카이브</a><a href="{{ base }}methodology.html">방법론·면책</a></span>
+</nav>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer id="site-footer" class="footer">
+  <p id="disclaimer" class="disclaimer">{{ disclaimer }}</p>
+  {% block footer_extra %}{% endblock %}
+  <p class="muted">코드 MIT 라이선스 · 생성 콘텐츠는 투자 조언이 아닙니다 · <a href="https://github.com/JihoKim1108/us-market-council">GitHub</a></p>
+</footer>
+<script src="{{ base }}static/app.js" defer></script>
+</body>
+</html>

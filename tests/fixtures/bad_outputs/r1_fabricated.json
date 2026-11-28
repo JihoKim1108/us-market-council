@@ -1,0 +1,73 @@
+{
+  "output": {
+    "score": 2,
+    "stance_label_ko": "낙관",
+    "core_thesis_ko": "2026년 3분기 실질 GDP 성장률은 3.4%로 둔화됐다. 10년물 금리는 4.97%에 머물러 부담이 크지 않다.",
+    "evidence": [
+      {
+        "anchor_id": "gdp_real_saar",
+        "interpretation_ko": "성장률 3.4%는 잠재성장률을 웃돈다."
+      },
+      {
+        "anchor_id": "ust10y",
+        "interpretation_ko": "10년물은 4.85%로 안정적이다."
+      },
+      {
+        "anchor_id": "sp500",
+        "interpretation_ko": "S&P 500 선행 PER은 21.5배로 역사적 평균보다 높다."
+      }
+    ],
+    "key_risks_ko": [
+      "실업률이 4.4%로 오를 위험",
+      "유가가 배럴당 95달러까지 오를 위험"
+    ],
+    "falsifiers": [
+      {
+        "anchor_id": "ust10y",
+        "op": ">",
+        "threshold": 5.25,
+        "horizon_weeks": 4,
+        "meaning_ko": "10년물이 5.25%를 넘으면 판단을 바꾼다."
+      },
+      {
+        "anchor_id": "unrate",
+        "op": ">",
+        "threshold": 4.5,
+        "horizon_weeks": 8,
+        "meaning_ko": "실업률이 4.5%를 넘으면 경기 둔화로 본다."
+      }
+    ],
+    "horizon_views": {
+      "short_1_4w_ko": "1~4주 관점에서 S&P 500은 7,450까지 오를 수 있다.",
+      "mid_3_12m_ko": "EPS는 330달러로 늘어난다."
+    },
+    "confidence": 0.7,
+    "claims": [
+      {
+        "claim_id": "c1",
+        "text_ko": "비농업 고용은 22만 명 증가했다."
+      },
+      {
+        "claim_id": "c2",
+        "text_ko": "근원 PCE는 2.9%로 목표에 접근했다."
+      },
+      {
+        "claim_id": "c3",
+        "text_ko": "VIX 26.80은 과도한 공포다."
+      }
+    ]
+  },
+  "fabricated_tokens": [
+    "3.4",
+    "4.97",
+    "3.4",
+    "21.5",
+    "4.4",
+    "95",
+    "7,450",
+    "330",
+    "22",
+    "2.9"
+  ],
+  "note": "Synthetic negative-test fixture: numbers not in the 2026-11-28 anchor table (fixtures/fred). Real values: GDP 4.3%, 10y 4.85%, unemployment 4.1%, payrolls +165k, core PCE 3.3%, WTI $82.24."
+}

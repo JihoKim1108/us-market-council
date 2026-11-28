@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% block title %}방법론·면책 · US Market Council{% endblock %}
+{% block content %}
+<header class="hero"><span class="badge-top">AI INVESTMENT COMMITTEE</span><h1>방법론·면책</h1>
+<p class="subtitle">이 대시보드가 숫자를 어떻게 모으고, 에이전트가 어떻게 토론하며, 결과를 어떻게 검증하는지 설명합니다.</p></header>
+
+<section class="card-section"><h2>면책</h2>
+<p><strong>투자 권유가 아닙니다.</strong> 7개 에이전트는 실존 투자자의 <strong>공개 저작에 근거한 투자 프레임워크</strong>를 AI가 적용한 것이며, 해당 인물의 실제 견해·발언이 아닙니다. 인물 사진·로고는 쓰지 않고 이니셜 아바타만 씁니다. 페르소나는 공개 자료 기반의 근사치이므로 실제 인물의 판단과 다를 수 있습니다.</p></section>
+
+<section id="m-data" class="card-section"><h2>데이터 출처</h2>
+<p>모든 수치는 미국 세인트루이스 연준의 FRED에서 키 없이 CSV로 수집합니다(<code>fredgraph.csv?id=…</code>). 지표마다 값, 단위, 관측일, 수집 시각(UTC), 출처 URL, 신선도를 저장합니다. 변화폭·전년비·4주 평균·52주 고점 대비 같은 파생값은 코드가 계산합니다.</p>
+<p>신선도 기준(관측 기간 종료일부터): 일간 {{ settings.freshness.daily_business_days }}영업일, 주간 {{ settings.freshness.weekly_days }}일, 월간 {{ settings.freshness.monthly_days }}일, 분기 {{ settings.freshness.quarterly_days }}일. 기준월이 결측이면(예: 2025년 10월 CPI 공백) 전년비를 "산출 불가"로 표시하고 보간하지 않습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>key</th><th>FRED ID</th><th>지표</th><th>주기</th></tr></thead><tbody>
+{% for s in series %}<tr><td><code>{{ s.key }}</code></td><td><a href="https://fred.stlouisfed.org/series/{{ s.fred_id }}" rel="noopener">{{ s.fred_id }}</a></td><td>{{ s.label_ko }}</td><td>{{ s.frequency }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>배지 규칙 (고정 규칙, 값 미만이면 해당 배지)</h3>
+<ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
+</section>
+
+<section id="m-protocol" class="card-section"><h2>토론 프로토콜</h2>
+<ol>
+<li><strong>R1 블라인드</strong>: 7개 에이전트가 앵커 표·맥락 브리프·자기 카드·지난 회차 자기 결론·지난 회차 반증 점검만 보고 독립적으로 점수(−5~+5)와 근거, 반증 조건, 반박 가능한 주장을 냅니다. 다른 에이전트 출력은 보지 않습니다.</li>
+<li><strong>R2 반박</strong>: R1 점수로 정렬해 1↔7, 2↔6, 3↔5를 짝짓고 서로의 주장을 1~2개 반박합니다. 중앙값(4위) 에이전트는 양 끝 진영의 가장 약한 주장을 하나씩 반박합니다.</li>
+<li><strong>R3 수정</strong>: 자기 R1과 받은 반박을 검토해 최종 점수, 변경 이유, 최종 반증 조건, 공감·충돌 에이전트를 냅니다.</li>
+<li><strong>CIO 종합</strong>: 머릿수가 아니라 근거의 질로 판단해 국면, 합의, 충돌, 단·중기 시각, 기계 판독형 관전 포인트를 냅니다.</li>
+</ol>
+<h3>점수 척도</h3><ul>{% for k, v in settings.score_scale.items() %}<li><strong>{{ k }}</strong>: {{ v }}</li>{% endfor %}</ul>
+<h3>코드가 계산하는 집계</h3>
+<p>평균, 중앙값, 표준편차(위원회 전체 모집단 표준편차), 범위, R1→R3 이동량, 7×7 동의 행렬, 스탠스 라벨(평균 구간 고정 규칙), 합의 지지자 검증은 모두 코드가 계산합니다. LLM은 계산하지 않습니다.</p>
+<p>동의 행렬: 명시 관계(R3 공감 +1, 충돌 −1, 언급 없음 0의 양방향 평균)와 점수 근접도(1 − 2×|점수 차|/10)를 {{ settings.agreement.distance_weight }} 비중으로 섞어 −1~+1로 자릅니다.</p>
+<p>스탠스 라벨 구간: {% for b in settings.stance_bands %}평균 ≤ {{ b.max }} → {{ b.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p>에이전트 색상 분류(고정, 카드 기준): {% for k, g in groups.items() %}{{ g.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+
+<section id="m-validation" class="card-section"><h2>검증 방식</h2>
+<ul>
+<li><strong>숫자 대조</strong>: 모든 서술 필드에서 숫자를 뽑아(%, bp, 천 단위 구분, 만·천 단위 정규화) 앵커 값(표시 자릿수보다 한 자리 덜까지 반올림 허용), 코드 파생값, 화이트리스트(연도·날짜·점수 −5~+5·기간·순번·정책 상수), 같은 출력이 선언한 반증 임계값과 대조합니다. 맞지 않는 숫자가 있으면 최대 {{ settings.retries.number_regenerations }}회 재생성하고, 그래도 남으면 해당 문장에 ⚠ 미검증 수치 표시를 합니다.</li>
+<li><strong>인용 규칙</strong>: 원문 직접 인용은 출처당 1회, 15단어 미만, 카드에 등록된 것만 허용합니다. 등록되지 않은 따옴표 인용은 따옴표를 제거해 서술로 바꿉니다.</li>
+<li><strong>합의 검증</strong>: CIO 합의는 지지 에이전트 4명 이상이고, 지지자끼리 R3에서 서로 충돌로 지목하지 않아야 통과입니다.</li>
+<li><strong>반증 조건 자동 점검</strong>: 지난 회차의 모든 반증 조건과 관전 포인트를 이번 앵커 값과 비교해 발동/미발동/데이터 없음으로 표시합니다.</li>
+<li><strong>맥락 브리프</strong>: 최근 7~14일 사건만, 출처 URL이 있는 것만 남깁니다. 브리프 속 숫자는 근거로 쓰지 못합니다.</li>
+</ul></section>
+
+<section id="m-sources" class="card-section"><h2>페르소나 출처 전체 목록</h2>
+{% for c in cards %}
+<h3>{{ c.name_ko }} ({{ c.name_en }}) <small class="persona-note">{{ persona_note }}</small></h3>
+<p class="muted">소속: {{ c.affiliation }} (확인일 {{ c.affiliation_checked_on }}) · 렌즈: {{ c.lens }}</p>
+<ul>{% for s in c.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> · {{ s.date }} · {{ s.type }}</li>{% endfor %}</ul>
+{% endfor %}
+</section>
+
+<section id="m-limits" class="card-section"><h2>한계</h2>
+<ul>
+{% for x in excluded %}<li>{{ x.label_ko }}: {{ x.reason }}</li>{% endfor %}
+<li>숫자 검증은 값 기준 대조입니다. 우연히 다른 앵커 값과 같은 숫자는 통과할 수 있습니다.</li>
+<li>페르소나는 공개 저작에 근거한 근사치이며 최신 견해 변화를 즉시 반영하지 못할 수 있습니다.</li>
+<li>LLM 실행은 Claude 구독 사용 한도를 공유합니다. 정책 변경 시 API 키 백엔드로 전환해야 할 수 있습니다.</li>
+<li>FRED 수정(revision)으로 과거 값이 바뀔 수 있으며, 각 회차는 수집 시점의 값을 보존합니다.</li>
+</ul></section>
+{% endblock %}

@@ -33,6 +33,6 @@ verify:
 	$(PY) -m pytest -q
 	$(PY) scripts/check_no_stubs.py
 	$(PY) -m council run --backend mock --strict
-	$(PY) -m council site --check
+	$(PY) -m council site --backend mock --check
 	$(PY) scripts/leak_scan.py
-	$(PY) scripts/check_requirements.py
+	COUNCIL_IN_VERIFY=1 $(PY) scripts/check_requirements.py

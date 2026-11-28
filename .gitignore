@@ -12,3 +12,5 @@ data/runs_mock/
 data/council_mock.sqlite
 .DS_Store
 reports/tmp/
+reports/fidelity_mock/
+site_dist_mock/

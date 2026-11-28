@@ -1,0 +1,490 @@
+"""Debate orchestration: anchors -> falsifier check -> brief -> R1 -> R2 -> R3 -> stats -> CIO (REQ-06)."""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
+from typing import Any, Callable
+
+from pydantic import BaseModel
+
+from council import falsifiers as fz
+from council import stats as st
+from council.config import ROOT, agent_ids, paths_for, settings
+from council.context.brief import brief_text, make_brief
+from council.data.anchors import anchors_table_text, build_anchors
+from council.llm.base import AuthError, Backend, LLMError, SchemaError, Usage
+from council.personas import all_cards, card_prompt_text, registered_quotes
+from council.prompts import render
+from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
+from council.store import RunStore
+from council.validate import (NumberValidator, anchor_id_problems, conflict_problems, consensus_problems,
+                              enforce_quotes, mark_unverified, threshold_candidates)
+
+log = logging.getLogger(__name__)
+
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def commit_sha() -> str:
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"]
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              timeout=10).stdout.strip() or "unknown"
+    except OSError:
+        return "unknown"
+
+
+def get_backend(name: str) -> Backend | None:
+    if name == "data_only":
+        return None
+    if name == "mock":
+        from council.llm.mock import MockBackend
+        return MockBackend()
+    if name == "claude_cli":
+        from council.llm.claude_cli import ClaudeCLIBackend
+        return ClaudeCLIBackend()
+    if name == "anthropic_api":
+        from council.llm.anthropic_api import AnthropicAPIBackend
+        return AnthropicAPIBackend()
+    raise ValueError(f"unknown backend {name}")
+
+
+@dataclass
+class Ctx:
+    run_date: str
+    backend_name: str
+    backend: Backend | None
+    anchors: list[Anchor]
+    agents: list[str]
+    models: dict[str, str]
+    warnings: list[str] = field(default_factory=list)
+    usage: list[dict] = field(default_factory=list)
+    numbers: dict[str, int] = field(default_factory=lambda: {"initial_violations": 0, "final_violations": 0,
+                                                              "regenerations": 0, "quotes_removed": 0,
+                                                              "schema_retries": 0})
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def warn(self, msg: str) -> None:
+        log.warning(msg)
+        with self.lock:
+            self.warnings.append(msg)
+
+    @property
+    def anchor_ids(self) -> list[str]:
+        return [a.anchor_id for a in self.anchors if a.value is not None]
+
+    @property
+    def table(self) -> str:
+        return anchors_table_text(self.anchors)
+
+
+def _record_usage(ctx: Ctx, stage: str, agent: str, model: str, usage: Usage | None, ok: bool) -> None:
+    u = usage or Usage(model=model)
+    with ctx.lock:
+        n = sum(1 for x in ctx.usage if x["stage"] == stage and x["agent"] == agent)
+        ctx.usage.append({"call_id": f"{stage}:{agent or '-'}:{n}", "stage": stage, "agent": agent,
+                          "model": model, "model_reported": u.model, "input_tokens": u.input_tokens,
+                          "output_tokens": u.output_tokens, "cache_read_tokens": u.cache_read_tokens,
+                          "cache_creation_tokens": u.cache_creation_tokens, "cost_usd": u.cost_usd,
+                          "duration_ms": u.duration_ms, "attempts": u.attempts, "ok": ok})
+        if u.attempts > 1:
+            ctx.numbers["schema_retries"] += u.attempts - 1
+
+
+def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, schema: type[BaseModel],
+                   model: str, meta: dict, semantic: Callable[[BaseModel], list[str]] | None = None,
+                   extra_thresholds: list | None = None, tools: list[str] | None = None,
+                   enums: dict[str, list[str]] | None = None) -> tuple[BaseModel | None, dict]:
+    """LLM call + quote rule + numeric cross-check with up to N regenerations."""
+    assert ctx.backend is not None
+    regen_max = int(settings()["retries"]["number_regenerations"])
+    base_nv = NumberValidator(ctx.anchors).with_thresholds(extra_thresholds or [])
+    quotes = registered_quotes(agent) if agent in ctx.agents else registered_quotes()
+    info: dict[str, Any] = {"regenerations": 0, "initial_violations": None, "final_violations": [],
+                            "quotes_removed": [], "semantic_problems": []}
+    prompt = user
+    parsed: BaseModel | None = None
+    for regen in range(regen_max + 1):
+        try:
+            parsed, usage = ctx.backend.complete(system, prompt, schema, model, tools=tools,
+                                                 meta={**meta, "stage": stage, "agent": agent, "regen": regen},
+                                                 enums=enums)
+        except AuthError:
+            _record_usage(ctx, stage, agent, model, None, False)
+            raise
+        except (SchemaError, LLMError) as e:
+            _record_usage(ctx, stage, agent, model, None, False)
+            ctx.warn(f"{stage}/{agent or 'cio'}: 호출 실패 — {str(e)[:200]}")
+            info["error"] = str(e)[:500]
+            return None, info
+        _record_usage(ctx, stage, agent, model, usage, True)
+        parsed, removed = enforce_quotes(parsed, quotes)
+        info["quotes_removed"] += removed
+        own_thresholds = []
+        d = parsed.model_dump()
+        own_thresholds += d.get("falsifiers", []) or []
+        own_thresholds += d.get("watchlist", []) or []
+        rep = base_nv.with_thresholds(own_thresholds).check(parsed)
+        sem = semantic(parsed) if semantic else []
+        if info["initial_violations"] is None:
+            info["initial_violations"] = len(rep.violations)
+        if rep.ok and not sem:
+            info["final_violations"], info["semantic_problems"] = [], []
+            break
+        info["final_violations"] = [v.__dict__ for v in rep.violations]
+        info["semantic_problems"] = sem
+        if regen < regen_max:
+            info["regenerations"] += 1
+            fb = ["[검증 실패 — 아래 문제를 고쳐 다시 작성하라]"]
+            fb += [f"- 앵커 표에 없는 수치 '{v.token}' (문장: {v.sentence})" for v in rep.violations]
+            fb += [f"- {p}" for p in sem]
+            fb.append("수치는 앵커 표의 표시값만 그대로 쓰고, 없으면 수치 없이 서술하라.")
+            prompt = user + "\n\n" + "\n".join(fb)
+    if parsed is not None and info["final_violations"]:
+        from council.validate import Violation
+        parsed = mark_unverified(parsed, [Violation(**v) for v in info["final_violations"]])
+        ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 미검증 수치 {len(info['final_violations'])}건 — 표시 처리")
+    if info["semantic_problems"]:
+        ctx.warn(f"{stage}/{agent or 'cio'}: 구조 검증 문제 {info['semantic_problems'][:3]}")
+    with ctx.lock:
+        ctx.numbers["initial_violations"] += info["initial_violations"] or 0
+        ctx.numbers["final_violations"] += len(info["final_violations"])
+        ctx.numbers["regenerations"] += info["regenerations"]
+        ctx.numbers["quotes_removed"] += len(info["quotes_removed"])
+    return parsed, info
+
+
+# ------------------------------------------------------------------ text renderers
+def r1_summary(agent: str, out: dict) -> str:
+    claims = "; ".join(f"{c['claim_id']}: {c['text_ko']}" for c in out["claims"])
+    return f"[{agent}] 점수 {out['score']} ({out['stance_label_ko']}) — {out['core_thesis_ko']} | 주장: {claims}"
+
+
+def previous_text(prev_r1: dict | None, prev_r3: dict | None, agent: str) -> str:
+    r3 = ((prev_r3 or {}).get("outputs") or {}).get(agent)
+    r1 = ((prev_r1 or {}).get("outputs") or {}).get(agent)
+    if not r3 and not r1:
+        return "이전 회차 결론 없음"
+    parts = []
+    if r1:
+        parts.append(f"지난 R1: {r1['core_thesis_ko']}")
+    if r3:
+        parts.append(f"지난 최종 점수 {r3['final_score']} — {r3['reason_ko']}")
+    return " / ".join(parts)
+
+
+def scale_text() -> dict:
+    return settings()["score_scale"]
+
+
+def system_for(agent: str) -> str:
+    card = all_cards()[agent]
+    return render("agent_system", card=card, card_text=card_prompt_text(card), scale=scale_text())
+
+
+# ------------------------------------------------------------------ rounds
+def run_r1(ctx: Ctx, brief: dict, fc: dict, prev_r1: dict | None, prev_r3: dict | None) -> tuple[dict, dict]:
+    valid = set(ctx.anchor_ids)
+    enums = {"anchor_id": ctx.anchor_ids}
+
+    def one(agent: str):
+        user = render("r1", run_date=ctx.run_date, anchors_table=ctx.table, brief_text=brief_text(brief),
+                      falsifier_text=fz.check_text(fc), previous_text=previous_text(prev_r1, prev_r3, agent))
+        return agent, validated_call(ctx, "r1", agent, system_for(agent), user, R1Output, ctx.models["agent"],
+                                     meta={"card": all_cards()[agent], "anchors": ctx.anchors},
+                                     semantic=lambda p: anchor_id_problems(p, valid), enums=enums)
+
+    outputs, checks = {}, {}
+    with ThreadPoolExecutor(max_workers=int(settings()["concurrency"])) as ex:
+        for agent, (parsed, info) in ex.map(one, ctx.agents):
+            checks[agent] = info
+            if parsed is not None:
+                outputs[agent] = parsed.model_dump()
+    return outputs, checks
+
+
+def run_r2(ctx: Ctx, r1: dict) -> tuple[dict, dict, dict]:
+    pairing = st.r2_pairs({a: r1[a]["score"] for a in r1}, ctx.agents)
+    valid = set(ctx.anchor_ids)
+
+    def one(agent: str):
+        tgts = pairing["targets"][agent]
+        tdata = [{"agent": t, "claims": r1[t]["claims"],
+                  "evidence_anchor_ids": [e["anchor_id"] for e in r1[t]["evidence"]]} for t in tgts]
+        ttext = "\n".join(f"### {t['agent']} (R1 점수 {r1[t['agent']]['score']})\n" +
+                          "\n".join(f"- {c['claim_id']}: {c['text_ko']}" for c in t["claims"]) for t in tdata)
+        if agent == pairing["median_agent"]:
+            instr = (f"너는 중앙값 위원이다. 양 끝 진영({tgts[0]}, {tgts[-1]}) 각각에서 가장 약한 주장을 하나씩 골라 "
+                     "총 2개를 반박하라.")
+        else:
+            instr = f"너와 짝지어진 위원은 {', '.join(tgts)}이다. 상대 주장 중 1~2개를 골라 반박하라."
+
+        def sem(p: R2Output) -> list[str]:
+            probs = anchor_id_problems(p, valid)
+            for i, rb in enumerate(p.rebuttals):
+                if rb.target_agent not in tgts:
+                    probs.append(f"rebuttals[{i}].target_agent '{rb.target_agent}' 는 지정된 상대({tgts})가 아님")
+                elif rb.target_claim_id not in {c["claim_id"] for c in r1[rb.target_agent]["claims"]}:
+                    probs.append(f"rebuttals[{i}].target_claim_id '{rb.target_claim_id}' 가 상대 주장 목록에 없음")
+            if agent == pairing["median_agent"] and len({rb.target_agent for rb in p.rebuttals}) < min(2, len(set(tgts))):
+                probs.append("중앙값 위원은 양 끝 진영을 각각 1개씩 반박해야 함")
+            return probs
+
+        user = render("r2", run_date=ctx.run_date, anchors_table=ctx.table, own=r1[agent], targets_text=ttext,
+                      instruction=instr)
+        thr = [f for t in tgts for f in r1[t]["falsifiers"]] + r1[agent]["falsifiers"]
+        return agent, validated_call(ctx, "r2", agent, system_for(agent), user, R2Output, ctx.models["agent"],
+                                     meta={"card": all_cards()[agent], "anchors": ctx.anchors, "targets": tdata},
+                                     semantic=sem, extra_thresholds=thr,
+                                     enums={"evidence_anchor_ids": ctx.anchor_ids, "target_agent": tgts})
+
+    outputs, checks = {}, {}
+    agents = [a for a in ctx.agents if a in r1 and pairing["targets"].get(a)]
+    with ThreadPoolExecutor(max_workers=int(settings()["concurrency"])) as ex:
+        for agent, (parsed, info) in ex.map(one, agents):
+            checks[agent] = info
+            if parsed is not None:
+                outputs[agent] = parsed.model_dump()
+    return outputs, checks, pairing
+
+
+def run_r3(ctx: Ctx, r1: dict, r2: dict) -> tuple[dict, dict]:
+    valid = set(ctx.anchor_ids)
+    present = [a for a in ctx.agents if a in r1]
+
+    def one(agent: str):
+        received = [(src, rb) for src, out in r2.items() for rb in out["rebuttals"] if rb["target_agent"] == agent]
+        rtext = "\n".join(f"- {src} → {rb['target_claim_id']}: {rb['argument_ko']}" for src, rb in received) or "받은 반박 없음"
+        others = "\n".join(r1_summary(a, r1[a]) for a in present if a != agent)
+        user = render("r3", run_date=ctx.run_date, anchors_table=ctx.table,
+                      own_r1=json.dumps(r1[agent], ensure_ascii=False, indent=1), rebuttals_text=rtext,
+                      others_text=others, agent_ids=", ".join(a for a in present if a != agent))
+
+        def sem(p: R3Output) -> list[str]:
+            probs = anchor_id_problems(p, valid)
+            ag = {x.agent for x in p.agrees_with}
+            dg = {x.agent for x in p.disagrees_with}
+            if ag & dg:
+                probs.append(f"동시에 동의·불일치: {sorted(ag & dg)}")
+            bad = (ag | dg) - (set(present) - {agent})
+            if bad:
+                probs.append(f"알 수 없거나 자기 자신인 에이전트: {sorted(bad)}")
+            return probs
+
+        thr = list(r1[agent]["falsifiers"]) + [f for src, _rb in received for f in r1.get(src, {}).get("falsifiers", [])]
+        return agent, validated_call(
+            ctx, "r3", agent, system_for(agent), user, R3Output, ctx.models["agent"],
+            meta={"card": all_cards()[agent], "anchors": ctx.anchors, "own_r1": r1[agent],
+                  "r1_scores": {a: r1[a]["score"] for a in present}},
+            semantic=sem, extra_thresholds=thr, enums={"anchor_id": ctx.anchor_ids})
+
+    outputs, checks = {}, {}
+    with ThreadPoolExecutor(max_workers=int(settings()["concurrency"])) as ex:
+        for agent, (parsed, info) in ex.map(one, present):
+            checks[agent] = info
+            if parsed is not None:
+                outputs[agent] = parsed.model_dump()
+    return outputs, checks
+
+
+def stats_text(s: dict) -> str:
+    lines = [f"R1: 평균 {s['r1']['mean']}, 중앙값 {s['r1']['median']}, 표준편차 {s['r1']['stdev']}, "
+             f"범위 {s['r1']['min']}~{s['r1']['max']}",
+             f"R3: 평균 {s['r3']['mean']}, 중앙값 {s['r3']['median']}, 표준편차 {s['r3']['stdev']}, "
+             f"범위 {s['r3']['min']}~{s['r3']['max']}",
+             f"점수 변경 위원 수 {s['drift']['n_changed']}, 스탠스 라벨(규칙): {s['stance_label_ko']}",
+             f"R3 점수: {s['r3_scores']}"]
+    if s.get("agreement"):
+        lines.append(f"가장 가까운 쌍: {s['agreement']['most_aligned']}, 가장 먼 쌍: {s['agreement']['most_opposed']}")
+    return "\n".join(lines)
+
+
+def stats_numbers(s: dict) -> list[dict]:
+    """Code-computed statistics become citable numbers for the CIO."""
+    vals = []
+    for rnd in ("r1", "r3"):
+        for k in ("mean", "median", "stdev"):
+            if s[rnd][k] is not None:
+                vals.append({"threshold": s[rnd][k], "anchor_id": f"stats.{rnd}.{k}"})
+    return vals
+
+
+def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: dict) -> tuple[dict | None, dict]:
+    present = set(r3)
+
+    def sem(p: CIOOutput) -> list[str]:
+        probs = anchor_id_problems(p, set(ctx.anchor_ids))
+        for i, c in enumerate(p.consensus):
+            probs += [f"consensus[{i}]: {x}" for x in consensus_problems(c.model_dump(), r3)]
+        for i, c in enumerate(p.conflicts):
+            probs += [f"conflicts[{i}]: {x}" for x in conflict_problems(c.model_dump(), present)]
+        return probs
+
+    user = render("cio", run_date=ctx.run_date, anchors_table=ctx.table, brief_text=brief_text(brief),
+                  stats_text=stats_text(s), falsifier_text=fz.check_text(fc),
+                  r1_text="\n".join(r1_summary(a, r1[a]) for a in r1),
+                  r2_text="\n".join(f"[{a}] → {rb['target_agent']}/{rb['target_claim_id']}: {rb['argument_ko']}"
+                                    for a, o in r2.items() for rb in o["rebuttals"]),
+                  r3_text="\n".join(
+                      f"[{a}] 최종 {o['final_score']} (변경 {o['changed']}): {o['reason_ko']} | 동의 "
+                      f"{[x['agent'] for x in o['agrees_with']]} | 불일치 {[x['agent'] for x in o['disagrees_with']]}"
+                      for a, o in r3.items()),
+                  agent_ids=", ".join(sorted(present)))
+    thr = [f for o in r3.values() for f in o["falsifiers"]] + stats_numbers(s)
+    meta = {"anchors": ctx.anchors, "r3": r3, "stats": s}
+    enums = {"anchor_id": ctx.anchor_ids, "supporting_agents": sorted(present), "side_a_agents": sorted(present),
+             "side_b_agents": sorted(present)}
+    model_used = ctx.models["cio"]
+    parsed, info = validated_call(ctx, "cio", "", render("cio_system"), user, CIOOutput, model_used, meta,
+                                  semantic=sem, extra_thresholds=thr, enums=enums)
+    if parsed is None and ctx.models["fallback"] != ctx.models["cio"]:
+        ctx.warn(f"CIO {ctx.models['cio']} 호출 실패 → {ctx.models['fallback']}로 대체")
+        model_used = ctx.models["fallback"]
+        parsed, info = validated_call(ctx, "cio", "", render("cio_system"), user, CIOOutput, model_used, meta,
+                                      semantic=sem, extra_thresholds=thr, enums=enums)
+    if parsed is None:
+        return None, info
+    out = parsed.model_dump()
+    checks = {"consensus": [{"title_ko": c["title_ko"], "problems": consensus_problems(c, r3),
+                             "verified": not consensus_problems(c, r3)} for c in out["consensus"]],
+              "conflicts": [{"axis_title_ko": c["axis_title_ko"], "problems": conflict_problems(c, present),
+                             "verified": not conflict_problems(c, present)} for c in out["conflicts"]],
+              "numbers": info, "model_used": model_used}
+    for c in checks["consensus"]:
+        if not c["verified"]:
+            ctx.warn(f"CIO 합의 '{c['title_ko']}' 코드 검증 실패: {c['problems']}")
+    return {"output": out, "checks": checks}, info
+
+
+# ------------------------------------------------------------------ main entry
+def run(run_date: str, backend_name: str, backend: Backend | None = None,
+        fetcher: Callable | None = None, store: RunStore | None = None,
+        brief_enabled: bool | None = None, agents: list[str] | None = None) -> dict[str, Any]:
+    started = now_utc()
+    if store is None:
+        p = paths_for(backend_name)
+        store = RunStore(p["runs_dir"], p["db_path"])
+    if backend is None and backend_name != "data_only":
+        backend = get_backend(backend_name)
+    cfg = settings()
+    models = dict(cfg["models"])
+    ctx_agents = agents or agent_ids()
+
+    anchors, fetch_log = build_anchors(date.fromisoformat(run_date), fetcher)
+    ctx = Ctx(run_date=run_date, backend_name=backend_name, backend=backend, anchors=anchors,
+              agents=ctx_agents, models=models)
+    for e in fetch_log:
+        if e["status"] != "ok":
+            ctx.warn(f"FRED {e['fred_id']} 수집 실패: {e.get('error', '')[:120]}")
+    store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log})
+
+    prev = store.previous_run(run_date)
+    prev_r1 = store.load(prev, "r1.json") if prev else None
+    prev_r3 = store.load(prev, "r3.json") if prev else None
+    prev_cio = store.load(prev, "cio.json") if prev else None
+    fc = fz.check(prev, prev_r3, prev_cio, anchors)
+    store.save(run_date, "falsifier_check.json", fc)
+
+    brief: dict[str, Any] = {"status": "disabled", "events": [], "as_of": run_date, "error": None}
+    r1: dict = {}
+    r2: dict = {}
+    r3: dict = {}
+    cio: dict | None = None
+    s: dict | None = None
+    status = "ok"
+    exit_code = 0
+    r1c = r2c = r3c = {}
+    pairing: dict = {}
+    try:
+        if backend is None:
+            status = "data_only"
+            brief = {"status": "disabled", "events": [], "as_of": run_date, "error": "에이전트 미실행(데이터 전용 모드)"}
+        else:
+            use_brief = cfg["brief"]["enabled"] if brief_enabled is None else brief_enabled
+            if use_brief:
+                brief, busage = make_brief(backend, run_date, anchors, models["brief"])
+                _record_usage(ctx, "brief", "", models["brief"], busage, busage is not None)
+                if brief["status"] != "ok":
+                    ctx.warn(f"맥락 브리프 {brief['status']}: {brief.get('error')}")
+            store.save(run_date, "brief.json", brief)
+
+            r1, r1c = run_r1(ctx, brief, fc, prev_r1, prev_r3)
+            store.save(run_date, "r1.json", {"outputs": r1, "checks": r1c})
+            if len(r1) < 4:
+                raise LLMError(f"R1 성공 에이전트 {len(r1)}명 — 토론 진행 불가")
+            r2, r2c, pairing = run_r2(ctx, r1)
+            store.save(run_date, "r2.json", {"pairing": pairing, "outputs": r2, "checks": r2c})
+            r3, r3c = run_r3(ctx, r1, r2)
+            store.save(run_date, "r3.json", {"outputs": r3, "checks": r3c})
+            if len(r3) < 4:
+                raise LLMError(f"R3 성공 에이전트 {len(r3)}명 — 종합 불가")
+            s = st.compute_all(ctx_agents, r1, r3)
+            store.save(run_date, "stats.json", s)
+            cio, _ = run_cio(ctx, brief, fc, r1, r2, r3, s)
+            if cio is None:
+                raise LLMError("CIO 종합 실패")
+            store.save(run_date, "cio.json", cio)
+            missing = [a for a in ctx_agents if a not in r3]
+            if missing:
+                status = "partial"
+                ctx.warn(f"일부 에이전트 결과 누락: {missing}")
+    except AuthError as e:
+        status, exit_code = "failed", 2
+        ctx.warn(f"인증 실패로 즉시 중단: {str(e)[:200]}")
+    except LLMError as e:
+        status = "partial" if r1 else "failed"
+        exit_code = 1
+        ctx.warn(f"LLM 단계 실패: {str(e)[:200]}")
+    if status == "partial":
+        exit_code = 1
+    if backend is not None and brief.get("status") not in ("ok", "disabled") and status == "ok":
+        status = "ok_with_warnings"
+    if backend is not None and status in ("ok", "ok_with_warnings") and ctx.numbers["final_violations"]:
+        status = "ok_with_warnings"
+    if not (store.run_dir(run_date) / "brief.json").exists():
+        store.save(run_date, "brief.json", brief)
+    for name, obj in (("r1.json", {"outputs": r1, "checks": r1c}),
+                      ("r2.json", {"pairing": pairing, "outputs": r2, "checks": r2c}),
+                      ("r3.json", {"outputs": r3, "checks": r3c})):
+        if not (store.run_dir(run_date) / name).exists():
+            store.save(run_date, name, obj)
+    if s is None and r1:
+        s = st.compute_all(ctx_agents, r1, r3) if r3 else {"r1": st.describe({a: r1[a]["score"] for a in r1})}
+    store.save(run_date, "stats.json", s or {})
+    if cio is None:
+        store.save(run_date, "cio.json", {"output": None, "checks": None})
+
+    totals = {
+        "calls": len(ctx.usage),
+        "input_tokens": sum(u["input_tokens"] for u in ctx.usage),
+        "output_tokens": sum(u["output_tokens"] for u in ctx.usage),
+        "cache_read_tokens": sum(u["cache_read_tokens"] for u in ctx.usage),
+        "cache_creation_tokens": sum(u["cache_creation_tokens"] for u in ctx.usage),
+        "cost_usd": (round(sum(u["cost_usd"] for u in ctx.usage), 4)
+                     if all(u["cost_usd"] is not None for u in ctx.usage) else None),
+        "duration_ms": sum(u["duration_ms"] for u in ctx.usage),
+    }
+    store.save(run_date, "usage.json", {"calls": ctx.usage, "totals": totals})
+    meta = {"run_date": run_date, "backend": backend_name, "models": models, "commit_sha": commit_sha(),
+            "started_at_utc": started, "finished_at_utc": now_utc(), "status": status, "exit_code": exit_code,
+            "warnings": ctx.warnings, "validation": ctx.numbers, "agents_ok": sorted(r3),
+            "brief_status": brief.get("status")}
+    store.save(run_date, "run_meta.json", meta)
+
+    scores = {"r1": {a: r1[a]["score"] for a in r1}, "r3": {a: r3[a]["final_score"] for a in r3}}
+    fals = [{"owner": a, "kind": "falsifier", **f} for a, o in r3.items() for f in o["falsifiers"]]
+    if cio and cio.get("output"):
+        fals += [{"owner": "cio", "kind": "watchlist", "anchor_id": w["anchor_id"], "op": w["op"],
+                  "threshold": w["threshold"], "horizon_weeks": None, "meaning_ko": w["why_ko"]}
+                 for w in cio["output"]["watchlist"]]
+    store.record(run_date, meta, [a.model_dump() for a in anchors], scores, fals, ctx.usage, s)
+    return meta

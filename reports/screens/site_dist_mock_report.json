@@ -1,0 +1,62 @@
+[
+  {
+    "page": "index.html",
+    "width": 360,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_360.png"
+  },
+  {
+    "page": "archive.html",
+    "width": 360,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_archive_360.png"
+  },
+  {
+    "page": "methodology.html",
+    "width": 360,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_methodology_360.png"
+  },
+  {
+    "page": "index.html#tab-compare",
+    "width": 360,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_tab-compare_360.png"
+  },
+  {
+    "page": "index.html#tab-matrix",
+    "width": 360,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_tab-matrix_360.png"
+  },
+  {
+    "page": "index.html",
+    "width": 1280,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_1280.png"
+  },
+  {
+    "page": "archive.html",
+    "width": 1280,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_archive_1280.png"
+  },
+  {
+    "page": "methodology.html",
+    "width": 1280,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_methodology_1280.png"
+  },
+  {
+    "page": "index.html#tab-compare",
+    "width": 1280,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_tab-compare_1280.png"
+  },
+  {
+    "page": "index.html#tab-matrix",
+    "width": 1280,
+    "horizontal_overflow_px": 0,
+    "screenshot": "reports/screens/site_dist_mock_index_tab-matrix_1280.png"
+  }
+]

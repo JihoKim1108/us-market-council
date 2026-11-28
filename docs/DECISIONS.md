@@ -41,3 +41,9 @@
 - 모든 카드 `sources` URL은 WebSearch 결과에서 확보했고 curl(브라우저 UA)로 상태 확인. 200이 아닌 것: morganstanley.com·eatonvance.com(Mauboussin 5건), international/advisorservices.schwab.com(2건), macromicro(1건) → 403(봇 차단, 검색 엔진 색인으로 실재 확인). 404였던 2건(principles.com 세계질서, Oaktree 책 페이지)은 공식 페이지/도서 페이지로 교체.
 - 직접 인용은 Marks `On Bubble Watch`의 4단어 구절 1건만 카드에 등록(검색 결과 원문 스니펫에서 확인). 나머지는 모두 의역. 출력물의 따옴표 인용은 이 목록에 있을 때만 허용된다.
 - 소속 확인 방법: 각 인물의 2026년 공개물(본인 기관 사이트·칼럼 페이지)의 게시 사실로 현역 활동을 확인하고 `affiliation_evidence`에 근거를 적었다. El-Erian의 Queens' College 직책 등 확인하지 못한 직함은 넣지 않았다.
+
+## D-010 CLI 호출 형태 확정
+- 사용자 프롬프트는 stdin으로 전달(인자 길이 한계 회피) — `echo ... | claude -p ...` 동작 확인.
+- `--strict-mcp-config --setting-sources ""` 추가로 사용자·프로젝트 설정과 MCP 서버가 끼어들지 않게 함(동작 확인, rc=0).
+- Anthropic SDK 2.14.0 의 서버 도구 타입: `web_search_20260318`, `web_fetch_20260318`(설치된 패키지 types에서 확인). `anthropic_api` 백엔드의 브리프 호출에 사용.
+- `anthropic_api` 구조화 출력: 강제 tool_choice 의 단일 도구(`submit`, input_schema=출력 스키마) 방식.

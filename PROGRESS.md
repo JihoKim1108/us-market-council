@@ -28,3 +28,12 @@
 - `personas/*.yaml` 7개, `personas/fidelity/*.yaml` 7개(각 3문항), `personas/schema.json`, `src/council/personas.py`
 - 검증: `tests/unit/test_personas.py` 전부 통과 — 출처 5개 이상·2025~2026 자료 2개 이상·`source_ids` 참조 무결성·인용 15단어 미만·`affiliation_checked_on` 기록
 - 출처 URL 상태 확인 결과: docs/DECISIONS.md D-009
+
+## 5단계 — LLM 백엔드·토론 엔진·검증기·통계·저장 ✅
+- `src/council/llm/{base,claude_cli,anthropic_api,mock}.py`, `debate.py`, `validate.py`, `stats.py`, `falsifiers.py`, `store.py`, `context/brief.py`, `fidelity.py`, `prompts/*.md`, `cli.py`
+- 테스트: `tests/unit/*`, `tests/e2e/test_pipeline.py` (실패 주입: 브리프 실패·에이전트 스키마 위반 반복·FRED 시리즈 실패·인증 실패·일시 오류 재시도·CIO 모델 대체) 전부 통과
+- 음성 테스트: `tests/fixtures/bad_outputs/r1_fabricated.json`의 지어낸 숫자 10개를 100% 검출(`test_fabricated_fixture_caught_100_percent`)
+
+## 6단계 — 사이트 ✅
+- `src/council/site/{build.py,templates/*.j2,static/*}`; `python -m council site --backend mock --check` → SITE CHECK OK
+- Playwright(`.venv` 내부 설치, 브라우저 경로 `.venv/ms-playwright`) 스크린샷: `reports/screens/site_dist_mock_*` — 360px·1280px 모든 페이지·탭 가로 넘침 0px (`reports/screens/site_dist_mock_report.json`)

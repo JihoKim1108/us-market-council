@@ -1,0 +1,107 @@
+import json
+
+import pytest
+
+from council.schemas import CIOOutput, R1Output
+from council.validate import (UNVERIFIED_MARK, NumberValidator, consensus_problems, enforce_quotes, extract_numbers,
+                              mark_unverified)
+from tests.conftest import FIXTURES
+
+
+@pytest.fixture
+def nv(anchors):
+    return NumberValidator(anchors)
+
+
+@pytest.mark.parametrize("text", [
+    "10년물 금리는 4.85%로 1주간 22bp 하락했다.",
+    "10년물은 4.9% 수준이다.",                       # rounding one digit coarser
+    "2026년 3분기 실질 GDP는 4.3%였다.",
+    "S&P 500은 7,182.78로 52주 고점 7,818.93 대비 8.1% 낮다.",
+    "비농업 고용은 16.5만 명 증가했다.",
+    "비농업 고용은 +165천 명 증가했다.",
+    "신규 청구는 18.9만 건, 4주 평균 196,000건이다.",
+    "1~4주 관점에서 +2점, 3~12개월 관점은 유보한다.",
+    "연준 목표 2%를 웃돌아 25bp 인하는 어렵다.",
+    "VIX 26.80, 하이일드 스프레드 3.77%p, 장단기차 0.25%p(25bp).",
+    "2026-11-25 기준, 11월 25일 관측, 10년물·30년물 비교.",
+    "기준금리 3.75~4.00% 범위.",
+    "ust10y_chg_1w_bp 앵커를 본다. 7×7 행렬과 R2 반박.",
+])
+def test_valid_numbers_pass(nv, text):
+    rep = nv.check_text(text)
+    assert rep.ok, [v.token for v in rep.violations]
+
+
+@pytest.mark.parametrize("text,bad", [
+    ("GDP는 3.4%로 둔화됐다.", "3.4"),
+    ("S&P 500은 7,200 부근이다.", "7,200"),     # too coarse for 7,182.78
+    ("10년물은 1주간 11bp 올랐다.", "11"),
+    ("10년물은 4.95%다.", "4.95"),
+    ("유가가 15% 급락할 것", "15"),
+    ("선행 PER 21.5배", "21.5"),
+    ("S&P 500 목표 8,250", "8,250"),
+    ("고용이 25만 명 늘었다.", "25"),
+])
+def test_invented_numbers_caught(nv, text, bad):
+    rep = nv.check_text(text)
+    assert [v.token for v in rep.violations] == [bad]
+
+
+def test_fabricated_fixture_caught_100_percent(nv):
+    fx = json.loads((FIXTURES / "bad_outputs" / "r1_fabricated.json").read_text())
+    out = R1Output.model_validate(fx["output"])
+    rep = nv.with_thresholds(out.falsifiers).check(out)
+    caught = sorted(v.token for v in rep.violations)
+    assert caught == sorted(fx["fabricated_tokens"])
+
+
+def test_declared_thresholds_allowed(nv):
+    out = R1Output.model_validate(json.loads((FIXTURES / "bad_outputs" / "r1_fabricated.json").read_text())["output"])
+    rep = nv.with_thresholds(out.falsifiers).check(out)
+    assert "5.25" not in [v.token for v in rep.violations]
+    assert "4.5" not in [v.token for v in rep.violations]
+
+
+def test_mark_unverified(nv):
+    out = R1Output.model_validate(json.loads((FIXTURES / "bad_outputs" / "r1_fabricated.json").read_text())["output"])
+    rep = nv.with_thresholds(out.falsifiers).check(out)
+    marked = mark_unverified(out, rep.violations)
+    assert marked.core_thesis_ko.count(UNVERIFIED_MARK) == 2
+    assert UNVERIFIED_MARK in marked.claims[0].text_ko
+    assert UNVERIFIED_MARK not in marked.claims[2].text_ko
+
+
+def test_number_extraction_units():
+    toks = extract_numbers("고용 16.5만 명, 청구 189,000건, 금리 −0.22%p, 변화 -22bp")
+    assert [(t.scaled, t.unit) for t in toks] == [(165000.0, "만명"), (189000.0, "건"), (-0.22, "%p"), (-22.0, "bp")]
+
+
+def test_quote_rule_removes_unregistered_quotes():
+    out = R1Output.model_validate(json.loads((FIXTURES / "bad_outputs" / "r1_fabricated.json").read_text())["output"])
+    data = out.model_dump()
+    data["core_thesis_ko"] = '막스의 관점에서 시장은 "lofty but not nutty" 상태이며 "가격은 중요하지 않다"는 심리가 퍼졌다.'
+    fixed, removed = enforce_quotes(R1Output.model_validate(data), ["lofty but not nutty"])
+    assert '"lofty but not nutty"' in fixed.core_thesis_ko
+    assert '"가격은 중요하지 않다"' not in fixed.core_thesis_ko and "가격은 중요하지 않다" in fixed.core_thesis_ko
+    assert removed == ["가격은 중요하지 않다"]
+
+
+def _r3(dis=None):
+    agents = ["a", "b", "c", "d", "e"]
+    return {x: {"final_score": 0, "agrees_with": [], "disagrees_with": [{"agent": y, "reason_ko": "."} for y in (dis or {}).get(x, [])]}
+            for x in agents}
+
+
+def test_consensus_needs_four_supporters():
+    assert consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3()) == []
+    assert consensus_problems({"supporting_agents": ["a", "b", "c"]}, _r3())
+
+
+def test_consensus_rejects_mutual_disagreement():
+    probs = consensus_problems({"supporting_agents": ["a", "b", "c", "d"]}, _r3({"a": ["d"]}))
+    assert any("불일치" in p for p in probs)
+
+
+def test_consensus_rejects_unknown_agent():
+    assert consensus_problems({"supporting_agents": ["a", "b", "c", "zz"]}, _r3())
