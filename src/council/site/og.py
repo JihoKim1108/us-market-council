@@ -62,8 +62,10 @@ def render_og(path: Path, run_date: str, regime: str | None, summary: str | None
         return ImageFont.truetype(font_path, size)
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((60, 50, 380, 92), radius=21, fill=ACCENT)
-    d.text((80, 58), "AI INVESTMENT COMMITTEE", font=F(22), fill=(255, 255, 255))
+    badge = "AI INVESTMENT COMMITTEE"
+    bw = d.textlength(badge, font=F(22))
+    d.rounded_rectangle((60, 50, 60 + bw + 40, 92), radius=21, fill=ACCENT)
+    d.text((80, 58), badge, font=F(22), fill=(255, 255, 255))
     d.text((60, 112), f"미국 시장 7인 AI 에이전트 주간 브리핑 · {run_date}", font=F(34), fill=FG)
     y = 176
     if regime:
@@ -81,13 +83,18 @@ def render_og(path: Path, run_date: str, regime: str | None, summary: str | None
     def X(v): return x0 + (v + 5) / 10 * (x1 - x0)
     d.line((x0, ty, x1, ty), fill=LINE, width=6)
     d.line((X(0), ty - 18, X(0), ty + 18), fill=MUTED, width=2)
-    for v in scores:
-        d.ellipse((X(v) - 10, ty - 10, X(v) + 10, ty + 10), fill=(120, 140, 170))
+    seen: dict[float, int] = {}
+    for v in scores:                      # tied scores stack upward so every member is visible
+        k = seen.get(v, 0)
+        seen[v] = k + 1
+        cy = ty - k * 22
+        d.ellipse((X(v) - 10, cy - 10, X(v) + 10, cy + 10), fill=(120, 140, 170))
     if mean is not None:
         mx = X(mean)
-        d.polygon([(mx - 14, ty - 44), (mx + 14, ty - 44), (mx, ty - 22)], fill=ACCENT)
+        top = ty - 22 * (max(seen.values()) - 1) if seen else ty
+        d.polygon([(mx - 14, top - 44), (mx + 14, top - 44), (mx, top - 22)], fill=ACCENT)
         label = f"위원회 평균 {mean:+.2f}" + (f" · {stance}" if stance else "")
-        d.text((60, 420), label, font=F(30), fill=ACCENT)
+        d.text((60, max(y + 16, 380)), label, font=F(30), fill=ACCENT)
     d.text((x0 - 20, ty + 26), "-5 경계", font=F(22), fill=MUTED)
     d.text((X(0) - 6, ty + 26), "0", font=F(22), fill=MUTED)
     d.text((x1 - 70, ty + 26), "+5 낙관", font=F(22), fill=MUTED)

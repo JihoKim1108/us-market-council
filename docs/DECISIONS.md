@@ -97,5 +97,5 @@
 - B: 핵심 카드 8개(VIX는 전체 표로), 카드에 이미 계산된 파생 앵커로 1주·4주 변화와 방향 화살표(방향만, 좋고 나쁨 아님). 하이일드 스프레드 1주/4주 변화(bp)와 VIX 1주/4주 변화(pt)를 앵커에 추가(다음 회차부터).
 - C: 탭을 가로 스크롤 한 줄로, 지표 카드 2열, 고정(sticky) 섹션 바로 가기 줄, 섹션 이동 시 제목이 가려지지 않게 scroll-margin.
 - D: 용어 12개 풀이(`GLOSSARY`)를 점선 밑줄 툴팁(마우스·키보드 포커스·탭)과 방법론 `m-glossary`에 표시. 툴팁은 LLM 본문이 아니라 고정 라벨에만 붙인다. 휴대폰에서는 화면 밖으로 나가지 않도록 하단 시트로 표시.
-- E: meta description·og:title/description/url/image·twitter:card. 공유 이미지(1200×630)는 Pillow로 저장된 데이터만 그려 회차마다 생성(`site/og.py`). CJK 폰트가 없으면 이미지를 만들지 않고 og:image를 빼며 경고만 남긴다 — Actions에는 `fonts-noto-cjk` 설치 단계를 추가. 폰트에 "−" 글리프가 없어 이미지에는 "-"를 쓴다.
+- E: meta description·og:title/description/url/image·twitter:card. 공유 이미지(1200×630)는 Pillow로 저장된 데이터만 그려 회차마다 생성(`site/og.py`). CJK 폰트가 없으면 이미지를 만들지 않고 og:image를 빼며 경고만 남긴다 — Actions에는 `fonts-noto-cjk` 설치 단계를 추가. 폰트에 "−" 글리프가 없어 이미지에는 "-"를 쓴다. Actions(Noto Sans CJK Bold)에서 배지 글자가 넓어져 틀을 넘친 것을 확인해 배지 폭을 실제 글자 폭으로 계산하고, 동점 위원 점을 위로 쌓도록 고쳤다.
 - F: 하단 사용량은 합계 한 줄 + 방법론 `m-usage`(호출별 표)로 이동. REQ-17(대시보드 하단 표시)은 합계 줄로 유지. 주 버튼은 "링크 공유"·"요약 복사" 두 보조 버튼으로.
