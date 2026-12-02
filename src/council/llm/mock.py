@@ -48,6 +48,35 @@ def _threshold(a, op: str) -> float:
     return round(t, a.decimals)
 
 
+_MOCK_TILT = {  # score sign -> view per asset (deterministic test data)
+    1: {"us_equity": "확대", "ust_long": "중립", "cash_short": "축소", "hy_credit": "확대", "usd": "중립"},
+    -1: {"us_equity": "축소", "ust_long": "확대", "cash_short": "확대", "hy_credit": "축소", "usd": "중립"},
+    0: {"us_equity": "중립", "ust_long": "중립", "cash_short": "중립", "hy_credit": "중립", "usd": "중립"},
+}
+
+
+def mock_asset_views(card: dict, score: int, anchors: list) -> list[dict]:
+    from council.config import assets
+    by_id = {a.anchor_id: a for a in _usable(anchors)}
+    tilt = _MOCK_TILT[(score > 0) - (score < 0)]
+    out = []
+    for spec in assets()["assets"]:
+        a = by_id.get(spec["anchor_id"])
+        for h in ("short", "mid"):
+            if (h == "short" and card.get("group") == "valuation") or a is None:
+                out.append({"asset": spec["id"], "horizon": h, "view": "기권", "confidence": 0.0,
+                            "rationale_ko": "이 프레임워크로는 이 기간의 판단 근거가 없다.",
+                            "evidence_anchor_ids": [], "falsifier": None})
+                continue
+            out.append({"asset": spec["id"], "horizon": h, "view": tilt[spec["id"]], "confidence": 0.5,
+                        "rationale_ko": f"{a.label_ko} {a.display}를 {card['lens']} 관점에서 본 시각이다.",
+                        "evidence_anchor_ids": [a.anchor_id],
+                        "falsifier": {"anchor_id": a.anchor_id, "op": ">", "threshold": _threshold(a, ">"),
+                                      "horizon_weeks": 4 if h == "short" else 12,
+                                      "meaning_ko": f"{a.label_ko}가 조건을 넘으면 시각을 재검토한다."}})
+    return out
+
+
 class MockBackend(Backend):
     name = "mock"
 
@@ -124,6 +153,7 @@ class MockBackend(Backend):
             "confidence": 0.6,
             "claims": [{"claim_id": f"c{i + 1}", "text_ko": f"{a.label_ko} {a.display}는 {card['lens']} 측면의 신호다."}
                        for i, a in enumerate(ev[:3])],
+            "asset_views": mock_asset_views(card, score, anchors),
         }
         return R1Output.model_validate(out).model_dump()
 
@@ -147,7 +177,8 @@ class MockBackend(Backend):
                "falsifiers": r1_out["falsifiers"], "agrees_with": agrees[:6], "disagrees_with": dis[:6],
                "responses": [{"from_agent": src, "claim_id": cid, "verdict": "부분 수용",
                               "note_ko": "지적한 위험은 인정하지만 핵심 판단은 유지한다."}
-                             for src, cid in dict.fromkeys(tuple(k) for k in meta.get("received", []))]}
+                             for src, cid in dict.fromkeys(tuple(k) for k in meta.get("received", []))],
+               "asset_views": r1_out["asset_views"]}
         return R3Output.model_validate(out).model_dump()
 
     def _cio(self, meta) -> dict:
@@ -181,8 +212,26 @@ class MockBackend(Backend):
                "short_term": {"title_ko": "단기 관망", "detail_ko": "단기에는 지표 확인이 우선이다.", "tag_ko": "중립"},
                "mid_term": {"title_ko": "중기 조건부", "detail_ko": "중기 판단은 반증 조건 점검에 달려 있다.", "tag_ko": "조건부"},
                "watchlist": watch, "what_would_change_view_ko": "반증 조건이 다수 발동하면 견해를 바꾼다.",
-               "one_line_summary_ko": "mock 백엔드 테스트 결론: 위원회는 혼조 판단."}
+               "one_line_summary_ko": "mock 백엔드 테스트 결론: 위원회는 혼조 판단.",
+               "asset_calls": self._asset_calls(meta)}
         return CIOOutput.model_validate(out).model_dump()
+
+    def _asset_calls(self, meta) -> list[dict]:
+        from council.config import assets
+        dist = (meta.get("stats") or {}).get("assets") or {}
+        by_id = {a.anchor_id: a for a in _usable(meta["anchors"])}
+        calls = []
+        for spec in assets()["assets"]:
+            a = by_id.get(spec["anchor_id"]) or next(iter(by_id.values()))
+            for h in ("short", "mid"):
+                d = (dist.get(spec["id"]) or {}).get(h) or {}
+                view = d.get("plurality") or "판단 보류"
+                new = "중립" if view != "중립" else "축소"
+                calls.append({"asset": spec["id"], "horizon": h, "view": view,
+                              "rationale_ko": "위원 다수 시각과 근거를 따른다.", "majority_note_ko": "",
+                              "trigger": {"anchor_id": a.anchor_id, "op": ">", "threshold": _threshold(a, ">"),
+                                          "new_view": new, "meaning_ko": f"{a.label_ko}가 조건을 넘으면 시각을 바꾼다."}})
+        return calls
 
     def _fid_answer(self, meta) -> dict:
         card = meta["card"]

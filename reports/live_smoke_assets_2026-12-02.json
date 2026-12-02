@@ -1,0 +1,153 @@
+{
+  "purpose": "private live smoke test of asset-class schema before first scheduled run (not published)",
+  "run_date": "2026-12-02",
+  "backend": "claude_cli",
+  "status": "ok",
+  "validation": {
+    "initial_violations": 4,
+    "final_violations": 0,
+    "regenerations": 2,
+    "quotes_removed": 0,
+    "schema_retries": 0
+  },
+  "agents_ok": [
+    "dalio",
+    "elerian",
+    "grantham",
+    "marks",
+    "mauboussin",
+    "sonders",
+    "yardeni"
+  ],
+  "usage_totals": {
+    "calls": 25,
+    "input_tokens": 68,
+    "output_tokens": 91088,
+    "cache_read_tokens": 132106,
+    "cache_creation_tokens": 353297,
+    "cost_usd": 2.5976,
+    "duration_ms": 593544
+  },
+  "asset_distribution": {
+    "us_equity": {
+      "short": {
+        "counts": {
+          "확대": 0,
+          "중립": 4,
+          "축소": 0
+        },
+        "abstain": 3,
+        "voters": 4,
+        "enough": true,
+        "plurality": "중립"
+      },
+      "mid": {
+        "counts": {
+          "확대": 1,
+          "중립": 0,
+          "축소": 6
+        },
+        "abstain": 0,
+        "voters": 7,
+        "enough": true,
+        "plurality": "축소"
+      }
+    },
+    "ust_long": {
+      "short": {
+        "counts": {
+          "확대": 0,
+          "중립": 0,
+          "축소": 4
+        },
+        "abstain": 3,
+        "voters": 4,
+        "enough": true,
+        "plurality": "축소"
+      },
+      "mid": {
+        "counts": {
+          "확대": 0,
+          "중립": 6,
+          "축소": 1
+        },
+        "abstain": 0,
+        "voters": 7,
+        "enough": true,
+        "plurality": "중립"
+      }
+    },
+    "cash_short": {
+      "short": {
+        "counts": {
+          "확대": 3,
+          "중립": 1,
+          "축소": 0
+        },
+        "abstain": 3,
+        "voters": 4,
+        "enough": true,
+        "plurality": "확대"
+      },
+      "mid": {
+        "counts": {
+          "확대": 6,
+          "중립": 1,
+          "축소": 0
+        },
+        "abstain": 0,
+        "voters": 7,
+        "enough": true,
+        "plurality": "확대"
+      }
+    },
+    "hy_credit": {
+      "short": {
+        "counts": {
+          "확대": 0,
+          "중립": 4,
+          "축소": 0
+        },
+        "abstain": 3,
+        "voters": 4,
+        "enough": true,
+        "plurality": "중립"
+      },
+      "mid": {
+        "counts": {
+          "확대": 0,
+          "중립": 3,
+          "축소": 4
+        },
+        "abstain": 0,
+        "voters": 7,
+        "enough": true,
+        "plurality": "축소"
+      }
+    },
+    "usd": {
+      "short": {
+        "counts": {
+          "확대": 0,
+          "중립": 2,
+          "축소": 0
+        },
+        "abstain": 5,
+        "voters": 2,
+        "enough": false,
+        "plurality": null
+      },
+      "mid": {
+        "counts": {
+          "확대": 0,
+          "중립": 0,
+          "축소": 1
+        },
+        "abstain": 6,
+        "voters": 1,
+        "enough": false,
+        "plurality": null
+      }
+    }
+  }
+}

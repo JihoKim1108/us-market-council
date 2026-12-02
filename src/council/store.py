@@ -8,10 +8,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 RUN_FILES = ["anchors.json", "brief.json", "r1.json", "r2.json", "r3.json", "cio.json", "stats.json",
-             "falsifier_check.json", "usage.json", "run_meta.json"]
+             "falsifier_check.json", "scorecard.json", "usage.json", "run_meta.json"]
 
 DDL = [
     "CREATE TABLE IF NOT EXISTS schema_version (version INTEGER NOT NULL)",
@@ -27,7 +27,15 @@ DDL = [
     """CREATE TABLE IF NOT EXISTS usage (run_date TEXT, call_id TEXT, stage TEXT, agent TEXT, model TEXT,
         input_tokens INTEGER, output_tokens INTEGER, cache_read_tokens INTEGER, cache_creation_tokens INTEGER,
         cost_usd REAL, duration_ms INTEGER, attempts INTEGER, ok INTEGER)""",
+    # v2: asset-class views, committee calls and scored outcomes
+    """CREATE TABLE IF NOT EXISTS asset_views (run_date TEXT, agent TEXT, round TEXT, asset TEXT, horizon TEXT,
+        view TEXT, confidence REAL)""",
+    """CREATE TABLE IF NOT EXISTS asset_calls (run_date TEXT, asset TEXT, horizon TEXT, view TEXT)""",
+    """CREATE TABLE IF NOT EXISTS outcomes (scored_on TEXT, run_date TEXT, owner TEXT, asset TEXT, horizon TEXT,
+        view TEXT, start_date TEXT, end_date TEXT, value REAL, unit TEXT, band REAL, realised TEXT, hit INTEGER,
+        PRIMARY KEY (run_date, owner, asset, horizon))""",
 ]
+MIGRATIONS = {1: 2}   # v1 -> v2 only adds tables (created above by IF NOT EXISTS)
 
 
 def to_jsonable(obj: Any) -> Any:
@@ -89,17 +97,30 @@ class RunStore:
         if row is None:
             con.execute("INSERT INTO schema_version (version) VALUES (?)", (SCHEMA_VERSION,))
         elif row[0] != SCHEMA_VERSION:
-            raise RuntimeError(f"unsupported sqlite schema version {row[0]} (expected {SCHEMA_VERSION})")
+            if MIGRATIONS.get(row[0]) != SCHEMA_VERSION:
+                raise RuntimeError(f"unsupported sqlite schema version {row[0]} (expected {SCHEMA_VERSION})")
+            con.execute("UPDATE schema_version SET version = ?", (SCHEMA_VERSION,))
         con.commit()
         return con
 
     def record(self, run_date: str, meta: dict, anchors: list[dict], scores: dict[str, dict[str, int]],
-               falsifiers: list[dict], usage: list[dict], stats: dict | None) -> None:
+               falsifiers: list[dict], usage: list[dict], stats: dict | None,
+               asset_views: dict[str, dict[str, list]] | None = None, asset_calls: list[dict] | None = None,
+               scorecard: dict | None = None) -> None:
         con = self.connect()
         try:
             with con:
-                for t in ("runs", "anchors", "scores", "falsifiers", "usage"):
+                for t in ("runs", "anchors", "scores", "falsifiers", "usage", "asset_views", "asset_calls"):
                     con.execute(f"DELETE FROM {t} WHERE run_date = ?", (run_date,))
+                con.executemany("INSERT INTO asset_views VALUES (?,?,?,?,?,?,?)", [
+                    (run_date, agent, rnd, v["asset"], v["horizon"], v["view"], v.get("confidence"))
+                    for rnd, by_agent in (asset_views or {}).items() for agent, vs in by_agent.items() for v in vs])
+                con.executemany("INSERT INTO asset_calls VALUES (?,?,?,?)", [
+                    (run_date, c["asset"], c["horizon"], c["view"]) for c in (asset_calls or [])])
+                con.executemany("INSERT OR REPLACE INTO outcomes VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", [
+                    (run_date, r["run_date"], r["owner"], r["asset"], r["horizon"], r["view"], r["start_date"],
+                     r["end_date"], r["value"], r["unit"], r["band"], r["realised"], 1 if r["hit"] else 0)
+                    for r in (scorecard or {}).get("scored", [])])
                 con.execute("INSERT INTO runs VALUES (?,?,?,?,?,?,?,?)", (
                     run_date, meta.get("backend"), meta.get("status"), meta.get("started_at_utc"),
                     meta.get("finished_at_utc"), meta.get("commit_sha"),

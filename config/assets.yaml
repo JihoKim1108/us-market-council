@@ -1,0 +1,37 @@
+# Asset-class views (judgment aid, not personalised advice). Every agent gives a view per
+# asset x horizon, or abstains when its framework has no basis. Scoring is done by code
+# from the FRED series below; bands define the "neutral" zone (see docs/METHODOLOGY.md).
+horizons:
+  short: {label_ko: "단기 1~4주", score_weeks: 4}
+  mid: {label_ko: "중기 3~12개월", score_weeks: 12}
+
+views: ["확대", "중립", "축소", "기권"]
+
+assets:
+  - id: us_equity
+    label_ko: 미국 주식
+    meaning_ko: "미국 주식 전반(S&P 500)의 기대 성과. 확대 = 비중을 늘릴 만한 환경"
+    anchor_id: sp500
+    score: {series: SP500, measure: pct_change, bands: {short: 1.5, mid: 3.0}, unit: "%"}
+  - id: ust_long
+    label_ko: 미국 장기 국채
+    meaning_ko: "10년물 안팎 미 국채 가격. 확대 = 금리 하락(채권 가격 상승)을 예상"
+    anchor_id: ust10y
+    score: {series: DGS10, measure: yield_change_inverted, bands: {short: 10, mid: 20}, unit: "bp"}
+  - id: cash_short
+    label_ko: 단기채·현금
+    meaning_ko: "2년물 수준의 단기 금리를 받는 현금성 자산이 미국 주식보다 나을지. 확대 = 현금·단기채가 유리"
+    anchor_id: ust2y
+    score: {series: DGS2, vs_series: SP500, measure: carry_minus_equity, bands: {short: 1.5, mid: 3.0}, unit: "%p"}
+  - id: hy_credit
+    label_ko: 하이일드 신용
+    meaning_ko: "투기등급 회사채. 확대 = 스프레드 축소(가격 상승)를 예상"
+    anchor_id: hy_oas
+    score: {series: BAMLH0A0HYM2, measure: yield_change_inverted, bands: {short: 15, mid: 30}, unit: "bp"}
+  - id: usd
+    label_ko: 달러
+    meaning_ko: "광의 달러지수. 확대 = 달러 강세를 예상"
+    anchor_id: usd_broad
+    score: {series: DTWEXBGS, measure: pct_change, bands: {short: 0.75, mid: 1.5}, unit: "%"}
+
+min_voters: 3          # fewer participating agents -> no distribution bar ("판단 위원 부족")

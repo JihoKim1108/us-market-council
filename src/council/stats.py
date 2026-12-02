@@ -103,4 +103,31 @@ def compute_all(agents: list[str], r1: dict[str, dict], r3: dict[str, dict]) -> 
         "agreement": agreement_matrix(agents, r3) if r3 else None,
         "ranking_r1": sorted(r1s, key=lambda a: (-r1s[a], agents.index(a))),
         "ranking_r3": sorted(r3s, key=lambda a: (-r3s[a], agents.index(a))),
+        "assets": asset_distribution(r3) if any(o.get("asset_views") for o in r3.values()) else None,
     }
+
+
+def asset_distribution(outputs: dict[str, dict]) -> dict:
+    """Per asset/horizon: counts over participating agents (abstentions counted apart),
+    plurality view among voters (None on a tie or too few voters) and each agent's view."""
+    from council.config import asset_ids, assets
+    min_voters = int(assets().get("min_voters", 3))
+    dist: dict = {}
+    for a in asset_ids():
+        dist[a] = {}
+        for h in ("short", "mid"):
+            by_agent = {}
+            for agent, out in outputs.items():
+                for v in out.get("asset_views", []) or []:
+                    if v["asset"] == a and v["horizon"] == h:
+                        by_agent[agent] = v["view"]
+            counts = {k: sum(1 for x in by_agent.values() if x == k) for k in ("확대", "중립", "축소")}
+            abstain = sum(1 for x in by_agent.values() if x == "기권")
+            voters = sum(counts.values())
+            top = max(counts.values()) if voters else 0
+            leaders = [k for k, n in counts.items() if n == top and n > 0]
+            dist[a][h] = {"counts": counts, "abstain": abstain, "voters": voters,
+                          "enough": voters >= min_voters,
+                          "plurality": leaders[0] if len(leaders) == 1 and voters >= min_voters else None,
+                          "by_agent": by_agent}
+    return dist

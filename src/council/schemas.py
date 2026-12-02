@@ -70,6 +70,20 @@ class Claim(Strict):
     text_ko: str
 
 
+AssetId = Literal["us_equity", "ust_long", "cash_short", "hy_credit", "usd"]
+Horizon = Literal["short", "mid"]
+
+
+class AssetView(Strict):
+    asset: AssetId
+    horizon: Horizon
+    view: Literal["확대", "중립", "축소", "기권"]
+    confidence: float = Field(ge=0, le=1, description="기권이면 0")
+    rationale_ko: str = Field(description="1~2문장. 기권이면 프레임워크상 판단 근거가 없는 이유")
+    evidence_anchor_ids: list[str] = Field(max_length=3, description="기권이 아니면 1개 이상")
+    falsifier: Falsifier | None = Field(description="기권이 아니면 필수: 이 시각이 틀렸다고 볼 조건")
+
+
 class R1Output(Strict):
     score: int = Field(ge=-5, le=5)
     stance_label_ko: str
@@ -80,6 +94,8 @@ class R1Output(Strict):
     horizon_views: HorizonViews
     confidence: float = Field(ge=0, le=1)
     claims: list[Claim] = Field(min_length=3, max_length=5)
+    asset_views: list[AssetView] = Field(min_length=10, max_length=10,
+                                         description="자산군 5개 x 기간 2개(short, mid) 각각 정확히 1개")
 
 
 class Rebuttal(Strict):
@@ -114,6 +130,7 @@ class R3Output(Strict):
     agrees_with: list[Relation] = Field(max_length=6)
     disagrees_with: list[Relation] = Field(max_length=6)
     responses: list[RebuttalResponse] = Field(max_length=8, description="받은 반박마다 정확히 1개")
+    asset_views: list[AssetView] = Field(min_length=10, max_length=10, description="R3 최종 자산군 시각 10개")
 
 
 # ---------------------------------------------------------------- CIO
@@ -144,6 +161,23 @@ class WatchItem(Strict):
     why_ko: str
 
 
+class AssetTrigger(Strict):
+    anchor_id: str
+    op: Op
+    threshold: float
+    new_view: Literal["확대", "중립", "축소"]
+    meaning_ko: str
+
+
+class AssetCall(Strict):
+    asset: AssetId
+    horizon: Horizon
+    view: Literal["확대", "중립", "축소", "판단 보류"]
+    rationale_ko: str = Field(description="1~2문장, 근거의 질로 판단")
+    majority_note_ko: str = Field(description="위원 다수 시각과 다르면 그 이유, 같으면 빈 문자열")
+    trigger: AssetTrigger = Field(description="이 시각을 바꿀 기계 판독형 조건")
+
+
 class CIOOutput(Strict):
     regime_label_ko: str
     consensus: list[ConsensusItem] = Field(min_length=2, max_length=3)
@@ -153,6 +187,7 @@ class CIOOutput(Strict):
     watchlist: list[WatchItem] = Field(min_length=3, max_length=5)
     what_would_change_view_ko: str
     one_line_summary_ko: str
+    asset_calls: list[AssetCall] = Field(min_length=10, max_length=10, description="자산군 5개 x 기간 2개")
 
 
 # ---------------------------------------------------------------- fidelity

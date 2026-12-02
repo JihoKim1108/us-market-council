@@ -12,7 +12,7 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from council.config import agent_ids, indicators, settings
+from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
 from council.site.og import render_og
 from council.store import RUN_FILES, RunStore
@@ -56,6 +56,8 @@ GLOSSARY: dict[str, str] = {
     "반증 조건": "이 조건이 충족되면 자기 판단이 틀렸다고 보겠다는 기계 판독형 조건(지표 + 비교 + 임계값). 다음 회차에 코드가 자동 점검한다.",
     "CIO": "토론 전체를 종합해 국면과 합의·충돌을 정리하는 최고투자책임자 역할의 AI.",
     "신선도": "관측 기간이 끝난 뒤 얼마나 지났는지. 일간 5영업일, 주간 14일, 월간 45일, 분기 120일 이내면 최신.",
+    "확대·중립·축소": "자산군에 대한 일반적 방향 시각. 확대 = 비중을 늘릴 만한 환경, 축소 = 줄일 만한 환경. 개인별 비중이나 매매 지시가 아니다.",
+    "기권": "그 에이전트의 프레임워크로는 해당 자산군·기간을 판단할 근거가 없다는 뜻. 근거 없는 판단을 지어내지 않기 위한 선택이다.",
 }
 ANCHOR_TERMS = {"hy_oas": "OAS", "vix": "VIX", "core_pce_yoy": "근원 PCE", "real10y": "실질금리",
                 "breakeven10y": "기대인플레이션"}
@@ -201,7 +203,8 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         final = o3["final_score"] if o3 else None
         received = [(src, rb) for src, out in r2.items() for rb in out["rebuttals"] if rb["target_agent"] == aid]
         agents.append({
-            "id": aid, "name_ko": card["name_ko"], "name_en": card["name_en"], "lens": card["lens"],
+            "id": aid, "name_ko": card["label_ko"], "real_name": card["name_ko"],
+            "name_en": f"{card['framework_ko']} · {card['name_en']} 공개 저작 기반", "lens": card["lens"],
             "initials": initials(card["name_en"]), "group": GROUPS[card.get("group", "conditional")],
             "r1": o1, "r2": r2.get(aid), "r3": o3, "received": received,
             "score_r1": o1["score"], "score_r3": final,
@@ -213,7 +216,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
             "sources": card["sources"], "affiliation": card["affiliation"],
             "checks": ((run.get("r1") or {}).get("checks") or {}).get(aid, {}),
         })
-    names = {a: cards[a]["name_ko"] for a in agent_ids()}
+    names = {a: cards[a]["label_ko"] for a in agent_ids()}
 
     watch = []
     for w in (cio or {}).get("watchlist", []):
@@ -257,6 +260,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
     trend = [{"date": r["run_date"], "mean": (r.get("stats") or {}).get("r3", {}).get("mean")} for r in all_runs]
 
     md = summary_markdown(run, order, names, amap)
+    asset_vm = asset_view_model(run, amap, names, all_runs)
     wall = "-"
     if meta.get("started_at_utc") and meta.get("finished_at_utc"):
         t0 = datetime.strptime(meta["started_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
@@ -271,6 +275,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
         "glance": glance(cio, stats, agents, names),
+        "assets_vm": asset_vm,
         "glossary": GLOSSARY,
         "debate_map": debate_map((run.get("r2") or {}).get("pairing") or {}, r1, r2, r3),
     }
@@ -378,6 +383,99 @@ def debate_map(pairing: dict, r1: dict, r2: dict, r3: dict) -> list[dict]:
     return out
 
 
+VIEW_TONE = {"확대": "pos", "중립": "neu", "축소": "neg", "기권": "abs", "판단 보류": "abs"}
+OP_KO = {">": "초과", "<": "미만", ">=": "이상", "<=": "이하"}
+
+
+def _trigger_text(t: dict, amap: dict) -> dict:
+    a = amap.get(t["anchor_id"]) or {}
+    return {"label": a.get("label_ko", t["anchor_id"]), "op": OP_KO.get(t["op"], t["op"]), "threshold": t["threshold"],
+            "current": a.get("display", "앵커 없음"), "anchor_id": t["anchor_id"]}
+
+
+def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -> dict:
+    """Everything the asset-class sections need, from stored outputs and code statistics only."""
+    cfg = assets()
+    hz_labels = {k: v["label_ko"] for k, v in cfg["horizons"].items()}
+    r1 = (run.get("r1") or {}).get("outputs") or {}
+    r3 = (run.get("r3") or {}).get("outputs") or {}
+    cio = (run.get("cio") or {}).get("output") or {}
+    dist = (run.get("stats") or {}).get("assets") or {}
+    calls = {(c["asset"], c["horizon"]): c for c in cio.get("asset_calls", []) or []}
+    has = bool(dist) and bool(calls)
+    rows, details, scenarios = [], [], []
+    for spec in cfg["assets"]:
+        aid = spec["id"]
+        cur = amap.get(spec["anchor_id"]) or {}
+        row = {"id": aid, "label": spec["label_ko"], "meaning": spec["meaning_ko"],
+               "current": cur.get("display"), "current_label": cur.get("label_ko"), "horizons": []}
+        for h in ("short", "mid"):
+            d = (dist.get(aid) or {}).get(h) or {"counts": {"확대": 0, "중립": 0, "축소": 0}, "abstain": 0,
+                                                 "voters": 0, "enough": False, "plurality": None, "by_agent": {}}
+            c = calls.get((aid, h))
+            v = d["voters"] or 1
+            row["horizons"].append({
+                "h": h, "label": hz_labels[h], "counts": d["counts"], "abstain": d["abstain"], "voters": d["voters"],
+                "enough": d["enough"], "plurality": d["plurality"],
+                "widths": {k: round(100 * n / v, 1) for k, n in d["counts"].items()},
+                "call": c["view"] if c else None, "tone": VIEW_TONE.get(c["view"]) if c else None,
+                "rationale": c["rationale_ko"] if c else None,
+                "differs": bool(c and d["plurality"] and c["view"] != d["plurality"]),
+                "majority_note": c.get("majority_note_ko") if c else None,
+                "trigger": ({**_trigger_text(c["trigger"], amap), "new_view": c["trigger"]["new_view"],
+                             "meaning": c["trigger"]["meaning_ko"]} if c else None)})
+            if c:
+                scenarios.append({"asset": spec["label_ko"], "horizon": hz_labels[h], "view": c["view"],
+                                  **_trigger_text(c["trigger"], amap), "new_view": c["trigger"]["new_view"],
+                                  "meaning": c["trigger"]["meaning_ko"]})
+        rows.append(row)
+        agents_rows = []
+        for agent, out in r3.items():
+            by_h = {v["horizon"]: v for v in out.get("asset_views", []) or [] if v["asset"] == aid}
+            r1_by_h = {v["horizon"]: v for v in (r1.get(agent) or {}).get("asset_views", []) or [] if v["asset"] == aid}
+            if not by_h:
+                continue
+            cells = []
+            for h in ("short", "mid"):
+                v = by_h.get(h)
+                if not v:
+                    continue
+                before = (r1_by_h.get(h) or {}).get("view")
+                cells.append({"h": h, "label": hz_labels[h], "view": v["view"], "tone": VIEW_TONE[v["view"]],
+                              "confidence": v["confidence"], "rationale": v["rationale_ko"],
+                              "evidence": [(amap.get(x) or {}).get("label_ko", x) for x in v["evidence_anchor_ids"]],
+                              "falsifier": ({**_trigger_text(v["falsifier"], amap), "meaning": v["falsifier"]["meaning_ko"]}
+                                            if v.get("falsifier") else None),
+                              "changed_from": before if before and before != v["view"] else None})
+            agents_rows.append({"agent": agent, "name": names.get(agent, agent), "cells": cells})
+        details.append({"id": aid, "label": spec["label_ko"], "agents": agents_rows})
+    # week over week: committee calls vs the previous run that has calls
+    prev = [r for r in all_runs if r["run_date"] < run["run_date"]
+            and ((r.get("cio") or {}).get("output") or {}).get("asset_calls")]
+    wow = None
+    if prev:
+        p = prev[-1]
+        pcalls = {(c["asset"], c["horizon"]): c["view"] for c in p["cio"]["output"]["asset_calls"]}
+        changes = [{"asset": next(s_["label_ko"] for s_ in cfg["assets"] if s_["id"] == a), "horizon": hz_labels[h],
+                    "before": pcalls.get((a, h)), "after": c["view"]}
+                   for (a, h), c in calls.items() if pcalls.get((a, h)) and pcalls[(a, h)] != c["view"]]
+        wow = {"prev_date": p["run_date"], "changes": changes}
+    fc = run.get("falsifier_check") or {}
+    triggered = [i for i in fc.get("items", []) if i.get("status") == "triggered"]
+    sc = run.get("scorecard") or {}
+    weeks = {k: v["score_weeks"] for k, v in cfg["horizons"].items()}
+    first_due = None
+    if not sc.get("scored"):
+        base = sc.get("next_due") or {}
+        if has and not any(base.values()):
+            rd = datetime.strptime(run["run_date"], "%Y-%m-%d")
+            base = {h: (rd + timedelta(weeks=w)).strftime("%Y-%m-%d") for h, w in weeks.items()}
+        first_due = base if any(base.values()) else None
+    return {"has": has, "rows": rows, "details": details, "scenarios": scenarios, "wow": wow,
+            "triggered": triggered, "fc_prev": fc.get("previous_run"), "hz_labels": hz_labels,
+            "scorecard": sc, "first_due": first_due, "names": names, "min_voters": cfg.get("min_voters", 3)}
+
+
 def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> str:
     meta, stats = run.get("run_meta") or {}, run.get("stats") or {}
     cio = (run.get("cio") or {}).get("output")
@@ -415,6 +513,45 @@ def env() -> Environment:
     e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
     e.globals["now_kst"] = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     return e
+
+
+def agent_history(agent: str, runs: list[dict]) -> dict:
+    """One agent's final (R3) asset views per run date (YYYY-MM-DD), joined with scored outcomes."""
+    cfg = assets()
+    card = all_cards()[agent]
+    hz = {k: v["label_ko"] for k, v in cfg["horizons"].items()}
+    latest_sc = (runs[-1].get("scorecard") or {}) if runs else {}
+    scored = {(r["run_date"], r["asset"], r["horizon"]): r for r in latest_sc.get("scored", []) if r["owner"] == agent}
+    dates, rows = [], []
+    for r in runs:
+        out = ((r.get("r3") or {}).get("outputs") or {}).get(agent) or {}
+        if out.get("asset_views"):
+            dates.append(r["run_date"])
+    anchor_maps = {r["run_date"]: {a["anchor_id"]: a for a in (r.get("anchors") or {}).get("anchors", [])} for r in runs}
+    for spec in cfg["assets"]:
+        for h in ("short", "mid"):
+            by_date = {}
+            for r in runs:
+                if r["run_date"] not in dates:
+                    continue
+                amap = anchor_maps[r["run_date"]]
+                for v in ((r.get("r3") or {}).get("outputs") or {}).get(agent, {}).get("asset_views", []):
+                    if v["asset"] == spec["id"] and v["horizon"] == h:
+                        sc = scored.get((r["run_date"], spec["id"], h))
+                        f = v.get("falsifier")
+                        by_date[r["run_date"]] = {
+                            "view": v["view"], "tone": VIEW_TONE[v["view"]], "confidence": v["confidence"],
+                            "rationale": v["rationale_ko"],
+                            "evidence": [(amap.get(x) or {}).get("label_ko", x) for x in v["evidence_anchor_ids"]],
+                            "falsifier": (f"{(amap.get(f['anchor_id']) or {}).get('label_ko', f['anchor_id'])} "
+                                          f"{f['threshold']} {OP_KO.get(f['op'], f['op'])}") if f else None,
+                            "hit": sc["hit"] if sc else None, "realised": sc["realised"] if sc else None,
+                            "scored_window": f"{sc['start_date']}~{sc['end_date']}" if sc else None}
+            rows.append({"label": f"{spec['label_ko']} · {hz[h]}", "by_date": by_date,
+                         "cells": [by_date.get(d) for d in dates]})
+    return {"id": agent, "label": card["label_ko"], "framework": card["framework_ko"], "name_en": card["name_en"],
+            "name_ko": card["name_ko"], "dates": dates, "rows": rows,
+            "score": latest_sc.get("by_owner", {}).get(agent)}
 
 
 def site_url() -> str:
@@ -483,11 +620,19 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
                                                          page_url=site_url() + "archive.html", **common),
                  encoding="utf-8")
     pages.append(p)
+    for agent in agent_ids():
+        ag = agent_history(agent, runs)
+        p = out / "agents" / f"{agent}.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(e.get_template("agent.html.j2").render(ag=ag, base="../", disclaimer=DISCLAIMER,
+                                                           page_url=site_url() + f"agents/{agent}.html",
+                                                           og_title=f"{ag['label']} 판단 기록"), encoding="utf-8")
+        pages.append(p)
     p = out / "methodology.html"
     p.write_text(e.get_template("methodology.html.j2").render(
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
         excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
-        groups=GROUPS, glossary=GLOSSARY, usage=(latest or {}).get("usage") or {},
+        groups=GROUPS, glossary=GLOSSARY, assets_cfg=assets(), usage=(latest or {}).get("usage") or {},
         usage_date=(latest or {}).get("run_date"), page_url=site_url() + "methodology.html", **common),
         encoding="utf-8")
     pages.append(p)
@@ -516,7 +661,7 @@ def trend_svg(points: list[dict]) -> str:
 
 # ------------------------------------------------------------------ structure check
 REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
-                "sec-glance", "section-nav", "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
+                "sec-glance", "section-nav", "sec-assets", "sec-asset-detail", "sec-scenarios", "sec-wow", "sec-scorecard", "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
                 "sec-falsifier-check", "sec-brief", "sec-limits", "sec-debate-map", "sec-compare", "sec-matrix", "site-footer",
                 "disclaimer", "usage-summary"]
 
@@ -586,7 +731,9 @@ def check_site(out: Path) -> list[str]:
     if not (out / "index.html").exists():
         return ["index.html missing"]
     probs += check_page(out / "index.html", REQUIRED_IDS)
+    for agent in agent_ids():
+        probs += check_page(out / "agents" / f"{agent}.html", ["site-footer", "disclaimer", "agent-score", "agent-history"])
     probs += check_page(out / "archive.html", ["site-footer", "disclaimer", "archive-list", "archive-chart"])
     probs += check_page(out / "methodology.html", ["site-footer", "disclaimer", "m-data", "m-protocol",
-                                                     "m-validation", "m-sources", "m-glossary", "m-usage", "m-limits"])
+                                                     "m-assets", "m-validation", "m-sources", "m-glossary", "m-usage", "m-limits"])
     return probs

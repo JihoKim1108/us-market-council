@@ -400,3 +400,82 @@ def response_problems(responses: list[dict], received: list[tuple[str, str]]) ->
         if k not in want:
             probs.append(f"responses: 받지 않은 반박 {k[0]}/{k[1]} 에 응답함")
     return probs
+
+
+# ------------------------------------------------------------------ asset views
+def asset_view_problems(views: list[dict], valid_anchor_ids: set[str]) -> list[str]:
+    """Exactly one view per (asset, horizon); a non-abstaining view needs evidence and a falsifier."""
+    from council.config import asset_ids
+    probs: list[str] = []
+    seen: dict[tuple[str, str], int] = {}
+    for v in views:
+        k = (v["asset"], v["horizon"])
+        seen[k] = seen.get(k, 0) + 1
+        tag = f"asset_views[{v['asset']}/{v['horizon']}]"
+        if v["view"] == "기권":
+            continue
+        if not v.get("evidence_anchor_ids"):
+            probs.append(f"{tag}: 기권이 아니면 근거 앵커가 1개 이상 필요")
+        for aid in v.get("evidence_anchor_ids", []):
+            if aid not in valid_anchor_ids:
+                probs.append(f"{tag}: 근거 앵커 '{aid}' 가 앵커 표에 없음")
+        f = v.get("falsifier")
+        if not f:
+            probs.append(f"{tag}: 기권이 아니면 반증 조건이 필요")
+        elif f["anchor_id"] not in valid_anchor_ids:
+            probs.append(f"{tag}: 반증 조건 앵커 '{f['anchor_id']}' 가 앵커 표에 없음")
+    for a in asset_ids():
+        for h in ("short", "mid"):
+            n = seen.get((a, h), 0)
+            if n != 1:
+                probs.append(f"asset_views: {a}/{h} 시각이 {n}개(정확히 1개여야 함)")
+    return probs
+
+
+def asset_call_problems(calls: list[dict], distribution: dict, valid_anchor_ids: set[str]) -> list[str]:
+    """CIO asset calls: one per (asset, horizon); a call that differs from the agents' plurality
+    must say why; the trigger must point at a real anchor and propose a different view."""
+    from council.config import asset_ids
+    probs: list[str] = []
+    seen: dict[tuple[str, str], int] = {}
+    for c in calls:
+        k = (c["asset"], c["horizon"])
+        seen[k] = seen.get(k, 0) + 1
+        tag = f"asset_calls[{c['asset']}/{c['horizon']}]"
+        plural = ((distribution.get(c["asset"]) or {}).get(c["horizon"]) or {}).get("plurality")
+        if plural and c["view"] != plural and not c.get("majority_note_ko", "").strip():
+            probs.append(f"{tag}: 위원 다수 시각({plural})과 다르므로 majority_note_ko에 이유가 필요")
+        t = c["trigger"]
+        if t["anchor_id"] not in valid_anchor_ids:
+            probs.append(f"{tag}: trigger 앵커 '{t['anchor_id']}' 가 앵커 표에 없음")
+        if t["new_view"] == c["view"]:
+            probs.append(f"{tag}: trigger 의 new_view 가 현재 시각과 같음")
+    for a in asset_ids():
+        for h in ("short", "mid"):
+            if seen.get((a, h), 0) != 1:
+                probs.append(f"asset_calls: {a}/{h} 판단이 {seen.get((a, h), 0)}개(정확히 1개여야 함)")
+    return probs
+
+
+# ------------------------------------------------------------------ guardrails
+_GUARD_PATTERNS = [
+    (re.compile(r"(매수|매도|사|팔)(하)?(라|세요|십시오)(?![가-힣])"), "매수·매도 지시"),
+    (re.compile(r"지금\s*(당장\s*)?(사야|팔아야|매수|매도)"), "타이밍 지시"),
+    (re.compile(r"레버리지[를을]?\s*(써|사용|활용|늘려)"), "레버리지 권유"),
+    (re.compile(r"(수익|원금)\s*(을|이)?\s*(보장|확실)"), "수익 보장 표현"),
+    (re.compile(r"(?<![A-Za-z])ETFs?(?![A-Za-z])|상장지수펀드|티커"), "상품·티커 언급"),
+    (re.compile(r"비중을?\s*\d+(\.\d+)?\s*%"), "구체적 비중(%) 제시"),
+    (re.compile(r"(저는|나는|제가|내가)\s*(에드\s*)?(야데니|손더스|모부신|엘\s*에리언|막스|달리오|그랜섬)"), "본인 사칭"),
+]
+
+
+def guardrail_problems(obj: Any) -> list[str]:
+    """Judgment-aid limits: no buy/sell orders, timing, leverage, guaranteed returns,
+    products/tickers, explicit weights, or speaking as the real person."""
+    probs = []
+    for path, text in iter_text_fields(obj):
+        for rx, label in _GUARD_PATTERNS:
+            m = rx.search(text)
+            if m:
+                probs.append(f"{path}: 금지 표현({label}) '{m.group(0)}' — 판단 보조 범위를 넘음")
+    return probs

@@ -30,6 +30,13 @@ def collect_previous(r3: dict | None, cio: dict | None) -> list[dict]:
         for f in out.get("falsifiers", []):
             items.append({"owner": agent, "kind": "falsifier", **{k: f[k] for k in
                           ("anchor_id", "op", "threshold", "horizon_weeks", "meaning_ko")}})
+        for v in out.get("asset_views", []) or []:
+            f = v.get("falsifier")
+            if f:
+                items.append({"owner": agent, "kind": "asset", "anchor_id": f["anchor_id"], "op": f["op"],
+                              "threshold": f["threshold"], "horizon_weeks": f.get("horizon_weeks"),
+                              "meaning_ko": f.get("meaning_ko", ""), "asset": v["asset"], "horizon": v["horizon"],
+                              "view": v["view"]})
     for w in (((cio or {}).get("output") or {}).get("watchlist") or []):
         items.append({"owner": "cio", "kind": "watchlist", "anchor_id": w["anchor_id"], "op": w["op"],
                       "threshold": w["threshold"], "horizon_weeks": None, "meaning_ko": w.get("why_ko", ""),

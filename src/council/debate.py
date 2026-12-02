@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from council import falsifiers as fz
 from council import stats as st
-from council.config import ROOT, agent_ids, paths_for, settings
+from council.config import ROOT, agent_ids, assets, paths_for, settings
 from council.context.brief import brief_text, make_brief
 from council.data.anchors import anchors_table_text, build_anchors
 from council.llm.base import AuthError, Backend, LLMError, SchemaError, Usage
@@ -23,8 +23,9 @@ from council.personas import all_cards, card_prompt_text, registered_quotes
 from council.prompts import render
 from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
 from council.store import RunStore
-from council.validate import (NumberValidator, anchor_id_problems, conflict_problems, consensus_problems,
-                              enforce_quotes, mark_unverified, response_problems, threshold_candidates)
+from council.validate import (NumberValidator, anchor_id_problems, asset_call_problems, asset_view_problems,
+                              conflict_problems, consensus_problems, enforce_quotes, guardrail_problems,
+                              mark_unverified, response_problems, threshold_candidates)
 
 log = logging.getLogger(__name__)
 
@@ -133,8 +134,10 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         d = parsed.model_dump()
         own_thresholds += d.get("falsifiers", []) or []
         own_thresholds += d.get("watchlist", []) or []
+        own_thresholds += [v["falsifier"] for v in d.get("asset_views", []) or [] if v.get("falsifier")]
+        own_thresholds += [c["trigger"] for c in d.get("asset_calls", []) or []]
         rep = base_nv.with_thresholds(own_thresholds).check(parsed)
-        sem = semantic(parsed) if semantic else []
+        sem = (semantic(parsed) if semantic else []) + guardrail_problems(parsed)
         if info["initial_violations"] is None:
             info["initial_violations"] = len(rep.violations)
         if rep.ok and not sem:
@@ -166,7 +169,27 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
 # ------------------------------------------------------------------ text renderers
 def r1_summary(agent: str, out: dict) -> str:
     claims = "; ".join(f"{c['claim_id']}: {c['text_ko']}" for c in out["claims"])
-    return f"[{agent}] 점수 {out['score']} ({out['stance_label_ko']}) — {out['core_thesis_ko']} | 주장: {claims}"
+    return (f"[{agent}] 점수 {out['score']} ({out['stance_label_ko']}) — {out['core_thesis_ko']} | 주장: {claims}"
+            f" | 자산군: {asset_views_brief(out.get('asset_views'))}")
+
+
+def out_thresholds(out: dict) -> list[dict]:
+    """Thresholds an output declared (falsifiers incl. per-asset ones); citable in later rounds."""
+    return list(out.get("falsifiers", []) or []) + [v["falsifier"] for v in out.get("asset_views", []) or []
+                                                    if v.get("falsifier")]
+
+
+def asset_views_brief(views: list | None) -> str:
+    if not views:
+        return "없음"
+    return ", ".join(f"{v['asset']}/{v['horizon']}={v['view']}" for v in views)
+
+
+def assets_text() -> str:
+    cfg = assets()
+    lines = [f"- {a['id']} ({a['label_ko']}): {a['meaning_ko']}" for a in cfg["assets"]]
+    lines.append("기간: " + ", ".join(f"{k} = {v['label_ko']}" for k, v in cfg["horizons"].items()))
+    return "\n".join(lines)
 
 
 def previous_text(prev_r1: dict | None, prev_r3: dict | None, agent: str) -> str:
@@ -179,6 +202,8 @@ def previous_text(prev_r1: dict | None, prev_r3: dict | None, agent: str) -> str
         parts.append(f"지난 R1: {r1['core_thesis_ko']}")
     if r3:
         parts.append(f"지난 최종 점수 {r3['final_score']} — {r3['reason_ko']}")
+        if r3.get("asset_views"):
+            parts.append(f"지난 자산군 시각: {asset_views_brief(r3['asset_views'])}")
     return " / ".join(parts)
 
 
@@ -189,20 +214,23 @@ def scale_text() -> dict:
 def system_for(agent: str) -> str:
     card = all_cards()[agent]
     return render("agent_system", card=card, card_text=card_prompt_text(card), scale=scale_text(),
-                  roster=[(a, all_cards()[a]["name_ko"]) for a in agent_ids()])
+                  roster=[(a, all_cards()[a]["label_ko"]) for a in agent_ids()], assets_text=assets_text())
 
 
 # ------------------------------------------------------------------ rounds
 def run_r1(ctx: Ctx, brief: dict, fc: dict, prev_r1: dict | None, prev_r3: dict | None) -> tuple[dict, dict]:
     valid = set(ctx.anchor_ids)
-    enums = {"anchor_id": ctx.anchor_ids}
+    enums = {"anchor_id": ctx.anchor_ids, "evidence_anchor_ids": ctx.anchor_ids}
+
+    def r1_sem(p: R1Output) -> list[str]:
+        return anchor_id_problems(p, valid) + asset_view_problems([v.model_dump() for v in p.asset_views], valid)
 
     def one(agent: str):
         user = render("r1", run_date=ctx.run_date, anchors_table=ctx.table, brief_text=brief_text(brief),
                       falsifier_text=fz.check_text(fc), previous_text=previous_text(prev_r1, prev_r3, agent))
         return agent, validated_call(ctx, "r1", agent, system_for(agent), user, R1Output, ctx.models["agent"],
                                      meta={"card": all_cards()[agent], "anchors": ctx.anchors},
-                                     semantic=lambda p: anchor_id_problems(p, valid), enums=enums)
+                                     semantic=r1_sem, enums=enums)
 
     outputs, checks = {}, {}
     with ThreadPoolExecutor(max_workers=int(settings()["concurrency"])) as ex:
@@ -242,7 +270,7 @@ def run_r2(ctx: Ctx, r1: dict) -> tuple[dict, dict, dict]:
 
         user = render("r2", run_date=ctx.run_date, anchors_table=ctx.table, own=r1[agent], targets_text=ttext,
                       instruction=instr)
-        thr = [f for t in tgts for f in r1[t]["falsifiers"]] + r1[agent]["falsifiers"]
+        thr = [f for t in tgts for f in out_thresholds(r1[t])] + out_thresholds(r1[agent])
         return agent, validated_call(ctx, "r2", agent, system_for(agent), user, R2Output, ctx.models["agent"],
                                      meta={"card": all_cards()[agent], "anchors": ctx.anchors, "targets": tdata},
                                      semantic=sem, extra_thresholds=thr,
@@ -282,15 +310,17 @@ def run_r3(ctx: Ctx, r1: dict, r2: dict) -> tuple[dict, dict]:
             if bad:
                 probs.append(f"알 수 없거나 자기 자신인 에이전트: {sorted(bad)}")
             probs += response_problems([x.model_dump() for x in p.responses], received_keys)
+            probs += asset_view_problems([v.model_dump() for v in p.asset_views], valid)
             return probs
 
-        thr = list(r1[agent]["falsifiers"]) + [f for src, _rb in received for f in r1.get(src, {}).get("falsifiers", [])]
+        thr = out_thresholds(r1[agent]) + [f for src, _rb in received for f in out_thresholds(r1.get(src, {}))]
         return agent, validated_call(
             ctx, "r3", agent, system_for(agent), user, R3Output, ctx.models["agent"],
             meta={"card": all_cards()[agent], "anchors": ctx.anchors, "own_r1": r1[agent],
                   "r1_scores": {a: r1[a]["score"] for a in present}, "received": received_keys},
             semantic=sem, extra_thresholds=thr,
-            enums={"anchor_id": ctx.anchor_ids, "from_agent": sorted({k[0] for k in received_keys}) or [agent],
+            enums={"anchor_id": ctx.anchor_ids, "evidence_anchor_ids": ctx.anchor_ids,
+                   "from_agent": sorted({k[0] for k in received_keys}) or [agent],
                    "claim_id": sorted({k[1] for k in received_keys}) or ["c1"]})
 
     outputs, checks = {}, {}
@@ -314,6 +344,20 @@ def stats_text(s: dict) -> str:
     return "\n".join(lines)
 
 
+def asset_dist_text(dist: dict) -> str:
+    """Code-computed distribution of the agents' final (R3) asset views, for the CIO."""
+    if not dist:
+        return "자산군 시각 없음"
+    lines = []
+    for a, hz in dist.items():
+        for h, d in hz.items():
+            c = d["counts"]
+            lines.append(f"- {a}/{h}: 확대 {c['확대']} · 중립 {c['중립']} · 축소 {c['축소']} · 기권 {d['abstain']}"
+                         f" → 다수 {d['plurality'] or '없음(동률 또는 참여 부족)'} | " +
+                         ", ".join(f"{ag}={v}" for ag, v in d["by_agent"].items()))
+    return "\n".join(lines)
+
+
 def stats_numbers(s: dict) -> list[dict]:
     """Code-computed statistics become citable numbers for the CIO."""
     vals = []
@@ -333,10 +377,13 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
             probs += [f"consensus[{i}]: {x}" for x in consensus_problems(c.model_dump(), r3)]
         for i, c in enumerate(p.conflicts):
             probs += [f"conflicts[{i}]: {x}" for x in conflict_problems(c.model_dump(), present)]
+        probs += asset_call_problems([c.model_dump() for c in p.asset_calls], s.get("assets") or {},
+                                     set(ctx.anchor_ids))
         return probs
 
     user = render("cio", run_date=ctx.run_date, anchors_table=ctx.table, brief_text=brief_text(brief),
                   stats_text=stats_text(s), falsifier_text=fz.check_text(fc),
+                  asset_dist_text=asset_dist_text(s.get("assets") or {}), assets_text=assets_text(),
                   r1_text="\n".join(r1_summary(a, r1[a]) for a in r1),
                   r2_text="\n".join(f"[{a}] → {rb['target_agent']}/{rb['target_claim_id']}: {rb['argument_ko']}"
                                     for a, o in r2.items() for rb in o["rebuttals"]),
@@ -345,7 +392,7 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
                       f"{[x['agent'] for x in o['agrees_with']]} | 불일치 {[x['agent'] for x in o['disagrees_with']]}"
                       for a, o in r3.items()),
                   agent_ids=", ".join(sorted(present)))
-    thr = [f for o in r3.values() for f in o["falsifiers"]] + stats_numbers(s)
+    thr = [f for o in r3.values() for f in out_thresholds(o)] + stats_numbers(s)
     meta = {"anchors": ctx.anchors, "r3": r3, "stats": s}
     enums = {"anchor_id": ctx.anchor_ids, "supporting_agents": sorted(present), "side_a_agents": sorted(present),
              "side_b_agents": sorted(present)}
@@ -385,7 +432,8 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
     models = dict(cfg["models"])
     ctx_agents = agents or agent_ids()
 
-    anchors, fetch_log = build_anchors(date.fromisoformat(run_date), fetcher)
+    raw_series: dict = {}
+    anchors, fetch_log = build_anchors(date.fromisoformat(run_date), fetcher, keep=raw_series)
     ctx = Ctx(run_date=run_date, backend_name=backend_name, backend=backend, anchors=anchors,
               agents=ctx_agents, models=models)
     for e in fetch_log:
@@ -399,6 +447,9 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
     prev_cio = store.load(prev, "cio.json") if prev else None
     fc = fz.check(prev, prev_r3, prev_cio, anchors)
     store.save(run_date, "falsifier_check.json", fc)
+    from council.scoring import score_all
+    scorecard = score_all(store, run_date, raw_series)
+    store.save(run_date, "scorecard.json", scorecard)
 
     brief: dict[str, Any] = {"status": "disabled", "events": [], "as_of": run_date, "error": None}
     r1: dict = {}
@@ -492,5 +543,8 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
         fals += [{"owner": "cio", "kind": "watchlist", "anchor_id": w["anchor_id"], "op": w["op"],
                   "threshold": w["threshold"], "horizon_weeks": None, "meaning_ko": w["why_ko"]}
                  for w in cio["output"]["watchlist"]]
-    store.record(run_date, meta, [a.model_dump() for a in anchors], scores, fals, ctx.usage, s)
+    store.record(run_date, meta, [a.model_dump() for a in anchors], scores, fals, ctx.usage, s,
+                 asset_views={"r1": {a: o.get("asset_views", []) for a, o in r1.items()},
+                              "r3": {a: o.get("asset_views", []) for a, o in r3.items()}},
+                 asset_calls=((cio or {}).get("output") or {}).get("asset_calls", []), scorecard=scorecard)
     return meta

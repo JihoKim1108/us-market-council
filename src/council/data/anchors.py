@@ -245,7 +245,8 @@ def _quarter(d: date) -> str:
 Fetcher = Callable[[str], Series]
 
 
-def build_anchors(asof: date, fetcher: Fetcher | None = None) -> tuple[list[Anchor], list[dict[str, Any]]]:
+def build_anchors(asof: date, fetcher: Fetcher | None = None,
+                  keep: dict[str, Series] | None = None) -> tuple[list[Anchor], list[dict[str, Any]]]:
     """Fetch every configured series and build the anchor table.
     A failing series yields `unavailable` anchors plus a log entry; it never aborts the run."""
     specs = indicators()["series"]
@@ -259,6 +260,8 @@ def build_anchors(asof: date, fetcher: Fetcher | None = None) -> tuple[list[Anch
         for spec in specs:
             try:
                 s = fetcher(spec["fred_id"])
+                if keep is not None:
+                    keep[spec["fred_id"]] = s
                 log_entries.append({"fred_id": spec["fred_id"], "status": "ok", "via": s.via,
                                     "n_obs": len(s.observations), "fetched_at_utc": s.fetched_at_utc})
             except (FredError, OSError, ValueError) as e:

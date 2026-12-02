@@ -92,7 +92,7 @@ def registered_quotes(agent_id: str | None = None) -> list[str]:
 
 def card_prompt_text(card: dict[str, Any]) -> str:
     """Compact card rendering used in system prompts."""
-    lines = [f"# {card['name_ko']} ({card['name_en']}) — 렌즈: {card['lens']}",
+    lines = [f"# {card['label_ko']} — {card['framework_ko']} (근거: {card['name_en']}의 공개 저작) — 렌즈: {card['lens']}",
              f"소속: {card['affiliation']}", "## 핵심 신념"]
     lines += [f"- {b['text_ko']} [{', '.join(b['source_ids'])}]" for b in card["core_beliefs"]]
     lines.append("## 주시 지표 (anchor_id)")

@@ -49,6 +49,12 @@ def test_full_mock_e2e(tmp_path):
         received = {(src, rb["target_claim_id"]) for src, o in r2["outputs"].items() for rb in o["rebuttals"]
                     if rb["target_agent"] == agent}
         assert {(x["from_agent"], x["claim_id"]) for x in out["responses"]} == received
+    # asset-class views: 10 per agent, 10 committee calls, distribution and scorecard saved
+    assert all(len(o["asset_views"]) == 10 for o in r3.values())
+    assert len(cio["output"]["asset_calls"]) == 10
+    assert store.load(DATE, "stats.json")["assets"]["us_equity"]["mid"]["voters"] >= 3
+    assert "scored" in store.load(DATE, "scorecard.json")
+    assert store.query("SELECT count(*) FROM asset_views")[0][0] == 140
     # CIO used opus alias by default, agents sonnet
     assert {c["model"] for c in backend.calls if c["stage"] == "cio"} == {"opus"}
     assert {c["model"] for c in backend.calls if c["stage"] == "r1"} == {"sonnet"}
@@ -62,6 +68,8 @@ def test_full_mock_e2e(tmp_path):
     html = (out / "index.html").read_text()
     assert "테스트 데이터" in html and DATE in html
     assert 'id="sec-glance"' in html and 'property="og:description"' in html and 'name="description"' in html
+    assert 'id="sec-assets"' in html and "판단 7명" in html and (out / "agents" / "grantham.html").exists()
+    assert "그랜섬 에이전트" in html
     meth = (out / "methodology.html").read_text()
     assert 'id="m-glossary"' in meth and 'id="m-usage"' in meth and "r1:" in meth
 
@@ -166,7 +174,7 @@ def test_data_only_mode(tmp_path):
 
 def test_cli_strict_mock_run(tmp_path, monkeypatch):
     from council import cli
-    monkeypatch.setattr(debate, "build_anchors", lambda d, f=None: __import__("council.data.anchors", fromlist=["x"]).build_anchors(d, fixture_fetcher))
+    monkeypatch.setattr(debate, "build_anchors", lambda d, f=None, keep=None: __import__("council.data.anchors", fromlist=["x"]).build_anchors(d, fixture_fetcher, keep=keep))
     monkeypatch.setattr(cli, "_store", lambda b: RunStore(tmp_path / "runs", tmp_path / "db.sqlite"))
     monkeypatch.setattr(debate, "paths_for", lambda b: {"runs_dir": tmp_path / "runs", "db_path": tmp_path / "db.sqlite"})
     assert cli.main(["debate", "--backend", "mock", "--date", DATE, "--strict"]) == 0

@@ -55,6 +55,98 @@
         "claim_id": "c3",
         "text_ko": "VIX 26.80은 과도한 공포다."
       }
+    ],
+    "asset_views": [
+      {
+        "asset": "us_equity",
+        "horizon": "short",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "us_equity",
+        "horizon": "mid",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "short",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "mid",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "short",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "mid",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "short",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "mid",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "usd",
+        "horizon": "short",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      },
+      {
+        "asset": "usd",
+        "horizon": "mid",
+        "view": "기권",
+        "confidence": 0.0,
+        "rationale_ko": "판단 근거 없음.",
+        "evidence_anchor_ids": [],
+        "falsifier": null
+      }
     ]
   },
   "fabricated_tokens": [

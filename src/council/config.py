@@ -28,6 +28,15 @@ def indicators() -> dict[str, Any]:
     return load_yaml(CONFIG_DIR / "indicators.yaml")
 
 
+@lru_cache(maxsize=1)
+def assets() -> dict[str, Any]:
+    return load_yaml(CONFIG_DIR / "assets.yaml")
+
+
+def asset_ids() -> list[str]:
+    return [a["id"] for a in assets()["assets"]]
+
+
 def resolve(path: str | Path) -> Path:
     p = Path(path)
     return p if p.is_absolute() else ROOT / p
