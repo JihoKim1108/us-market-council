@@ -178,3 +178,17 @@ def test_cli_strict_mock_run(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_store", lambda b: RunStore(tmp_path / "runs", tmp_path / "db.sqlite"))
     monkeypatch.setattr(debate, "paths_for", lambda b: {"runs_dir": tmp_path / "runs", "db_path": tmp_path / "db.sqlite"})
     assert cli.main(["debate", "--backend", "mock", "--date", DATE, "--strict"]) == 0
+
+
+def test_reuse_brief_keeps_original_brief(tmp_path):
+    """Past-date re-run: the brief saved on that date is reused, no new brief call."""
+    store = RunStore(tmp_path / "runs", tmp_path / "db.sqlite")
+    original = {"status": "ok", "as_of": DATE, "error": None,
+                "events": [{"date": DATE, "title_ko": "원본 사건", "summary_ko": "원본 요약.", "category": "연준",
+                            "source_url": "https://example.org/a", "source_name": "Example"}]}
+    store.save(DATE, "brief.json", original)
+    backend = MockBackend(fail_plan={("brief", "*"): "schema"})  # would fail if called
+    meta, store = run(tmp_path, backend, store=store, reuse_brief=True)
+    assert meta["status"] == "ok"
+    assert store.load(DATE, "brief.json")["events"][0]["title_ko"] == "원본 사건"
+    assert not any(c.get("stage") == "brief" for c in store.load(DATE, "usage.json")["calls"])

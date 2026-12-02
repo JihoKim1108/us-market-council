@@ -59,7 +59,8 @@ def cmd_brief(args) -> int:
 def _run_pipeline(args) -> int:
     from council.debate import run
     run_date = args.date or today_utc()
-    meta = run(run_date, args.backend, brief_enabled=False if getattr(args, "no_brief", False) else None)
+    meta = run(run_date, args.backend, brief_enabled=False if getattr(args, "no_brief", False) else None,
+               reuse_brief=getattr(args, "reuse_brief", False))
     print(json.dumps({k: meta[k] for k in ("run_date", "backend", "status", "exit_code", "validation", "agents_ok")},
                      ensure_ascii=False))
     for w in meta["warnings"]:
@@ -189,6 +190,8 @@ def build_parser() -> argparse.ArgumentParser:
         r.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
         r.add_argument("--date")
         r.add_argument("--no-brief", action="store_true")
+        r.add_argument("--reuse-brief", action="store_true",
+                       help="reuse brief.json already saved for --date (past-date re-run without later news)")
         r.add_argument("--strict", action="store_true", help="non-zero exit unless every output validated")
         if name == "run":
             r.add_argument("--no-site", action="store_true")

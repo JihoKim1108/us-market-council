@@ -421,7 +421,8 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
 # ------------------------------------------------------------------ main entry
 def run(run_date: str, backend_name: str, backend: Backend | None = None,
         fetcher: Callable | None = None, store: RunStore | None = None,
-        brief_enabled: bool | None = None, agents: list[str] | None = None) -> dict[str, Any]:
+        brief_enabled: bool | None = None, agents: list[str] | None = None,
+        reuse_brief: bool = False) -> dict[str, Any]:
     started = now_utc()
     if store is None:
         p = paths_for(backend_name)
@@ -467,7 +468,12 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
             brief = {"status": "disabled", "events": [], "as_of": run_date, "error": "에이전트 미실행(데이터 전용 모드)"}
         else:
             use_brief = cfg["brief"]["enabled"] if brief_enabled is None else brief_enabled
-            if use_brief:
+            saved_brief = store.load(run_date, "brief.json") if reuse_brief else None
+            if saved_brief and saved_brief.get("status") == "ok":
+                # 과거 기준일 재실행: 그날 만든 브리프를 그대로 써서 이후 사건이 섞이지 않게 한다.
+                brief = saved_brief
+                ctx.warn(f"맥락 브리프 재사용: {run_date}에 생성된 원본({len(brief.get('events', []))}건)")
+            elif use_brief:
                 brief, busage = make_brief(backend, run_date, anchors, models["brief"])
                 _record_usage(ctx, "brief", "", models["brief"], busage, busage is not None)
                 if brief["status"] != "ok":
