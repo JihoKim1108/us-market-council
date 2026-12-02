@@ -110,9 +110,18 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
+      - name: Install CJK font for share image
+        if: always()
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          fc-list | grep -c "Noto Sans CJK" || true
+
       - name: Build site
         if: always()
-        run: python -m council site --check
+        run: |
+          python -m council site --check
+          test -f site_dist/og.png && echo "og.png built" || echo "::warning::og.png not built (no CJK font)"
 
       - name: Leak scan (tree, history, site)
         if: always()

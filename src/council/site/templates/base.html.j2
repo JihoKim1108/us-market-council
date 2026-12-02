@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{% block title %}US Market Council{% endblock %}</title>
+{% set _desc = page_description|default('실존 투자자 7인의 공개 저작 기반 프레임워크를 적용한 AI 에이전트들이 FRED 거시 데이터로 토론하는 주간 미국 시장 브리핑. 투자 권유 아님.') %}
+<meta name="description" content="{{ _desc }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="US Market Council">
+<meta property="og:title" content="{{ og_title|default('미국 시장 7인 AI 에이전트 주간 브리핑') }}">
+<meta property="og:description" content="{{ _desc }}">
+{% if page_url %}<meta property="og:url" content="{{ page_url }}">{% endif %}
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}
 <link rel="stylesheet" href="{{ base }}static/style.css">
 </head>
 <body class="{% block bodyclass %}{% endblock %}">

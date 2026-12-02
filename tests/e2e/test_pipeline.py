@@ -61,6 +61,9 @@ def test_full_mock_e2e(tmp_path):
     assert check_site(out) == []
     html = (out / "index.html").read_text()
     assert "테스트 데이터" in html and DATE in html
+    assert 'id="sec-glance"' in html and 'property="og:description"' in html and 'name="description"' in html
+    meth = (out / "methodology.html").read_text()
+    assert 'id="m-glossary"' in meth and 'id="m-usage"' in meth and "r1:" in meth
 
 
 def test_second_run_checks_previous_falsifiers(tmp_path):

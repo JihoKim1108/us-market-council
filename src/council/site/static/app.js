@@ -45,6 +45,27 @@
   });
   document.querySelectorAll(".map-agent").forEach(function (b) { b.addEventListener("click", function () { selectThread(b.dataset.thread, true); }); });
 
+  document.querySelectorAll(".to-tab").forEach(function (l) {
+    l.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var t = document.getElementById(l.dataset.tab); if (t) { t.click(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  });
+
+  var share = document.getElementById("share-link");
+  if (share) {
+    share.addEventListener("click", function () {
+      var st = document.getElementById("copy-status");
+      var url = location.href.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { if (st) st.textContent = "링크를 복사했습니다."; },
+          function () { if (st) st.textContent = "복사에 실패했습니다. 주소창의 링크를 복사하세요."; });
+      }
+    });
+  }
+
   var btn = document.getElementById("copy-summary");
   var md = document.getElementById("summary-md");
   var status = document.getElementById("copy-status");

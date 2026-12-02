@@ -98,3 +98,49 @@ def test_debate_map_pairs_and_median():
 def test_zero_score_has_no_sign():
     from council.site.build import score_str
     assert score_str(0) == "0" and score_str(2) == "+2" and score_str(-1) == "-1"
+
+
+def test_card_lines_use_derived_anchors(amap):
+    from council.site.build import card_lines
+    m = {k: v.model_dump() for k, v in amap.items()}
+    ust = card_lines("ust10y", m)
+    assert [(x["label"], x["arrow"], x["display"]) for x in ust] == [("1주", "▼", "-22bp"), ("4주", "▼", "-20bp")]
+    assert card_lines("gdp_real_saar", m)[0] == {"label": "직전 분기", "display": "2.2%", "arrow": ""}
+    assert [x["label"] for x in card_lines("hy_oas", m)] == ["1주", "4주"]
+    assert card_lines("core_pce_yoy", m) == []
+
+
+def test_core_cards_are_eight_and_terms_exist():
+    from council.site.build import ANCHOR_TERMS, CORE_ANCHORS, GLOSSARY
+    assert len(CORE_ANCHORS) == 8
+    assert set(ANCHOR_TERMS.values()) <= set(GLOSSARY)
+
+
+def test_glance_stacks_ties_and_reads_cio():
+    from council.site.build import glance
+    agents = [{"name_ko": n, "bar_score": s, "group": {"css": "g-cond"}} for n, s in
+              (("가", 1), ("나", -1), ("다", -1), ("라", -1), ("마", -3))]
+    stats = {"r3": {"mean": -1.0, "median": -1.0, "stdev": 1.26}, "stance_label_ko": "방어 우위"}
+    cio = {"regime_label_ko": "국면", "one_line_summary_ko": "요약",
+           "consensus": [{"title_ko": "합의", "supporting_agents": ["a", "b", "c", "d"]}],
+           "conflicts": [{"axis_title_ko": "충돌", "side_a_agents": ["a"], "side_b_agents": ["b"]}]}
+    g = glance(cio, stats, agents, {"a": "에이", "b": "비"})
+    assert g["max_stack"] == 3 and sorted(d["y"] for d in g["dots"] if d["score"] == -1) == [8, 21, 34]
+    assert g["consensus"] == {"title": "합의", "n": 4} and g["conflict"]["a"] == ["에이"]
+    assert glance(None, {}, agents, {}) is None
+
+
+def test_og_image_and_meta(tmp_path):
+    from council.site.build import share_meta
+    from council.site.og import find_font
+    vm = {"run_date": "2026-11-28", "glance": {"regime": "국면", "summary": "요약입니다.", "mean": -1.0,
+                                               "stance": "방어 우위", "dots": [{"score": -1}, {"score": 2}]}}
+    m = share_meta(vm, tmp_path / "og.png", "")
+    assert m["page_description"] == "요약입니다. (투자 권유 아님)" and m["og_title"] == "국면 · 2026-11-28"
+    assert m["page_url"].startswith("https://")
+    if find_font():
+        assert (tmp_path / "og.png").stat().st_size > 10_000 and m["og_image"].endswith("/og.png")
+    else:
+        assert m["og_image"] is None
+    m2 = share_meta({"run_date": "2026-11-28", "glance": None}, tmp_path / "x" / "og.png", "runs/x/index.html")
+    assert "데이터 전용" in m2["page_description"] and m2["page_url"].endswith("runs/x/index.html")

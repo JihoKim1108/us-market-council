@@ -5,7 +5,7 @@ US Market Council이 숫자를 모으고, 토론하고, 검증하는 방식. 대
 ## 데이터
 
 - **소스**: FRED 키 없는 CSV 엔드포인트 `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>` (`src/council/data/fred.py`). 헤더(`observation_date`/`DATE`)와 결측값(`.`/빈칸)을 모두 처리한다. 타임아웃 40초, 지수 백오프 3회. `FRED_API_KEY`가 있으면 공식 API를 대안 경로로 쓴다.
-- **시리즈**: `config/indicators.yaml`의 22개. 파생 앵커(전월비·전년비·1주/4주 변화(bp·%)·4주 평균·52주 고점 대비·전월 대비 증감)는 `src/council/data/anchors.py`가 계산한다. 총 40개 앵커.
+- **시리즈**: `config/indicators.yaml`의 22개. 파생 앵커(전월비·전년비·1주/4주 변화(bp·%)·4주 평균·52주 고점 대비·전월 대비 증감)는 `src/council/data/anchors.py`가 계산한다. 총 44개 앵커(2026-11-28 공개 회차는 40개 — 하이일드 스프레드·VIX의 1주/4주 변화 4개는 그다음 회차부터).
 - **앵커 필드**: `anchor_id, label_ko, value, unit, decimals, display, obs_date, fetched_at_utc, source_url, frequency, freshness, derived, note_ko`.
 - **신선도**: 관측 기간 종료일부터 일간 5영업일, 주간 14일, 월간 45일, 분기 120일 이내면 `fresh`, 넘으면 `stale`, 값이 없으면 `unavailable`.
 - **결측 기준월**: 전년비 기준월이 FRED에 없으면(2025-10 CPI 공백) "산출 불가". 보간하지 않는다.

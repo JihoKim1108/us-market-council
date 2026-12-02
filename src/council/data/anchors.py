@@ -113,6 +113,8 @@ def daily_change(series: Series, days: int, asof: date, mode: str) -> tuple[date
     bd, bv = base
     if mode == "bp":
         return d, (v - bv) * 100.0, f"{bd:%Y-%m-%d} 대비"
+    if mode == "diff":
+        return d, v - bv, f"{bd:%Y-%m-%d} 대비"
     return d, pct_change(v, bv), f"{bd:%Y-%m-%d} 대비"
 
 
@@ -210,10 +212,15 @@ def anchors_for_series(spec: dict, series: Series | None, asof: date) -> list[An
         return out
 
     A(key, lab, lt[1] if lt else None, unit, dec, lt[0] if lt else None, derived=False)
-    if key in ("ust2y", "ust10y", "ust30y"):
+    if key in ("ust2y", "ust10y", "ust30y", "hy_oas"):
         for days, tag in ((7, "1w"), (28, "4w")):
             d, v, n = daily_change(series, days, asof, "bp") if series else (None, None, "수집 실패")
             A(f"{key}_chg_{tag}_bp", f"{lab} {'1주' if tag == '1w' else '4주'} 변화", v, "bp", 0, d,
+              derived=True, note=n, signed=True)
+    if key == "vix":
+        for days, tag in ((7, "1w"), (28, "4w")):
+            d, v, n = daily_change(series, days, asof, "diff") if series else (None, None, "수집 실패")
+            A(f"vix_chg_{tag}", f"VIX {'1주' if tag == '1w' else '4주'} 변화", v, "pt", 2, d,
               derived=True, note=n, signed=True)
     if key in ("wti", "sp500", "nasdaq"):
         for days, tag in ((7, "1w"), (28, "4w")):

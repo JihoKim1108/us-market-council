@@ -100,3 +100,9 @@ def test_failed_series_does_not_abort():
     assert m["vix"].value is None and m["vix"].freshness == "unavailable"
     assert m["ust10y"].value == 4.85
     assert [e for e in log if e["status"] == "failed"][0]["fred_id"] == "VIXCLS"
+
+
+def test_hy_oas_and_vix_changes(amap):
+    # BAMLH0A0HYM2 and VIXCLS real fixtures: changes are code-derived and signed
+    assert amap["hy_oas_chg_1w_bp"].unit == "bp" and amap["hy_oas_chg_1w_bp"].value is not None
+    assert amap["vix_chg_1w"].unit == "pt" and amap["vix_chg_1w"].display[0] in "+-"

@@ -96,3 +96,5 @@ paths:
   mock_db_path: data/council_mock.sqlite
   site_dir: site_dist
   reports_dir: reports
+
+site_url: "https://jihokim1108.github.io/us-market-council/"   # used for og:url / og:image (absolute URLs)

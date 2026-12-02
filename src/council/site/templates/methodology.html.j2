@@ -1,4 +1,5 @@
 {% extends "base.html.j2" %}
+{% from "_macros.html.j2" import term with context %}
 {% block title %}방법론·면책 · US Market Council{% endblock %}
 {% block content %}
 <header class="hero"><span class="badge-top">AI INVESTMENT COMMITTEE</span><h1>방법론·면책</h1>
@@ -47,6 +48,20 @@
 <p class="muted">소속: {{ c.affiliation }} (확인일 {{ c.affiliation_checked_on }}) · 렌즈: {{ c.lens }}</p>
 <ul>{% for s in c.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> · {{ s.date }} · {{ s.type }}</li>{% endfor %}</ul>
 {% endfor %}
+</section>
+
+<section id="m-glossary" class="card-section"><h2>용어 풀이</h2>
+<dl class="glossary">{% for k, v in glossary.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+</section>
+
+<section id="m-usage" class="card-section"><h2>최근 회차 사용량 (호출별)</h2>
+{% if usage and usage.calls %}
+<p class="muted">회차 {{ usage_date }} · 비용은 claude CLI가 보고한 클라이언트 추정치이며 실제 청구액이 아닙니다.</p>
+<div class="table-wrap"><table><thead><tr><th>호출</th><th>모델</th><th>입력</th><th>출력</th><th>캐시 읽기</th><th>비용(USD)</th><th>시간(초)</th><th>시도</th></tr></thead><tbody>
+{% for u in usage.calls %}<tr><td>{{ u.call_id }}</td><td>{{ u.model_reported or u.model }}</td><td class="num">{{ u.input_tokens }}</td><td class="num">{{ u.output_tokens }}</td><td class="num">{{ u.cache_read_tokens }}</td><td class="num">{{ '-' if u.cost_usd is none else '%.4f'|format(u.cost_usd) }}</td><td class="num">{{ '%.1f'|format(u.duration_ms / 1000) }}</td><td class="num">{{ u.attempts }}</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="muted">합계: 호출 {{ usage.totals.calls }}회 · 입력 {{ '{:,}'.format(usage.totals.input_tokens) }} / 출력 {{ '{:,}'.format(usage.totals.output_tokens) }} 토큰 · 추정 비용 {{ ('$%.2f'|format(usage.totals.cost_usd)) if usage.totals.cost_usd is not none else '추정 불가' }} · 호출 시간 합계 {{ '%.1f'|format(usage.totals.duration_ms / 60000) }}분(병렬 포함)</p>
+{% else %}<p>최근 회차에 LLM 호출이 없습니다(데이터 전용).</p>{% endif %}
 </section>
 
 <section id="m-limits" class="card-section"><h2>한계</h2>

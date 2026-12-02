@@ -1,4 +1,5 @@
 {% extends "base.html.j2" %}
+{% from "_macros.html.j2" import term with context %}
 {% block title %}미국 시장 7인 AI 에이전트 주간 브리핑 · {{ run_date }}{% endblock %}
 {% block bodyclass %}{% if is_mock %}is-mock{% endif %}{% endblock %}
 {% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true">테스트 데이터</div>{% endif %}{% endblock %}
@@ -9,7 +10,8 @@
   <h1>미국 시장 7인 AI 에이전트 주간 브리핑</h1>
   <p class="subtitle">실존 투자자 7인의 <strong>공개 저작에 근거한 투자 프레임워크</strong>를 적용한 AI 에이전트들이 같은 FRED 거시 데이터를 놓고 3라운드 토론을 벌이고, CIO 에이전트가 종합합니다. 모든 수치는 코드가 FRED에서 수집·검증합니다.</p>
   <div class="hero-actions">
-    <button id="copy-summary" type="button" class="btn">요약 리포트 복사</button>
+    <button id="share-link" type="button" class="btn btn-secondary">링크 공유</button>
+    <button id="copy-summary" type="button" class="btn btn-secondary">요약 복사</button>
     <span id="copy-status" class="muted" role="status"></span>
   </div>
   <div class="tabs" role="tablist">
@@ -24,20 +26,52 @@
 
 <div id="panel-summary" class="panel active" role="tabpanel" aria-labelledby="tab-summary">
 
+<section id="sec-glance" class="card-section glance">
+  <h2>이번 주 한눈에</h2>
+  {% if glance %}
+  {% if glance.regime %}<p class="glance-regime">{{ glance.regime }}</p>{% endif %}
+  {% if glance.summary %}<p class="glance-summary">{{ glance.summary }}</p>{% endif %}
+  <div class="glance-score">
+    <div class="glance-num"><span class="muted">위원회 평균</span><strong>{{ glance.mean|score }}</strong><span class="pill">{{ glance.stance }}</span></div>
+    {% set sh = (glance.max_stack - 1) * 13 %}
+    <svg viewBox="0 0 680 {{ 70 + sh }}" class="glance-track" role="img" aria-label="위원회 평균 {{ glance.mean|score }}, 위원 7명 점수 분포">
+      <line x1="60" y1="{{ 34 + sh }}" x2="620" y2="{{ 34 + sh }}" class="gt-line"/>
+      <line x1="340" y1="{{ 22 + sh }}" x2="340" y2="{{ 46 + sh }}" class="gt-zero"/>
+      {% for d in glance.dots %}<circle cx="{{ d.x }}" cy="{{ d.y + (glance.max_stack - 1) * 13 }}" r="6" class="gt-dot {{ d.css }}"><title>{{ d.name }} {{ d.score|score }}</title></circle>{% endfor %}
+      <path d="M{{ glance.mean_x }} 12 l-7 -10 h14 z" class="gt-mean"/>
+      <text x="60" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">−5 경계</text><text x="340" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">0</text><text x="620" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">+5 낙관</text>
+    </svg>
+    <p class="muted glance-legend">점 = 위원 7명의 최종(R3) 점수(색: {% for k, gr in groups.items() %}<span class="lg {{ gr.css }}"><i></i>{{ gr.label }}</span>{% if not loop.last %} {% endif %}{% endfor %}) · ▼ = 평균 · 중앙값 {{ glance.median|score }} · 표준편차 {{ '%.2f'|format(glance.stdev) }} (코드 계산)</p>
+  </div>
+  <div class="glance-two">
+    {% if glance.consensus %}<div><span class="glance-k">가장 넓은 합의</span><p>{{ glance.consensus.title }} <span class="muted">({{ glance.consensus.n }}명)</span></p></div>{% endif %}
+    {% if glance.conflict %}<div><span class="glance-k">가장 큰 충돌</span><p>{{ glance.conflict.title }} <span class="muted">({{ glance.conflict.a|join(', ') }} vs {{ glance.conflict.b|join(', ') }})</span></p></div>{% endif %}
+  </div>
+  <p class="muted">처음이라면: 에이전트는 실존 투자자의 공개 글에 근거한 판단 틀을 적용한 AI이며 본인 견해가 아닙니다. 토론은 {{ term('R1·R2·R3', '3라운드') }}로 진행되고 {{ term('CIO') }}가 종합합니다. 자세한 근거는 아래 섹션과 <a href="#" class="to-tab" data-tab="tab-compare">토론 흐름</a>에 있습니다.</p>
+  {% else %}
+  <p class="empty-note">이번 회차는 에이전트를 실행하지 않은 데이터 전용 회차입니다. 아래 지표와 반증 점검만 제공됩니다.</p>
+  {% endif %}
+</section>
+
+<nav id="section-nav" class="section-nav" aria-label="이 페이지 섹션">
+  <a href="#sec-glance">한눈에</a><a href="#sec-anchors">지표</a><a href="#sec-spectrum">7인 점수</a><a href="#sec-agent-detail">위원 상세</a><a href="#sec-crosscheck">합의·충돌</a><a href="#sec-cio">CIO 종합</a><a href="#sec-falsifier-check">반증 점검</a><a href="#sec-brief">이번 주 사건</a><a href="#sec-limits">한계·경고</a>
+</nav>
+
 <section id="sec-anchors" class="card-section">
-  <h2>1. 거시 데이터 앵커</h2>
-  <p class="muted">모든 값은 FRED에서 코드가 수집·계산한 값입니다. 에이전트는 이 표의 숫자만 쓸 수 있습니다.</p>
+  <h2>1. 거시 데이터 {{ term('앵커') }}</h2>
+  <p class="muted">모든 값은 FRED에서 코드가 수집·계산한 값입니다. 에이전트는 이 표의 숫자만 쓸 수 있습니다. 화살표는 방향만 나타내며 좋고 나쁨을 뜻하지 않습니다.</p>
   <div class="grid">
   {% for a in core %}
     <article class="acard" id="anchor-{{ a.anchor_id }}">
-      <div class="acard-top"><span class="alabel">{{ a.label_ko }}</span>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</div>
+      <div class="acard-top"><span class="alabel">{% if a.term %}{{ term(a.term, a.label_ko) }}{% else %}{{ a.label_ko }}{% endif %}</span>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</div>
       <div class="avalue">{% if a.anchor_id == 'fed_upper' and fed_lower %}{{ fed_lower.display }}~{{ a.display }}{% else %}{{ a.display }}{% endif %}</div>
-      <div class="anote">{{ a.note_ko }}</div>
-      <div class="ameta">관측 {{ a.obs_date or '-' }} · <span class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</span> · <a href="{{ a.source_url }}" rel="noopener">FRED {{ a.fred_id }}</a></div>
+      {% if a.lines %}<ul class="achg">{% for l in a.lines %}<li><span class="muted">{{ l.label }}</span> {% if l.arrow %}<span class="arrow" aria-hidden="true">{{ l.arrow }}</span> {% endif %}{{ l.display }}</li>{% endfor %}</ul>
+      {% elif a.note_ko %}<div class="anote">{{ a.note_ko }}</div>{% endif %}
+      <div class="ameta">관측 {{ a.obs_date or '-' }} · <span class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</span> · <a href="{{ a.source_url }}" rel="noopener">FRED</a></div>
     </article>
   {% endfor %}
   </div>
-  <details class="all-anchors"><summary>전체 지표 보기 ({{ anchors|length }}개)</summary>
+  <details class="all-anchors"><summary>전체 지표 보기 ({{ anchors|length }}개, VIX·장단기 금리차·유가 등 포함)</summary>
     <div class="table-wrap"><table>
       <thead><tr><th>anchor_id</th><th>지표</th><th>값</th><th>배지</th><th>관측일</th><th>신선도</th><th>비고</th><th>출처</th></tr></thead>
       <tbody>
@@ -53,7 +87,7 @@
   {% if agents_run %}
   <p class="legend">
     {% for k, g in groups.items() %}<span class="lg {{ g.css }}"><i></i>{{ g.label }}</span>{% endfor %}
-    <span class="muted">· −5 강한 경계 ↔ +5 강한 낙관 · 정렬: R1 점수순</span>
+    <span class="muted">· −5 강한 경계 ↔ +5 강한 낙관 · 정렬: {{ term('R1·R2·R3', 'R1') }} 점수순</span>
   </p>
   <div class="spectrum">
   {% for a in agents %}
@@ -131,7 +165,7 @@
 </section>
 
 <section id="sec-cio" class="card-section">
-  <h2>5. CIO 종합</h2>
+  <h2>5. {{ term('CIO') }} 종합</h2>
   {% if cio %}
   <p class="regime">현재 국면: <strong>{{ cio.regime_label_ko }}</strong></p>
   <p class="oneline">{{ cio.one_line_summary_ko }}</p>
@@ -150,7 +184,7 @@
 </section>
 
 <section id="sec-falsifier-check" class="card-section">
-  <h2>6. 지난주 반증 조건 점검</h2>
+  <h2>6. 지난주 {{ term('반증 조건') }} 점검</h2>
   {% if fc.previous_run %}
   <p>{{ fc.previous_run }} 회차 조건 {{ fc['items']|length }}건 — 발동 <strong>{{ fc.summary.triggered }}</strong> · 미발동 {{ fc.summary.not_triggered }} · 데이터 없음 {{ fc.summary.no_data }} (코드 판정)</p>
   <div class="table-wrap"><table><thead><tr><th>주체</th><th>조건</th><th>현재 값</th><th>결과</th><th>의미</th></tr></thead><tbody>
@@ -281,11 +315,8 @@
 {% block footer_extra %}
 <div id="usage-summary" class="usage">
   {% if usage.totals and usage.totals.calls %}
-  <p>사용량: LLM 호출 {{ usage.totals.calls }}회 · 입력 {{ '{:,}'.format(usage.totals.input_tokens) }} / 출력 {{ '{:,}'.format(usage.totals.output_tokens) }} 토큰 · 캐시 읽기 {{ '{:,}'.format(usage.totals.cache_read_tokens) }} · 추정 비용 {{ ('$%.2f'|format(usage.totals.cost_usd)) if usage.totals.cost_usd is not none else '추정 불가' }}(클라이언트 추정치) · LLM 호출 시간 합계 {{ '%.1f'|format(usage.totals.duration_ms / 60000) }}분(병렬 실행 포함) · 실제 실행 시간 {{ wall_minutes }}분</p>
-  <details><summary>호출별 사용량</summary><div class="table-wrap"><table><thead><tr><th>호출</th><th>모델</th><th>입력</th><th>출력</th><th>비용(USD)</th><th>시간(초)</th><th>시도</th></tr></thead><tbody>
-  {% for u in usage.calls %}<tr><td>{{ u.call_id }}</td><td>{{ u.model_reported or u.model }}</td><td class="num">{{ u.input_tokens }}</td><td class="num">{{ u.output_tokens }}</td><td class="num">{{ '-' if u.cost_usd is none else '%.4f'|format(u.cost_usd) }}</td><td class="num">{{ '%.1f'|format(u.duration_ms / 1000) }}</td><td class="num">{{ u.attempts }}</td></tr>{% endfor %}
-  </tbody></table></div></details>
-  {% else %}<p>사용량: 이번 회차 LLM 호출 없음(데이터 전용).</p>{% endif %}
+  <p class="muted">이번 회차 사용량: LLM 호출 {{ usage.totals.calls }}회 · 입력 {{ '{:,}'.format(usage.totals.input_tokens) }} / 출력 {{ '{:,}'.format(usage.totals.output_tokens) }} 토큰 · 추정 비용 {{ ('$%.2f'|format(usage.totals.cost_usd)) if usage.totals.cost_usd is not none else '추정 불가' }} · 실제 실행 {{ wall_minutes }}분 · <a href="{{ base }}methodology.html#m-usage">호출별 상세</a></p>
+  {% else %}<p class="muted">이번 회차 사용량: LLM 호출 없음(데이터 전용).</p>{% endif %}
   <p class="muted">생성 {{ generated_kst }} · 백엔드 {{ meta.backend }} · 상태 {{ meta.status }} · 커밋 <code>{{ (meta.commit_sha or 'unknown')[:12] }}</code></p>
 </div>
 {% endblock %}

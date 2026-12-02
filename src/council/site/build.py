@@ -14,6 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from council.config import agent_ids, indicators, settings
 from council.personas import all_cards
+from council.site.og import render_og
 from council.store import RUN_FILES, RunStore
 
 HERE = Path(__file__).parent
@@ -29,8 +30,77 @@ GROUPS = {
     "valuation": {"label": "밸류에이션·금리·구조 경계", "css": "g-val"},
 }
 
-CORE_ANCHORS = ["gdp_real_saar", "core_pce_yoy", "unrate", "payrolls_chg", "fed_upper", "ust10y", "hy_oas", "vix",
-                "sp500"]
+CORE_ANCHORS = ["gdp_real_saar", "core_pce_yoy", "unrate", "payrolls_chg", "fed_upper", "ust10y", "hy_oas", "sp500"]
+
+# secondary lines on core cards: (derived anchor id, label, is_change)
+CARD_CHANGES: dict[str, list[tuple[str, str, bool]]] = {
+    "gdp_real_saar": [("gdp_real_saar_prev", "직전 분기", False)],
+    "unrate": [("unrate_chg", "전월 대비", True)],
+    "ust10y": [("ust10y_chg_1w_bp", "1주", True), ("ust10y_chg_4w_bp", "4주", True)],
+    "hy_oas": [("hy_oas_chg_1w_bp", "1주", True), ("hy_oas_chg_4w_bp", "4주", True)],
+    "sp500": [("sp500_chg_1w_pct", "1주", True), ("sp500_chg_4w_pct", "4주", True),
+              ("sp500_from_52w_high_pct", "52주 고점 대비", True)],
+}
+
+# plain-language glossary (shown as tooltips and on the methodology page)
+GLOSSARY: dict[str, str] = {
+    "앵커": "에이전트가 쓸 수 있는 유일한 숫자 출처. FRED에서 코드가 매 회차 수집·계산한 값이다.",
+    "bp": "베이시스 포인트. 0.01%p. 금리가 4.85%에서 4.63%로 내리면 −22bp.",
+    "%p": "퍼센트포인트. 두 비율의 단순 차이(예: 4.2%→4.1%는 −0.1%p).",
+    "OAS": "하이일드 스프레드. 투기등급 회사채 금리가 같은 만기 국채보다 얼마나 높은지. 커질수록 신용 불안이 크다는 뜻.",
+    "VIX": "S&P 500 옵션 가격으로 계산한 향후 30일 예상 변동성. 높을수록 시장 불안이 크다.",
+    "근원 PCE": "식품·에너지를 뺀 개인소비지출 물가. 연준이 물가 목표(2%)를 판단할 때 중시한다.",
+    "실질금리": "물가연동국채(TIPS) 10년 금리. 물가 상승분을 뺀 금리로, 높을수록 주식 할인율 부담이 크다.",
+    "기대인플레이션": "10년 국채와 물가연동국채 금리의 차이로 본 시장의 향후 10년 평균 물가 예상.",
+    "R1·R2·R3": "토론 라운드. R1 블라인드 판단(서로 안 봄) → R2 짝지은 상대 주장 반박 → R3 반박을 검토해 최종 점수 결정.",
+    "반증 조건": "이 조건이 충족되면 자기 판단이 틀렸다고 보겠다는 기계 판독형 조건(지표 + 비교 + 임계값). 다음 회차에 코드가 자동 점검한다.",
+    "CIO": "토론 전체를 종합해 국면과 합의·충돌을 정리하는 최고투자책임자 역할의 AI.",
+    "신선도": "관측 기간이 끝난 뒤 얼마나 지났는지. 일간 5영업일, 주간 14일, 월간 45일, 분기 120일 이내면 최신.",
+}
+ANCHOR_TERMS = {"hy_oas": "OAS", "vix": "VIX", "core_pce_yoy": "근원 PCE", "real10y": "실질금리",
+                "breakeven10y": "기대인플레이션"}
+
+
+def card_lines(anchor_id: str, amap: dict) -> list[dict]:
+    out = []
+    for did, label, is_change in CARD_CHANGES.get(anchor_id, []):
+        a = amap.get(did)
+        if not a or a.get("value") is None:
+            continue
+        v = a["value"]
+        arrow = ("▲" if v > 0 else "▼" if v < 0 else "→") if is_change else ""
+        out.append({"label": label, "display": a["display"], "arrow": arrow})
+    return out
+
+
+def glance(cio: dict | None, stats: dict, agents: list[dict], names: dict) -> dict | None:
+    """Top-of-page summary built only from stored CIO output and code-computed stats."""
+    r3 = (stats or {}).get("r3") or {}
+    if not agents or r3.get("mean") is None:
+        return None
+    g = {"mean": r3["mean"], "median": r3["median"], "stdev": r3["stdev"], "stance": stats.get("stance_label_ko"),
+         "mean_x": track_x(r3["mean"]),
+         "dots": [],
+         "regime": None, "summary": None, "consensus": None, "conflict": None}
+    seen: dict[int, int] = {}
+    for a in agents:                      # tied scores stack upward so every member stays visible
+        k = seen.get(a["bar_score"], 0)
+        seen[a["bar_score"]] = k + 1
+        g["dots"].append({"name": a["name_ko"], "score": a["bar_score"], "x": track_x(a["bar_score"]),
+                          "y": 34 - k * 13, "css": a["group"]["css"]})
+    g["max_stack"] = max(seen.values())
+    if cio:
+        g["regime"], g["summary"] = cio["regime_label_ko"], cio["one_line_summary_ko"]
+        if cio.get("consensus"):
+            c = cio["consensus"][0]
+            g["consensus"] = {"title": c["title_ko"], "n": len(c["supporting_agents"])}
+        if cio.get("conflicts"):
+            c = cio["conflicts"][0]
+            g["conflict"] = {"title": c["axis_title_ko"],
+                             "a": [names.get(x, x) for x in c["side_a_agents"]],
+                             "b": [names.get(x, x) for x in c["side_b_agents"]]}
+    return g
+
 
 # (anchor_id, [(upper_bound_exclusive_or_None, badge, tone)]) — fixed rules, documented in methodology
 BADGE_RULES: dict[str, list[tuple[float | None, str, str]]] = {
@@ -118,6 +188,8 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
 
     for a in anchors:
         a["badge"] = badge_for(a["anchor_id"], a["value"])
+        a["lines"] = card_lines(a["anchor_id"], amap)
+        a["term"] = ANCHOR_TERMS.get(a["anchor_id"])
     core = [amap[i] for i in CORE_ANCHORS if i in amap]
     fed_lower = amap.get("fed_lower")
 
@@ -198,6 +270,8 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
+        "glance": glance(cio, stats, agents, names),
+        "glossary": GLOSSARY,
         "debate_map": debate_map((run.get("r2") or {}).get("pairing") or {}, r1, r2, r3),
     }
 
@@ -343,6 +417,25 @@ def env() -> Environment:
     return e
 
 
+def site_url() -> str:
+    u = str(settings().get("site_url") or "")
+    return u if not u or u.endswith("/") else u + "/"
+
+
+def share_meta(vm: dict, image_path: Path, rel_url: str) -> dict:
+    """og/meta fields for a run page; the image is drawn from the same stored data."""
+    g = vm.get("glance") or {}
+    ok = render_og(image_path, vm["run_date"], g.get("regime"), g.get("summary"), g.get("mean"), g.get("stance"),
+                   [d["score"] for d in g.get("dots", [])])
+    desc = g.get("summary") or "FRED 거시 데이터 기반 주간 미국 시장 브리핑(데이터 전용 회차). 투자 권유 아님."
+    title = f"{g['regime']} · {vm['run_date']}" if g.get("regime") else f"미국 시장 주간 브리핑 · {vm['run_date']}"
+    if "투자 권유" not in desc:
+        desc += " (투자 권유 아님)"
+    return {"page_description": desc, "og_title": title,
+            "page_url": site_url() + rel_url,
+            "og_image": (site_url() + rel_url.rsplit("index.html", 1)[0] + "og.png") if ok else None}
+
+
 def build_site(store: RunStore, out: Path) -> list[Path]:
     out = Path(out)
     if out.exists():
@@ -358,6 +451,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     latest = runs[-1] if runs else None
     if latest:
         vm = view_model(latest, runs, base="")
+        vm.update(share_meta(vm, out / "og.png", ""))
         p = out / "index.html"
         p.write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
         pages.append(p)
@@ -368,6 +462,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     for r in runs:
         vm = view_model(r, runs, base="../../")
         d = out / "runs" / r["run_date"]
+        vm.update(share_meta(vm, d / "og.png", f"runs/{r['run_date']}/index.html"))
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
         pages.append(d / "index.html")
@@ -384,14 +479,17 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
              "regime": ((r.get("cio") or {}).get("output") or {}).get("regime_label_ko")} for r in reversed(runs)]
     common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
     p = out / "archive.html"
-    p.write_text(e.get_template("archive.html.j2").render(runs=arch, chart=trend_svg(list(reversed(arch))), **common),
+    p.write_text(e.get_template("archive.html.j2").render(runs=arch, chart=trend_svg(list(reversed(arch))),
+                                                         page_url=site_url() + "archive.html", **common),
                  encoding="utf-8")
     pages.append(p)
     p = out / "methodology.html"
     p.write_text(e.get_template("methodology.html.j2").render(
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
         excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
-        groups=GROUPS, **common), encoding="utf-8")
+        groups=GROUPS, glossary=GLOSSARY, usage=(latest or {}).get("usage") or {},
+        usage_date=(latest or {}).get("run_date"), page_url=site_url() + "methodology.html", **common),
+        encoding="utf-8")
     pages.append(p)
     return pages
 
@@ -418,7 +516,7 @@ def trend_svg(points: list[dict]) -> str:
 
 # ------------------------------------------------------------------ structure check
 REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
-                "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
+                "sec-glance", "section-nav", "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
                 "sec-falsifier-check", "sec-brief", "sec-limits", "sec-debate-map", "sec-compare", "sec-matrix", "site-footer",
                 "disclaimer", "usage-summary"]
 
@@ -490,5 +588,5 @@ def check_site(out: Path) -> list[str]:
     probs += check_page(out / "index.html", REQUIRED_IDS)
     probs += check_page(out / "archive.html", ["site-footer", "disclaimer", "archive-list", "archive-chart"])
     probs += check_page(out / "methodology.html", ["site-footer", "disclaimer", "m-data", "m-protocol",
-                                                     "m-validation", "m-sources", "m-limits"])
+                                                     "m-validation", "m-sources", "m-glossary", "m-usage", "m-limits"])
     return probs
