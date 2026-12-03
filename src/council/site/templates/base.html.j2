@@ -16,7 +16,7 @@
 {% if og_image %}<meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}
-<link rel="stylesheet" href="{{ base }}static/style.css">
+<link rel="stylesheet" href="{{ base }}static/style.css?v={{ asset_v["style.css"] }}">
 </head>
 <body class="{% block bodyclass %}{% endblock %}">
 <nav class="xnav" aria-label="리서치 사이트"><a class="xnav-home" href="https://jihokim1108.github.io/">주간 시장 리서치</a><span class="xnav-links"><a data-s="home" href="https://jihokim1108.github.io/">홈</a><a data-s="us" href="https://jihokim1108.github.io/us-market-council/" aria-current="true">미국 위원회</a><a data-s="kr" href="https://jihokim1108.github.io/kr-analyst-weekly/">한국 증시</a></span></nav>
@@ -33,6 +33,6 @@
   {% block footer_extra %}{% endblock %}
   <p class="muted">코드 MIT 라이선스 · 생성 콘텐츠는 투자 조언이 아닙니다 · <a href="https://github.com/JihoKim1108/us-market-council">GitHub</a></p>
 </footer>
-<script src="{{ base }}static/app.js" defer></script>
+<script src="{{ base }}static/app.js?v={{ asset_v["app.js"] }}" defer></script>
 </body>
 </html>

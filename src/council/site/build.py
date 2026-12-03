@@ -512,6 +512,10 @@ def env() -> Environment:
     e.filters["names_of"] = lambda ids, names: ", ".join(names.get(i, i) for i in ids)
     e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
     e.globals["now_kst"] = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    # 정적 파일 캐시 무효화: 내용이 바뀌면 ?v= 값이 바뀐다(GitHub Pages max-age=600)
+    import hashlib
+    e.globals["asset_v"] = {n: hashlib.sha1((HERE / "static" / n).read_bytes()).hexdigest()[:8]
+                            for n in ("style.css", "app.js")}
     return e
 
 
