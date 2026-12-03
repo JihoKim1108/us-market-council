@@ -8,7 +8,7 @@
 <section id="archive-list" class="card-section"><h2>회차 목록</h2>
 {% if runs %}
 <div class="table-wrap"><table><thead><tr><th>회차</th><th>상태</th><th>평균</th><th>중앙값</th><th>국면</th><th>원자료</th></tr></thead><tbody>
-{% for r in runs %}<tr><td><a href="runs/{{ r.date }}/index.html">{{ r.date }}</a></td><td>{{ r.status }}{% if r.backend == 'mock' %} (테스트){% endif %}</td><td class="num">{{ '-' if r.mean is none else '%+.2f'|format(r.mean) }}</td><td class="num">{{ '-' if r.median is none else '%+.1f'|format(r.median) }}</td><td>{{ r.regime or '-' }}</td><td><a href="data/runs/{{ r.date }}/run_meta.json">JSON</a></td></tr>{% endfor %}
+{% for r in runs %}<tr><td><a href="runs/{{ r.date }}/index.html">{{ r.date }}</a></td><td>{{ r.status }}{% if r.backend == 'mock' %} (테스트){% endif %}</td><td class="num">{{ '-' if r.mean is none else '%+.2f'|format(r.mean) }}</td><td class="num">{{ '-' if r.median is none else '%+.1f'|format(r.median) }}</td><td class="wide">{{ r.regime or '-' }}</td><td><a href="data/runs/{{ r.date }}/run_meta.json">JSON</a></td></tr>{% endfor %}
 </tbody></table></div>
 {% else %}<p>아직 회차가 없습니다.</p>{% endif %}
 </section>

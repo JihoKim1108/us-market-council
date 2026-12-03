@@ -191,3 +191,21 @@ table.history td { text-align: center; white-space: nowrap; }
   .navlinks a { margin-left: 0; margin-right: 12px; }
   body { font-size: 14px; }
 }
+
+/* 표: 좁은 화면에서 머리글·날짜·숫자가 글자 단위로 끊기지 않게 하고, 넘치면 가로 스크롤 */
+.table-wrap th, .table-wrap td:first-child { white-space: nowrap; overflow-wrap: normal; }
+.table-wrap td.wide { min-width: 12em; }
+
+/* 사이트 간 공통 내비게이션 — jihokim1108.github.io · us-market-council · kr-analyst-weekly 세 저장소에 같은 코드 */
+.xnav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 max(5vw,16px);background:#0b1013;color:#b9c3c7;font:500 13.5px/1.2 "Noto Sans KR",system-ui,-apple-system,sans-serif;border-bottom:1px solid #1f2a2e;color-scheme:dark;letter-spacing:0;word-break:keep-all}
+.xnav a{color:inherit;text-decoration:none}
+.xnav-home{font-weight:700;color:#fff;white-space:nowrap}
+.xnav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.xnav-links::-webkit-scrollbar{display:none}
+.xnav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.xnav-links a:hover{color:#fff}
+.xnav-links a[aria-current]{color:#fff;border-bottom-color:var(--xc)}
+.xnav a:focus-visible{outline:2px solid #5fc3c9;outline-offset:-2px}
+.xnav-links a[data-s=home]{--xc:#e6eaeb}.xnav-links a[data-s=us]{--xc:#7fa9e6}.xnav-links a[data-s=kr]{--xc:#5fc3c9}
+@media(max-width:520px){.xnav{padding:0 8px}.xnav-home{display:none}.xnav-links{flex:1;justify-content:space-around}}
+@media print{.xnav{display:none}}
