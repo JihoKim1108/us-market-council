@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-05",
+  "backend": "claude_cli",
+  "models": {
+    "agent": "sonnet",
+    "brief": "sonnet",
+    "cio": "opus",
+    "judge": "sonnet",
+    "fallback": "sonnet"
+  },
+  "commit_sha": "98d371c88fc329078a61fddae8b4d57990af3fd6",
+  "started_at_utc": "2026-12-05T04:21:12Z",
+  "finished_at_utc": "2026-12-05T04:27:08Z",
+  "status": "ok_with_warnings",
+  "exit_code": 0,
+  "warnings": [
+    "r3/yardeni: 재생성 후에도 미검증 수치 1건 — 표시 처리"
+  ],
+  "validation": {
+    "initial_violations": 13,
+    "final_violations": 1,
+    "regenerations": 9,
+    "quotes_removed": 0,
+    "schema_retries": 0
+  },
+  "agents_ok": [
+    "dalio",
+    "elerian",
+    "grantham",
+    "marks",
+    "mauboussin",
+    "sonders",
+    "yardeni"
+  ],
+  "brief_status": "ok"
+}
