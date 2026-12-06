@@ -17,9 +17,9 @@ REQ-02:
     - {type: pytest, nodes: [tests/unit/test_fred.py]}
     - {type: file_contains, path: reports/live_fetch_2026-11-28.txt, contains: ["fetched 22/22 series"]}
 REQ-03:
-  title: 서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시
+  title: 서술 속 숫자 = 앵커 표, 불일치 시 재생성·앵커 기반 대체 문장(RV-04)
   checks:
-    - {type: pytest, nodes: [tests/unit/test_validate.py, "tests/e2e/test_pipeline.py::test_fabricated_number_regenerated", "tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent"]}
+    - {type: pytest, nodes: [tests/unit/test_validate.py, "tests/e2e/test_pipeline.py::test_fabricated_number_regenerated", "tests/e2e/test_pipeline.py::test_fabricated_number_replaced_when_persistent"]}
 REQ-04:
   title: 페르소나 카드(출처 5+, 2025~2026 2+, 최근 입장, 인용 규칙)
   checks:

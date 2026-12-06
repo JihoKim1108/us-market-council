@@ -97,14 +97,14 @@ def test_debate_map_pairs_and_median():
 
 def test_zero_score_has_no_sign():
     from council.site.build import score_str
-    assert score_str(0) == "0" and score_str(2) == "+2" and score_str(-1) == "-1"
+    assert score_str(0) == "0" and score_str(2) == "+2" and score_str(-1) == "−1"
 
 
 def test_card_lines_use_derived_anchors(amap):
     from council.site.build import card_lines
     m = {k: v.model_dump() for k, v in amap.items()}
     ust = card_lines("ust10y", m)
-    assert [(x["label"], x["arrow"], x["display"]) for x in ust] == [("1주", "▼", "-22bp"), ("4주", "▼", "-20bp")]
+    assert [(x["label"], x["arrow"], x["display"]) for x in ust] == [("1주", "▼", "−22bp"), ("4주", "▼", "−20bp")]
     assert card_lines("gdp_real_saar", m)[0] == {"label": "직전 분기", "display": "2.2%", "arrow": ""}
     assert [x["label"] for x in card_lines("hy_oas", m)] == ["1주", "4주"]
     assert card_lines("core_pce_yoy", m) == []

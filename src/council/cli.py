@@ -72,6 +72,8 @@ def _run_pipeline(args) -> int:
                      f"- agents ok: {len(meta['agents_ok'])}/7\n- validation: `{meta['validation']}`\n")
             for w in meta["warnings"]:
                 fh.write(f"- ⚠ {w}\n")
+            for r in meta.get("replacements", []):
+                fh.write(f"- 대체 문장 적용: {r['stage']}/{r['agent']} `{r['path']}` 토큰 `{r['token']}`\n")
     code = int(meta["exit_code"])
     if getattr(args, "strict", False):
         v = meta["validation"]

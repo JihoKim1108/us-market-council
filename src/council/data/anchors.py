@@ -13,6 +13,7 @@ from typing import Any
 
 from council.config import indicators, settings
 from council.data.fred import FredError, Series, fetch_series, make_client
+from council.numfmt import fmt_value
 from council.schemas import Anchor
 
 log = logging.getLogger(__name__)
@@ -20,20 +21,8 @@ log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------- formatting
 def fmt(value: float | None, unit: str, decimals: int, signed: bool = False) -> str:
-    if value is None:
-        return "산출 불가"
-    sign = "+" if signed else ""
-    if unit in ("index", "pt"):
-        return f"{value:{sign},.{decimals}f}"
-    if unit == "건":
-        return f"{value:{sign},.{decimals}f}건"
-    if unit == "천 명":
-        return f"{value:{sign},.{decimals}f}천 명"
-    if unit == "달러/배럴":
-        return f"${value:{sign},.{decimals}f}"
-    if unit == "bp":
-        return f"{value:{sign}.{decimals}f}bp"
-    return f"{value:{sign}.{decimals}f}{unit}"
+    """Anchor display string — delegates to the single formatter (council.numfmt)."""
+    return fmt_value(value, unit, decimals, signed=signed)
 
 
 # ---------------------------------------------------------------- freshness

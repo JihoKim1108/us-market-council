@@ -54,7 +54,7 @@ def test_mom_and_pce_yoy_computed(amap):
 def test_bp_changes(amap):
     # DGS10 4.85 on 11-25 vs 5.07 on 11-18 -> -22bp
     assert amap["ust10y_chg_1w_bp"].value == pytest.approx(-22.0, abs=0.01)
-    assert amap["ust10y_chg_1w_bp"].display == "-22bp"
+    assert amap["ust10y_chg_1w_bp"].display == "−22bp"
 
 
 def test_claims_4wk_average(amap):
@@ -105,4 +105,4 @@ def test_failed_series_does_not_abort():
 def test_hy_oas_and_vix_changes(amap):
     # BAMLH0A0HYM2 and VIXCLS real fixtures: changes are code-derived and signed
     assert amap["hy_oas_chg_1w_bp"].unit == "bp" and amap["hy_oas_chg_1w_bp"].value is not None
-    assert amap["vix_chg_1w"].unit == "pt" and amap["vix_chg_1w"].display[0] in "+-"
+    assert amap["vix_chg_1w"].unit == "pt" and amap["vix_chg_1w"].display[0] in "+−"

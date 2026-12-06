@@ -15,7 +15,10 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
 from council.site.og import render_og
+from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
+from council.schemas import Anchor
 from council.store import RUN_FILES, RunStore
+from council.validate import _anchor_ids_in, scrub_legacy_marks
 
 HERE = Path(__file__).parent
 KST = timezone(timedelta(hours=9))
@@ -152,16 +155,31 @@ def fmt_kst(iso_utc: str | None) -> str:
 
 
 def score_str(s: int | float | None) -> str:
-    if s is None:
-        return "-"
-    if s == 0:
-        return "0"
-    return f"{s:+d}" if isinstance(s, int) else f"{s:+.2f}"
+    return fmt_score(s)
+
+
+INTERNAL_WARNING_KEYS = ("대체 문장", "미검증")
+
+
+def _scrub(node: Any, ids: list[str], amap: dict) -> Any:
+    if isinstance(node, dict):
+        near = ids + _anchor_ids_in(node)
+        return {k: (scrub_legacy_marks(v, near, amap) if isinstance(v, str) else _scrub(v, near, amap))
+                for k, v in node.items()}
+    if isinstance(node, list):
+        return [scrub_legacy_marks(v, ids, amap) if isinstance(v, str) else _scrub(v, ids, amap) for v in node]
+    return node
 
 
 def load_run(store: RunStore, run_date: str) -> dict[str, Any]:
     d = {name[:-5]: store.load(run_date, name, default={}) for name in RUN_FILES}
     d["run_date"] = run_date
+    # runs stored before RV-04 may contain '[⚠ 미검증 수치] ...' — replace those sentences
+    # with the same anchor-built fallback at render time (stored files are left untouched)
+    amap = {a["anchor_id"]: Anchor.model_validate(a) for a in (d.get("anchors") or {}).get("anchors", [])}
+    for k in ("r1", "r2", "r3", "cio"):
+        if d.get(k):
+            d[k] = _scrub(d[k], [], amap)
     return d
 
 
@@ -243,9 +261,6 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         banners.append(("warn", "부분 결과: 일부 LLM 단계가 실패했습니다. 아래 경고를 확인하세요."))
     if brief.get("status") not in ("ok", None) and agents_run:
         banners.append(("warn", f"맥락 브리프 {brief.get('status')}: {brief.get('error') or '사건 수 부족'}"))
-    val = meta.get("validation") or {}
-    if val.get("final_violations"):
-        banners.append(("warn", f"미검증 수치 {val['final_violations']}건이 '⚠ 미검증 수치'로 표시되어 있습니다."))
     unverified_cons = [c for c in ((cio_doc.get("checks") or {}).get("consensus") or []) if not c["verified"]]
     if unverified_cons:
         banners.append(("warn", f"CIO 합의 {len(unverified_cons)}건이 코드 검증(지지자 4명 이상·R3 관계와 모순 없음)을 통과하지 못했습니다."))
@@ -254,7 +269,8 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "excluded": indicators().get("excluded", []),
         "unavailable": [a for a in anchors if a["freshness"] == "unavailable"],
         "stale": [a for a in anchors if a["freshness"] == "stale"],
-        "warnings": meta.get("warnings", []),
+        # replacement details stay in run_meta / Actions summary only (RV-04)
+        "warnings": [w for w in meta.get("warnings", []) if not any(k in w for k in INTERNAL_WARNING_KEYS)],
     }
 
     trend = [{"date": r["run_date"], "mean": (r.get("stats") or {}).get("r3", {}).get("mean")} for r in all_runs]

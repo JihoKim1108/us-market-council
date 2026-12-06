@@ -90,13 +90,21 @@ def test_fabricated_number_regenerated(tmp_path):
     assert meta["validation"]["final_violations"] == 0 and meta["status"] == "ok"
 
 
-def test_fabricated_number_marked_when_persistent(tmp_path):
+def test_fabricated_number_replaced_when_persistent(tmp_path):
+    """RV-04: after 2 regenerations the failing sentence is replaced by an anchor-built sentence;
+    the replacement is logged in run_meta only and never rendered."""
     backend = MockBackend(fail_plan={("cio", "*"): "fabricate_always"})
     meta, store = run(tmp_path, backend)
     cio = store.load(DATE, "cio.json")
-    assert "⚠ 미검증 수치" in cio["output"]["one_line_summary_ko"]
+    assert "미검증" not in json.dumps(cio, ensure_ascii=False)
+    assert "근거 지표 최신 값" in cio["output"]["one_line_summary_ko"]
     assert meta["validation"]["final_violations"] >= 1 and meta["status"] == "ok_with_warnings"
+    assert meta["validation"]["replaced_sentences"] >= 1 and meta["replacements"][0]["stage"] == "cio"
     assert sum(1 for c in backend.calls if c["stage"] == "cio") == 3   # 1 + 2 regenerations
+    out = tmp_path / "site"
+    build_site(store, out)
+    for page in out.rglob("*.html"):
+        assert "미검증" not in page.read_text(encoding="utf-8"), page
 
 
 def test_brief_failure_banner(tmp_path):

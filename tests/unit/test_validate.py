@@ -4,7 +4,7 @@ import pytest
 
 from council.schemas import CIOOutput, R1Output
 from council.validate import (UNVERIFIED_MARK, NumberValidator, consensus_problems, enforce_quotes, extract_numbers,
-                              mark_unverified)
+                              fallback_sentence, replace_unverified, scrub_legacy_marks)
 from tests.conftest import FIXTURES
 
 
@@ -63,13 +63,37 @@ def test_declared_thresholds_allowed(nv):
     assert "4.5" not in [v.token for v in rep.violations]
 
 
-def test_mark_unverified(nv):
+def test_replace_unverified_uses_deterministic_anchor_sentence(nv, anchors):
+    """RV-04: a sentence that still fails after regeneration is replaced, never marked."""
     out = R1Output.model_validate(json.loads((FIXTURES / "bad_outputs" / "r1_fabricated.json").read_text())["output"])
     rep = nv.with_thresholds(out.falsifiers).check(out)
-    marked = mark_unverified(out, rep.violations)
-    assert marked.core_thesis_ko.count(UNVERIFIED_MARK) == 2
-    assert UNVERIFIED_MARK in marked.claims[0].text_ko
-    assert UNVERIFIED_MARK not in marked.claims[2].text_ko
+    assert rep.violations
+    fixed, log = replace_unverified(out, rep.violations, anchors)
+    dumped = json.dumps(fixed.model_dump(), ensure_ascii=False)
+    assert UNVERIFIED_MARK not in dumped and "미검증" not in dumped
+    assert len(log) >= 1 and all("근거 지표 최신 값" in r["replacement"] for r in log)
+    # the replacement itself passes the numeric cross-check
+    assert nv.with_thresholds(fixed.falsifiers).check(fixed).ok
+    # untouched sentences stay as they were
+    assert fixed.claims[2].text_ko == out.claims[2].text_ko
+    # deterministic: same input -> same output
+    again, _ = replace_unverified(out, rep.violations, anchors)
+    assert again.model_dump() == fixed.model_dump()
+
+
+def test_fallback_sentence_uses_nearest_anchor(anchors):
+    amap = {a.anchor_id: a for a in anchors}
+    s = fallback_sentence(["ust10y", "hy_oas", "vix"], amap)
+    assert s.startswith("근거 지표 최신 값: ") and amap["ust10y"].display in s and amap["hy_oas"].display in s
+    assert amap["vix"].label_ko not in s          # at most two anchors
+    assert fallback_sentence([], amap) == "이 판단의 수치 근거는 위 앵커 표를 따른다."
+
+
+def test_scrub_legacy_marks(anchors):
+    amap = {a.anchor_id: a for a in anchors}
+    t = f"첫 문장이다. [{UNVERIFIED_MARK}] 선행 EPS는 7.7% 늘었다. 마지막 문장이다."
+    out = scrub_legacy_marks(t, ["ust10y"], amap)
+    assert "미검증" not in out and "7.7%" not in out and out.startswith("첫 문장이다.") and out.endswith("마지막 문장이다.")
 
 
 def test_number_extraction_units():

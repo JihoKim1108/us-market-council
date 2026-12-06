@@ -279,24 +279,81 @@ class NumberValidator:
         return rep
 
 
-def mark_unverified(obj: BaseModel, violations: list[Violation]) -> BaseModel:
-    """Prefix each offending sentence with the unverified marker."""
+def _path_parts(path: str) -> list[str]:
+    return re.findall(r"[^.\[\]]+|\[\d+\]", path)
+
+
+def _anchor_ids_in(node: Any) -> list[str]:
+    """Anchor ids a container object points at (closest evidence for a sentence)."""
+    out: list[str] = []
+    if not isinstance(node, dict):
+        return out
+    for aid in node.get("evidence_anchor_ids", []) or []:
+        out.append(aid)
+    if isinstance(node.get("anchor_id"), str):
+        out.append(node["anchor_id"])
+    for ev in node.get("evidence", []) or []:
+        if isinstance(ev, dict) and isinstance(ev.get("anchor_id"), str):
+            out.append(ev["anchor_id"])
+    for k in ("falsifier", "trigger"):
+        if isinstance(node.get(k), dict) and isinstance(node[k].get("anchor_id"), str):
+            out.append(node[k]["anchor_id"])
+    return out
+
+
+def fallback_sentence(anchor_ids: list[str], amap: dict[str, Anchor]) -> str:
+    """Deterministic replacement built only from anchor values (RV-04)."""
+    parts = []
+    for aid in dict.fromkeys(anchor_ids):
+        a = amap.get(aid)
+        if a is None or a.value is None:
+            continue
+        parts.append(f"{a.label_ko} {a.display}(관측일 {a.obs_date})")
+        if len(parts) == 2:
+            break
+    if not parts:
+        return "이 판단의 수치 근거는 위 앵커 표를 따른다."
+    return "근거 지표 최신 값: " + ", ".join(parts) + "."
+
+
+def replace_unverified(obj: BaseModel, violations: list[Violation], anchors: list[Anchor]) -> tuple[BaseModel, list[dict]]:
+    """Replace each sentence that still fails the numeric cross-check with a deterministic
+    sentence built from anchors. Returns the new object and an internal log (never rendered)."""
     data = obj.model_dump()
+    amap = {a.anchor_id: a for a in anchors}
+    top_ids = _anchor_ids_in(data)
+    for k in ("falsifiers", "watchlist", "asset_calls", "asset_views"):
+        for it in data.get(k, []) or []:
+            top_ids += _anchor_ids_in(it)
+    log: list[dict] = []
     for v in violations:
-        _apply_mark(data, v.path, v.sentence)
-    return type(obj).model_validate(data)
+        parts = _path_parts(v.path)
+        cur: Any = data
+        near: list[str] = []
+        for p in parts[:-1]:
+            cur = cur[int(p[1:-1])] if p.startswith("[") else cur[p]
+            near = _anchor_ids_in(cur) + near
+        last = parts[-1]
+        key: Any = int(last[1:-1]) if last.startswith("[") else last
+        text = cur[key]
+        if not isinstance(text, str) or not v.sentence or v.sentence not in text:
+            continue
+        repl = fallback_sentence(near + top_ids, amap)
+        cur[key] = text.replace(v.sentence, repl, 1)
+        log.append({"path": v.path, "token": v.token, "replacement": repl})
+    return type(obj).model_validate(data), log
 
 
-def _apply_mark(data: Any, path: str, sentence: str) -> None:
-    parts = re.findall(r"[^.\[\]]+|\[\d+\]", path)
-    cur = data
-    for p in parts[:-1]:
-        cur = cur[int(p[1:-1])] if p.startswith("[") else cur[p]
-    last = parts[-1]
-    key: Any = int(last[1:-1]) if last.startswith("[") else last
-    text = cur[key]
-    if sentence and sentence in text and f"{UNVERIFIED_MARK}] {sentence}" not in text:
-        cur[key] = text.replace(sentence, f"[{UNVERIFIED_MARK}] {sentence}", 1)
+LEGACY_MARK_RE = re.compile(r"\[" + re.escape(UNVERIFIED_MARK) + r"\]\s*([^\n]*?[.!?。])(?=\s|$)")
+
+
+def scrub_legacy_marks(text: str, anchor_ids: list[str], amap: dict[str, Anchor]) -> str:
+    """Runs stored before RV-04 may carry '[⚠ 미검증 수치] sentence'. Replace the marked
+    sentence with the same deterministic fallback so it never reaches a public page."""
+    if UNVERIFIED_MARK not in text:
+        return text
+    text = LEGACY_MARK_RE.sub(lambda m: fallback_sentence(anchor_ids, amap), text)
+    return text.replace(f"[{UNVERIFIED_MARK}]", "").replace(UNVERIFIED_MARK, "")
 
 
 # ------------------------------------------------------------------ quotes

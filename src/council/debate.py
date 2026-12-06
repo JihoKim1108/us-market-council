@@ -25,7 +25,7 @@ from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
 from council.store import RunStore
 from council.validate import (NumberValidator, anchor_id_problems, asset_call_problems, asset_view_problems,
                               conflict_problems, consensus_problems, enforce_quotes, guardrail_problems,
-                              mark_unverified, response_problems, threshold_candidates)
+                              replace_unverified, response_problems, threshold_candidates)
 
 log = logging.getLogger(__name__)
 
@@ -72,6 +72,7 @@ class Ctx:
     numbers: dict[str, int] = field(default_factory=lambda: {"initial_violations": 0, "final_violations": 0,
                                                               "regenerations": 0, "quotes_removed": 0,
                                                               "schema_retries": 0})
+    replacements: list[dict] = field(default_factory=list)   # RV-04 internal log (run_meta, Actions summary)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
     def warn(self, msg: str) -> None:
@@ -154,8 +155,11 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
             prompt = user + "\n\n" + "\n".join(fb)
     if parsed is not None and info["final_violations"]:
         from council.validate import Violation
-        parsed = mark_unverified(parsed, [Violation(**v) for v in info["final_violations"]])
-        ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 미검증 수치 {len(info['final_violations'])}건 — 표시 처리")
+        parsed, repl = replace_unverified(parsed, [Violation(**v) for v in info["final_violations"]], ctx.anchors)
+        info["replaced"] = repl
+        with ctx.lock:
+            ctx.replacements += [{"stage": stage, "agent": agent or "cio", **r} for r in repl]
+        ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 앵커와 대조되지 않은 문장 {len(repl)}건 — 앵커 기반 대체 문장 적용")
     if info["semantic_problems"]:
         ctx.warn(f"{stage}/{agent or 'cio'}: 구조 검증 문제 {info['semantic_problems'][:3]}")
     with ctx.lock:
@@ -539,7 +543,8 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
     store.save(run_date, "usage.json", {"calls": ctx.usage, "totals": totals})
     meta = {"run_date": run_date, "backend": backend_name, "models": models, "commit_sha": commit_sha(),
             "started_at_utc": started, "finished_at_utc": now_utc(), "status": status, "exit_code": exit_code,
-            "warnings": ctx.warnings, "validation": ctx.numbers, "agents_ok": sorted(r3),
+            "warnings": ctx.warnings, "validation": {**ctx.numbers, "replaced_sentences": len(ctx.replacements)},
+            "replacements": ctx.replacements, "agents_ok": sorted(r3),
             "brief_status": brief.get("status")}
     store.save(run_date, "run_meta.json", meta)
 

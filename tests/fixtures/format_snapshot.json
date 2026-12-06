@@ -1,0 +1,178 @@
+{
+ "gdp_real_saar": {
+  "display": "4.3%",
+  "thr": "4.3%"
+ },
+ "gdp_real_saar_prev": {
+  "display": "2.2%",
+  "thr": "2.2%"
+ },
+ "cpi_mom": {
+  "display": "+0.4%",
+  "thr": "+0.4%"
+ },
+ "cpi_yoy": {
+  "display": "산출 불가",
+  "thr": null
+ },
+ "core_cpi_mom": {
+  "display": "+0.3%",
+  "thr": "+0.3%"
+ },
+ "core_cpi_yoy": {
+  "display": "산출 불가",
+  "thr": null
+ },
+ "core_pce_yoy": {
+  "display": "3.3%",
+  "thr": "3.3%"
+ },
+ "unrate": {
+  "display": "4.1%",
+  "thr": "4.1%"
+ },
+ "unrate_chg": {
+  "display": "−0.1%p",
+  "thr": "−0.1%p"
+ },
+ "payrolls_chg": {
+  "display": "+165천 명",
+  "thr": "+165천 명"
+ },
+ "claims": {
+  "display": "189,000건",
+  "thr": "189,000건"
+ },
+ "claims_4wk": {
+  "display": "196,000건",
+  "thr": "196,000건"
+ },
+ "fed_upper": {
+  "display": "4.00%",
+  "thr": "4.00%"
+ },
+ "fed_lower": {
+  "display": "3.75%",
+  "thr": "3.75%"
+ },
+ "ust2y": {
+  "display": "4.61%",
+  "thr": "4.61%"
+ },
+ "ust2y_chg_1w_bp": {
+  "display": "−19bp",
+  "thr": "−19bp"
+ },
+ "ust2y_chg_4w_bp": {
+  "display": "−6bp",
+  "thr": "−6bp"
+ },
+ "ust10y": {
+  "display": "4.85%",
+  "thr": "4.85%"
+ },
+ "ust10y_chg_1w_bp": {
+  "display": "−22bp",
+  "thr": "−22bp"
+ },
+ "ust10y_chg_4w_bp": {
+  "display": "−20bp",
+  "thr": "−20bp"
+ },
+ "ust30y": {
+  "display": "5.24%",
+  "thr": "5.24%"
+ },
+ "ust30y_chg_1w_bp": {
+  "display": "−17bp",
+  "thr": "−17bp"
+ },
+ "ust30y_chg_4w_bp": {
+  "display": "−13bp",
+  "thr": "−13bp"
+ },
+ "curve_10y2y": {
+  "display": "0.25%p",
+  "thr": "0.25%p"
+ },
+ "real10y": {
+  "display": "2.73%",
+  "thr": "2.73%"
+ },
+ "breakeven10y": {
+  "display": "2.15%",
+  "thr": "2.15%"
+ },
+ "hy_oas": {
+  "display": "3.77%p",
+  "thr": "3.77%p"
+ },
+ "hy_oas_chg_1w_bp": {
+  "display": "+25bp",
+  "thr": "+25bp"
+ },
+ "hy_oas_chg_4w_bp": {
+  "display": "+51bp",
+  "thr": "+51bp"
+ },
+ "vix": {
+  "display": "26.80",
+  "thr": "26.80"
+ },
+ "vix_chg_1w": {
+  "display": "−1.64",
+  "thr": "−1.64"
+ },
+ "vix_chg_4w": {
+  "display": "+9.60",
+  "thr": "+9.60"
+ },
+ "wti": {
+  "display": "$82.24",
+  "thr": "$82.24"
+ },
+ "wti_chg_1w_pct": {
+  "display": "−8.1%",
+  "thr": "−8.1%"
+ },
+ "wti_chg_4w_pct": {
+  "display": "−20.4%",
+  "thr": "−20.4%"
+ },
+ "usd_broad": {
+  "display": "123.60",
+  "thr": "123.5978"
+ },
+ "sp500": {
+  "display": "7,182.78",
+  "thr": "7,182.78"
+ },
+ "sp500_chg_1w_pct": {
+  "display": "−1.9%",
+  "thr": "−1.9%"
+ },
+ "sp500_chg_4w_pct": {
+  "display": "−7.2%",
+  "thr": "−7.2%"
+ },
+ "sp500_from_52w_high_pct": {
+  "display": "−8.1%",
+  "thr": "−8.1%"
+ },
+ "nasdaq": {
+  "display": "24,129.50",
+  "thr": "24,129.50"
+ },
+ "nasdaq_chg_1w_pct": {
+  "display": "+6.7%",
+  "thr": "+6.7%"
+ },
+ "nasdaq_chg_4w_pct": {
+  "display": "−5.1%",
+  "thr": "−5.1%"
+ },
+ "sentiment": {
+  "display": "48.0",
+  "thr": "48.0"
+ }
+}
