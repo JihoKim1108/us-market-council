@@ -168,6 +168,20 @@ def cmd_doctor(args) -> int:
         print(f"FRED reachable: DGS10 latest {s.valid()[-1][0]} via {s.via}")
     except Exception as e:  # noqa: BLE001
         print(f"FRED FAIL: {e}"); ok = False
+    # FactSet Earnings Insight (earnings anchors): a failure only degrades those anchors to "missing",
+    # so it is reported as a warning and does not fail the doctor.
+    from datetime import date as _date
+
+    from council.data.earnings import fetch_latest, http_getter
+    try:
+        snap = fetch_latest(_date.today(), http_getter())
+        line = f"FactSet Earnings Insight reachable: edition {snap.report_date}"
+    except Exception as e:  # noqa: BLE001
+        line = f"FactSet Earnings Insight WARN: {e.__class__.__name__}: {str(e)[:200]}"
+    print(line)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"- {line}\n")
     backend = args.backend
     if backend == "claude_cli" and not binary:
         print("FAIL: claude_cli backend selected but CLI not found"); ok = False

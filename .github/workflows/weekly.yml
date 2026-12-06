@@ -85,6 +85,11 @@ jobs:
         if: ${{ github.event.inputs.mode != 'site_only' }}
         run: python -m council doctor --backend ${{ steps.backend.outputs.backend }}
 
+      - name: Source check (site_only)
+        if: ${{ github.event.inputs.mode == 'site_only' }}
+        continue-on-error: true
+        run: python -m council doctor --backend data_only
+
       - name: Run council
         id: run
         if: ${{ github.event.inputs.mode != 'site_only' }}
