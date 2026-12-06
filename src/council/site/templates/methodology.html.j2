@@ -15,7 +15,7 @@
 {% for s in series %}<tr><td><code>{{ s.key }}</code></td><td><a href="https://fred.stlouisfed.org/series/{{ s.fred_id }}" rel="noopener">{{ s.fred_id }}</a></td><td>{{ s.label_ko }}</td><td>{{ s.frequency }}</td></tr>{% endfor %}
 </tbody></table></div>
 <h3>배지 규칙 (고정 규칙, 값 미만이면 해당 배지)</h3>
-<ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
+<ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub|thousands }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
 </section>
 
 <section id="m-protocol" class="ru-section card-section"><h2 class="ru-h2">토론 프로토콜</h2>
@@ -87,7 +87,7 @@
 {% if usage and usage.calls %}
 <p class="muted">회차 {{ usage_date }} · 비용은 claude CLI가 보고한 클라이언트 추정치이며 실제 청구액이 아닙니다.</p>
 <div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>호출</th><th>모델</th><th>입력</th><th>출력</th><th>캐시 읽기</th><th>비용(USD)</th><th>시간(초)</th><th>시도</th></tr></thead><tbody>
-{% for u in usage.calls %}<tr><td>{{ u.call_id }}</td><td>{{ u.model_reported or u.model }}</td><td class="num">{{ u.input_tokens }}</td><td class="num">{{ u.output_tokens }}</td><td class="num">{{ u.cache_read_tokens }}</td><td class="num">{{ '-' if u.cost_usd is none else '%.4f'|format(u.cost_usd) }}</td><td class="num">{{ '%.1f'|format(u.duration_ms / 1000) }}</td><td class="num">{{ u.attempts }}</td></tr>{% endfor %}
+{% for u in usage.calls %}<tr><td>{{ u.call_id }}</td><td>{{ u.model_reported or u.model }}</td><td class="num">{{ u.input_tokens|thousands }}</td><td class="num">{{ u.output_tokens|thousands }}</td><td class="num">{{ u.cache_read_tokens|thousands }}</td><td class="num">{{ '-' if u.cost_usd is none else '%.4f'|format(u.cost_usd) }}</td><td class="num">{{ '%.1f'|format(u.duration_ms / 1000) }}</td><td class="num">{{ u.attempts }}</td></tr>{% endfor %}
 </tbody></table></div>
 <p class="muted">합계: 호출 {{ usage.totals.calls }}회 · 입력 {{ '{:,}'.format(usage.totals.input_tokens) }} / 출력 {{ '{:,}'.format(usage.totals.output_tokens) }} 토큰 · 추정 비용 {{ ('$%.2f'|format(usage.totals.cost_usd)) if usage.totals.cost_usd is not none else '추정 불가' }} · 호출 시간 합계 {{ '%.1f'|format(usage.totals.duration_ms / 60000) }}분(병렬 포함)</p>
 {% else %}<p>최근 회차에 LLM 호출이 없습니다(데이터 전용).</p>{% endif %}

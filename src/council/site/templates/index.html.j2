@@ -71,13 +71,14 @@
 <section id="sec-calendar" class="ru-section card-section">
   <h2 class="ru-h2">③ 다음 주 일정과 이벤트 시나리오</h2>
   {% if calv.has_file %}
-  <p class="ru-section-lead">공식 일정표(연준·BLS·BEA, {{ calv.checked_on }} 확인)에서 코드가 향후 7일 일정을 고릅니다. 시장 예상치(컨센서스)는 무료 공식 출처가 없어 싣지 않습니다.</p>
+  <p class="ru-section-lead">공식 일정표(연준·BLS·BEA, {{ calv.checked_on }} 확인)에서 코드가 향후 7일 일정을 고릅니다. 시장 예상치(컨센서스)는 무료 공식 출처가 없어 싣지 않습니다. 공식 일정표에 발표 시각이 없는 미국 일정(FOMC 결정문 등)은 한국 날짜를 단정할 수 없어 미국 동부 날짜로 적습니다.</p>
   {% if calv.events %}
-  <div class="ru-table-wrap"><table class="ru-table ru-stack"><thead><tr><th>일시(KST)</th><th>이벤트</th><th>관련 지표 직전 값</th><th>출처</th></tr></thead><tbody>
+  <div class="ru-table-wrap"><table class="ru-table ru-stack"><thead><tr><th>일시(한국 시각)</th><th>이벤트</th><th>관련 지표 직전 값</th><th>출처</th></tr></thead><tbody>
   {% for e in calv.events %}<tr><td class="us-cal-when" data-label="일시">{{ e.when_ko }}</td><td data-label="이벤트">{{ e.event_ko }}{% if e.note_ko %}<br><span class="ru-muted ru-small">{{ e.note_ko }}</span>{% endif %}</td><td data-label="직전 값">{% for p in e.prior %}{{ p.label_ko }} {{ p.display }} <span class="ru-muted ru-small">({{ p.obs_date }})</span>{% if not loop.last %}<br>{% endif %}{% else %}-{% endfor %}</td><td data-label="출처"><a href="{{ e.source_url }}" rel="noopener">공식 일정</a></td></tr>{% endfor %}
   </tbody></table></div>
   {% else %}<p class="empty-note">향후 7일 안에 일정표에 있는 공식 발표가 없습니다.</p>{% endif %}
   <h3>이벤트별 시나리오 (CIO, 다음 회차에 코드가 채점)</h3>
+  <p class="ru-muted ru-small">결과 A·B는 양쪽 끝 조건입니다. 실제 값이 두 조건 사이에 들어가면 다음 회차에 "중간"(시나리오 속 시각 변화 없음)으로 판정합니다.</p>
   {% for s in calv.scenarios %}
   <div class="us-scn"><h4>{{ s.event }} <span class="ru-muted ru-small">{{ s.when }}</span></h4><ul>
   {% for b in s.branches %}<li><span class="us-branch">결과 {{ b.label }}</span> {{ b.anchor }} {{ b.threshold }} {{ b.op }} <span class="ru-muted">(현재 {{ b.current }})</span> — {{ b.outcome }}

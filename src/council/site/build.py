@@ -14,7 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
-from council.site import sections, ui
+from council.site import sections, shell_dom, ui
 from council.site.og import render_og
 from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
 from council.schemas import Anchor
@@ -545,6 +545,7 @@ def env() -> Environment:
     e.filters["opko"] = lambda op: OP_KO.get(op, op)
     e.filters["plain2s"] = lambda v: fmt_plain(v, 2, signed=True)
     e.filters["kst"] = fmt_kst
+    e.filters["thousands"] = lambda v: "-" if v is None else (f"{v:,}" if isinstance(v, int) else str(v))
     e.filters["names_of"] = lambda ids, names: ", ".join(names.get(i, i) for i in ids)
     e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
     e.globals["now_kst"] = lambda: datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
@@ -601,8 +602,7 @@ def agent_history(agent: str, runs: list[dict]) -> dict:
                             "view": v["view"], "tone": VIEW_TONE[v["view"]], "confidence": v["confidence"],
                             "rationale": v["rationale_ko"],
                             "evidence": [(amap.get(x) or {}).get("label_ko", x) for x in v["evidence_anchor_ids"]],
-                            "falsifier": (f"{(amap.get(f['anchor_id']) or {}).get('label_ko', f['anchor_id'])} "
-                                          f"{f['threshold']} {OP_KO.get(f['op'], f['op'])}") if f else None,
+                            "falsifier": ("{label} {threshold} {op}".format(**_trigger_text(f, amap))) if f else None,
                             "hit": sc["hit"] if sc else None, "realised": sc["realised"] if sc else None,
                             "scored_window": f"{sc['start_date']}~{sc['end_date']}" if sc else None}
             rows.append({"label": f"{spec['label_ko']} · {hz[h]}", "by_date": by_date,
@@ -631,6 +631,30 @@ def share_meta(vm: dict, image_path: Path, rel_url: str) -> dict:
             "og_image": (site_url() + rel_url.rsplit("index.html", 1)[0] + "og.png") if ok else None}
 
 
+# ------------------------------------------------------------------ text tidy (RV-05)
+_MINUS_RE = re.compile(r"(?<![\w\-\u2212./:])-(?=\d)")
+
+
+def tidy_text(page: str) -> str:
+    """ASCII hyphen used as a minus sign in visible text (LLM prose, threshold text) -> U+2212.
+    Markup, attributes, <script> and <style> are left untouched."""
+    out, skip = [], False
+    for part in re.split(r"(<[^>]+>)", page):
+        if part.startswith("<"):
+            tag = re.match(r"</?([a-zA-Z0-9]+)", part)
+            name = tag.group(1).lower() if tag else ""
+            if name in ("script", "style"):
+                skip = not part.startswith("</")
+            out.append(part)
+        else:
+            out.append(part if skip else _MINUS_RE.sub("\u2212", part))
+    return "".join(out)
+
+
+def _write_html(path: Path, page: str, encoding: str = "utf-8") -> None:
+    path.write_text(tidy_text(page), encoding=encoding)
+
+
 def build_site(store: RunStore, out: Path) -> list[Path]:
     out = Path(out)
     if out.exists():
@@ -649,18 +673,18 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         vm = view_model(latest, runs, base="")
         vm.update(share_meta(vm, out / "og.png", ""))
         p = out / "index.html"
-        p.write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        _write_html(p, e.get_template("index.html.j2").render(**vm), encoding="utf-8")
         pages.append(p)
     else:
         p = out / "index.html"
-        p.write_text(e.get_template("empty.html.j2").render(base="", disclaimer=DISCLAIMER), encoding="utf-8")
+        _write_html(p, e.get_template("empty.html.j2").render(base="", disclaimer=DISCLAIMER), encoding="utf-8")
         pages.append(p)
     for r in runs:
         vm = view_model(r, runs, base="../../")
         d = out / "runs" / r["run_date"]
         vm.update(share_meta(vm, d / "og.png", f"runs/{r['run_date']}/index.html"))
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        _write_html((d / "index.html"), e.get_template("index.html.j2").render(**vm), encoding="utf-8")
         pages.append(d / "index.html")
         data_dir = out / "data" / "runs" / r["run_date"]
         data_dir.mkdir(parents=True, exist_ok=True)
@@ -676,7 +700,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
     write_latest_json(out, latest)
     p = out / "archive.html"
-    p.write_text(e.get_template("archive.html.j2").render(page_kind="archive", runs=arch, chart=trend_svg(list(reversed(arch))),
+    _write_html(p, e.get_template("archive.html.j2").render(page_kind="archive", runs=arch, chart=trend_svg(list(reversed(arch))),
                                                          page_url=site_url() + "archive.html", **common),
                  encoding="utf-8")
     pages.append(p)
@@ -684,12 +708,12 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         ag = agent_history(agent, runs)
         p = out / "agents" / f"{agent}.html"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(e.get_template("agent.html.j2").render(ag=ag, base="../", disclaimer=DISCLAIMER,
+        _write_html(p, e.get_template("agent.html.j2").render(ag=ag, base="../", disclaimer=DISCLAIMER,
                                                            page_url=site_url() + f"agents/{agent}.html",
                                                            og_title=f"{ag['label']} 판단 기록"), encoding="utf-8")
         pages.append(p)
     p = out / "methodology.html"
-    p.write_text(e.get_template("methodology.html.j2").render(page_kind="methodology",
+    _write_html(p, e.get_template("methodology.html.j2").render(page_kind="methodology",
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
         excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
         groups=GROUPS, glossary=GLOSSARY, assets_cfg=assets(), usage=(latest or {}).get("usage") or {},
@@ -811,12 +835,68 @@ def check_page(path: Path, required: list[str]) -> list[str]:
     return probs
 
 
+# ------------------------------------------------------------------ rendered-output checks (RV-05, RV-14)
+_NUM_BAD = [re.compile(r"(?<![\w\-])-\d"),                                          # ASCII hyphen as minus
+            re.compile(r"(?<![\d.,\-/A-Za-z])\d{5,}(?:\.\d+)?(?![\d\-/A-Za-z])")]  # 240000 without separators
+MAIN_IDS = ["sec-glance", "sec-charts", "sec-calendar", "sec-assets", "sec-asset-detail", "sec-earnings",
+            "sec-review", "sec-anchors"]
+
+
+def _visible(fragment: str) -> str:
+    fragment = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", fragment)
+    fragment = re.sub(r'<div class="ru-sr">[\s\S]*?</div>', " ", fragment)
+    return html.unescape(re.sub(r"<[^>]+>", " ", fragment))
+
+
+def number_render_problems(page: str, name: str = "index.html") -> list[str]:
+    text = _visible(page)
+    hits = [m.group(0) for rx in _NUM_BAD for m in rx.finditer(text)]
+    return [f"{name}: unformatted numbers in rendered text {hits[:5]} (RV-05)"] if hits else []
+
+
+def style_render_problems(page: str, name: str = "index.html") -> list[str]:
+    """Rendered word frequency: each main section and each appendix paragraph (one written field)
+    may carry '가설' at most once and one uncertainty disclaimer at most once."""
+    from council.validate import style_counts
+    page = re.sub(r"<(script|style)\b[\s\S]*?</\1>", " ", page)
+    probs = []
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r'<(?:section|div) id="(sec-[a-z-]+)"', page)]
+    for k, (pos, sid) in enumerate(starts):
+        if sid not in MAIN_IDS:
+            continue
+        end = next((p for p, i in starts[k + 1:] if i in MAIN_IDS or i == "sec-appendix"), len(page))
+        hyp, hedge = style_counts(_visible(page[pos:end]))
+        if sid == "sec-asset-detail":       # one written rationale per committee member and asset
+            continue
+        if hyp > 1 or hedge > 1:
+            probs.append(f"{name}: #{sid} has '가설' {hyp}x, uncertainty notices {hedge}x (max 1 each, RV-14)")
+    units = re.findall(r"<(p|li|td)\b[^>]*>([\s\S]*?)</\1>", page)
+    for _, body in units:
+        hyp, hedge = style_counts(_visible(body))
+        if hyp > 1 or hedge > 1:
+            probs.append(f"{name}: a paragraph has '가설' {hyp}x, uncertainty notices {hedge}x (max 1 each, RV-14)")
+    return probs
+
+
+def shell_skeleton() -> list:
+    """Header/footer skeleton of the vendored partials (kept identical to the hub's by the hash check)."""
+    return shell_dom.skeleton(shell_dom.fill_partials(ui.partial("site-header.html", CUR_HOME="", CUR_US="", CUR_KR=""),
+                                                      ui.partial("site-footer.html", SOURCES="<p>x</p>",
+                                                                 DISCLAIMER="<p>x</p>", GENERATED="<p>x</p>")))
+
+
 def check_site(out: Path) -> list[str]:
     out = Path(out)
     probs = []
     if not (out / "index.html").exists():
         return ["index.html missing"]
     probs += check_page(out / "index.html", REQUIRED_IDS)
+    for page in sorted(out.rglob("*.html")):
+        txt = page.read_text(encoding="utf-8")
+        rel = str(page.relative_to(out))
+        probs += number_render_problems(txt, rel) + style_render_problems(txt, rel)
+        if shell_dom.skeleton(txt) != shell_skeleton():
+            probs.append(f"{rel}: site header/footer structure differs from the shared research-ui partials (RV-16)")
     for agent in agent_ids():
         probs += check_page(out / "agents" / f"{agent}.html", ["site-footer", "disclaimer", "agent-score", "agent-history"])
     probs += check_page(out / "archive.html", ["site-footer", "disclaimer", "archive-list", "archive-chart"])

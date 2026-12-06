@@ -27,6 +27,7 @@ def nv(anchors):
     "2026-11-25 기준, 11월 25일 관측, 10년물·30년물 비교.",
     "기준금리 3.75~4.00% 범위.",
     "ust10y_chg_1w_bp 앵커를 본다. 7×7 행렬과 R2 반박.",
+    "Q4 2026 분기 EPS 증가율 추정을 본다. 2026Q3 실적도 본다.",
 ])
 def test_valid_numbers_pass(nv, text):
     rep = nv.check_text(text)
