@@ -27,7 +27,9 @@ indicators_watched:
   - {name_ko: S&P 500, anchor_id: sp500}
   - {name_ko: 실질 GDP 성장률, anchor_id: gdp_real_saar}
   - {name_ko: 하이일드 스프레드(자본비용), anchor_id: hy_oas}
-  - {name_ko: 기업 ROIC·이익 추정치, anchor_id: unmapped}
+  - {name_ko: 선행 P/E(시장 내재 기대치), anchor_id: fwd_pe}
+  - {name_ko: 선행 EPS 4주 변화율(기대치 수정 대용치), anchor_id: fwd_eps_chg_4w_pct}
+  - {name_ko: 기업 ROIC, anchor_id: unmapped}
 decision_rules:
   - if_ko: 주가가 내포한 성장 기대가 기저율 대비 매우 높으면
     then_ko: 기대 하향 위험을 크게 보고 점수를 낮춘다.

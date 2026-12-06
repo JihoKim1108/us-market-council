@@ -63,3 +63,21 @@ def test_problem_detector_requires_primary_sources():
         if src["id"].startswith("yardeni-meltup"):
             src["primary"] = False
     assert any("primary" in p for p in card_problems(card))
+
+
+def test_rv09_new_anchor_mapping():
+    """RV-09 minimum mapping of the earnings/valuation anchors."""
+    want = {"yardeni": {"fwd_eps", "fwd_eps_chg_4w_pct"}, "mauboussin": {"fwd_pe", "fwd_eps_chg_4w_pct"},
+            "grantham": {"fwd_pe", "erp_proxy"}, "marks": {"erp_proxy"}}
+    cards = all_cards()
+    for agent, ids in want.items():
+        assert ids <= {i["anchor_id"] for i in cards[agent]["indicators_watched"]}, agent
+
+
+def test_missing_data_claim_detected_only_when_data_exists(anchors):
+    from council.validate import missing_data_violations
+    obj = {"core_thesis_ko": "선행 EPS 추정치는 앵커 표에 없어 이익 판단을 보류한다. 금리는 높다."}
+    assert len(missing_data_violations(obj, anchors)) == 1
+    no_eps = [a for a in anchors if not a.anchor_id.startswith(("fwd_eps", "eps_growth"))]
+    assert missing_data_violations(obj, no_eps) == []
+    assert missing_data_violations({"x_ko": "시가총액/GDP는 앵커 표에 없다."}, anchors) == []

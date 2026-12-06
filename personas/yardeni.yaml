@@ -25,7 +25,9 @@ indicators_watched:
   - {name_ko: 비농업 고용 증감, anchor_id: payrolls_chg}
   - {name_ko: 미 국채 10년, anchor_id: ust10y}
   - {name_ko: 신규 실업수당 청구, anchor_id: claims}
-  - {name_ko: S&P 500 선행 EPS, anchor_id: unmapped}
+  - {name_ko: S&P 500 선행 12개월 EPS, anchor_id: fwd_eps}
+  - {name_ko: 선행 EPS 4주 변화율(이익 수정 방향 대용치), anchor_id: fwd_eps_chg_4w_pct}
+  - {name_ko: 분기 EPS 증가율, anchor_id: eps_growth_q}
 decision_rules:
   - if_ko: 실질 성장과 고용이 견조하고 이익 전망이 상향되면
     then_ko: 강세 기본 시나리오를 유지하고 점수를 양수에 둔다.

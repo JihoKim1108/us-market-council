@@ -536,3 +536,50 @@ def guardrail_problems(obj: Any) -> list[str]:
             if m:
                 probs.append(f"{path}: 금지 표현({label}) '{m.group(0)}' — 판단 보조 범위를 넘음")
     return probs
+
+
+# ---------------------------------------------------------------- RV-09: "no data" claims about data that exists
+MISSING_RE = re.compile(r"(앵커\s*표?에\s*(?:는\s*)?없|앵커에\s*없|데이터가\s*없|자료가\s*없|확인할\s*수\s*없|제공되지\s*않)")
+MISSING_TOPICS = [
+    (re.compile(r"EPS|주당순이익|이익\s*추정|이익\s*수정|실적\s*추정"), ("fwd_eps", "fwd_eps_chg_4w_pct", "eps_growth_q")),
+    (re.compile(r"P/?E|PER|주가수익비율|밸류에이션\s*배수|이익\s*배수"), ("fwd_pe",)),
+    (re.compile(r"위험\s*프리미엄|ERP|이익수익률"), ("erp_proxy",)),
+    (re.compile(r"가이던스"), ("guidance_neg", "guidance_pos")),
+    (re.compile(r"서프라이즈|예상\s*상회"), ("eps_surprise_pos_pct",)),
+]
+
+
+def missing_data_violations(obj: Any, anchors: list[Anchor]) -> list[Violation]:
+    """Sentences saying a figure is unavailable while the anchor table has it (regenerate → replace)."""
+    have = {a.anchor_id for a in anchors if a.value is not None}
+    out: list[Violation] = []
+    for path, text in iter_text_fields(obj):
+        for m in re.finditer(r"(?:[^.!?。\n]|(?<=\d)\.(?=\d))+[.!?。]?", text):
+            s = m.group(0).strip()
+            if not MISSING_RE.search(s):
+                continue
+            for topic, ids in MISSING_TOPICS:
+                if topic.search(s) and any(i in have for i in ids):
+                    out.append(Violation(path, f"데이터 있음({'/'.join(i for i in ids if i in have)})", s))
+                    break
+    return out
+
+
+# ---------------------------------------------------------------- RV-14: style limits per section
+HEDGE_RE = re.compile(r"불확실|단정하기\s*어렵|단정할\s*수\s*없|확실하지\s*않|판단하기\s*어렵|예단하기\s*어렵|알\s*수\s*없")
+
+
+def style_counts(text: str) -> tuple[int, int]:
+    return len(re.findall("가설", text)), len(HEDGE_RE.findall(text))
+
+
+def style_problems(obj: Any) -> list[str]:
+    """Each narrative field is one section: '가설' ≤ 1 and uncertainty disclaimers ≤ 1."""
+    probs = []
+    for path, text in iter_text_fields(obj):
+        hyp, hedge = style_counts(text)
+        if hyp > 1:
+            probs.append(f"{path}: '가설'을 {hyp}회 썼다(섹션당 최대 1회) — 단정형으로 쓰고 반증 조건으로 한정하라")
+        if hedge > 1:
+            probs.append(f"{path}: 불확실성 고지를 {hedge}회 썼다(섹션당 1회) — 주장은 단정형으로 쓰라")
+    return probs

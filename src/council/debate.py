@@ -29,7 +29,8 @@ from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
 from council.store import RunStore
 from council.validate import (NumberValidator, anchor_id_problems, asset_call_problems, asset_view_problems,
                               conflict_problems, consensus_problems, enforce_quotes, guardrail_problems,
-                              replace_unverified, response_problems, threshold_candidates)
+                              missing_data_violations, replace_unverified, response_problems, style_problems,
+                              threshold_candidates)
 
 log = logging.getLogger(__name__)
 
@@ -148,7 +149,8 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         rep = base_nv.with_thresholds(own_thresholds).check(parsed)
         if ctx.timing is not None:
             rep.violations += timing_violations(parsed, ctx.timing)
-        sem = (semantic(parsed) if semantic else []) + guardrail_problems(parsed)
+        rep.violations += missing_data_violations(parsed, ctx.anchors)
+        sem = (semantic(parsed) if semantic else []) + guardrail_problems(parsed) + style_problems(parsed)
         if info["initial_violations"] is None:
             info["initial_violations"] = len(rep.violations)
         if rep.ok and not sem:
@@ -161,6 +163,8 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
             fb = ["[검증 실패 — 아래 문제를 고쳐 다시 작성하라]"]
             fb += [(f"- 시점 오류 {v.token} (문장: {v.sentence}) — 날짜·'이번 주'는 앵커 표의 발표일과 맞춰라"
                     if v.token.startswith(("날짜 '", "'이번 주'", "'지난주'"))
+                    else f"- 앵커 표에 값이 있는 지표를 없다고 썼다 {v.token} (문장: {v.sentence}) — 앵커 값을 인용하라"
+                    if v.token.startswith("데이터 있음")
                     else f"- 앵커 표에 없는 수치 '{v.token}' (문장: {v.sentence})") for v in rep.violations]
             fb += [f"- {p}" for p in sem]
             fb.append("수치는 앵커 표의 표시값만 그대로 쓰고, 없으면 수치 없이 서술하라.")

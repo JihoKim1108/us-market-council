@@ -18,8 +18,11 @@ def fixture_fetcher(fid: str):
 
 
 @pytest.fixture(scope="session")
-def anchors():
+def anchors(tmp_path_factory):
+    from council.data.earnings import add_earnings_anchors
     a, _ = build_anchors(ASOF, fixture_fetcher)
+    a, _ = add_earnings_anchors(a, ASOF, tmp_path_factory.mktemp("earn") / "e.sqlite",
+                                get=fixture_earnings_get, text_of=fixture_earnings_text)
     return a
 
 

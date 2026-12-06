@@ -174,5 +174,45 @@
  "sentiment": {
   "display": "48.0",
   "thr": "48.0"
+ },
+ "fwd_pe": {
+  "display": "17.5배",
+  "thr": "17.5배"
+ },
+ "fwd_pe_5y_avg": {
+  "display": "19.7배",
+  "thr": "19.7배"
+ },
+ "fwd_pe_10y_avg": {
+  "display": "19.1배",
+  "thr": "19.1배"
+ },
+ "fwd_eps": {
+  "display": "$423.20",
+  "thr": "$423.20"
+ },
+ "fwd_eps_chg_4w_pct": {
+  "display": "산출 불가",
+  "thr": null
+ },
+ "eps_growth_q": {
+  "display": "+29.5%",
+  "thr": "29.5%"
+ },
+ "eps_surprise_pos_pct": {
+  "display": "85%",
+  "thr": "85%"
+ },
+ "guidance_neg": {
+  "display": "52개",
+  "thr": "52개"
+ },
+ "guidance_pos": {
+  "display": "56개",
+  "thr": "56개"
+ },
+ "erp_proxy": {
+  "display": "2.98%p",
+  "thr": "2.98%p"
  }
 }

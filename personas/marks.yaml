@@ -27,6 +27,7 @@ indicators_watched:
   - {name_ko: 미 국채 10년, anchor_id: ust10y}
   - {name_ko: 기준금리, anchor_id: fed_upper}
   - {name_ko: S&P 500 52주 고점 대비, anchor_id: sp500_from_52w_high_pct}
+  - {name_ko: 주식 위험 프리미엄 대용치, anchor_id: erp_proxy}
   - {name_ko: 투자자 심리 설문, anchor_id: unmapped}
 decision_rules:
   - if_ko: 스프레드가 역사적 하단이고 변동성이 낮아 시장이 위험에 무관심해 보이면

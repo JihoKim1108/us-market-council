@@ -73,7 +73,9 @@ def test_sp500_52w_high(amap):
 
 def test_every_anchor_has_required_fields(anchors):
     for a in anchors:
-        assert a.source_url.startswith("https://fred.stlouisfed.org/series/")
+        prefix = ("https://fred.stlouisfed.org/series/" if a.source_name == "FRED"
+                  else "https://advantage.factset.com/")
+        assert a.source_url.startswith(prefix)
         assert a.fetched_at_utc
         if a.value is not None:
             assert a.obs_date and a.freshness in ("fresh", "stale")

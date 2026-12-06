@@ -27,6 +27,9 @@ indicators_watched:
   - {name_ko: 10년 실질금리, anchor_id: real10y}
   - {name_ko: 실질 GDP 성장률, anchor_id: gdp_real_saar}
   - {name_ko: 하이일드 스프레드, anchor_id: hy_oas}
+  - {name_ko: 선행 P/E, anchor_id: fwd_pe}
+  - {name_ko: 선행 P/E 10년 평균, anchor_id: fwd_pe_10y_avg}
+  - {name_ko: 주식 위험 프리미엄 대용치, anchor_id: erp_proxy}
   - {name_ko: 시가총액/GDP·CAPE, anchor_id: unmapped}
 decision_rules:
   - if_ko: 밸류에이션이 장기 추세 대비 크게 높은 상태가 지속되면
