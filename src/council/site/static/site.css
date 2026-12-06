@@ -50,6 +50,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
 .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
 .g-growth .lg-i, .lg.g-growth i { background: var(--g-growth); } .lg.g-cond i { background: var(--g-cond); } .lg.g-val i { background: var(--g-val); }
+.lg.g-growth i { border-radius: 50%; } .lg.g-cond i { border-radius: 0; } .lg.g-val i { border-radius: 0; transform: rotate(45deg) scale(.82); }
 .spectrum { display: grid; gap: 6px; margin-top: 8px; }
 .srow { font: inherit; color: inherit; display: grid; grid-template-columns: minmax(120px, 1.2fr) 2fr minmax(120px, 1.2fr); gap: 10px; align-items: center; background: none; border: 1px solid var(--line); border-left: 5px solid var(--neu); border-radius: 8px; padding: 8px; cursor: pointer; text-align: left; }
 .srow.g-growth { border-left-color: var(--g-growth); } .srow.g-cond { border-left-color: var(--g-cond); } .srow.g-val { border-left-color: var(--g-val); }

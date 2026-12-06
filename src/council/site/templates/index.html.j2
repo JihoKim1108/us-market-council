@@ -28,6 +28,7 @@
   </div>
 </header>
 <script type="text/plain" id="summary-md">{{ summary_md }}</script>
+{% if regen %}<div class="ru-notice" id="regen-note" role="note"><strong>{{ regen.label }} ({{ regen.at }})</strong> {{ regen.text }}</div>{% endif %}
 {% for tone, msg in banners %}<div class="banner banner-{{ tone }}" role="alert"><strong>{{ '주의' if tone == 'danger' else '알림' }}:</strong> {{ msg }}</div>{% endfor %}
 {% if kpis %}<div class="ru-kpis" style="--ru-kpi-n: {{ kpis|length }}">{% for k in kpis %}<div class="ru-kpi"><span class="ru-kpi-label">{{ k.label }}</span><span class="ru-kpi-value">{{ k.value }}</span>{% if k.chg %}<span class="ru-chg {{ k.chg.cls }}">{{ k.chg.text }}</span>{% elif k.sub %}<span class="ru-muted ru-small">{{ k.sub }}</span>{% endif %}<span class="ru-kpi-src">{{ k.src }}</span></div>{% endfor %}</div>{% endif %}
 {% if key_points %}<section class="ru-keypoints" aria-labelledby="kp-title"><h2 id="kp-title">핵심 요약</h2><ol>{% for p in key_points %}<li>{{ p }}</li>{% endfor %}</ol></section>{% endif %}
@@ -43,11 +44,11 @@
     <svg viewBox="0 0 680 {{ 70 + sh }}" class="glance-track" role="img" aria-label="위원회 평균 {{ glance.mean|score }}, 위원 7명 점수 분포">
       <line x1="60" y1="{{ 34 + sh }}" x2="620" y2="{{ 34 + sh }}" class="gt-line"/>
       <line x1="340" y1="{{ 22 + sh }}" x2="340" y2="{{ 46 + sh }}" class="gt-zero"/>
-      {% for d in glance.dots %}<circle cx="{{ d.x }}" cy="{{ d.y + (glance.max_stack - 1) * 13 }}" r="6" class="gt-dot {{ d.css }}"><title>{{ d.name }} {{ d.score|score }}</title></circle>{% endfor %}
+      {% for d in glance.dots %}{% set cy = d.y + (glance.max_stack - 1) * 13 %}{% set tip %}<title>{{ d.name }} {{ d.score|score }} · {{ d.group }}</title>{% endset %}{% if d.css == 'g-cond' %}<rect x="{{ d.x - 5.5 }}" y="{{ cy - 5.5 }}" width="11" height="11" class="gt-dot {{ d.css }}">{{ tip }}</rect>{% elif d.css == 'g-val' %}<path d="M{{ d.x }} {{ cy - 7 }} l7 7 l-7 7 l-7 -7 z" class="gt-dot {{ d.css }}">{{ tip }}</path>{% else %}<circle cx="{{ d.x }}" cy="{{ cy }}" r="6" class="gt-dot {{ d.css }}">{{ tip }}</circle>{% endif %}{% endfor %}
       <path d="M{{ glance.mean_x }} 12 l-7 -10 h14 z" class="gt-mean"/>
       <text x="60" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">−5 경계</text><text x="340" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">0</text><text x="620" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">+5 낙관</text>
     </svg>
-    <p class="muted glance-legend">점 = 위원 7명의 최종(R3) 점수(색: {% for k, gr in groups.items() %}<span class="lg {{ gr.css }}"><i></i>{{ gr.label }}</span>{% if not loop.last %} {% endif %}{% endfor %}) · ▼ = 평균 · 중앙값 {{ glance.median|score }} · 표준편차 {{ '%.2f'|format(glance.stdev) }} (코드 계산)</p>
+    <p class="muted glance-legend">점 = 위원 7명의 최종(R3) 점수(색·모양: {% for k, gr in groups.items() %}<span class="lg {{ gr.css }}"><i></i>{{ gr.label }}</span>{% if not loop.last %} {% endif %}{% endfor %}) · ▼ = 평균 · 중앙값 {{ glance.median|score }} · 표준편차 {{ '%.2f'|format(glance.stdev) }} (코드 계산)</p>
   </div>
   {% if assets_vm.has %}<p class="glance-assets"><span class="glance-k">자산군 중기 시각</span> {% for r in assets_vm.rows %}{% set hz = r.horizons[1] %}<span class="ga-item">{{ r.label }} <span class="view-chip tone-{{ hz.tone }}">{{ hz.call }}</span></span>{% endfor %} <a href="#sec-assets" class="muted">자세히</a></p>{% endif %}
   <div class="glance-two">

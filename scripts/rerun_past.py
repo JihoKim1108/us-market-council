@@ -4,6 +4,7 @@
   (per fred_id, taken from the archived anchors.json), so data published after
   that date does not leak in.
 - The context brief generated on that date is reused (--reuse-brief).
+- FactSet Earnings Insight: only editions dated on or before the run date are used.
 
 Usage: python scripts/rerun_past.py 2026-11-28 data/archive/2026-11-28_pre_assets [backend]
 """
@@ -14,6 +15,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from council.data.earnings import http_getter
 from council.data.fred import Series, fetch_series, make_client
 from council.debate import run
 
@@ -37,7 +39,8 @@ def main() -> int:
         return s
 
     try:
-        meta = run(run_date, backend, fetcher=capped, reuse_brief=True)
+        # FactSet Earnings Insight: fetch_latest only takes editions dated on or before run_date
+        meta = run(run_date, backend, fetcher=capped, reuse_brief=True, earnings_get=http_getter())
     finally:
         client.close()
     print(json.dumps({"cut_at": cut_log, **{k: meta[k] for k in ("run_date", "status", "exit_code", "agents_ok")}},

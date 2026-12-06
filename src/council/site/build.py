@@ -96,7 +96,7 @@ def glance(cio: dict | None, stats: dict, agents: list[dict], names: dict) -> di
         k = seen.get(a["bar_score"], 0)
         seen[a["bar_score"]] = k + 1
         g["dots"].append({"name": a["name_ko"], "score": a["bar_score"], "x": track_x(a["bar_score"]),
-                          "y": 34 - k * 13, "css": a["group"]["css"]})
+                          "y": 34 - k * 13, "css": a["group"]["css"], "group": a["group"].get("label", "")})
     g["max_stack"] = max(seen.values())
     if cio:
         g["regime"], g["summary"] = cio["regime_label_ko"], cio["one_line_summary_ko"]
@@ -257,6 +257,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
 
     banners = []
     status = meta.get("status")
+    regen = meta.get("regeneration") or None   # 같은 기준일을 새 파이프라인으로 다시 만든 회차(원본은 data/archive에 보관)
     if meta.get("backend") == "mock":
         banners.append(("danger", "테스트 데이터: mock 백엔드 결과입니다. 실제 분석이 아니며 공개용이 아닙니다."))
     if status == "data_only" or not agents_run:
@@ -292,7 +293,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "base": base, "run": run, "meta": meta, "anchors": anchors, "core": core, "fed_lower": fed_lower,
         "agents": agents, "names": names, "r1": r1, "r2": r2, "r3": r3, "cio": cio, "cio_checks": cio_doc.get("checks"),
         "stats": stats, "brief": brief, "fc": fc, "usage": usage, "watch": watch, "matrix": matrix,
-        "banners": banners, "limits": limits, "wall_minutes": wall, "agents_run": agents_run, "summary_md": md, "trend": trend,
+        "banners": banners, "regen": regen, "limits": limits, "wall_minutes": wall, "agents_run": agents_run, "summary_md": md, "trend": trend,
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
