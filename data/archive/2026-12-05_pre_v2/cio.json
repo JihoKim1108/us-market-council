@@ -1,0 +1,295 @@
+{
+  "output": {
+    "regime_label_ko": "견조한 실물 속 금리 재상승: 긴축 재개 경계 국면",
+    "consensus": [
+      {
+        "title_ko": "높은 단기금리로 현금·단기채의 상대 매력이 크다",
+        "detail_ko": "2년물 4.86%, 10년 실질금리 2.95%, 근원 PCE 3.3%가 함께 높아 단기 금리를 받는 자산이 중기적으로 주식보다 유리하다고 본다. 엘 에리언 에이전트는 물가가 수렴하면 이 우위가 빠르게 사라질 수 있는 조건부 우위라고 단서를 달았다.",
+        "supporting_agents": [
+          "mauboussin",
+          "elerian",
+          "marks",
+          "dalio"
+        ]
+      },
+      {
+        "title_ko": "실물 체력은 견조하고 당장의 시스템 스트레스는 없다",
+        "detail_ko": "실질 GDP 4.3%, 청구 4주 평균 194,000건, 실업률 4.0%, VIX 18.46, 하이일드 스프레드 3.48%p를 보면 공포나 강제 매도 국면은 아니다. 그래서 단기 주식은 방향을 정하기보다 중립이 맞다는 데 의견이 모였다.",
+        "supporting_agents": [
+          "sonders",
+          "mauboussin",
+          "elerian",
+          "marks"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "중기 주식: 성장이 할인율을 이기는가",
+        "side_a_agents": [
+          "yardeni",
+          "sonders"
+        ],
+        "side_b_agents": [
+          "grantham",
+          "dalio",
+          "mauboussin"
+        ],
+        "detail_ko": "야데니 에이전트와 손더스 에이전트는 실질 GDP 4.3%와 낮은 청구를 근거로 이익이 훼손되지 않았으니 조정을 과하게 볼 필요가 없다고 본다. 그랜섬 에이전트, 달리오 에이전트, 모부신 에이전트는 10년 실질금리 2.95%가 높은 배수를 지탱하기 어렵고, 고점 대비 -5.3%로는 밸류에이션이 정상화됐다고 보기 어렵다고 반박한다. 선행 EPS가 앵커 표에 없어 낙관 측 근거는 확인되지 않았다."
+      },
+      {
+        "axis_title_ko": "중기 하이일드: 얇은 보상인가, 안정된 방향인가",
+        "side_a_agents": [
+          "elerian",
+          "marks",
+          "dalio"
+        ],
+        "side_b_agents": [
+          "yardeni",
+          "sonders"
+        ],
+        "detail_ko": "축소 측은 스프레드 3.48%p가 자본비용 상승 국면에서 보상이 얇고, 4주 변화가 +0bp라 1주 -29bp 축소가 추세 개선은 아니라고 본다. 중립 측은 스프레드 방향과 낮은 청구를 근거로 신용 경보는 이르다고 본다."
+      },
+      {
+        "axis_title_ko": "장기금리 상승의 성격",
+        "side_a_agents": [
+          "grantham"
+        ],
+        "side_b_agents": [
+          "mauboussin"
+        ],
+        "detail_ko": "그랜섬 에이전트는 높은 실질금리를 구조적인 할인율 문제로 본다. 모부신 에이전트는 기대인플레이션 2.11%와 2년물 4주 +40bp가 10년물 4주 +24bp보다 크다는 점을 들어, 금리 상승의 중심이 정책 경로 재평가와 성장 호조라고 본다. 달리오 에이전트는 R3에서 기간 프리미엄 단정을 낮췄다."
+      }
+    ],
+    "short_term": {
+      "title_ko": "금리 인상 앞둔 안도 반등, 방향성은 유보",
+      "detail_ko": "S&P 500이 1주 +3.1%, 나스닥이 1주 +5.0% 올랐고 VIX는 1주 -8.34 내려 18.46이다. 반면 2년물은 1주 +25bp, 10년물은 1주 +23bp 올라 다음 주 FOMC의 긴축 재개를 가격에 넣고 있다. 11월 비농업 고용은 감소했지만 청구와 실업률이 이를 받쳐 주지 않아 단발성일 가능성이 크다. 단기적으로는 주식과 신용을 중립으로 보고, 높은 단기 금리를 주는 현금성 자산을 선호한다.",
+      "tag_ko": "중립·현금 선호"
+    },
+    "mid_term": {
+      "title_ko": "높은 실질금리가 위험자산 기대수익을 누르는 구간",
+      "detail_ko": "10년물 5.08%, 30년물 5.42%, 10년 실질금리 2.95%, 근원 PCE 3.3%는 할인율 부담이 쉽게 풀리지 않는다는 뜻이다. 실물이 견조해 침체 시나리오는 약하지만, 이익 상향을 확인할 근거가 앵커 표에 없다. 중기적으로는 주식과 하이일드를 신중하게 보고 현금·단기채를 우위로 둔다. 다만 물가가 수렴하거나 장기금리가 안정되면 빠르게 재평가해야 한다.",
+      "tag_ko": "방어 우위"
+    },
+    "watchlist": [
+      {
+        "title_ko": "10년물 금리 추가 급등",
+        "anchor_id": "ust10y",
+        "op": ">",
+        "threshold": 5.2,
+        "why_ko": "이미 이전 회차의 CIO 경계선을 넘은 10년물이 더 오르면 주식 밸류에이션과 장기 국채가 함께 압박받는 국면이 굳어진다."
+      },
+      {
+        "title_ko": "하이일드 스프레드 수준 확대",
+        "anchor_id": "hy_oas",
+        "op": ">",
+        "threshold": 4.5,
+        "why_ko": "금리 충격이 신용 스트레스로 옮겨 가는지 판단하는 기준이다. 넘으면 주식과 신용 모두 경계를 강화한다."
+      },
+      {
+        "title_ko": "근원 물가 재가속",
+        "anchor_id": "core_cpi_mom",
+        "op": ">=",
+        "threshold": 0.4,
+        "why_ko": "근원 물가가 다시 빨라지면 연준 인상이 일회성이 아니라 연속 경로로 바뀌어 단기금리와 할인율 부담이 커진다."
+      },
+      {
+        "title_ko": "청구 증가로 실물 둔화 확인",
+        "anchor_id": "claims_4wk",
+        "op": ">",
+        "threshold": 230000.0,
+        "why_ko": "낮은 청구는 고용 감소를 노이즈로 보는 핵심 근거다. 청구가 오르면 긴축 속 경기 둔화라는 정책 오류 시나리오가 부상한다."
+      },
+      {
+        "title_ko": "변동성 재급등",
+        "anchor_id": "vix",
+        "op": ">",
+        "threshold": 30.0,
+        "why_ko": "안도 반등이 무너지고 강제 매도 국면으로 가는지 판단하는 기준이다. 막스 에이전트의 프레임에서는 역발상 점검이 시작되는 구간이기도 하다."
+      }
+    ],
+    "what_would_change_view_ko": "근원 PCE가 뚜렷이 내려와 물가 수렴이 확인되거나 10년 실질금리가 크게 낮아지면 주식과 장기 국채에 대한 신중론을 완화한다. 반대로 청구가 늘어 실물 둔화가 드러나는데 연준이 인상을 이어가면 정책 오류 시나리오로 보고 주식과 신용의 경계를 한 단계 높인다. 하이일드 스프레드가 공포 수준까지 벌어지면 막스 에이전트의 역발상 논리에 따라 신용을 재평가한다.",
+    "one_line_summary_ko": "실물은 견조하지만 10년물 5.08%와 실질금리 2.95% 속에 긴축 재개가 다가오고 있어, 단기는 중립, 중기는 현금 우위의 방어적 시각을 유지한다.",
+    "asset_calls": [
+      {
+        "asset": "us_equity",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "VIX 18.46과 1주 반등으로 공포는 걷혔지만, 2년물 1주 +25bp가 보여 주듯 FOMC 긴축 재개라는 이벤트 위험이 남아 있어 방향을 정하기 어렵다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "vix",
+          "op": ">",
+          "threshold": 30.0,
+          "new_view": "축소",
+          "meaning_ko": "변동성이 급등해 강제 매도 국면으로 넘어가면 단기 축소로 바꾼다."
+        }
+      },
+      {
+        "asset": "us_equity",
+        "horizon": "mid",
+        "view": "축소",
+        "rationale_ko": "10년 실질금리 2.95%와 고점 대비 -5.3%의 얕은 조정은 높은 배수의 부담이 남아 있다는 뜻이다. 이익 상향 근거는 앵커 표에서 확인되지 않는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "real10y",
+          "op": "<",
+          "threshold": 2.2,
+          "new_view": "중립",
+          "meaning_ko": "실질금리가 크게 내려와 할인율 부담이 풀리면 중립으로 완화한다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "short",
+        "view": "축소",
+        "rationale_ko": "10년물이 1주 +23bp 올라 5.08%에 이르렀고, 인상이 유력한 FOMC를 앞둬 단기적으로는 금리 상승 압력이 더 우세하다.",
+        "majority_note_ko": "위원 분포는 중립과 축소가 동률이라 다수가 없다. 금리 상승 추세와 임박한 긴축 재개라는 앵커 근거를 더 무겁게 봐 축소로 정했다.",
+        "trigger": {
+          "anchor_id": "ust10y",
+          "op": "<",
+          "threshold": 4.8,
+          "new_view": "중립",
+          "meaning_ko": "10년물이 최근 상승분을 크게 되돌리면 단기 약세 판단을 거둔다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "높은 금리 수준과 기대인플레이션 2.11%는 금리 상승 여지를 제한하지만, 근원 PCE 3.3%와 긴축 경로는 금리 하락도 막는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust10y",
+          "op": ">",
+          "threshold": 5.3,
+          "new_view": "축소",
+          "meaning_ko": "10년물이 더 높아지면 장기채 약세 추세가 굳어진 것으로 보고 축소로 바꾼다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "short",
+        "view": "확대",
+        "rationale_ko": "2년물 4.86%로 단기 금리 보상이 높고, 정책 이벤트를 앞둔 위험자산의 불확실성에 비해 유리하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust2y",
+          "op": "<",
+          "threshold": 4.3,
+          "new_view": "중립",
+          "meaning_ko": "2년물이 크게 내려가 인상 기대가 후퇴하면 현금 우위가 약해진다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "mid",
+        "view": "확대",
+        "rationale_ko": "근원 PCE 3.3%와 높은 실질금리로 긴축 기조가 이어질 가능성이 크다. 단기 금리를 받는 자산이 할인율 부담을 받는 주식보다 낫다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "core_pce_yoy",
+          "op": "<=",
+          "threshold": 2.8,
+          "new_view": "중립",
+          "meaning_ko": "물가가 수렴하면 완화 기대가 살아나 현금의 상대 우위가 사라진다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "스프레드가 1주 -29bp 축소됐고 청구도 낮아 단기 부도 압력은 약하다. 다만 4주 변화가 +0bp라 추세 개선으로 보기는 이르다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "new_view": "축소",
+          "meaning_ko": "스프레드가 수준 자체로 크게 벌어지면 금리 충격이 신용 스트레스로 옮겨 간 것으로 본다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "mid",
+        "view": "축소",
+        "rationale_ko": "스프레드 3.48%p는 자본비용 상승 국면에서 보상이 얇고, 금리 충격이 누적되면 비대칭이 하방에 있다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 5.0,
+          "new_view": "중립",
+          "meaning_ko": "스프레드가 공포 수준으로 벌어지면 보상이 충분해져 역발상 관점에서 중립으로 재평가한다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "short",
+        "view": "판단 보류",
+        "rationale_ko": "단기 달러 판단을 낸 위원이 한 명뿐이다. 달러 지수 123.99의 단기 방향에 대한 근거도 부족하다.",
+        "majority_note_ko": "위원 다수가 기권해 다수 의견이 없으므로 판단을 보류한다.",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": ">",
+          "threshold": 126.0,
+          "new_view": "확대",
+          "meaning_ko": "달러 지수가 뚜렷이 오르면 금리 차 확대에 따른 달러 강세로 본다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "미국 금리 상승은 달러를 지지하지만, 달러 지수 123.99가 금리와 엇갈린 움직임을 보이지 않아 방향을 정할 근거가 약하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": "<",
+          "threshold": 119.0,
+          "new_view": "축소",
+          "meaning_ko": "장기금리가 높은데 달러가 크게 약해지면 신뢰 약화 신호로 보고 축소로 바꾼다."
+        }
+      }
+    ]
+  },
+  "checks": {
+    "consensus": [
+      {
+        "title_ko": "높은 단기금리로 현금·단기채의 상대 매력이 크다",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "title_ko": "실물 체력은 견조하고 당장의 시스템 스트레스는 없다",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "중기 주식: 성장이 할인율을 이기는가",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "중기 하이일드: 얇은 보상인가, 안정된 방향인가",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "장기금리 상승의 성격",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "numbers": {
+      "regenerations": 1,
+      "initial_violations": 1,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "model_used": "opus"
+  }
+}

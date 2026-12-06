@@ -87,3 +87,9 @@ gh secret set FRED_API_KEY --repo JihoKim1108/us-market-council
 3. `.venv/bin/python -m pytest tests/unit/test_personas.py` 통과 확인.
 4. 충실도 재테스트: `.venv/bin/python -m council fidelity --agents <id> --label recheck`
 5. 커밋·push.
+
+## 정기 유지보수 (개정 v2)
+- **발표 일정 파일** `config/calendar.yaml`: 연준(FOMC)·BLS·BEA 공식 일정표에서만 날짜를 옮긴다. 마지막 날짜가 60일 안으로 들어오면 실행 요약에 경고가 뜬다. 그때 공식 페이지에서 다음 해 일정을 확인해 `source_url`과 함께 추가하고 `checked_on`을 고친다. 연준이 잠정으로 표기한 FOMC 일정은 확정 공지 후 다시 확인한다.
+- **FactSet Earnings Insight**: 주간 PDF 주소 규칙이나 문장 형식이 바뀌면 실적 앵커가 결측으로 표시되고 실행 요약에 남는다. `tests/fixtures/earnings/`로 파서를 고친 뒤 다음 회차에서 확인한다. 이용 조건이 바뀌면 D-025를 다시 본다.
+- **디자인 시스템**: 허브(`jihokim1108.github.io/assets/research-ui/v1`)를 고친 뒤 `vendor/research-ui/v1`에 복사하고 `make verify`(ui-sync 검사 포함)를 돌린다. 해시가 다르면 CI가 실패한다.
+- **과거 회차 재생성**: `python scripts/rerun_past.py <회차일> <보관 폴더>`. 원본 회차 폴더와 DB는 먼저 `data/archive/`로 보관한다(D-028). 재생성한 회차의 `run_meta.json`에 `regeneration: {label, at, text}`를 넣으면 대시보드에 안내가 표시된다.

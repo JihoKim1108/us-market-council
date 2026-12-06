@@ -1,53 +1,53 @@
 {
   "r1": {
     "n": 7,
-    "mean": -1.29,
+    "mean": -1.0,
     "median": -1.0,
-    "stdev": 1.39,
+    "stdev": 1.51,
     "min": -3,
-    "max": 1,
-    "range": 4
+    "max": 2,
+    "range": 5
   },
   "r3": {
     "n": 7,
     "mean": -1.0,
     "median": -1.0,
-    "stdev": 1.2,
-    "min": -3,
+    "stdev": 1.07,
+    "min": -2,
     "max": 1,
-    "range": 4
+    "range": 3
   },
   "r1_scores": {
-    "yardeni": 1,
+    "yardeni": 2,
     "sonders": 0,
     "mauboussin": -1,
     "elerian": -2,
     "marks": -1,
     "dalio": -3,
-    "grantham": -3
+    "grantham": -2
   },
   "r3_scores": {
     "yardeni": 1,
     "sonders": 0,
     "mauboussin": -1,
-    "elerian": -1,
+    "elerian": -2,
     "marks": -1,
     "dalio": -2,
-    "grantham": -3
+    "grantham": -2
   },
   "drift": {
     "per_agent": {
-      "yardeni": 0,
+      "yardeni": -1,
       "sonders": 0,
       "mauboussin": 0,
-      "elerian": 1,
+      "elerian": 0,
       "marks": 0,
       "dalio": 1,
       "grantham": 0
     },
     "n_changed": 2,
     "mean_abs_shift": 0.29,
-    "mean_shift": 0.29
+    "mean_shift": 0.0
   },
   "stance_label_ko": "방어 우위",
   "agreement": {
@@ -65,63 +65,63 @@
         "yardeni": 1.0,
         "sonders": 0.9,
         "mauboussin": 0.05,
-        "elerian": 0.05,
-        "marks": 0.05,
+        "elerian": -0.3,
+        "marks": 0.3,
         "dalio": -0.3,
-        "grantham": -0.4
+        "grantham": -0.05
       },
       "sonders": {
         "yardeni": 0.9,
         "sonders": 1.0,
-        "mauboussin": 0.65,
-        "elerian": 0.65,
-        "marks": 0.9,
+        "mauboussin": 0.4,
+        "elerian": 0.55,
+        "marks": 0.4,
         "dalio": 0.05,
-        "grantham": -0.3
+        "grantham": 0.05
       },
       "mauboussin": {
         "yardeni": 0.05,
-        "sonders": 0.65,
+        "sonders": 0.4,
         "mauboussin": 1.0,
-        "elerian": 1.0,
+        "elerian": 0.4,
         "marks": 1.0,
-        "dalio": 0.9,
-        "grantham": 0.3
+        "dalio": 0.4,
+        "grantham": 0.9
       },
       "elerian": {
-        "yardeni": 0.05,
-        "sonders": 0.65,
-        "mauboussin": 1.0,
+        "yardeni": -0.3,
+        "sonders": 0.55,
+        "mauboussin": 0.4,
         "elerian": 1.0,
-        "marks": 1.0,
-        "dalio": 0.4,
-        "grantham": 0.3
+        "marks": 0.4,
+        "dalio": 1.0,
+        "grantham": 1.0
       },
       "marks": {
-        "yardeni": 0.05,
-        "sonders": 0.9,
+        "yardeni": 0.3,
+        "sonders": 0.4,
         "mauboussin": 1.0,
-        "elerian": 1.0,
+        "elerian": 0.4,
         "marks": 1.0,
-        "dalio": 0.4,
-        "grantham": 0.05
+        "dalio": 0.15,
+        "grantham": 0.9
       },
       "dalio": {
         "yardeni": -0.3,
         "sonders": 0.05,
-        "mauboussin": 0.9,
-        "elerian": 0.4,
-        "marks": 0.4,
+        "mauboussin": 0.4,
+        "elerian": 1.0,
+        "marks": 0.15,
         "dalio": 1.0,
-        "grantham": 0.65
+        "grantham": 0.5
       },
       "grantham": {
-        "yardeni": -0.4,
-        "sonders": -0.3,
-        "mauboussin": 0.3,
-        "elerian": 0.3,
-        "marks": 0.05,
-        "dalio": 0.65,
+        "yardeni": -0.05,
+        "sonders": 0.05,
+        "mauboussin": 0.9,
+        "elerian": 1.0,
+        "marks": 0.9,
+        "dalio": 0.5,
         "grantham": 1.0
       }
     },
@@ -129,25 +129,25 @@
     "most_aligned": [
       [
         "elerian",
-        "marks",
+        "grantham",
         1.0
       ],
       [
-        "mauboussin",
-        "marks",
-        1.0
-      ],
-      [
-        "mauboussin",
         "elerian",
+        "dalio",
+        1.0
+      ],
+      [
+        "mauboussin",
+        "marks",
         1.0
       ]
     ],
     "most_opposed": [
       [
         "yardeni",
-        "grantham",
-        -0.4
+        "elerian",
+        -0.3
       ],
       [
         "yardeni",
@@ -155,9 +155,9 @@
         -0.3
       ],
       [
-        "sonders",
+        "yardeni",
         "grantham",
-        -0.3
+        -0.05
       ]
     ]
   },
@@ -167,15 +167,15 @@
     "mauboussin",
     "marks",
     "elerian",
-    "dalio",
-    "grantham"
+    "grantham",
+    "dalio"
   ],
   "ranking_r3": [
     "yardeni",
     "sonders",
     "mauboussin",
-    "elerian",
     "marks",
+    "elerian",
     "dalio",
     "grantham"
   ],
@@ -204,20 +204,20 @@
       "mid": {
         "counts": {
           "확대": 1,
-          "중립": 2,
-          "축소": 4
+          "중립": 3,
+          "축소": 3
         },
         "abstain": 0,
         "voters": 7,
         "enough": true,
-        "plurality": "축소",
+        "plurality": null,
         "by_agent": {
           "yardeni": "확대",
           "sonders": "중립",
           "mauboussin": "축소",
           "elerian": "축소",
           "marks": "중립",
-          "dalio": "축소",
+          "dalio": "중립",
           "grantham": "축소"
         }
       }
@@ -246,15 +246,15 @@
       "mid": {
         "counts": {
           "확대": 0,
-          "중립": 4,
-          "축소": 3
+          "중립": 5,
+          "축소": 2
         },
         "abstain": 0,
         "voters": 7,
         "enough": true,
         "plurality": "중립",
         "by_agent": {
-          "yardeni": "축소",
+          "yardeni": "중립",
           "sonders": "중립",
           "mauboussin": "중립",
           "elerian": "축소",
@@ -330,19 +330,19 @@
       "mid": {
         "counts": {
           "확대": 0,
-          "중립": 3,
-          "축소": 4
+          "중립": 4,
+          "축소": 3
         },
         "abstain": 0,
         "voters": 7,
         "enough": true,
-        "plurality": "축소",
+        "plurality": "중립",
         "by_agent": {
           "yardeni": "중립",
           "sonders": "중립",
           "mauboussin": "축소",
           "elerian": "축소",
-          "marks": "축소",
+          "marks": "중립",
           "dalio": "축소",
           "grantham": "중립"
         }

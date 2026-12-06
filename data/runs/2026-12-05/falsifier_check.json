@@ -53,7 +53,7 @@
       "meaning_ko": "고용 증감이 마이너스로 돌아서면 성장 견조 가정이 깨진다.",
       "status": "triggered",
       "current_value": -6.0,
-      "current_display": "-6천 명",
+      "current_display": "−6천 명",
       "obs_date": "2026-11-01",
       "distance": 6.0
     },
@@ -231,7 +231,7 @@
       "meaning_ko": "S&P 500이 52주 고점 대비 -3% 이내로 회복하면 약한 경계가 지나쳤다고 본다.",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": 2.281413
     },
@@ -279,7 +279,7 @@
       "view": "축소",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": 2.281413
     },
@@ -423,7 +423,7 @@
       "meaning_ko": "S&P 500이 52주 고점 대비 -2.0% 이내로 회복하면 시장이 기대 하향 위험을 낮게 본다는 뜻이다.",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": 3.281413
     },
@@ -790,7 +790,7 @@
       "meaning_ko": "S&P 500이 52주 고점 대비 -2% 안으로 돌아오면 조정이 끝난 것이다. 신중론이 과도했을 가능성이 크다.",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": 3.281413
     },
@@ -1030,7 +1030,7 @@
       "view": "확대",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": 3.281413
     },
@@ -1109,7 +1109,7 @@
       "meaning_ko": "고점 대비 -25% 이하로 큰 조정이 나오면 밸류에이션이 추세에 근접해 경계를 완화한다.",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": -19.718587
     },
@@ -1154,7 +1154,7 @@
       "view": "축소",
       "status": "not_triggered",
       "current_value": -5.281413,
-      "current_display": "-5.3%",
+      "current_display": "−5.3%",
       "obs_date": "2026-12-03",
       "distance": -19.718587
     },
