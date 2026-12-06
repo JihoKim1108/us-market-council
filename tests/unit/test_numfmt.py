@@ -13,7 +13,7 @@ SNAP = json.loads((FIXTURES / "format_snapshot.json").read_text(encoding="utf-8"
 # raw float reprs / ungrouped thousands / ASCII minus before a digit: never on a page
 UNFORMATTED = [
     re.compile(r"(?<![\d.,])\d+\.0(?![\d%A-Za-z가-힣])"),   # 240000.0, -2.0 (bare, no unit)
-    re.compile(r"(?<![\d.,\-/])\d{5,}(?:\.\d+)?(?![\d\-/])"),  # 240000 without separators
+    re.compile(r"(?<![\d.,\-/A-Za-z])\d{5,}(?:\.\d+)?(?![\d\-/A-Za-z])"),  # 240000 without separators (not inside a hex commit id)
     re.compile(r"(?<![\w\-])-\d"),                            # ASCII hyphen as minus sign
 ]
 
@@ -67,3 +67,4 @@ def test_unformatted_detector():
     bad = unformatted_hits("임계값 240000.0 초과, -2.0 미만")
     assert "240000.0" in bad and any(h.startswith("-2") for h in bad)
     assert unformatted_hits("240,000건 초과, −2.0% 미만, 2026-12-05, 4.0%") == []
+    assert unformatted_hits("커밋 cea663589b8e") == [] and unformatted_hits("값 663589") == ["663589"]
