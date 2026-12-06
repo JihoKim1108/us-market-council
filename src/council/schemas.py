@@ -180,6 +180,26 @@ class AssetCall(Strict):
     trigger: AssetTrigger = Field(description="이 시각을 바꿀 기계 판독형 조건")
 
 
+class ScenarioChange(Strict):
+    asset: AssetId
+    horizon: Horizon
+    new_view: Literal["확대", "중립", "축소"]
+
+
+class ScenarioBranch(Strict):
+    label: Literal["A", "B"]
+    anchor_id: str = Field(description="이벤트 결과를 판정할 앵커(이벤트의 관련 앵커 중 하나)")
+    op: Op
+    threshold: float
+    outcome_ko: str = Field(description="이 결과가 무엇을 뜻하는지 1문장")
+    changes: list[ScenarioChange] = Field(max_length=3, description="이 결과면 바뀌는 자산군 시각. 유지면 빈 목록")
+
+
+class EventScenario(Strict):
+    event_id: str = Field(description="향후 7일 일정 표의 event_id")
+    branches: list[ScenarioBranch] = Field(min_length=2, max_length=2, description="A와 B: 같은 앵커의 반대 방향 조건")
+
+
 class CIOOutput(Strict):
     regime_label_ko: str
     consensus: list[ConsensusItem] = Field(min_length=2, max_length=3)
@@ -190,6 +210,7 @@ class CIOOutput(Strict):
     what_would_change_view_ko: str
     one_line_summary_ko: str
     asset_calls: list[AssetCall] = Field(min_length=10, max_length=10, description="자산군 5개 x 기간 2개")
+    event_scenarios: list[EventScenario] = Field(max_length=3, description="향후 7일 핵심 이벤트별 결과 A/B 시나리오")
 
 
 # ---------------------------------------------------------------- fidelity

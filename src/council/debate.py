@@ -19,6 +19,9 @@ from council.config import ROOT, agent_ids, assets, paths_for, settings
 from council.context.brief import brief_text, make_brief
 from council.data.anchors import anchors_table_text, build_anchors
 from council.data.earnings import add_earnings_anchors
+from council import calendar as calmod
+from council import scenarios as scen
+from council.timing import TimingContext, annotate_released, timing_violations
 from council.llm.base import AuthError, Backend, LLMError, SchemaError, Usage
 from council.personas import all_cards, card_prompt_text, registered_quotes
 from council.prompts import render
@@ -74,6 +77,9 @@ class Ctx:
                                                               "regenerations": 0, "quotes_removed": 0,
                                                               "schema_retries": 0})
     replacements: list[dict] = field(default_factory=list)   # RV-04 internal log (run_meta, Actions summary)
+    events: list[dict] = field(default_factory=list)          # next-7-day official calendar (RV-06)
+    timing: TimingContext | None = None                       # B1 timing checker context
+    scenario_check: dict = field(default_factory=dict)        # previous run's event scenarios, judged (RV-07)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
     def warn(self, msg: str) -> None:
@@ -138,7 +144,10 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         own_thresholds += d.get("watchlist", []) or []
         own_thresholds += [v["falsifier"] for v in d.get("asset_views", []) or [] if v.get("falsifier")]
         own_thresholds += [c["trigger"] for c in d.get("asset_calls", []) or []]
+        own_thresholds += [b for sc in d.get("event_scenarios", []) or [] for b in sc.get("branches", [])]
         rep = base_nv.with_thresholds(own_thresholds).check(parsed)
+        if ctx.timing is not None:
+            rep.violations += timing_violations(parsed, ctx.timing)
         sem = (semantic(parsed) if semantic else []) + guardrail_problems(parsed)
         if info["initial_violations"] is None:
             info["initial_violations"] = len(rep.violations)
@@ -150,7 +159,9 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         if regen < regen_max:
             info["regenerations"] += 1
             fb = ["[검증 실패 — 아래 문제를 고쳐 다시 작성하라]"]
-            fb += [f"- 앵커 표에 없는 수치 '{v.token}' (문장: {v.sentence})" for v in rep.violations]
+            fb += [(f"- 시점 오류 {v.token} (문장: {v.sentence}) — 날짜·'이번 주'는 앵커 표의 발표일과 맞춰라"
+                    if v.token.startswith(("날짜 '", "'이번 주'", "'지난주'"))
+                    else f"- 앵커 표에 없는 수치 '{v.token}' (문장: {v.sentence})") for v in rep.violations]
             fb += [f"- {p}" for p in sem]
             fb.append("수치는 앵커 표의 표시값만 그대로 쓰고, 없으면 수치 없이 서술하라.")
             prompt = user + "\n\n" + "\n".join(fb)
@@ -160,7 +171,7 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         info["replaced"] = repl
         with ctx.lock:
             ctx.replacements += [{"stage": stage, "agent": agent or "cio", **r} for r in repl]
-        ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 앵커와 대조되지 않은 문장 {len(repl)}건 — 앵커 기반 대체 문장 적용")
+        ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 앵커(수치·발표일)와 대조되지 않은 문장 {len(repl)}건 — 앵커 기반 대체 문장 적용")
     if info["semantic_problems"]:
         ctx.warn(f"{stage}/{agent or 'cio'}: 구조 검증 문제 {info['semantic_problems'][:3]}")
     with ctx.lock:
@@ -384,6 +395,8 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
             probs += [f"conflicts[{i}]: {x}" for x in conflict_problems(c.model_dump(), present)]
         probs += asset_call_problems([c.model_dump() for c in p.asset_calls], s.get("assets") or {},
                                      set(ctx.anchor_ids))
+        probs += scen.scenario_problems([x.model_dump() for x in p.event_scenarios], ctx.events,
+                                        [c.model_dump() for c in p.asset_calls], set(ctx.anchor_ids))
         return probs
 
     user = render("cio", run_date=ctx.run_date, anchors_table=ctx.table, brief_text=brief_text(brief),
@@ -396,11 +409,12 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
                       f"[{a}] 최종 {o['final_score']} (변경 {o['changed']}): {o['reason_ko']} | 동의 "
                       f"{[x['agent'] for x in o['agrees_with']]} | 불일치 {[x['agent'] for x in o['disagrees_with']]}"
                       for a, o in r3.items()),
-                  agent_ids=", ".join(sorted(present)))
+                  agent_ids=", ".join(sorted(present)), events_text=calmod.prompt_text(ctx.events),
+                  scenario_check_text=scen.check_text(ctx.scenario_check))
     thr = [f for o in r3.values() for f in out_thresholds(o)] + stats_numbers(s)
-    meta = {"anchors": ctx.anchors, "r3": r3, "stats": s}
+    meta = {"anchors": ctx.anchors, "r3": r3, "stats": s, "events": ctx.events}
     enums = {"anchor_id": ctx.anchor_ids, "supporting_agents": sorted(present), "side_a_agents": sorted(present),
-             "side_b_agents": sorted(present)}
+             "side_b_agents": sorted(present), "event_id": [e["id"] for e in ctx.events] or ["none"]}
     model_used = ctx.models["cio"]
     parsed, info = validated_call(ctx, "cio", "", render("cio_system"), user, CIOOutput, model_used, meta,
                                   semantic=sem, extra_thresholds=thr, enums=enums)
@@ -446,20 +460,32 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
     ekw = {"text_of": earnings_text} if earnings_text else {}
     anchors, earn_log = add_earnings_anchors(anchors, date.fromisoformat(run_date), store.db_path,
                                              get=earnings_get, **ekw)
+    cal = calmod.load()
+    anchors = annotate_released(anchors, cal)
+    asof = date.fromisoformat(run_date)
     ctx = Ctx(run_date=run_date, backend_name=backend_name, backend=backend, anchors=anchors,
               agents=ctx_agents, models=models)
+    ctx.events = calmod.with_prior_values(calmod.upcoming(asof, cal), anchors)
+    hw = calmod.horizon_warning(asof, cal)
+    if hw:
+        ctx.warn(hw)
+    ctx.timing = TimingContext.build(asof, anchors, cal)
     for e in fetch_log:
         if e["status"] != "ok":
             ctx.warn(f"FRED {e['fred_id']} 수집 실패: {e.get('error', '')[:120]}")
     if earn_log["status"] != "ok":
         ctx.warn(f"{earn_log['source']} 수집 실패(저장 이력 사용): {earn_log.get('error', '')[:120]}")
     store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log, "earnings_log": earn_log})
+    store.save(run_date, "calendar.json", {"checked_on": cal.get("checked_on"), "upcoming": ctx.events,
+                                           "horizon_warning": hw, "last_date": max(e["date_et"] for e in cal["events"])})
 
     prev = store.previous_run(run_date)
     prev_r1 = store.load(prev, "r1.json") if prev else None
     prev_r3 = store.load(prev, "r3.json") if prev else None
     prev_cio = store.load(prev, "cio.json") if prev else None
     fc = fz.check(prev, prev_r3, prev_cio, anchors)
+    prev_cal = store.load(prev, "calendar.json") if prev else None
+    ctx.scenario_check = scen.check_previous(prev, prev_cio, (prev_cal or {}).get("upcoming", []), anchors)
     store.save(run_date, "falsifier_check.json", fc)
     from council.scoring import score_all
     scorecard = score_all(store, run_date, raw_series)
@@ -492,6 +518,7 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
                 if brief["status"] != "ok":
                     ctx.warn(f"맥락 브리프 {brief['status']}: {brief.get('error')}")
             store.save(run_date, "brief.json", brief)
+            ctx.timing = TimingContext.build(asof, anchors, cal, brief)
 
             r1, r1c = run_r1(ctx, brief, fc, prev_r1, prev_r3)
             store.save(run_date, "r1.json", {"outputs": r1, "checks": r1c})
@@ -509,6 +536,7 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
             if cio is None:
                 raise LLMError("CIO 종합 실패")
             store.save(run_date, "cio.json", cio)
+            scen.followthrough(ctx.scenario_check, cio["output"].get("asset_calls", []))
             missing = [a for a in ctx_agents if a not in r3]
             if missing:
                 status = "partial"
@@ -550,6 +578,7 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
         "duration_ms": sum(u["duration_ms"] for u in ctx.usage),
     }
     store.save(run_date, "usage.json", {"calls": ctx.usage, "totals": totals})
+    store.save(run_date, "scenario_check.json", ctx.scenario_check)
     meta = {"run_date": run_date, "backend": backend_name, "models": models, "commit_sha": commit_sha(),
             "started_at_utc": started, "finished_at_utc": now_utc(), "status": status, "exit_code": exit_code,
             "warnings": ctx.warnings, "validation": {**ctx.numbers, "replaced_sentences": len(ctx.replacements)},

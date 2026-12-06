@@ -270,7 +270,8 @@ def anchor_map(anchors: list[Anchor]) -> dict[str, Anchor]:
 
 def anchors_table_text(anchors: list[Anchor]) -> str:
     """Compact table given to agents in prompts."""
-    lines = ["anchor_id | 지표 | 값(표시) | 관측일 | 신선도 | 비고"]
+    lines = ["anchor_id | 지표 | 값(표시) | 관측일 | 발표일 | 출처 | 신선도 | 비고"]
     for a in anchors:
-        lines.append(f"{a.anchor_id} | {a.label_ko} | {a.display} | {a.obs_date or '-'} | {a.freshness} | {a.note_ko}")
+        lines.append(f"{a.anchor_id} | {a.label_ko} | {a.display} | {a.obs_date or '-'} | "
+                     f"{a.released_at or '발표일 미상'} | {a.source_name} | {a.freshness} | {a.note_ko}")
     return "\n".join(lines)

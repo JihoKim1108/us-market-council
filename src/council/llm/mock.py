@@ -214,7 +214,30 @@ class MockBackend(Backend):
                "watchlist": watch, "what_would_change_view_ko": "반증 조건이 다수 발동하면 견해를 바꾼다.",
                "one_line_summary_ko": "mock 백엔드 테스트 결론: 위원회는 혼조 판단.",
                "asset_calls": self._asset_calls(meta)}
+        out["event_scenarios"] = self._scenarios(meta, out["asset_calls"])
         return CIOOutput.model_validate(out).model_dump()
+
+    def _scenarios(self, meta, calls) -> list[dict]:
+        by_id = {a.anchor_id: a for a in _usable(meta["anchors"])}
+        events = sorted(meta.get("events") or [], key=lambda e: (not e["id"].startswith("fomc-"), e["date_et"]))
+        view = {(c["asset"], c["horizon"]): c["view"] for c in calls}
+        out = []
+        for e in events:
+            a = next((by_id[r] for r in e.get("related_anchor_ids", []) if r in by_id), None)
+            if a is None:
+                continue
+            cur = view.get(("us_equity", "short"))
+            new = "중립" if cur != "중립" else "축소"
+            thr = _threshold(a, ">")
+            out.append({"event_id": e["id"], "branches": [
+                {"label": "A", "anchor_id": a.anchor_id, "op": ">", "threshold": thr,
+                 "outcome_ko": f"{a.label_ko}가 직전보다 높게 나오는 경우다.",
+                 "changes": [{"asset": "us_equity", "horizon": "short", "new_view": new}]},
+                {"label": "B", "anchor_id": a.anchor_id, "op": "<=", "threshold": thr,
+                 "outcome_ko": f"{a.label_ko}가 직전 이하로 나오는 경우다.", "changes": []}]})
+            if len(out) == 3:
+                break
+        return out
 
     def _asset_calls(self, meta) -> list[dict]:
         from council.config import assets

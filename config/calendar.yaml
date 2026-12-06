@@ -1,0 +1,618 @@
+# 공식 발표 일정 (개정 v2, B3·RV-06). 공식 기관 페이지에서 2026-12-06에 확인한 날짜만 둔다.
+# 시각은 원천이 쓰는 미국 동부시각(ET)으로 적고, 한국 시각(KST)은 코드(council.calendar)가 서머타임을 반영해 변환한다.
+# 시장 예상치(컨센서스)는 무료 공식 출처가 없어 넣지 않는다.
+# 갱신: 각 source_url에서 다음 해 일정을 확인해 추가한다. 마지막 날짜가 60일 이내로 남으면 Actions 요약에 경고가 뜬다.
+checked_on: '2026-12-06'
+timezone: America/New_York
+events:
+- id: emp-2026-12-04
+  date_et: '2026-12-04'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2026년 11월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2026-11
+  note_ko: 이미 발표된 회차(발표일 판정용)
+- id: fomc-2026-12-09
+  date_et: '2026-12-09'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(12/08~09일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: 2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 경제전망(SEP) 포함
+- id: cpi-2026-12-10
+  date_et: '2026-12-10'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2026년 11월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2026-11
+- id: gdp-2026-12-23
+  date_et: '2026-12-23'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2026년 3분기 확정치(3차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule
+  period: 2026Q3
+- id: pce-2026-12-23
+  date_et: '2026-12-23'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2026년 11월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule
+  period: 2026-11
+- id: emp-2027-01-08
+  date_et: '2027-01-08'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2026년 12월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2026-12
+- id: cpi-2027-01-13
+  date_et: '2027-01-13'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2026년 12월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2026-12
+- id: fomc-2027-01-27
+  date_et: '2027-01-27'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(01/26~27일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-01-28
+  date_et: '2027-01-28'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2026년 4분기 속보치
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2026Q4
+- id: pce-2027-01-28
+  date_et: '2027-01-28'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2026년 12월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2026-12
+- id: emp-2027-02-05
+  date_et: '2027-02-05'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 1월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-01
+- id: cpi-2027-02-11
+  date_et: '2027-02-11'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 1월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-01
+- id: gdp-2027-02-25
+  date_et: '2027-02-25'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2026년 4분기 잠정치(2차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2026Q4
+- id: pce-2027-02-25
+  date_et: '2027-02-25'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 1월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-01
+- id: emp-2027-03-05
+  date_et: '2027-03-05'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 2월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-02
+- id: cpi-2027-03-10
+  date_et: '2027-03-10'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 2월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-02
+- id: fomc-2027-03-17
+  date_et: '2027-03-17'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(03/16~17일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-03-31
+  date_et: '2027-03-31'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2026년 4분기 확정치(3차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2026Q4
+- id: pce-2027-03-31
+  date_et: '2027-03-31'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 2월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-02
+- id: emp-2027-04-02
+  date_et: '2027-04-02'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 3월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-03
+- id: cpi-2027-04-13
+  date_et: '2027-04-13'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 3월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-03
+- id: fomc-2027-04-28
+  date_et: '2027-04-28'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(04/27~28일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-04-29
+  date_et: '2027-04-29'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 1분기 속보치
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q1
+- id: pce-2027-04-29
+  date_et: '2027-04-29'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 3월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-03
+- id: emp-2027-05-07
+  date_et: '2027-05-07'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 4월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-04
+- id: cpi-2027-05-12
+  date_et: '2027-05-12'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 4월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-04
+- id: gdp-2027-05-27
+  date_et: '2027-05-27'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 1분기 잠정치(2차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q1
+- id: pce-2027-05-27
+  date_et: '2027-05-27'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 4월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-04
+- id: emp-2027-06-04
+  date_et: '2027-06-04'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 5월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-05
+- id: fomc-2027-06-09
+  date_et: '2027-06-09'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(06/08~09일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: cpi-2027-06-10
+  date_et: '2027-06-10'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 5월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-05
+- id: gdp-2027-06-25
+  date_et: '2027-06-25'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 1분기 확정치(3차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q1
+- id: pce-2027-06-25
+  date_et: '2027-06-25'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 5월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-05
+- id: emp-2027-07-02
+  date_et: '2027-07-02'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 6월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-06
+- id: cpi-2027-07-14
+  date_et: '2027-07-14'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 6월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-06
+- id: fomc-2027-07-28
+  date_et: '2027-07-28'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(07/27~28일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-07-29
+  date_et: '2027-07-29'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 2분기 속보치
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q2
+- id: pce-2027-07-29
+  date_et: '2027-07-29'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 6월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-06
+- id: emp-2027-08-06
+  date_et: '2027-08-06'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 7월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-07
+- id: cpi-2027-08-11
+  date_et: '2027-08-11'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 7월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-07
+- id: gdp-2027-08-25
+  date_et: '2027-08-25'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 2분기 잠정치(2차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q2
+- id: pce-2027-08-25
+  date_et: '2027-08-25'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 7월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-07
+- id: emp-2027-09-03
+  date_et: '2027-09-03'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 8월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-08
+- id: cpi-2027-09-14
+  date_et: '2027-09-14'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 8월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-08
+- id: fomc-2027-09-15
+  date_et: '2027-09-15'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(09/14~15일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-09-30
+  date_et: '2027-09-30'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 2분기 확정치(3차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q2
+- id: pce-2027-09-30
+  date_et: '2027-09-30'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 8월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-08
+- id: emp-2027-10-08
+  date_et: '2027-10-08'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 9월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-09
+- id: cpi-2027-10-14
+  date_et: '2027-10-14'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 9월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-09
+- id: fomc-2027-10-27
+  date_et: '2027-10-27'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(10/26~27일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준 일정표 표기: Monetary Policy Strategy Meeting · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-10-28
+  date_et: '2027-10-28'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 3분기 속보치
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q3
+- id: pce-2027-10-28
+  date_et: '2027-10-28'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 9월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-09
+- id: emp-2027-11-05
+  date_et: '2027-11-05'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 10월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-10
+- id: cpi-2027-11-10
+  date_et: '2027-11-10'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 10월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-10
+- id: fomc-2027-11-17
+  date_et: '2027-11-17'
+  time_et: null
+  event_ko: FOMC 통화정책 결정(11/16~17일 회의)
+  category: 통화정책
+  related_anchor_ids:
+  - fed_upper
+  - ust2y
+  source_url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  note_ko: '2일 회의 둘째 날(결정·성명일). 발표 시각은 일정표에 없음 · 연준: 직전 회의에서 확정될 때까지 잠정'
+- id: gdp-2027-11-24
+  date_et: '2027-11-24'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 3분기 잠정치(2차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q3
+- id: pce-2027-11-24
+  date_et: '2027-11-24'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 10월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-10
+- id: emp-2027-12-03
+  date_et: '2027-12-03'
+  time_et: '08:30'
+  event_ko: 미국 고용보고서 2027년 11월분
+  category: 고용
+  related_anchor_ids:
+  - payrolls_chg
+  - unrate
+  source_url: https://www.bls.gov/schedule/news_release/empsit.htm
+  period: 2027-11
+- id: cpi-2027-12-10
+  date_et: '2027-12-10'
+  time_et: '08:30'
+  event_ko: 미국 소비자물가(CPI) 2027년 11월분
+  category: 물가
+  related_anchor_ids:
+  - cpi_mom
+  - core_cpi_mom
+  - cpi_yoy
+  - core_cpi_yoy
+  source_url: https://www.bls.gov/schedule/news_release/cpi.htm
+  period: 2027-11
+- id: gdp-2027-12-22
+  date_et: '2027-12-22'
+  time_et: '08:30'
+  event_ko: 미국 GDP 2027년 3분기 확정치(3차)
+  category: 성장
+  related_anchor_ids:
+  - gdp_real_saar
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027Q3
+- id: pce-2027-12-22
+  date_et: '2027-12-22'
+  time_et: '08:30'
+  event_ko: 미국 개인소득·지출(PCE 물가) 2027년 11월분
+  category: 물가
+  related_anchor_ids:
+  - core_pce_yoy
+  source_url: https://www.bea.gov/news/schedule/next-year
+  period: 2027-11
