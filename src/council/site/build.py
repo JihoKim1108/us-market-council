@@ -190,8 +190,8 @@ def load_run(store: RunStore, run_date: str) -> dict[str, Any]:
 def heat_color(v: float) -> str:
     # -1 -> red, 0 -> neutral, +1 -> green (text value is always shown too)
     if v >= 0:
-        return f"rgba(22, 163, 74, {0.12 + 0.6 * v:.2f})"
-    return f"rgba(220, 38, 38, {0.12 + 0.6 * -v:.2f})"
+        return f"rgba(22, 163, 74, {0.12 + 0.5 * v:.2f})"
+    return f"rgba(220, 38, 38, {0.12 + 0.5 * -v:.2f})"
 
 
 def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str, Any]:

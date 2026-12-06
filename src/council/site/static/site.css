@@ -67,7 +67,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 .stats-line { margin-top: 10px; }
 .switcher { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chip-btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
-.chip-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .agent-panel { display: none; } .agent-panel.active { display: block; }
 .ap-head { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
 .ap-head > div { flex: 1 1 200px; }
