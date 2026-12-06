@@ -644,7 +644,8 @@ def badge_rules_display(latest: dict | None) -> dict[str, list[tuple[str | None,
         meta[a["anchor_id"]] = a
     def bound(ub: float, aid: str) -> str:
         t = fmt_threshold(ub, meta.get(aid))
-        return re.sub(r"(\d)\.0+(?=\D|$)", r"\1", t) if float(ub).is_integer() else t   # 60.0 -> 60, 4.0% -> 4%
+        # unitless index bounds (sentiment 60.0) drop the .0; bounds with a unit keep the anchor's precision
+        return re.sub(r"\.0+$", "", t) if re.fullmatch(r"[\u2212+]?[\d,]+\.0+", t) else t
     return {aid: [(bound(ub, aid) if ub is not None else None, label, tone) for ub, label, tone in rules]
             for aid, rules in BADGE_RULES.items()}
 
