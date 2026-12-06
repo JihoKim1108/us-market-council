@@ -127,7 +127,7 @@ def anchor_candidates(anchors: Iterable[Anchor]) -> list[Allowed]:
         base_kind = {"%": "pct", "%p": "pct", "bp": "bp", "건": "count", "천 명": "count"}.get(a.unit, "level")
         vals = {(v, base_kind), (abs(v), base_kind)}
         if a.unit == "천 명":
-            vals |= {(v * 1000, "count"), (abs(v) * 1000, "count"), (v, "any"), (abs(v), "any")}
+            vals |= {(v * 1000, "count"), (abs(v) * 1000, "count"), (v, "any"), (abs(v), "any"), (v, "kilo")}
         if a.unit == "bp":
             vals |= {(v / 100, "pct"), (abs(v) / 100, "pct")}
         if a.unit in ("%", "%p"):
@@ -154,6 +154,13 @@ def threshold_candidates(items: Iterable[dict | BaseModel]) -> list[Allowed]:
 
 
 def _matches(tok: NumToken, cand: Allowed) -> bool:
+    if cand.kind == "kilo":
+        # an anchor kept in thousands (e.g. payrolls "−6천 명") quoted with the same "천" unit:
+        # compare the literal digits at the anchor's own precision
+        if tok.mult != 1000.0:
+            return False
+        return (abs(abs(tok.value) - abs(cand.value)) <= (10 ** -tok.decimals) / 2 + 1e-9
+                and tok.decimals <= max(cand.decimals, 0) + 1)
     if not kinds_compatible(token_kind(tok), cand.kind):
         return False
     x = abs(tok.scaled)

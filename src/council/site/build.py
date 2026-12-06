@@ -14,6 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
+from council.site import sections, ui
 from council.site.og import render_og
 from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
 from council.schemas import Anchor
@@ -24,8 +25,11 @@ HERE = Path(__file__).parent
 KST = timezone(timedelta(hours=9))
 
 DISCLAIMER = ("투자 권유 아님 · 에이전트 출력은 공개 저작 기반 프레임워크를 적용한 AI 생성물이며 "
-              "해당 인물의 실제 견해가 아님 · 데이터: FRED")
+              "해당 인물의 실제 견해가 아님 · 데이터: FRED·FactSet Earnings Insight")
 PERSONA_NOTE = "공개 저작 기반 프레임워크 적용 · 본인 견해 아님"
+SOURCES_HTML = ("<p>거시 지표: FRED(미 세인트루이스 연준, 시리즈별 원 출처 표기). S&amp;P 500 이익·밸류에이션: "
+                "FactSet Earnings Insight 공개 보고서의 수치만 발행일과 함께 인용(문장·차트 미전재). "
+                "일정: 연준·BLS·BEA 공식 일정표. 가공·해석은 본 사이트의 책임이다.</p>")
 
 GROUPS = {
     "growth": {"label": "성장·수급 우호", "css": "g-growth"},
@@ -277,6 +281,8 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
 
     md = summary_markdown(run, order, names, amap)
     asset_vm = asset_view_model(run, amap, names, all_runs)
+    g = glance(cio, stats, agents, names)
+    calv = sections.calendar_vm(run, amap, {a["id"]: a["label_ko"] for a in assets()["assets"]}, asset_vm["hz_labels"])
     wall = "-"
     if meta.get("started_at_utc") and meta.get("finished_at_utc"):
         t0 = datetime.strptime(meta["started_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
@@ -290,10 +296,20 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "generated_kst": fmt_kst(meta.get("finished_at_utc")), "run_date": run["run_date"],
         "disclaimer": DISCLAIMER, "persona_note": PERSONA_NOTE, "groups": GROUPS, "is_mock": meta.get("backend") == "mock",
         "pairing": (run.get("r2") or {}).get("pairing") or {},
-        "glance": glance(cio, stats, agents, names),
+        "glance": g,
         "assets_vm": asset_vm,
         "glossary": GLOSSARY,
         "debate_map": debate_map((run.get("r2") or {}).get("pairing") or {}, r1, r2, r3),
+        "thr": lambda v, aid: fmt_threshold(v, amap.get(aid)),
+        "alabel": lambda aid: (amap.get(aid) or {}).get("label_ko", aid),
+        "dist": lambda v, aid: fmt_distance(v, amap.get(aid)),
+        "kpis": sections.kpis(amap, g),
+        "key_points": sections.key_points(cio, g, calv["events"], calv["scenarios"]),
+        "calv": calv,
+        "earn": sections.earnings_vm(amap, run.get("anchors") or {}),
+        "charts": sections.charts_html(run),
+        "page_kind": "index",
+        "footer_generated": footer_generated(meta, usage, wall, base),
     }
 
 
@@ -405,7 +421,8 @@ OP_KO = {">": "초과", "<": "미만", ">=": "이상", "<=": "이하"}
 
 def _trigger_text(t: dict, amap: dict) -> dict:
     a = amap.get(t["anchor_id"]) or {}
-    return {"label": a.get("label_ko", t["anchor_id"]), "op": OP_KO.get(t["op"], t["op"]), "threshold": t["threshold"],
+    return {"label": a.get("label_ko", t["anchor_id"]), "op": OP_KO.get(t["op"], t["op"]),
+            "threshold": fmt_threshold(t["threshold"], a or None),
             "current": a.get("display", "앵커 없음"), "anchor_id": t["anchor_id"]}
 
 
@@ -524,6 +541,8 @@ def env() -> Environment:
     e = Environment(loader=FileSystemLoader(str(HERE / "templates")), autoescape=select_autoescape(["html", "j2"]),
                     trim_blocks=True, lstrip_blocks=True)
     e.filters["score"] = score_str
+    e.filters["opko"] = lambda op: OP_KO.get(op, op)
+    e.filters["plain2s"] = lambda v: fmt_plain(v, 2, signed=True)
     e.filters["kst"] = fmt_kst
     e.filters["names_of"] = lambda ids, names: ", ".join(names.get(i, i) for i in ids)
     e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
@@ -531,8 +550,26 @@ def env() -> Environment:
     # 정적 파일 캐시 무효화: 내용이 바뀌면 ?v= 값이 바뀐다(GitHub Pages max-age=600)
     import hashlib
     e.globals["asset_v"] = {n: hashlib.sha1((HERE / "static" / n).read_bytes()).hexdigest()[:8]
-                            for n in ("style.css", "app.js")}
+                            for n in ("site.css", "app.js")}
+    e.globals["ru_head"] = ui.head
+    e.globals["ru_header"] = ui.site_header()
+    e.globals["ru_footer"] = lambda generated="": ui.site_footer(SOURCES_HTML, DISCLAIMER, generated or
+                                                                  "<p>정적 페이지 · 매주 토요일 자동 발행</p>")
     return e
+
+
+def footer_generated(meta: dict, usage: dict, wall: str, base: str) -> str:
+    t = usage.get("totals") or {}
+    parts = [f"생성 {html.escape(fmt_kst(meta.get('finished_at_utc')))}",
+             f"백엔드 {html.escape(str(meta.get('backend')))} · 상태 {html.escape(str(meta.get('status')))}",
+             f"커밋 <code>{html.escape((meta.get('commit_sha') or 'unknown')[:12])}</code>"]
+    if t.get("calls"):
+        cost = f"${t['cost_usd']:.2f}" if t.get("cost_usd") is not None else "추정 불가"
+        parts.append(f"LLM 호출 {t['calls']}회 · 추정 비용 {cost} · 실행 {html.escape(wall)}분 · "
+                     f'<a href="{base}methodology.html#m-usage">호출별 상세</a>')
+    else:
+        parts.append("LLM 호출 없음(데이터 전용)")
+    return "".join(f"<p>{p}</p>" for p in parts)
 
 
 def agent_history(agent: str, runs: list[dict]) -> dict:
@@ -601,6 +638,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     for f in (HERE / "static").iterdir():
         shutil.copy2(f, out / "static" / f.name)
     (out / ".nojekyll").write_text("")
+    ui.copy_assets(out)
     e = env()
     dates = store.list_runs()
     runs = [load_run(store, d) for d in dates]
@@ -635,8 +673,9 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
              "median": (r.get("stats") or {}).get("r3", {}).get("median"),
              "regime": ((r.get("cio") or {}).get("output") or {}).get("regime_label_ko")} for r in reversed(runs)]
     common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
+    write_latest_json(out, latest)
     p = out / "archive.html"
-    p.write_text(e.get_template("archive.html.j2").render(runs=arch, chart=trend_svg(list(reversed(arch))),
+    p.write_text(e.get_template("archive.html.j2").render(page_kind="archive", runs=arch, chart=trend_svg(list(reversed(arch))),
                                                          page_url=site_url() + "archive.html", **common),
                  encoding="utf-8")
     pages.append(p)
@@ -649,7 +688,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
                                                            og_title=f"{ag['label']} 판단 기록"), encoding="utf-8")
         pages.append(p)
     p = out / "methodology.html"
-    p.write_text(e.get_template("methodology.html.j2").render(
+    p.write_text(e.get_template("methodology.html.j2").render(page_kind="methodology",
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
         excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
         groups=GROUPS, glossary=GLOSSARY, assets_cfg=assets(), usage=(latest or {}).get("usage") or {},
@@ -657,6 +696,24 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         encoding="utf-8")
     pages.append(p)
     return pages
+
+
+def write_latest_json(out: Path, latest: dict | None) -> None:
+    """Hub card data (RV-18): title, date, one-line summary, link. Mock runs are never described as real."""
+    url = site_url()
+    if latest is None:
+        d = {"title": "아직 발행된 회차가 없습니다", "url": url, "date": None, "label": "미국 · 7인 AI 에이전트 위원회",
+             "summary": ""}
+    else:
+        meta = latest.get("run_meta") or {}
+        cio = (latest.get("cio") or {}).get("output") or {}
+        title = f"미국 시장 주간 브리핑: {cio['regime_label_ko']}" if cio else "미국 시장 주간 브리핑(데이터 전용 회차)"
+        if meta.get("backend") == "mock":
+            title = "테스트 데이터(mock) — 공개용 아님"
+        d = {"title": title, "date": latest["run_date"], "label": "미국 · 7인 AI 에이전트 위원회",
+             "summary": cio.get("one_line_summary_ko", "지표·일정·반증 점검만 제공하는 회차"), "url": url,
+             "status": meta.get("status")}
+    (out / "latest.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def trend_svg(points: list[dict]) -> str:
@@ -680,10 +737,13 @@ def trend_svg(points: list[dict]) -> str:
 
 
 # ------------------------------------------------------------------ structure check
-REQUIRED_IDS = ["site-header", "copy-summary", "tab-summary", "tab-compare", "tab-matrix",
-                "sec-glance", "section-nav", "sec-assets", "sec-asset-detail", "sec-scenarios", "sec-wow", "sec-scorecard", "sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio",
-                "sec-falsifier-check", "sec-brief", "sec-limits", "sec-debate-map", "sec-compare", "sec-matrix", "site-footer",
-                "disclaimer", "usage-summary"]
+# RV-12 page order (top-level sections of the index page, in this DOM order)
+ORDER_IDS = ["sec-glance", "sec-charts", "sec-calendar", "sec-assets", "sec-earnings", "sec-review", "sec-anchors",
+             "sec-appendix"]
+REQUIRED_IDS = ["site-header", "report-head", "summary-md", *ORDER_IDS, "sec-asset-detail", "sec-triggers",
+                "sec-wow", "sec-falsifier-check", "sec-scorecard", "sec-spectrum", "sec-agent-detail", "sec-crosscheck",
+                "sec-cio", "sec-debate-map", "sec-compare", "sec-matrix", "sec-brief", "sec-limits", "site-footer",
+                "disclaimer"]
 
 
 class _IdText(HTMLParser):
@@ -693,6 +753,7 @@ class _IdText(HTMLParser):
         self.stack: list[tuple[str, str | None]] = []
         self.text: dict[str, list[str]] = {i: [] for i in ids}
         self.found: set[str] = set()
+        self.order: list[str] = []
         self.meta_viewport = False
         self.lang = None
     VOID = {"br", "img", "meta", "link", "input", "hr", "source", "area", "col", "embed", "wbr", "circle", "line", "path"}
@@ -708,6 +769,7 @@ class _IdText(HTMLParser):
         i = a.get("id")
         if i in self.ids:
             self.found.add(i)
+            self.order.append(i)
         self.stack.append((tag, i))
 
     def handle_startendtag(self, tag, attrs):
@@ -736,8 +798,11 @@ def check_page(path: Path, required: list[str]) -> list[str]:
     p = _IdText(required)
     p.feed(path.read_text(encoding="utf-8"))
     probs = [f"{path.name}: missing #{i}" for i in required if i not in p.found]
-    probs += [f"{path.name}: #{i} is empty" for i in required if i in p.found and i != "copy-summary"
+    probs += [f"{path.name}: #{i} is empty" for i in required if i in p.found
               and len(" ".join(p.text[i])) < 10]
+    seq = [i for i in p.order if i in ORDER_IDS]
+    if set(ORDER_IDS) <= set(seq) and seq != ORDER_IDS:
+        probs.append(f"{path.name}: section order {seq} != {ORDER_IDS} (RV-12)")
     if not p.meta_viewport:
         probs.append(f"{path.name}: missing viewport meta")
     if p.lang != "ko":

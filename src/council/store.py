@@ -11,7 +11,8 @@ from pydantic import BaseModel
 SCHEMA_VERSION = 2
 
 RUN_FILES = ["anchors.json", "brief.json", "r1.json", "r2.json", "r3.json", "cio.json", "stats.json",
-             "falsifier_check.json", "scorecard.json", "usage.json", "run_meta.json"]
+             "falsifier_check.json", "scorecard.json", "usage.json", "run_meta.json", "calendar.json",
+             "scenario_check.json", "charts.json"]
 
 DDL = [
     "CREATE TABLE IF NOT EXISTS schema_version (version INTEGER NOT NULL)",

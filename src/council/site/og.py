@@ -98,7 +98,7 @@ def render_og(path: Path, run_date: str, regime: str | None, summary: str | None
     d.text((x0 - 20, ty + 26), "-5 경계", font=F(22), fill=MUTED)
     d.text((X(0) - 6, ty + 26), "0", font=F(22), fill=MUTED)
     d.text((x1 - 70, ty + 26), "+5 낙관", font=F(22), fill=MUTED)
-    d.text((60, H - 40), "투자 권유 아님 · 공개 저작 기반 프레임워크를 적용한 AI 생성물이며 해당 인물의 견해가 아님 · 데이터: FRED",
+    d.text((60, H - 40), "투자 권유 아님 · 공개 저작 기반 프레임워크를 적용한 AI 생성물이며 해당 인물의 견해가 아님 · 데이터: FRED·FactSet",
            font=F(18), fill=MUTED)
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, "PNG", optimize=True)

@@ -1,38 +1,35 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>{% block title %}US Market Council{% endblock %}</title>
-{% set _desc = page_description|default('실존 투자자 7인의 공개 저작 기반 프레임워크를 적용한 AI 에이전트들이 FRED 거시 데이터로 토론하는 주간 미국 시장 브리핑. 투자 권유 아님.') %}
+<title>{% block title %}미국 시장 주간 브리핑 · 주간 시장 리서치{% endblock %}</title>
+{% set _desc = page_description|default('실존 투자자 7인의 공개 저작 기반 프레임워크를 적용한 AI 에이전트들이 FRED 거시 데이터와 S&P 500 이익·밸류에이션 지표로 토론하는 주간 미국 시장 브리핑. 투자 권유 아님.') %}
 <meta name="description" content="{{ _desc }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="US Market Council">
+<meta property="og:site_name" content="주간 시장 리서치">
 <meta property="og:title" content="{{ og_title|default('미국 시장 7인 AI 에이전트 주간 브리핑') }}">
 <meta property="og:description" content="{{ _desc }}">
 {% if page_url %}<meta property="og:url" content="{{ page_url }}">{% endif %}
 {% if og_image %}<meta property="og:image" content="{{ og_image }}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}
-<link rel="stylesheet" href="{{ base }}static/style.css?v={{ asset_v["style.css"] }}">
+{{ ru_head(base)|safe }}
+<link rel="stylesheet" href="{{ base }}static/site.css?v={{ asset_v["site.css"] }}">
 </head>
 <body class="{% block bodyclass %}{% endblock %}">
-<nav class="xnav" aria-label="리서치 사이트"><a class="xnav-home" href="https://jihokim1108.github.io/">주간 시장 리서치</a><span class="xnav-links"><a data-s="home" href="https://jihokim1108.github.io/">홈</a><a data-s="us" href="https://jihokim1108.github.io/us-market-council/" aria-current="true">미국 위원회</a><a data-s="kr" href="https://jihokim1108.github.io/kr-analyst-weekly/">한국 증시</a></span></nav>
+{{ ru_header|safe }}
 {% block watermark %}{% endblock %}
-<nav class="topnav" aria-label="사이트">
-  <a href="{{ base }}index.html" class="brand">US Market Council</a>
-  <span class="navlinks"><a href="{{ base }}index.html">최신 회차</a><a href="{{ base }}archive.html">아카이브</a><a href="{{ base }}methodology.html">방법론·면책</a></span>
+<nav class="us-subnav ru-wrap" aria-label="미국 브리핑">
+  <a href="{{ base }}index.html"{% if page_kind == 'index' %} aria-current="page"{% endif %}>최신 회차</a>
+  <a href="{{ base }}archive.html"{% if page_kind == 'archive' %} aria-current="page"{% endif %}>아카이브</a>
+  <a href="{{ base }}methodology.html"{% if page_kind == 'methodology' %} aria-current="page"{% endif %}>방법론·면책</a>
 </nav>
-<main class="wrap">
+<main id="main" class="ru-wrap">
 {% block content %}{% endblock %}
 </main>
-<footer id="site-footer" class="footer">
-  <p id="disclaimer" class="disclaimer">{{ disclaimer }}</p>
-  {% block footer_extra %}{% endblock %}
-  <p class="muted">코드 MIT 라이선스 · 생성 콘텐츠는 투자 조언이 아닙니다 · <a href="https://github.com/JihoKim1108/us-market-council">GitHub</a></p>
-</footer>
+{{ ru_footer(footer_generated|default(''))|safe }}
 <script src="{{ base }}static/app.js?v={{ asset_v["app.js"] }}" defer></script>
 </body>
 </html>

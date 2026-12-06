@@ -1,21 +1,21 @@
 {% extends "base.html.j2" %}
 {% block title %}{{ ag.label }} 판단 기록 · US Market Council{% endblock %}
 {% block content %}
-<header class="hero"><span class="badge-top">AI INVESTMENT COMMITTEE</span>
-<h1>{{ ag.label }} <small class="muted">{{ ag.framework }}</small></h1>
+<header class="ru-report-head"><p class="ru-eyebrow">미국 · 7인 AI 에이전트 위원회</p>
+<h1 class="ru-title">{{ ag.label }} <small class="muted">{{ ag.framework }}</small></h1>
 <p class="persona-note">{{ ag.name_en }}({{ ag.name_ko }})의 공개 저작에 근거한 프레임워크를 적용한 AI · 본인 견해 아님</p>
-<p class="subtitle">주마다 이 에이전트가 낸 최종(R3) 자산군 판단 기록입니다. 칸 아래 "근거 보기"에서 그 주의 근거·반증 조건과, 기간이 끝난 판단의 채점 결과를 볼 수 있습니다.</p>
+<p class="ru-lede">주마다 이 에이전트가 낸 최종(R3) 자산군 판단 기록입니다. 칸 아래 "근거 보기"에서 그 주의 근거·반증 조건과, 기간이 끝난 판단의 채점 결과를 볼 수 있습니다.</p>
 </header>
 
-<section id="agent-score" class="card-section"><h2>적중 기록</h2>
+<section id="agent-score" class="ru-section card-section"><h2 class="ru-h2">적중 기록</h2>
 {% if ag.score %}<p>단기 {{ '-' if ag.score.short.rate is none else ('%.0f%%'|format(ag.score.short.rate * 100)) }} <span class="muted">({{ ag.score.short.hits }}/{{ ag.score.short.n }})</span> · 중기 {{ '-' if ag.score.mid.rate is none else ('%.0f%%'|format(ag.score.mid.rate * 100)) }} <span class="muted">({{ ag.score.mid.hits }}/{{ ag.score.mid.n }})</span></p>
 <p class="muted">기간이 끝나 채점된 판단만 집계합니다. 위원회 기준선과의 비교는 <a href="{{ base }}index.html#sec-scorecard">적중 기록</a>에 있습니다.</p>
 {% else %}<p class="empty-note">아직 채점된 판단이 없습니다. 판단 후 4주(단기)·12주(중기)가 지나면 채점됩니다.</p>{% endif %}
 </section>
 
-<section id="agent-history" class="card-section"><h2>주간 판단 기록</h2>
+<section id="agent-history" class="ru-section card-section"><h2 class="ru-h2">주간 판단 기록</h2>
 {% if ag.dates %}
-<div class="table-wrap"><table class="history">
+<div class="ru-table-wrap"><table class="ru-table history">
   <thead><tr><th>자산군 · 기간</th>{% for d in ag.dates %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
   <tbody>{% for row in ag.rows %}<tr><th scope="row">{{ row.label }}</th>{% for c in row.cells %}<td>{% if c %}<span class="view-chip tone-{{ c.tone }}">{{ c.view }}</span>{% if c.hit is not none %}<br><span class="muted">{{ '적중' if c.hit else '불일치' }} ({{ c.realised }})</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
 </table></div>

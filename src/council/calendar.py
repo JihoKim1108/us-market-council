@@ -49,7 +49,7 @@ def with_prior_values(events: list[dict[str, Any]], anchors: list) -> list[dict[
         prior = []
         for aid in e.get("related_anchor_ids", []):
             a = amap.get(aid)
-            if a is not None:
+            if a is not None and a.value is not None:
                 prior.append({"anchor_id": aid, "label_ko": a.label_ko, "display": a.display, "obs_date": a.obs_date})
         out.append({**e, "prior": prior})
     return out

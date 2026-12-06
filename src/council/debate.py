@@ -480,6 +480,8 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
     if earn_log["status"] != "ok":
         ctx.warn(f"{earn_log['source']} 수집 실패(저장 이력 사용): {earn_log.get('error', '')[:120]}")
     store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log, "earnings_log": earn_log})
+    from council.chartdata import build as build_charts
+    store.save(run_date, "charts.json", build_charts(raw_series, asof, store.db_path))
     store.save(run_date, "calendar.json", {"checked_on": cal.get("checked_on"), "upcoming": ctx.events,
                                            "horizon_warning": hw, "last_date": max(e["date_et"] for e in cal["events"])})
 

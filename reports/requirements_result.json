@@ -16,17 +16,17 @@
     ]
   },
   "REQ-03": {
-    "title": "서술 속 숫자 = 앵커 표, 불일치 시 재생성·표시",
+    "title": "서술 속 숫자 = 앵커 표, 불일치 시 재생성·앵커 기반 대체 문장(RV-04)",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_marked_when_persistent -> ..................................                                       [100%]"
+      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_replaced_when_persistent -> .....................................                                    [100%]"
     ]
   },
   "REQ-04": {
     "title": "페르소나 카드(출처 5+, 2025~2026 2+, 최근 입장, 인용 규칙)",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_personas.py tests/unit/test_validate.py::test_quote_rule_removes_unregistered_quotes -> ................................                                         [100%]"
+      "pytest tests/unit/test_personas.py tests/unit/test_validate.py::test_quote_rule_removes_unregistered_quotes -> ..................................                                       [100%]"
     ]
   },
   "REQ-05": {
@@ -42,7 +42,7 @@
     "state": "pass",
     "evidence": [
       "pytest tests/e2e/test_pipeline.py::test_full_mock_e2e -> .                                                                        [100%]",
-      "data/runs/2026-11-28 (claude_cli, ok, agents 7)"
+      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)"
     ]
   },
   "REQ-07": {
@@ -77,7 +77,7 @@
     "title": "대시보드 3탭·추가 섹션·아카이브·방법론·한국어·모바일 폭",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> ..............                                                           [100%]",
+      "pytest tests/unit/test_site.py tests/e2e/test_pipeline.py::test_data_only_mode -> ...............                                                          [100%]",
       "`.venv/bin/python -m council site --backend mock --check` -> SITE CHECK OK: all required sections present and non-empty",
       "reports/screens/site_dist_mock_report.json contains required text"
     ]
@@ -87,7 +87,7 @@
     "state": "pass",
     "evidence": [
       "pytest tests/unit/test_store.py -> ..                                                                       [100%]",
-      "data/runs/2026-11-28 (claude_cli, ok, agents 7)"
+      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)"
     ]
   },
   "REQ-13": {
@@ -103,7 +103,7 @@
     "title": "비밀값 노출 없음",
     "state": "pass",
     "evidence": [
-      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 316 files + git history, 1 secret value(s) compared in memory"
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 381 files + git history, 1 secret value(s) compared in memory"
     ]
   },
   "REQ-15": {
@@ -118,7 +118,7 @@
     "title": "로컬 라이브 1회 + Actions 라이브 1회 성공",
     "state": "pass",
     "evidence": [
-      "data/runs/2026-11-28 (claude_cli, ok, agents 7)",
+      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)",
       "remote actions_live_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46158552054 backend=claude_cli status=ok"
     ]
   },

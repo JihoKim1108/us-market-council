@@ -2,23 +2,23 @@
 {% from "_macros.html.j2" import term with context %}
 {% block title %}방법론·면책 · US Market Council{% endblock %}
 {% block content %}
-<header class="hero"><span class="badge-top">AI INVESTMENT COMMITTEE</span><h1>방법론·면책</h1>
-<p class="subtitle">이 대시보드가 숫자를 어떻게 모으고, 에이전트가 어떻게 토론하며, 결과를 어떻게 검증하는지 설명합니다.</p></header>
+<header class="ru-report-head"><p class="ru-eyebrow">미국 · 7인 AI 에이전트 위원회</p><h1 class="ru-title">방법론·면책</h1>
+<p class="ru-lede">이 대시보드가 숫자를 어떻게 모으고, 에이전트가 어떻게 토론하며, 결과를 어떻게 검증하는지 설명합니다.</p></header>
 
-<section class="card-section"><h2>면책</h2>
+<section class="ru-section card-section"><h2 class="ru-h2">면책</h2>
 <p><strong>투자 권유가 아닙니다.</strong> 7개 에이전트는 실존 투자자의 <strong>공개 저작에 근거한 투자 프레임워크</strong>를 AI가 적용한 것이며, 해당 인물의 실제 견해·발언이 아닙니다. 인물 사진·로고는 쓰지 않고 이니셜 아바타만 씁니다. 페르소나는 공개 자료 기반의 근사치이므로 실제 인물의 판단과 다를 수 있습니다.</p></section>
 
-<section id="m-data" class="card-section"><h2>데이터 출처</h2>
+<section id="m-data" class="ru-section card-section"><h2 class="ru-h2">데이터 출처</h2>
 <p>모든 수치는 미국 세인트루이스 연준의 FRED에서 키 없이 CSV로 수집합니다(<code>fredgraph.csv?id=…</code>). 지표마다 값, 단위, 관측일, 수집 시각(UTC), 출처 URL, 신선도를 저장합니다. 변화폭·전년비·4주 평균·52주 고점 대비 같은 파생값은 코드가 계산합니다.</p>
 <p>신선도 기준(관측 기간 종료일부터): 일간 {{ settings.freshness.daily_business_days }}영업일, 주간 {{ settings.freshness.weekly_days }}일, 월간 {{ settings.freshness.monthly_days }}일, 분기 {{ settings.freshness.quarterly_days }}일. 기준월이 결측이면(예: 2025년 10월 CPI 공백) 전년비를 "산출 불가"로 표시하고 보간하지 않습니다.</p>
-<div class="table-wrap"><table><thead><tr><th>key</th><th>FRED ID</th><th>지표</th><th>주기</th></tr></thead><tbody>
+<div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>key</th><th>FRED ID</th><th>지표</th><th>주기</th></tr></thead><tbody>
 {% for s in series %}<tr><td><code>{{ s.key }}</code></td><td><a href="https://fred.stlouisfed.org/series/{{ s.fred_id }}" rel="noopener">{{ s.fred_id }}</a></td><td>{{ s.label_ko }}</td><td>{{ s.frequency }}</td></tr>{% endfor %}
 </tbody></table></div>
 <h3>배지 규칙 (고정 규칙, 값 미만이면 해당 배지)</h3>
 <ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
 </section>
 
-<section id="m-protocol" class="card-section"><h2>토론 프로토콜</h2>
+<section id="m-protocol" class="ru-section card-section"><h2 class="ru-h2">토론 프로토콜</h2>
 <ol>
 <li><strong>R1 블라인드</strong>: 7개 에이전트가 앵커 표·맥락 브리프·자기 카드·지난 회차 자기 결론·지난 회차 반증 점검만 보고 독립적으로 점수(−5~+5)와 근거, 반증 조건, 반박 가능한 주장을 냅니다. 다른 에이전트 출력은 보지 않습니다.</li>
 <li><strong>R2 반박</strong>: R1 점수로 정렬해 1↔7, 2↔6, 3↔5를 짝짓고 서로의 주장을 1~2개 반박합니다. 중앙값(4위) 에이전트는 양 끝 진영의 가장 약한 주장을 하나씩 반박합니다.</li>
@@ -33,7 +33,7 @@
 <p>에이전트 색상 분류(고정, 카드 기준): {% for k, g in groups.items() %}{{ g.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 
-<section id="m-assets" class="card-section"><h2>자산군 시각과 채점</h2>
+<section id="m-assets" class="ru-section card-section"><h2 class="ru-h2">자산군 시각과 채점</h2>
 <p>이 위원회는 투자 판단을 돕는 <strong>일반적 자산군 시각</strong>만 냅니다. 특정 종목·ETF·티커, 매수/매도 지시, 매매 타이밍, 레버리지, 구체적 비중(%)은 다루지 않으며, 코드가 이런 표현을 찾으면 다시 쓰게 합니다.</p>
 <ul>
 <li>각 에이전트는 자산군 5개 × 기간 2개(단기 1~4주, 중기 3~12개월)마다 확대·중립·축소 중 하나를 내거나, 프레임워크상 판단 근거가 없으면 <strong>기권</strong>합니다. 기권이 아니면 근거 지표와 반증 조건이 반드시 있어야 합니다.</li>
@@ -41,13 +41,28 @@
 <li>채점: 판단 후 단기는 4주, 중기는 12주 뒤 아래 지표 변화를 계산해, 중립 구간을 넘으면 확대·축소, 아니면 중립으로 보고 판단과 같으면 적중입니다. 기권·판단 보류는 채점하지 않습니다. 채점일 이후의 데이터는 쓰지 않으며, 만기일 4일 이내 마지막 관측값을 씁니다.</li>
 <li>비교 기준: 같은 자리에서 "항상 중립", "항상 확대", "직전 같은 기간의 추세를 따라가기"가 얼마나 맞았는지를 함께 보여 줍니다. 표본이 26회 미만이면 "참고용"으로 표시합니다.</li>
 </ul>
-<div class="table-wrap"><table><thead><tr><th>자산군</th><th>뜻</th><th>채점 지표</th><th>중립 구간(단기 / 중기)</th></tr></thead><tbody>
+<div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>자산군</th><th>뜻</th><th>채점 지표</th><th>중립 구간(단기 / 중기)</th></tr></thead><tbody>
 {% for a in assets_cfg.assets %}<tr><td>{{ a.label_ko }}</td><td>{{ a.meaning_ko }}</td><td>{{ {'pct_change': a.score.series ~ ' 변화율', 'yield_change_inverted': a.score.series ~ ' 변화(하락 = 우호)', 'carry_minus_equity': a.score.series ~ ' 이자 − S&P 500 변화율'}[a.score.measure] }}</td><td class="num">±{{ a.score.bands.short }} / ±{{ a.score.bands.mid }} {{ a.score.unit }}</td></tr>{% endfor %}
 </tbody></table></div>
 <p class="muted">한계: 가격 지수 기준이라 배당·채권 이자 수익은 반영하지 않습니다(단기채·현금만 2년물 금리를 이자로 반영). 7명이 같은 데이터를 보므로 판단끼리 독립적이지 않고, 매주 겹치는 기간을 채점하므로 표본 수보다 실제 정보량이 적습니다.</p>
 </section>
 
-<section id="m-validation" class="card-section"><h2>검증 방식</h2>
+<section id="m-v2" class="ru-section card-section"><h2 class="ru-h2">이익·밸류에이션, 일정, 시나리오, 시점 판정 (개정 v2)</h2>
+<h3 id="m-earnings">S&amp;P 500 이익·밸류에이션</h3>
+<p>FactSet이 매주 공개하는 Earnings Insight 보고서(PDF)에서 숫자만 코드가 추출합니다: 선행 12개월 P/E와 5·10년 평균, 분기 EPS 증가율, EPS 예상 상회 기업 비율, 가이던스(긍·부정) 기업 수, 보고서의 지수 종가. 문장·차트·표는 옮기지 않고 출처와 발행일을 표시합니다. 매주 값을 저장해 다음을 코드가 계산합니다.</p>
+<ul><li>선행 EPS = 지수 종가 ÷ 선행 P/E(P/E 반올림 때문에 ±0.3% 오차)</li>
+<li>선행 EPS 4주 변화율(이익 수정 방향의 <b>대용치</b>): 같은 분기 기준이면 보고서의 "분기말 대비 변화율"을 연결하고, 분기가 바뀌었으면 위 역산 EPS로 계산. 저장 이력이 4주 미만이면 "산출 불가(이력 n주)"</li>
+<li>주식 위험 프리미엄 <b>대용치</b> = 선행 이익수익률(100 ÷ 선행 P/E) − 10년 실질금리(FRED DFII10)</li></ul>
+<p>신선도: 발행일로부터 10일 이내 최신, 그 이후 지연. 수집에 실패하면 30일 안의 저장값을 쓰고 지연으로 표시하며, 없으면 "산출 불가"입니다. 애널리스트별 이익 상·하향 건수처럼 무료 공개 출처가 없는 지표는 넣지 않았습니다.</p>
+<h3 id="m-calendar">다음 주 일정</h3>
+<p>연준(FOMC), BLS(CPI·고용), BEA(GDP·PCE)의 공식 일정표에서 확인한 날짜만 <code>config/calendar.yaml</code>에 출처 URL과 함께 둡니다. 시각은 원천의 미국 동부시각으로 적고, 한국 시각은 서머타임을 반영해 코드가 바꿉니다. 매 회차 기준일 다음 날부터 7일 안의 일정을 코드가 고르고, 관련 지표의 직전 값을 붙입니다. 일정 파일의 마지막 날짜가 60일 이내로 남으면 실행 요약에 경고가 뜹니다. 시장 예상치(컨센서스)는 무료 공식 출처가 없어 싣지 않습니다.</p>
+<h3 id="m-scenarios">이벤트 조건부 시나리오</h3>
+<p>CIO는 다음 주 핵심 이벤트마다 결과 A·B를 기계 판독형으로 냅니다: 같은 지표에 반대 방향 조건(예: 기준금리 상단 4.00% 미만 / 이상)과, 그 결과일 때 바뀌는 자산군 시각. FOMC가 있으면 반드시 포함합니다. 다음 회차에 코드가 실제 값으로 어느 갈래가 일어났는지 판정하고(발표 전 데이터면 "판정 대기"), 위원회 시각이 시나리오대로 바뀌었는지 함께 공개합니다.</p>
+<h3 id="m-timing">시점 판정</h3>
+<p>지표마다 관측일과 발표일을 따로 둡니다. 일별 시장 데이터는 관측일이 발표일이고, 월·분기 지표는 공식 일정표의 발표일을, FactSet 지표는 발행일을 씁니다. 본문에 나온 날짜가 입력 자료에 없는 날짜이거나, 발표일이 이번 주가 아닌 지표를 "이번 주 발표"라고 쓰면 코드가 잡아 다시 쓰게 하고, 그래도 남으면 앵커 값으로 만든 문장으로 바꿉니다.</p>
+</section>
+
+<section id="m-validation" class="ru-section card-section"><h2 class="ru-h2">검증 방식</h2>
 <ul>
 <li><strong>숫자 대조</strong>: 모든 서술 필드에서 숫자를 뽑아(%, bp, 천 단위 구분, 만·천 단위 정규화) 앵커 값(표시 자릿수보다 한 자리 덜까지 반올림 허용), 코드 파생값, 화이트리스트(연도·날짜·점수 −5~+5·기간·순번·정책 상수), 같은 출력이 선언한 반증 임계값과 대조합니다. 맞지 않는 숫자가 있으면 최대 {{ settings.retries.number_regenerations }}회 재생성하고, 그래도 남으면 그 문장을 코드가 앵커 값으로 만든 문장(“근거 지표 최신 값: …”)으로 바꿉니다. 바뀐 내역은 실행 기록에만 남깁니다.</li>
 <li><strong>인용 규칙</strong>: 원문 직접 인용은 출처당 1회, 15단어 미만, 카드에 등록된 것만 허용합니다. 등록되지 않은 따옴표 인용은 따옴표를 제거해 서술로 바꿉니다.</li>
@@ -56,7 +71,7 @@
 <li><strong>맥락 브리프</strong>: 최근 7~14일 사건만, 출처 URL이 있는 것만 남깁니다. 브리프 속 숫자는 근거로 쓰지 못합니다.</li>
 </ul></section>
 
-<section id="m-sources" class="card-section"><h2>페르소나 출처 전체 목록</h2>
+<section id="m-sources" class="ru-section card-section"><h2 class="ru-h2">페르소나 출처 전체 목록</h2>
 {% for c in cards %}
 <h3>{{ c.label_ko }} <small class="muted">{{ c.framework_ko }}</small> <small class="persona-note">근거: {{ c.name_ko }}({{ c.name_en }}) 공개 저작 · {{ persona_note }}</small></h3>
 <p class="muted">소속: {{ c.affiliation }} (확인일 {{ c.affiliation_checked_on }}) · 렌즈: {{ c.lens }}</p>
@@ -64,21 +79,21 @@
 {% endfor %}
 </section>
 
-<section id="m-glossary" class="card-section"><h2>용어 풀이</h2>
+<section id="m-glossary" class="ru-section card-section"><h2 class="ru-h2">용어 풀이</h2>
 <dl class="glossary">{% for k, v in glossary.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
 </section>
 
-<section id="m-usage" class="card-section"><h2>최근 회차 사용량 (호출별)</h2>
+<section id="m-usage" class="ru-section card-section"><h2 class="ru-h2">최근 회차 사용량 (호출별)</h2>
 {% if usage and usage.calls %}
 <p class="muted">회차 {{ usage_date }} · 비용은 claude CLI가 보고한 클라이언트 추정치이며 실제 청구액이 아닙니다.</p>
-<div class="table-wrap"><table><thead><tr><th>호출</th><th>모델</th><th>입력</th><th>출력</th><th>캐시 읽기</th><th>비용(USD)</th><th>시간(초)</th><th>시도</th></tr></thead><tbody>
+<div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>호출</th><th>모델</th><th>입력</th><th>출력</th><th>캐시 읽기</th><th>비용(USD)</th><th>시간(초)</th><th>시도</th></tr></thead><tbody>
 {% for u in usage.calls %}<tr><td>{{ u.call_id }}</td><td>{{ u.model_reported or u.model }}</td><td class="num">{{ u.input_tokens }}</td><td class="num">{{ u.output_tokens }}</td><td class="num">{{ u.cache_read_tokens }}</td><td class="num">{{ '-' if u.cost_usd is none else '%.4f'|format(u.cost_usd) }}</td><td class="num">{{ '%.1f'|format(u.duration_ms / 1000) }}</td><td class="num">{{ u.attempts }}</td></tr>{% endfor %}
 </tbody></table></div>
 <p class="muted">합계: 호출 {{ usage.totals.calls }}회 · 입력 {{ '{:,}'.format(usage.totals.input_tokens) }} / 출력 {{ '{:,}'.format(usage.totals.output_tokens) }} 토큰 · 추정 비용 {{ ('$%.2f'|format(usage.totals.cost_usd)) if usage.totals.cost_usd is not none else '추정 불가' }} · 호출 시간 합계 {{ '%.1f'|format(usage.totals.duration_ms / 60000) }}분(병렬 포함)</p>
 {% else %}<p>최근 회차에 LLM 호출이 없습니다(데이터 전용).</p>{% endif %}
 </section>
 
-<section id="m-limits" class="card-section"><h2>한계</h2>
+<section id="m-limits" class="ru-section card-section"><h2 class="ru-h2">한계</h2>
 <ul>
 {% for x in excluded %}<li>{{ x.label_ko }}: {{ x.reason }}</li>{% endfor %}
 <li>숫자 검증은 값 기준 대조입니다. 우연히 다른 앵커 값과 같은 숫자는 통과할 수 있습니다.</li>

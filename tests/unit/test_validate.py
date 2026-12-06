@@ -151,3 +151,17 @@ def test_response_problems():
     assert any("2개" in p for p in response_problems(ok + ok[:1], rec))
     assert any("받지 않은" in p for p in response_problems(ok + [{"from_agent": "z", "claim_id": "c1"}], rec))
     assert response_problems([], []) == []
+
+
+def test_thousands_anchor_quoted_with_its_own_display():
+    """Regression (found in the v2 mock run): '−6천 명' failed against the payrolls anchor −6 (천 명)."""
+    from council.schemas import Anchor
+    from council.validate import NumberValidator
+    a = Anchor(anchor_id="payrolls_chg", series_key="payrolls", fred_id="PAYEMS", label_ko="비농업 고용 증감", value=-6.0,
+               unit="천 명", decimals=0, display="−6천 명", obs_date="2026-11-01", fetched_at_utc="t", source_url="u",
+               frequency="monthly", freshness="fresh", derived=True)
+    nv = NumberValidator([a])
+    assert nv.check_text("비농업 고용은 −6천 명으로 줄었다.").ok
+    assert nv.check_text("고용이 6,000명 줄었다.").ok
+    assert not nv.check_text("고용이 7천 명 줄었다.").ok
+    assert not nv.check_text("고용이 6만 명 줄었다.").ok

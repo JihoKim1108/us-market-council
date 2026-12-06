@@ -23,8 +23,23 @@ def test_check_page_detects_missing_and_empty(tmp_path):
 
 def test_required_ids_cover_spec():
     for i in ("sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio", "sec-falsifier-check",
-              "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "disclaimer", "usage-summary", "copy-summary"):
+              "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "disclaimer", "summary-md",
+              "sec-charts", "sec-calendar", "sec-earnings", "sec-review", "sec-appendix"):
         assert i in REQUIRED_IDS
+
+
+def test_rv12_order_check_detects_misplaced_section(tmp_path):
+    from council.site.build import ORDER_IDS
+    body = "".join(f'<section id="{i}"><h2>섹션 내용입니다 {i}</h2></section>' for i in ORDER_IDS)
+    ok = tmp_path / "ok.html"
+    ok.write_text(f'<html lang="ko"><head><meta name="viewport" content="w"></head><body>{body}</body></html>')
+    assert check_page(ok, ORDER_IDS) == []
+    swapped = ORDER_IDS[:]
+    swapped[1], swapped[2] = swapped[2], swapped[1]
+    bad = tmp_path / "bad.html"
+    bad.write_text('<html lang="ko"><head><meta name="viewport" content="w"></head><body>'
+                   + "".join(f'<section id="{i}"><h2>섹션 내용입니다 {i}</h2></section>' for i in swapped) + "</body></html>")
+    assert any("RV-12" in p for p in check_page(bad, ORDER_IDS))
 
 
 def test_decision_path_joins_anchor_values():
