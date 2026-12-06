@@ -36,3 +36,10 @@ def test_shell_skeleton_matches_partials_and_flags_drift():
     assert shell_dom.skeleton(page) == shell_skeleton()
     assert shell_dom.skeleton(page.replace('class="ru-site-nav"', 'class="nav"')) != shell_skeleton()
     assert shell_dom.skeleton(page.replace('<h2 id="ft-gen">', '<h3 id="ft-gen">')) != shell_skeleton()
+
+
+def test_bare_dot_zero_flagged_except_anchor_display_and_numeric_cells():
+    assert number_render_problems("<p>평균 ≤ 3.0 → 낙관</p>")
+    assert number_render_problems("<p>미시간 심리 48.0</p>", allowed={"48.0"}) == []
+    assert number_render_problems('<table><tr><td class="num">9.0</td></tr></table>') == []
+    assert number_render_problems("<p>±3.0% 와 4.0%p</p>") == []

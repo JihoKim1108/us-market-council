@@ -19,7 +19,7 @@
     "title": "서술 속 숫자 = 앵커 표, 불일치 시 재생성·앵커 기반 대체 문장(RV-04)",
     "state": "pass",
     "evidence": [
-      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_replaced_when_persistent -> .....................................                                    [100%]"
+      "pytest tests/unit/test_validate.py tests/e2e/test_pipeline.py::test_fabricated_number_regenerated tests/e2e/test_pipeline.py::test_fabricated_number_replaced_when_persistent -> ......................................                                   [100%]"
     ]
   },
   "REQ-04": {
@@ -103,7 +103,7 @@
     "title": "비밀값 노출 없음",
     "state": "pass",
     "evidence": [
-      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 421 files + git history, 1 secret value(s) compared in memory"
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 423 files + git history, 1 secret value(s) compared in memory"
     ]
   },
   "REQ-15": {

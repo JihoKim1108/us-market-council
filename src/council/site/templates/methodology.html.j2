@@ -15,7 +15,7 @@
 {% for s in series %}<tr><td><code>{{ s.key }}</code></td><td><a href="https://fred.stlouisfed.org/series/{{ s.fred_id }}" rel="noopener">{{ s.fred_id }}</a></td><td>{{ s.label_ko }}</td><td>{{ s.frequency }}</td></tr>{% endfor %}
 </tbody></table></div>
 <h3>배지 규칙 (고정 규칙, 값 미만이면 해당 배지)</h3>
-<ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub|thousands }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
+<ul>{% for aid, rules in badge_rules.items() %}<li><code>{{ aid }}</code>: {% for ub, label, tone in rules %}{{ label }}{% if ub is not none %}(&lt; {{ ub }}){% endif %}{% if not loop.last %} → {% endif %}{% endfor %}</li>{% endfor %}</ul>
 </section>
 
 <section id="m-protocol" class="ru-section card-section"><h2 class="ru-h2">토론 프로토콜</h2>
@@ -29,7 +29,7 @@
 <h3>코드가 계산하는 집계</h3>
 <p>평균, 중앙값, 표준편차(위원회 전체 모집단 표준편차), 범위, R1→R3 이동량, 7×7 동의 행렬, 스탠스 라벨(평균 구간 고정 규칙), 합의 지지자 검증은 모두 코드가 계산합니다. LLM은 계산하지 않습니다.</p>
 <p>동의 행렬: 명시 관계(R3 공감 +1, 충돌 −1, 언급 없음 0의 양방향 평균)와 점수 근접도(1 − 2×|점수 차|/10)를 {{ settings.agreement.distance_weight }} 비중으로 섞어 −1~+1로 자릅니다.</p>
-<p>스탠스 라벨 구간: {% for b in settings.stance_bands %}평균 ≤ {{ b.max }} → {{ b.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p>스탠스 라벨 구간: {% for b in settings.stance_bands %}평균 ≤ {{ b.max|bound }} → {{ b.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
 <p>에이전트 색상 분류(고정, 카드 기준): {% for k, g in groups.items() %}{{ g.label }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
 
@@ -42,7 +42,7 @@
 <li>비교 기준: 같은 자리에서 "항상 중립", "항상 확대", "직전 같은 기간의 추세를 따라가기"가 얼마나 맞았는지를 함께 보여 줍니다. 표본이 26회 미만이면 "참고용"으로 표시합니다.</li>
 </ul>
 <div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>자산군</th><th>뜻</th><th>채점 지표</th><th>중립 구간(단기 / 중기)</th></tr></thead><tbody>
-{% for a in assets_cfg.assets %}<tr><td>{{ a.label_ko }}</td><td>{{ a.meaning_ko }}</td><td>{{ {'pct_change': a.score.series ~ ' 변화율', 'yield_change_inverted': a.score.series ~ ' 변화(하락 = 우호)', 'carry_minus_equity': a.score.series ~ ' 이자 − S&P 500 변화율'}[a.score.measure] }}</td><td class="num">±{{ a.score.bands.short }} / ±{{ a.score.bands.mid }} {{ a.score.unit }}</td></tr>{% endfor %}
+{% for a in assets_cfg.assets %}<tr><td>{{ a.label_ko }}</td><td>{{ a.meaning_ko }}</td><td>{{ {'pct_change': a.score.series ~ ' 변화율', 'yield_change_inverted': a.score.series ~ ' 변화(하락 = 우호)', 'carry_minus_equity': a.score.series ~ ' 이자 − S&P 500 변화율'}[a.score.measure] }}</td><td class="num">±{{ a.score.bands.short|bound }}{{ a.score.unit }} / ±{{ a.score.bands.mid|bound }}{{ a.score.unit }}</td></tr>{% endfor %}
 </tbody></table></div>
 <p class="muted">한계: 가격 지수 기준이라 배당·채권 이자 수익은 반영하지 않습니다(단기채·현금만 2년물 금리를 이자로 반영). 7명이 같은 데이터를 보므로 판단끼리 독립적이지 않고, 매주 겹치는 기간을 채점하므로 표본 수보다 실제 정보량이 적습니다.</p>
 </section>

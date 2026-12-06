@@ -545,6 +545,7 @@ def env() -> Environment:
     e.filters["opko"] = lambda op: OP_KO.get(op, op)
     e.filters["plain2s"] = lambda v: fmt_plain(v, 2, signed=True)
     e.filters["kst"] = fmt_kst
+    e.filters["bound"] = lambda v: f"{float(v):g}".replace("-", "\u2212")
     e.filters["thousands"] = lambda v: "-" if v is None else (f"{v:,}" if isinstance(v, int) else str(v))
     e.filters["names_of"] = lambda ids, names: ", ".join(names.get(i, i) for i in ids)
     e.filters["pct"] = lambda v: "-" if v is None else f"{abs(v) / 5 * 50:.1f}%"
@@ -635,6 +636,19 @@ def share_meta(vm: dict, image_path: Path, rel_url: str) -> dict:
 _MINUS_RE = re.compile(r"(?<![\w\-\u2212./:])-(?=\d)")
 
 
+def badge_rules_display(latest: dict | None) -> dict[str, list[tuple[str | None, str, str]]]:
+    """Badge-rule bounds in each anchor's unit and precision (RV-05: the same format function as thresholds)."""
+    meta: dict[str, dict] = {x["key"]: {"anchor_id": x["key"], "unit": x.get("unit", ""), "decimals": x.get("decimals", 2)}
+                             for x in indicators()["series"]}
+    for a in (((latest or {}).get("anchors") or {}).get("anchors") or []):
+        meta[a["anchor_id"]] = a
+    def bound(ub: float, aid: str) -> str:
+        t = fmt_threshold(ub, meta.get(aid))
+        return re.sub(r"(\d)\.0+(?=\D|$)", r"\1", t) if float(ub).is_integer() else t   # 60.0 -> 60, 4.0% -> 4%
+    return {aid: [(bound(ub, aid) if ub is not None else None, label, tone) for ub, label, tone in rules]
+            for aid, rules in BADGE_RULES.items()}
+
+
 def tidy_text(page: str) -> str:
     """ASCII hyphen used as a minus sign in visible text (LLM prose, threshold text) -> U+2212.
     Markup, attributes, <script> and <style> are left untouched."""
@@ -715,7 +729,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     p = out / "methodology.html"
     _write_html(p, e.get_template("methodology.html.j2").render(page_kind="methodology",
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
-        excluded=indicators().get("excluded", []), badge_rules=BADGE_RULES, settings=settings(),
+        excluded=indicators().get("excluded", []), badge_rules=badge_rules_display(latest), settings=settings(),
         groups=GROUPS, glossary=GLOSSARY, assets_cfg=assets(), usage=(latest or {}).get("usage") or {},
         usage_date=(latest or {}).get("run_date"), page_url=site_url() + "methodology.html", **common),
         encoding="utf-8")
@@ -848,9 +862,20 @@ def _visible(fragment: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", fragment))
 
 
-def number_render_problems(page: str, name: str = "index.html") -> list[str]:
+_BARE_DOT0 = re.compile(r"(?<![\d.,])\d+\.0(?![\d%A-Za-z가-힣])")   # 240000.0, 4.0 with no unit
+
+
+def number_render_problems(page: str, name: str = "index.html", allowed: set[str] | None = None) -> list[str]:
+    """allowed: anchor display strings (an anchor shown at its configured precision, e.g. sentiment 48.0)."""
     text = _visible(page)
+    for a in sorted(allowed or (), key=len, reverse=True):
+        text = text.replace(a, " ")
     hits = [m.group(0) for rx in _NUM_BAD for m in rx.finditer(text)]
+    # numeric table cells keep a fixed precision per column (e.g. seconds 9.0); prose and labels may not end in a bare .0
+    prose = _visible(re.sub(r'<td class="num">.*?</td>', " ", page, flags=re.S))
+    for a in sorted(allowed or (), key=len, reverse=True):
+        prose = prose.replace(a, " ")
+    hits += [m.group(0) for m in _BARE_DOT0.finditer(prose)]
     return [f"{name}: unformatted numbers in rendered text {hits[:5]} (RV-05)"] if hits else []
 
 
@@ -891,10 +916,13 @@ def check_site(out: Path) -> list[str]:
     if not (out / "index.html").exists():
         return ["index.html missing"]
     probs += check_page(out / "index.html", REQUIRED_IDS)
+    allowed: set[str] = set()
+    for af in out.glob("data/runs/*/anchors.json"):
+        allowed |= {a.get("display") or "" for a in json.loads(af.read_text(encoding="utf-8")).get("anchors", [])} - {""}
     for page in sorted(out.rglob("*.html")):
         txt = page.read_text(encoding="utf-8")
         rel = str(page.relative_to(out))
-        probs += number_render_problems(txt, rel) + style_render_problems(txt, rel)
+        probs += number_render_problems(txt, rel, allowed) + style_render_problems(txt, rel)
         if shell_dom.skeleton(txt) != shell_skeleton():
             probs.append(f"{rel}: site header/footer structure differs from the shared research-ui partials (RV-16)")
     for agent in agent_ids():
