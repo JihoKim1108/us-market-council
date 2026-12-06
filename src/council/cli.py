@@ -28,14 +28,26 @@ def _store(backend: str) -> RunStore:
 
 def cmd_fetch(args) -> int:
     run_date = args.date or today_utc()
+    from council.data.earnings import add_earnings_anchors
     anchors, log_entries = build_anchors(date.fromisoformat(run_date))
     store = _store(args.backend)
-    store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": log_entries})
+    anchors, earn_log = add_earnings_anchors(anchors, date.fromisoformat(run_date), store.db_path)
+    print(f"earnings: {earn_log['status']} {earn_log.get('report_date', earn_log.get('error', ''))}")
+    store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": log_entries, "earnings_log": earn_log})
     ok = sum(1 for e in log_entries if e["status"] == "ok")
     print(f"fetched {ok}/{len(log_entries)} series, {len(anchors)} anchors -> {store.run_dir(run_date)}/anchors.json")
     for a in anchors:
         print(f"  {a.anchor_id:28s} {a.display:>14s}  {a.obs_date or '-':10s} {a.freshness}")
     return 0 if ok == len(log_entries) else 1
+
+
+def cmd_earnings_backfill(args) -> int:
+    from council.data.earnings import backfill
+    dates = [date.fromisoformat(d.strip()) for d in args.dates.split(",") if d.strip()]
+    rows = backfill(dates, _store(args.backend).db_path)
+    for r in rows:
+        print(json.dumps(r, ensure_ascii=False))
+    return 0 if all(r["status"] == "ok" for r in rows) else 1
 
 
 def cmd_brief(args) -> int:
@@ -182,6 +194,11 @@ def build_parser() -> argparse.ArgumentParser:
     f = sub.add_parser("fetch", help="collect FRED anchors")
     f.add_argument("--date"); f.add_argument("--backend", default="data_only", choices=BACKENDS)
     f.set_defaults(func=cmd_fetch)
+
+    eb = sub.add_parser("earnings-backfill", help="store past FactSet Earnings Insight editions")
+    eb.add_argument("--dates", required=True, help="comma-separated publication dates, e.g. 2026-11-06,2026-11-13")
+    eb.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
+    eb.set_defaults(func=cmd_earnings_backfill)
 
     b = sub.add_parser("brief", help="context brief only")
     b.add_argument("--date"); b.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)

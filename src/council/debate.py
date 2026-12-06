@@ -18,6 +18,7 @@ from council import stats as st
 from council.config import ROOT, agent_ids, assets, paths_for, settings
 from council.context.brief import brief_text, make_brief
 from council.data.anchors import anchors_table_text, build_anchors
+from council.data.earnings import add_earnings_anchors
 from council.llm.base import AuthError, Backend, LLMError, SchemaError, Usage
 from council.personas import all_cards, card_prompt_text, registered_quotes
 from council.prompts import render
@@ -426,7 +427,8 @@ def run_cio(ctx: Ctx, brief: dict, fc: dict, r1: dict, r2: dict, r3: dict, s: di
 def run(run_date: str, backend_name: str, backend: Backend | None = None,
         fetcher: Callable | None = None, store: RunStore | None = None,
         brief_enabled: bool | None = None, agents: list[str] | None = None,
-        reuse_brief: bool = False) -> dict[str, Any]:
+        reuse_brief: bool = False, earnings_get: Callable | None = None,
+        earnings_text: Callable | None = None) -> dict[str, Any]:
     started = now_utc()
     if store is None:
         p = paths_for(backend_name)
@@ -439,12 +441,19 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
 
     raw_series: dict = {}
     anchors, fetch_log = build_anchors(date.fromisoformat(run_date), fetcher, keep=raw_series)
+    if earnings_get is None and fetcher is not None:
+        earnings_get = lambda url: None  # noqa: E731  injected FRED data (tests): never hit the network
+    ekw = {"text_of": earnings_text} if earnings_text else {}
+    anchors, earn_log = add_earnings_anchors(anchors, date.fromisoformat(run_date), store.db_path,
+                                             get=earnings_get, **ekw)
     ctx = Ctx(run_date=run_date, backend_name=backend_name, backend=backend, anchors=anchors,
               agents=ctx_agents, models=models)
     for e in fetch_log:
         if e["status"] != "ok":
             ctx.warn(f"FRED {e['fred_id']} 수집 실패: {e.get('error', '')[:120]}")
-    store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log})
+    if earn_log["status"] != "ok":
+        ctx.warn(f"{earn_log['source']} 수집 실패(저장 이력 사용): {earn_log.get('error', '')[:120]}")
+    store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log, "earnings_log": earn_log})
 
     prev = store.previous_run(run_date)
     prev_r1 = store.load(prev, "r1.json") if prev else None

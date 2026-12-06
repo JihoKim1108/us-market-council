@@ -17,6 +17,7 @@ dependencies = [
   "anthropic>=0.40",
   "jsonschema>=4.20",
   "pillow>=10",
+  "pypdf>=5",
 ]
 
 [project.optional-dependencies]

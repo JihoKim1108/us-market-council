@@ -29,6 +29,8 @@ class Anchor(Strict):
     freshness: Literal["fresh", "stale", "unavailable"]
     derived: bool = False
     note_ko: str = ""
+    source_name: str = "FRED"
+    released_at: str | None = None   # 발표·결정일(B1). 일별 시장 데이터는 관측일
 
 
 # ---------------------------------------------------------------- brief

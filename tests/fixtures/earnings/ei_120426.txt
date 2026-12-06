@@ -1,0 +1,13 @@
+# Trimmed excerpt (metric sentences only) of FactSet Earnings Insight, December 4, 2026.
+# Test fixture for the number parser; not published. Source: https://insight.factset.com/
+December 4, 2026
+      • Earnings Growth: For Q4 2026, the estimated (year-over-year) earnings growth rate for the S&P 500 is 29.5%.
+      • Earnings Guidance: For Q4 2026, 52 S&P 500 companies have issued negative EPS guidance and 56 S&P 500
+        companies have issued positive EPS guidance.
+      • Valuation: The forward 12-month P/E ratio for the S&P 500 is 17.5. This P/E ratio is below the 5-year average
+        (19.7) and below the 10-year average (19.1).
+      • Earnings Scorecard: For Q3 2026 (with 99% of S&P 500 companies reporting actual results), 85% of S&P 500
+        companies have reported a positive EPS surprise
+(September 30). Since the end of the third quarter (September 30), the price of the index has decreased by 3.2% while the
+forward 12-month EPS estimate has increased by 4.8%.
+The bottom-up target price for the S&P 500 is 9,066.01, which is 22.4% above the closing price of 7,405.98.

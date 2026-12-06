@@ -9,7 +9,7 @@ from council.llm.base import AuthError
 from council.llm.mock import MockBackend
 from council.site.build import build_site, check_site
 from council.store import RUN_FILES, RunStore
-from tests.conftest import fixture_fetcher
+from tests.conftest import fixture_earnings_get, fixture_earnings_text, fixture_fetcher
 from council.data.fred import FredError
 
 DATE = "2026-11-28"
@@ -17,6 +17,8 @@ DATE = "2026-11-28"
 
 def run(tmp_path, backend=None, fetcher=fixture_fetcher, date=DATE, store=None, **kw):
     store = store or RunStore(tmp_path / "runs", tmp_path / "db.sqlite")
+    kw.setdefault("earnings_get", fixture_earnings_get)
+    kw.setdefault("earnings_text", fixture_earnings_text)
     meta = debate.run(date, "mock", backend=backend or MockBackend(), fetcher=fetcher, store=store, **kw)
     return meta, store
 

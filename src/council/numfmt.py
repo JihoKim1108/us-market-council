@@ -6,7 +6,7 @@ distances, scenario conditions, table cells and chart labels — goes through th
 Rules
 - unit "%"  -> "4.85%"          unit "%p" -> "0.25%p"        unit "bp" -> "+12bp"
 - unit "건" -> "240,000건"      unit "천 명" -> "+119천 명"   unit "달러/배럴" -> "$58.20"
-- unit "index"/"pt"/"" -> "6,849.09"   unit "배" -> "21.4배"
+- unit "index"/"pt"/"" -> "6,849.09"   unit "배" -> "21.4배"   unit "달러" -> "$423.20"   unit "개" -> "52개"
 - thousands separator always; negative sign is U+2212 "−"; "+" only when signed=True
 - decimals come from the anchor (display precision); a threshold keeps up to 2 extra
   decimals only when it really has them (4.125 on a 2-decimal anchor -> "4.125%")
@@ -42,9 +42,9 @@ def fmt_value(value: float | None, unit: str, decimals: int, signed: bool = Fals
     s = _num(value, decimals, signed)
     if unit in ("index", "pt", ""):
         return s
-    if unit == "달러/배럴":
+    if unit in ("달러/배럴", "달러"):
         return (s[0] + "$" + s[1:]) if s[0] in "+" + MINUS else "$" + s
-    if unit in ("bp", "%", "%p", "건", "배"):
+    if unit in ("bp", "%", "%p", "건", "배", "개"):
         return s + unit
     if unit == "천 명":
         return s + "천 명"
