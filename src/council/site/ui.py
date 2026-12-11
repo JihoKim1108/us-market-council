@@ -1,7 +1,7 @@
-"""research-ui v1 integration (B5, RV-16): vendored copy of the hub's design system.
+"""research-ui v2 integration (B5, RV-16): vendored copy of the hub's design system.
 
-The files under vendor/research-ui/v1 are copied verbatim from the hub repository
-(jihokim1108.github.io/assets/research-ui/v1); scripts/check_ui_sync.py verifies the hashes."""
+The files under vendor/research-ui/v2 are copied verbatim from the hub repository
+(jihokim1108.github.io/assets/research-ui/v2); scripts/check_ui_sync.py verifies the hashes."""
 from __future__ import annotations
 
 import html
@@ -10,11 +10,11 @@ from pathlib import Path
 
 from council.config import resolve
 
-UI_REL = "vendor/research-ui/v1/"
+UI_REL = "vendor/research-ui/v2/"
 
 
 def ui_dir() -> Path:
-    return resolve("vendor/research-ui/v1")
+    return resolve("vendor/research-ui/v2")
 
 
 def partial(name: str, **kw: str) -> str:
@@ -31,7 +31,7 @@ def head(base: str) -> str:
 
 
 def site_header() -> str:
-    return partial("site-header.html", CUR_HOME="", CUR_US=' aria-current="page"', CUR_KR="")
+    return partial("site-header.html", CUR_HOME="", CUR_US=' aria-current="page"', CUR_KR="", CUR_APT="")
 
 
 def site_footer(sources_html: str, disclaimer: str, generated_html: str) -> str:

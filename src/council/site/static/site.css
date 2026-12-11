@@ -1,4 +1,4 @@
-/* US Market Council — project components on top of research-ui v1 (tokens only; no colours of its own
+/* US Market Council — project components on top of research-ui v2 (tokens only; no colours of its own
    except the three framework-group hues, defined for both themes). */
 :root {
   --bg: var(--ru-bg); --fg: var(--ru-text); --muted: var(--ru-text-2); --card: var(--ru-surface); --line: var(--ru-border);
@@ -13,7 +13,7 @@
 .us-subnav { display: flex; gap: var(--ru-s1); flex-wrap: wrap; padding-top: var(--ru-s3); font-size: var(--ru-fs-14); }
 .us-subnav a { color: var(--ru-text-2); text-decoration: none; padding: 6px var(--ru-s3); border-radius: 999px; border: 1px solid transparent; min-height: 36px; display: inline-flex; align-items: center; }
 .us-subnav a[aria-current] { color: var(--ru-text); border-color: var(--ru-border); background: var(--ru-surface); font-weight: 600; }
-.card-section { scroll-margin-top: calc(var(--ru-header-h) + 12px); }
+.card-section { scroll-margin-top: calc(var(--ru-header-h) + 56px); }
 .card-section h4 { font-size: var(--ru-fs-14); margin: 12px 0 4px; }
 .banner { border-radius: var(--ru-radius); padding: var(--ru-s3) var(--ru-s4); margin: var(--ru-s3) 0; }
 .banner-warn, .banner-danger { background: var(--ru-warn-bg); border: 1px solid var(--ru-warn-border); }
@@ -94,7 +94,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 .watermark > span { transform: rotate(-24deg); white-space: nowrap; }
 svg.trend { width: 100%; height: auto; }
 svg .zero { stroke: var(--muted); stroke-dasharray: 4 4; } svg .line { fill: none; stroke: var(--accent); stroke-width: 2.5; }
-svg circle { fill: var(--accent); } svg text { fill: var(--fg); font-size: 11px; } svg .svg-axis { fill: var(--muted); }
+main svg circle { fill: var(--accent); } main svg text { fill: var(--fg); font-size: 11px; } main svg .svg-axis { fill: var(--muted); }
 .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
 .map-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
 .map-members { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -187,3 +187,9 @@ table.history td { text-align: center; white-space: nowrap; }
 /* 표: 좁은 화면에서 머리글·날짜·숫자가 글자 단위로 끊기지 않게 하고, 넘치면 가로 스크롤 */
 .ru-table-wrap th, .ru-table-wrap td:first-child { white-space: nowrap; overflow-wrap: normal; }
 .ru-table-wrap td.wide { min-width: 12em; }
+
+/* research-ui v2: the same page head and section band as the hub's /apt/ page */
+.us-badge { color: var(--ru-c-us); background: var(--ru-c-us-bg); border-color: color-mix(in srgb, var(--ru-c-us) 25%, transparent); }
+.us-eyebrow-date { color: var(--ru-text-2); font-weight: 500; }
+.ru-subnav { margin-top: var(--ru-s2); }
+.ru-subnav + .ru-section { border-top: 0; }

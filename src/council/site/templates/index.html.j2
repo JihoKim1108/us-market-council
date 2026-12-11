@@ -4,20 +4,8 @@
 {% block bodyclass %}{% if is_mock %}is-mock{% endif %}{% endblock %}
 {% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true"><span>테스트 데이터</span></div>{% endif %}{% endblock %}
 {% block content %}
-<div class="ru-layout">
-<details class="ru-toc" open><summary>목차</summary><ol>
-  <li><a href="#sec-glance">① 한눈에</a></li>
-  <li><a href="#sec-charts">② 핵심 차트</a></li>
-  <li><a href="#sec-calendar">③ 다음 주 일정·시나리오</a></li>
-  <li><a href="#sec-assets">④ 자산군 시각 상세</a></li>
-  <li><a href="#sec-earnings">⑤ 이익·밸류에이션</a></li>
-  <li><a href="#sec-review">⑥ 지난주 대비·점검·적중</a></li>
-  <li><a href="#sec-anchors">⑦ 거시 앵커</a></li>
-  <li><a href="#sec-appendix">⑧ 부록</a></li>
-</ol></details>
-<div class="ru-main">
 <header class="ru-report-head" id="report-head">
-  <p class="ru-eyebrow">미국 · 7인 AI 에이전트 위원회 · 기준 {{ run_date }}</p>
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 7인 AI 에이전트 위원회</span><span class="us-eyebrow-date">기준 {{ run_date }}</span></p>
   <h1 class="ru-title">미국 시장 주간 브리핑{% if cio %}: {{ cio.regime_label_ko }}{% endif %}</h1>
   {% if cio %}<p class="ru-lede">{{ cio.one_line_summary_ko }}</p>{% else %}<p class="ru-lede">이번 회차는 에이전트를 실행하지 않은 데이터 전용 회차입니다. 지표와 일정, 반증 점검만 제공합니다.</p>{% endif %}
   <div class="ru-meta"><span>실행 완료 {{ generated_kst }}</span><span>데이터 FRED · FactSet Earnings Insight</span><span class="ru-pill">{{ persona_note }}</span></div>
@@ -33,6 +21,16 @@
 {% if kpis %}<div class="ru-kpis" style="--ru-kpi-n: {{ kpis|length }}">{% for k in kpis %}<div class="ru-kpi"><span class="ru-kpi-label">{{ k.label }}</span><span class="ru-kpi-value">{{ k.value }}</span>{% if k.chg %}<span class="ru-chg {{ k.chg.cls }}">{{ k.chg.text }}</span>{% elif k.sub %}<span class="ru-muted ru-small">{{ k.sub }}</span>{% endif %}<span class="ru-kpi-src">{{ k.src }}</span></div>{% endfor %}</div>{% endif %}
 {% if key_points %}<section class="ru-keypoints" aria-labelledby="kp-title"><h2 id="kp-title">핵심 요약</h2><ol>{% for p in key_points %}<li>{{ p }}</li>{% endfor %}</ol></section>{% endif %}
 
+<nav class="ru-subnav" aria-label="이 페이지 목차"><ol>
+  <li><a href="#sec-glance">① 한눈에</a></li>
+  <li><a href="#sec-charts">② 핵심 차트</a></li>
+  <li><a href="#sec-calendar">③ 다음 주 일정·시나리오</a></li>
+  <li><a href="#sec-assets">④ 자산군 시각 상세</a></li>
+  <li><a href="#sec-earnings">⑤ 이익·밸류에이션</a></li>
+  <li><a href="#sec-review">⑥ 지난주 대비·점검·적중</a></li>
+  <li><a href="#sec-anchors">⑦ 거시 앵커</a></li>
+  <li><a href="#sec-appendix">⑧ 부록</a></li>
+</ol></nav>
 <section id="sec-glance" class="ru-section card-section glance">
   <h2 class="ru-h2">① 이번 주 한눈에</h2>
   {% if glance %}
@@ -452,6 +450,4 @@
   <p class="muted">숫자 검증: 최초 위반 {{ meta.validation.initial_violations if meta.validation else 0 }}건 → 재생성 {{ meta.validation.regenerations if meta.validation else 0 }}회 → 잔여 {{ meta.validation.final_violations if meta.validation else 0 }}건 · 제거한 비등록 인용 {{ meta.validation.quotes_removed if meta.validation else 0 }}건</p>
 </section>
 </section>
-</div>
-</div>
 {% endblock %}

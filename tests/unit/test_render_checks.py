@@ -29,7 +29,7 @@ def test_style_check_per_main_section_and_per_paragraph():
 def test_shell_skeleton_matches_partials_and_flags_drift():
     from council.site import shell_dom, ui
     from council.site.build import shell_skeleton
-    page = (ui.partial("site-header.html", CUR_HOME="", CUR_US=' aria-current="page"', CUR_KR="")
+    page = (ui.partial("site-header.html", CUR_HOME="", CUR_US=' aria-current="page"', CUR_KR="", CUR_APT="")
             + "<main id=\"main\"></main>"
             + ui.partial("site-footer.html", SOURCES="<ul><li>FRED</li></ul>", DISCLAIMER="<p>면책</p>",
                          GENERATED="<p>생성</p>"))

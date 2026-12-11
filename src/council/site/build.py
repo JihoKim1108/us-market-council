@@ -906,7 +906,7 @@ def style_render_problems(page: str, name: str = "index.html") -> list[str]:
 
 def shell_skeleton() -> list:
     """Header/footer skeleton of the vendored partials (kept identical to the hub's by the hash check)."""
-    return shell_dom.skeleton(shell_dom.fill_partials(ui.partial("site-header.html", CUR_HOME="", CUR_US="", CUR_KR=""),
+    return shell_dom.skeleton(shell_dom.fill_partials(ui.partial("site-header.html", CUR_HOME="", CUR_US="", CUR_KR="", CUR_APT=""),
                                                       ui.partial("site-footer.html", SOURCES="<p>x</p>",
                                                                  DISCLAIMER="<p>x</p>", GENERATED="<p>x</p>")))
 
