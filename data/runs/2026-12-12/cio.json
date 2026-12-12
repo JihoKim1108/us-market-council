@@ -1,0 +1,310 @@
+{
+  "output": {
+    "regime_label_ko": "이익은 버티고 신용·변동성은 흔들리는 긴축 후반 경계 국면",
+    "consensus": [
+      {
+        "title_ko": "경계의 근거는 침체가 아니라 할인율과 얇은 보상이다",
+        "detail_ko": "청구 4주 평균 191,750건, 실업률 4.0%, 실질 GDP 4.3%로 실물 지표는 꺾이지 않았다. 경계의 근거는 10년 실질금리 2.80%와 위험 프리미엄 대용치 3.22%p로 표시되는 낮은 보상에 있다. 하이일드 스프레드 3.76%p는 방향은 나쁘지만 아직 강제 매도형 스트레스 수준은 아니다.",
+        "supporting_agents": [
+          "sonders",
+          "mauboussin",
+          "marks",
+          "elerian",
+          "grantham"
+        ]
+      },
+      {
+        "title_ko": "중기적으로는 단기채·현금이 주식보다 유리하다",
+        "detail_ko": "2년물 4.78%, 기준금리 상단 4.25%에서 단기 자산이 받는 금리는 주식 위험 프리미엄 대용치 3.22%p에 비해 뒤지지 않는다. 근원 PCE 3.3%가 목표를 웃돌아 금리가 빠르게 내려올 근거도 약하다. 따라서 위험을 지지 않고 받는 수익이 매력적인 환경이다.",
+        "supporting_agents": [
+          "mauboussin",
+          "elerian",
+          "marks",
+          "dalio",
+          "grantham"
+        ]
+      },
+      {
+        "title_ko": "이익 상향 수정이 주식 축소를 막는 완충이다",
+        "detail_ko": "선행 EPS 4주 변화 +1.7%, Q4 EPS 증가율 추정 +29.4%, 긍정 가이던스 57개 대 부정 53개로 이익 사이클은 꺾이지 않았다. 선행 P/E 16.6배는 5년 평균 19.7배보다 낮다. 그래서 S&P 500이 52주 고점 대비 −9.6% 빠졌는데도 중기 주식을 축소로 낮출 근거는 부족하다.",
+        "supporting_agents": [
+          "yardeni",
+          "sonders",
+          "mauboussin",
+          "marks",
+          "dalio",
+          "elerian"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "이번 조정은 매수 기회인가, 구조적 경고인가",
+        "side_a_agents": [
+          "yardeni"
+        ],
+        "side_b_agents": [
+          "dalio",
+          "grantham"
+        ],
+        "detail_ko": "야데니 에이전트는 이익이 오르는데 주가가 빠져 밸류에이션이 압축된 것으로 보고 중기 확대를 유지한다. 달리오 에이전트는 30년물 5.30%와 스프레드 4주 +56bp를 근거로 자금 비용이 이익보다 먼저 반응한 것으로 본다. 그랜섬 에이전트는 실질금리 2.80%에서 위험 프리미엄 대용치 3.22%p는 보상이 부족하고 이익률 평균회귀 위험도 남는다고 본다."
+      },
+      {
+        "axis_title_ko": "장기금리 하락의 성격",
+        "side_a_agents": [
+          "dalio"
+        ],
+        "side_b_agents": [
+          "marks"
+        ],
+        "detail_ko": "달리오 에이전트는 10년물 1주 −15bp 하락이 VIX +7.77, S&P 500 1주 −3.2%와 함께 나타났으므로 국채 수요 회복이 아니라 위험회피라고 본다. 막스 에이전트는 하락 동기와 무관하게 10년물 4.93%라는 금리 수준 자체가 채권의 상대 매력이라고 본다. 달리오 에이전트가 이 지적을 일부 받아들여 장기채 중기 시각을 중립으로 옮기면서 간극은 좁혀졌다."
+      },
+      {
+        "axis_title_ko": "11월 고용 감소는 노이즈인가 신호인가",
+        "side_a_agents": [
+          "sonders"
+        ],
+        "side_b_agents": [
+          "marks"
+        ],
+        "detail_ko": "손더스 에이전트는 청구 4주 평균 191,750건이 낮은 동안에는 고용 −6천 명을 추세 전환으로 보지 않고, 하드 데이터로 확인할 때까지 판단을 미룬다. 막스 에이전트는 청구가 낮다는 것은 해고가 적다는 뜻일 뿐 채용 정체를 가리지 못하며, 스프레드 확대와 겹친 불안 신호라고 본다."
+      }
+    ],
+    "short_term": {
+      "title_ko": "변동성 확대 속 방어 우위",
+      "detail_ko": "VIX가 26.23으로 1주 새 +7.77 올랐고, 하이일드 스프레드가 1주 +28bp 벌어졌으며, S&P 500은 1주 −3.2% 내렸다. 위험 회피가 진행 중이다. 다만 근원 CPI 전월비 +0.2%로 물가 재가속은 확인되지 않았고 WTI도 4주 −6.0% 내려 추가 악재의 강도는 제한적이다. 단기적으로 주식은 중립, 신용은 축소, 현금은 확대로 본다. 스프레드가 4.2%p를 넘으면 주식도 축소로 내린다.",
+      "tag_ko": "방어 우위"
+    },
+    "mid_term": {
+      "title_ko": "이익과 할인율의 줄다리기, 중립 유지",
+      "detail_ko": "선행 EPS 4주 +1.7%와 선행 P/E 16.6배는 중기 주식의 하방을 받친다. 반면 실질금리 2.80%, 근원 PCE 3.3%, 30년물 5.30%는 상방을 막는다. 위험 대비 보상이 얇아 단기채·현금의 상대 매력이 더 크다. 선행 EPS 수정이 마이너스로 돌아서면 중기 주식을 축소로 내린다.",
+      "tag_ko": "중립·현금 선호"
+    },
+    "watchlist": [
+      {
+        "title_ko": "신용 스트레스 확산",
+        "anchor_id": "hy_oas",
+        "op": ">=",
+        "threshold": 4.2,
+        "why_ko": "스프레드 확대가 이어지면 금리 부담이 신용 경색으로 번진 것이다. 이 경우 주식 단기와 신용 중기 시각을 낮춘다."
+      },
+      {
+        "title_ko": "이익 수정 방향 전환",
+        "anchor_id": "fwd_eps_chg_4w_pct",
+        "op": "<",
+        "threshold": 0.0,
+        "why_ko": "이익 상향은 주식 축소를 막는 합의의 핵심 완충이다. 마이너스로 돌면 중기 주식을 축소로 내린다."
+      },
+      {
+        "title_ko": "장기금리 재상승",
+        "anchor_id": "ust10y",
+        "op": ">=",
+        "threshold": 5.2,
+        "why_ko": "기간 프리미엄이 다시 커지면 주식 밸류에이션과 장기채가 동시에 압박받는다."
+      },
+      {
+        "title_ko": "해고 증가 확인",
+        "anchor_id": "claims_4wk",
+        "op": ">=",
+        "threshold": 230000.0,
+        "why_ko": "청구가 오르면 11월 고용 감소가 노이즈가 아니라 추세 전환이었다는 뜻이고, 침체 아님이라는 합의가 흔들린다."
+      },
+      {
+        "title_ko": "공포 심화",
+        "anchor_id": "vix",
+        "op": ">=",
+        "threshold": 30.0,
+        "why_ko": "변동성이 이 수준을 넘으면 불안 초입이 강제 매도 국면으로 넘어간 것이다."
+      }
+    ],
+    "what_would_change_view_ko": "선행 EPS 4주 변화가 0% 아래로 내려가거나 하이일드 스프레드가 4.2%p 이상으로 벌어지면 주식을 축소로 낮춘다. 반대로 10년 실질금리가 2.2% 아래로 내려가고 위험 프리미엄 대용치가 4.0%p 이상으로 회복되면 주식 확대와 현금 중립을 검토한다. 근원 CPI 전월비가 +0.4% 이상으로 재가속하면 장기채를 축소로 낮춘다.",
+    "one_line_summary_ko": "이익 상향이 하방을 받치지만 신용·변동성 악화와 얇은 위험 보상 때문에 주식은 중립, 현금은 확대, 하이일드는 단기 축소로 보는 방어 우위 국면이다.",
+    "asset_calls": [
+      {
+        "asset": "us_equity",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "VIX 26.23과 스프레드 1주 +28bp는 부담이다. 하지만 선행 EPS 4주 +1.7%와 선행 P/E 16.6배가 추가 하락의 강도를 제한하므로 중립이다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.2,
+          "new_view": "축소",
+          "meaning_ko": "스프레드가 4.2%p 이상이면 신용 스트레스가 주식으로 번진 것으로 보고 축소한다."
+        }
+      },
+      {
+        "asset": "us_equity",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "이익 상향과 5년 평균보다 낮은 배수가 하방을 받친다. 반면 실질금리 2.80%와 위험 프리미엄 대용치 3.22%p가 상방을 막아 중립이다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": 0.0,
+          "new_view": "축소",
+          "meaning_ko": "선행 EPS 수정이 마이너스로 돌면 핵심 완충이 사라진 것이므로 축소한다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "10년물이 1주 −15bp 내렸지만 하락은 위험회피 성격이 강하다. 근원 PCE 3.3%가 추가 하락을 제한해 중립이다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.2,
+          "new_view": "축소",
+          "meaning_ko": "10년물이 5.2% 이상이면 기간 프리미엄이 다시 커진 것으로 보고 축소한다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "10년물 4.93%라는 금리 수준은 매력적이다. 다만 근원 물가가 끈적하고 30년물이 5.30%여서 공급 부담이 남아 중립이다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "core_cpi_mom",
+          "op": ">=",
+          "threshold": 0.4,
+          "new_view": "축소",
+          "meaning_ko": "근원 CPI 전월비가 +0.4% 이상이면 긴축 경로가 길어진 것으로 보고 장기채를 축소한다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "short",
+        "view": "확대",
+        "rationale_ko": "2년물 4.78%를 받는 단기 자산은 VIX 26.23의 변동성 국면에서 주식보다 위험 대비 성과가 낫다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "vix",
+          "op": "<=",
+          "threshold": 18.0,
+          "new_view": "중립",
+          "meaning_ko": "VIX가 18 이하로 내려오면 위험 회피가 끝난 것으로 보고 중립으로 돌린다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "mid",
+        "view": "확대",
+        "rationale_ko": "기준금리 상단 4.25%와 2년물 4.78%의 무위험 수익이 주식 위험 프리미엄 대용치 3.22%p에 비해 뒤지지 않는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust2y",
+          "op": "<=",
+          "threshold": 4.0,
+          "new_view": "중립",
+          "meaning_ko": "2년물이 4.0% 이하로 내려오면 현금의 금리 이점이 줄어든 것이다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "short",
+        "view": "축소",
+        "rationale_ko": "스프레드가 1주 +28bp, 4주 +56bp로 빠르게 벌어지고 있고 VIX도 함께 올라 단기 방향이 불리하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": "<=",
+          "threshold": 3.4,
+          "new_view": "중립",
+          "meaning_ko": "스프레드가 3.4%p 이하로 되돌아오면 이번 확대가 일시적이었다는 뜻이다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "방향은 나쁘다. 하지만 스프레드 수준 3.76%p와 낮은 청구건수는 부도 사이클 진입을 보여주지 않아 중기 축소까지는 이르다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.2,
+          "new_view": "축소",
+          "meaning_ko": "스프레드가 4.2%p 이상이면 신용 사이클 악화가 추세화된 것으로 보고 축소한다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "short",
+        "view": "판단 보류",
+        "rationale_ko": "단기 달러에 의견을 낸 위원이 1명뿐이고 앵커 근거도 부족하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": ">",
+          "threshold": 126.0,
+          "new_view": "확대",
+          "meaning_ko": "광의 달러지수가 126을 넘으면 위험 회피형 달러 강세가 확인된 것이다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "미국의 높은 금리 수준이 달러를 받친다. 반면 2년물 1주 −8bp 하락은 금리 우위가 더 커지지 않음을 보여주므로 중립이다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": "<",
+          "threshold": 119.0,
+          "new_view": "축소",
+          "meaning_ko": "광의 달러지수가 119 아래로 내려가면 달러 약세 국면으로 전환된 것이다."
+        }
+      }
+    ],
+    "event_scenarios": []
+  },
+  "checks": {
+    "consensus": [
+      {
+        "title_ko": "경계의 근거는 침체가 아니라 할인율과 얇은 보상이다",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "title_ko": "중기적으로는 단기채·현금이 주식보다 유리하다",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "title_ko": "이익 상향 수정이 주식 축소를 막는 완충이다",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "이번 조정은 매수 기회인가, 구조적 경고인가",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "장기금리 하락의 성격",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "11월 고용 감소는 노이즈인가 신호인가",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "numbers": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "model_used": "opus"
+  }
+}

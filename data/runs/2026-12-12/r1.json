@@ -1,0 +1,1780 @@
+{
+  "outputs": {
+    "yardeni": {
+      "score": 1,
+      "stance_label_ko": "약한 낙관 — 이익은 견조, 조정은 관찰",
+      "core_thesis_ko": "이 프레임워크에서는 실질 GDP 4.3%, 선행 EPS 4주 변화 +1.7%, 분기 EPS 증가율 +29.4%가 Roaring 2020s 기본 시나리오를 지지한다고 본다. 선행 P/E 16.6배는 5년 평균 19.7배보다 낮아 멜트업이 아니라 이익 대비 주가가 눌린 조정이다. 다만 11월 고용 −6천 명, 10년물 4.93%, HY 스프레드 4주 +56bp는 멜트다운 확률을 키우므로 점수는 +1로 둔다.",
+      "evidence": [
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "interpretation_ko": "주가가 내렸는데도 이익 수정은 +1.7%로 상향이다. 이익 전망이 유지되는 조정이라는 관점에서 매수 기회 후보다."
+        },
+        {
+          "anchor_id": "eps_growth_q",
+          "interpretation_ko": "분기 EPS 증가율 +29.4%는 이익 주도 강세 시나리오의 핵심 근거다."
+        },
+        {
+          "anchor_id": "fwd_pe",
+          "interpretation_ko": "선행 P/E 16.6배는 5년 평균 19.7배보다 낮아 주가가 이익을 앞서간 상태가 아니다."
+        },
+        {
+          "anchor_id": "gdp_real_saar",
+          "interpretation_ko": "실질 GDP 4.3%는 직전 분기 2.2%에서 가속한 견조한 성장이다."
+        },
+        {
+          "anchor_id": "payrolls_chg",
+          "interpretation_ko": "고용 −6천 명은 경기 하강 신호이나 청구 건수가 낮아 노이즈 가능성이 있다."
+        },
+        {
+          "anchor_id": "hy_oas_chg_4w_bp",
+          "interpretation_ko": "HY 스프레드 4주 +56bp는 신용 긴장 신호로 낙관의 폭을 제한한다."
+        }
+      ],
+      "key_risks_ko": [
+        "연준 인상 경로와 10년물 상승이 겹치는 채권 자경단 압박",
+        "고용 감소가 연속되며 추세화되는 경우",
+        "AI 투자 자금조달 우려로 이익 수정이 꺾이는 경우",
+        "HY 스프레드 확대가 신용 스트레스로 번지는 경우"
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": 0.0,
+          "horizon_weeks": 4,
+          "meaning_ko": "선행 EPS 4주 변화가 마이너스면 이익 수정이 하향으로 돌아선 것이다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.3,
+          "horizon_weeks": 8,
+          "meaning_ko": "10년물이 5.3% 이상이면 채권 자경단 신호가 확정된 것이다."
+        },
+        {
+          "anchor_id": "claims_4wk",
+          "op": ">=",
+          "threshold": 240000.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "청구 4주 평균이 240,000건 이상이면 고용 둔화가 추세화된 것이다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.5,
+          "horizon_weeks": 6,
+          "meaning_ko": "HY 스프레드가 4.5%p 이상이면 신용 스트레스로 낙관을 접는다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "VIX 26.23과 S&P 500 4주 −6.6%로 변동성이 크다. 이익 수정이 상향이라 방향 판단은 중립으로 두고 조정을 관찰한다.",
+        "mid_3_12m_ko": "이익 증가와 낮은 선행 P/E가 받쳐 주식 확대 시각을 유지한다. 단 연준 인상 경로와 장기금리가 밸류에이션의 핵심 변수다."
+      },
+      "confidence": 0.55,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "선행 EPS 4주 변화 +1.7%가 유지되는 한 S&P 500의 고점 대비 −9.6% 조정은 이익 훼손이 아니라 밸류에이션 압축이다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "선행 P/E 16.6배는 5년 평균 19.7배보다 낮아 멜트업 경고 구간이 아니다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "고용 −6천 명은 청구 4주 평균 191,750건이 낮은 한 추세 전환이 아니라 노이즈에 가깝다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "10년물 4.93%는 1주 −15bp로 내려와 채권 자경단 신호가 확정되지 않았다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "이익 수정은 상향이나 VIX 26.23과 4주 −6.6% 하락으로 단기 변동성이 크다.",
+          "evidence_anchor_ids": [
+            "vix",
+            "sp500_chg_4w_pct",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_from_52w_high_pct",
+            "op": ">=",
+            "threshold": -2.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "고점 대비 −2% 이내로 회복하면 단기 중립이 보수적이었다."
+          }
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.6,
+          "rationale_ko": "이익 수정 상향, 분기 EPS +29.4%, 낮은 선행 P/E가 중기 강세 기본 시나리오를 지지한다.",
+          "evidence_anchor_ids": [
+            "eps_growth_q",
+            "fwd_pe",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "fwd_eps_chg_4w_pct",
+            "op": "<",
+            "threshold": 0.0,
+            "horizon_weeks": 8,
+            "meaning_ko": "이익 수정이 하향이면 확대 시각이 틀린 것이다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "10년물이 1주 −15bp 내렸으나 연준 인상 경로로 방향 판단 근거가 약하다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "ust10y_chg_1w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">=",
+            "threshold": 5.3,
+            "horizon_weeks": 4,
+            "meaning_ko": "10년물이 5.3% 이상이면 금리 상승 쪽이 맞았다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "실질금리 2.80%는 높지만 성장과 이익이 견조해 장기채 방향은 균형으로 본다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "gdp_real_saar"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">=",
+            "threshold": 5.4,
+            "horizon_weeks": 12,
+            "meaning_ko": "10년물이 5.4% 이상이면 채권 약세가 맞았다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "2년물 4.78%는 매력적이나 이익 수정이 상향이라 주식 대비 우위를 단정하지 않는다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_chg_4w_pct",
+            "op": "<=",
+            "threshold": -8.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "4주 낙폭이 8%에 이르면 현금 우위가 맞았다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.4,
+          "rationale_ko": "성장과 이익 증가가 이어지면 현금보다 주식이 유리하다는 관점이다.",
+          "evidence_anchor_ids": [
+            "gdp_real_saar",
+            "eps_growth_q"
+          ],
+          "falsifier": {
+            "anchor_id": "gdp_real_saar",
+            "op": "<",
+            "threshold": 1.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "실질 GDP가 1% 미만이면 현금 유리 시각이 맞았다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "스프레드가 1주 +28bp 벌어졌으나 3.76%p 수준이라 스트레스 단계는 아니다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_1w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 4.5,
+            "horizon_weeks": 4,
+            "meaning_ko": "스프레드가 4.5%p 이상이면 축소가 맞았다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "이익 증가는 신용에 우호적이나 금리 인상 경로가 스프레드 확대 위험을 남긴다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "eps_growth_q"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 4.5,
+            "horizon_weeks": 12,
+            "meaning_ko": "스프레드가 4.5%p 이상이면 신용 시각이 틀린 것이다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "성장·이익 프레임워크에는 단기 달러 방향 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "성장·이익 프레임워크에는 달러 중기 방향 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        }
+      ]
+    },
+    "sonders": {
+      "score": -1,
+      "stance_label_ko": "약한 경계, 하드 데이터 대 시장 스트레스 괴리",
+      "core_thesis_ko": "이 프레임워크에서는 청구 4주 평균 191,750건과 실업률 4.0%, GDP 4.3%가 실물 체력을 받치는 점을 인정한다. 그러나 11월 고용 −6천 명, 근원 PCE 3.3%, 연준 인상 국면, 하이일드 스프레드 4주 +56bp, VIX 26.23이 겹쳐 시장이 먼저 불안정성을 가격에 반영하고 있다. 손더스 에이전트는 하드 데이터가 꺾이기 전까지 침체로 단정하지 않되, 지난 회차 중립에서 약한 경계로 한 단계 낮춘다.",
+      "evidence": [
+        {
+          "anchor_id": "claims_4wk",
+          "interpretation_ko": "청구 4주 평균 191,750건은 해고가 낮다는 뜻이며 실물 체력의 핵심 방어선이다."
+        },
+        {
+          "anchor_id": "payrolls_chg",
+          "interpretation_ko": "비농업 고용 −6천 명은 고용 증가 추세가 꺾였다는 경고다. 실업률 하락은 참가율 영향이 크다."
+        },
+        {
+          "anchor_id": "core_pce_yoy",
+          "interpretation_ko": "근원 PCE 3.3%는 연준의 선택지를 좁히고 추가 인상 우려를 남긴다."
+        },
+        {
+          "anchor_id": "hy_oas_chg_4w_bp",
+          "interpretation_ko": "스프레드 4주 +56bp는 신용 시장의 위험 회피가 빠르게 진행됨을 보여준다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "interpretation_ko": "52주 고점 대비 −9.6%로 조정이 깊어졌다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "interpretation_ko": "선행 EPS 4주 +1.7%는 이익 수정이 아직 상향이라는 완충 요인이다."
+        }
+      ],
+      "key_risks_ko": [
+        "고용 감소가 여러 업종으로 확산되며 청구가 추세적으로 오르는 경우",
+        "근원 물가 재가속과 추가 인상으로 밸류에이션이 더 압박받는 경우",
+        "신용 스프레드 확대가 자금 조달 스트레스로 번지는 경우",
+        "시장 확산도 지표는 앵커 표에 없어 내부 체력을 직접 확인하지 못한다"
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "claims_4wk",
+          "op": ">=",
+          "threshold": 240000.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "청구 4주 평균이 240,000건 이상이면 경계가 약했다고 보고 더 방어적으로 전환한다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.5,
+          "horizon_weeks": 8,
+          "meaning_ko": "스프레드 4.5%p 이상이면 신용 스트레스가 본격화되어 -1보다 낮은 점수가 맞다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "op": ">=",
+          "threshold": -4.0,
+          "horizon_weeks": 6,
+          "meaning_ko": "고점 대비 −4% 이내로 회복하면 경계가 과했던 것이다."
+        },
+        {
+          "anchor_id": "vix",
+          "op": "<=",
+          "threshold": 18.0,
+          "horizon_weeks": 6,
+          "meaning_ko": "VIX가 18 이하로 내려오면 불안정성 판단이 틀린 것이다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "변동성과 스프레드 확대가 진행 중이라 단기는 조건부 신중이다. 반등이 나와도 확산도 확인 전에는 선별적으로 본다.",
+        "mid_3_12m_ko": "청구가 낮고 GDP와 이익 수정이 버티면 중기 주식은 중립을 유지한다. 인상 경로와 고용 둔화가 겹치면 하향한다."
+      },
+      "confidence": 0.5,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "청구 4주 평균 191,750건이 낮은 한 고용 −6천 명은 아직 추세 전환이 아니라 노이즈 가능성이 크다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "하이일드 스프레드 4주 +56bp와 VIX 26.23은 시장이 소프트 데이터 악화를 앞서 반영한다는 신호다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "근원 PCE 3.3%와 인상 국면에서는 연준이 완화로 돌아설 여지가 없어 밸류에이션 상방이 제한된다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "선행 EPS 4주 +1.7%가 유지되는 한 주식 중기 시각을 축소까지 낮출 근거는 부족하다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "S&P 500 4주 −6.6%와 VIX 상승, 스프레드 확대가 겹쳐 단기 하방 위험이 더 크다.",
+          "evidence_anchor_ids": [
+            "sp500_chg_4w_pct",
+            "vix",
+            "hy_oas_chg_1w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "vix",
+            "op": "<=",
+            "threshold": 20.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "VIX가 20 이하로 내려오면 단기 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.45,
+          "rationale_ko": "청구와 GDP가 버티고 이익 수정이 상향이나, 인상과 고용 둔화가 상방을 제한한다.",
+          "evidence_anchor_ids": [
+            "claims_4wk",
+            "gdp_real_saar",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "claims_4wk",
+            "op": ">=",
+            "threshold": 240000.0,
+            "horizon_weeks": 12,
+            "meaning_ko": "청구 4주 평균 240,000건 이상이면 중기 축소가 맞다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "10년물이 1주 −15bp 내려 반등했으나 인플레이션과 인상 기조가 추가 하락을 제한한다.",
+          "evidence_anchor_ids": [
+            "ust10y_chg_1w_bp",
+            "core_pce_yoy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">=",
+            "threshold": 5.3,
+            "horizon_weeks": 4,
+            "meaning_ko": "10년물이 5.3% 이상이면 중립이 아니라 축소가 맞다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "고용 둔화는 금리 하락 요인이나 끈적한 물가가 상쇄한다.",
+          "evidence_anchor_ids": [
+            "payrolls_chg",
+            "core_pce_yoy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">=",
+            "threshold": 5.4,
+            "horizon_weeks": 26,
+            "meaning_ko": "10년물이 5.4% 이상이면 중기 축소가 맞다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "확대",
+          "confidence": 0.5,
+          "rationale_ko": "2년물 4.78%의 수익률을 받으며 주식 변동성을 피할 수 있다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "vix"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_chg_4w_pct",
+            "op": ">=",
+            "threshold": 5.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "S&P 500 4주 +5% 이상이면 현금 우위가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "하드 데이터가 버티면 주식과 현금 매력이 비슷하다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "claims_4wk"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<=",
+            "threshold": 4.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "2년물이 4.0% 이하면 현금 매력이 약해진다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "축소",
+          "confidence": 0.45,
+          "rationale_ko": "스프레드가 1주 +28bp 확대되어 위험 회피 모멘텀이 이어지고 있다.",
+          "evidence_anchor_ids": [
+            "hy_oas_chg_1w_bp",
+            "hy_oas"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": "<=",
+            "threshold": 3.4,
+            "horizon_weeks": 4,
+            "meaning_ko": "스프레드가 3.4%p 이하로 돌아오면 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "스프레드 3.76%p는 아직 스트레스 수준이 아니고 청구도 낮다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "claims_4wk"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 4.75,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드 4.75%p 이상이면 중기 축소가 맞다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "이 프레임워크는 실물·확산도 중심이라 달러 단기 판단 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "이 프레임워크로는 달러 중기 판단 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        }
+      ]
+    },
+    "mauboussin": {
+      "score": -1,
+      "stance_label_ko": "약한 경계: 자본비용 상승과 기대 수정 균형",
+      "core_thesis_ko": "이 프레임워크에서는 10년 실질금리 2.80%와 10년물 4.93%가 할인율 부담을 유지하고, 하이일드 스프레드가 3.76%p로 4주간 +56bp 벌어져 자본비용이 올랐다고 본다. 선행 P/E 16.6배는 5년 평균 19.7배보다 낮아 기대치가 과도하다고 보기 어렵지만, 분기 EPS 증가율 +29.4%는 기저율 대비 달성 부담이 크다. 선행 EPS 수정이 +1.7%로 상향이어서 하방은 제한되므로 약한 경계를 유지한다.",
+      "evidence": [
+        {
+          "anchor_id": "real10y",
+          "interpretation_ko": "실질금리 2.80%는 장기 현금흐름의 현재가치를 압박하는 할인율 변수다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "interpretation_ko": "스프레드 3.76%p는 절대 수준은 낮지만 자본비용이 오르는 방향이다."
+        },
+        {
+          "anchor_id": "fwd_pe",
+          "interpretation_ko": "선행 P/E 16.6배는 5년 평균 19.7배보다 낮아 기대치가 극단적이지 않다."
+        },
+        {
+          "anchor_id": "eps_growth_q",
+          "interpretation_ko": "분기 EPS 증가율 +29.4%는 기저율상 유지하기 어려운 높은 기대다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "interpretation_ko": "선행 EPS 4주 변화 +1.7%는 기대 수정이 아직 상향임을 보여준다."
+        },
+        {
+          "anchor_id": "vix",
+          "interpretation_ko": "VIX 26.23은 불확실성이 커졌음을 보여준다."
+        }
+      ],
+      "key_risks_ko": [
+        "AI 투자가 ROIC 개선 없이 이어지면 가치 파괴로 이어지고 기대 하향이 나타날 수 있다.",
+        "실질금리가 더 오르면 장기 현금흐름 비중이 큰 자산의 부담이 커진다.",
+        "이익 수정이 상향을 유지하면 경계가 과도했던 것이 된다.",
+        "신용 스프레드가 급격히 벌어지면 하방이 더 커진다."
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "real10y",
+          "op": "<",
+          "threshold": 2.2,
+          "horizon_weeks": 12,
+          "meaning_ko": "실질금리가 2.2% 아래로 내려가면 할인율 부담이 완화되어 경계 논거가 약해진다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": -1.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "선행 EPS 4주 변화가 -1.0% 아래로 꺾이면 기대 하향이 현실화해 경계를 강화해야 한다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": "<",
+          "threshold": 3.0,
+          "horizon_weeks": 12,
+          "meaning_ko": "스프레드가 3.0%p 아래로 내려가면 자본비용 상승 논거가 틀린 것이다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.5,
+          "horizon_weeks": 8,
+          "meaning_ko": "스프레드가 4.5%p 이상이면 신용 스트레스로 경계를 더 강화해야 한다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "VIX와 스프레드가 오르는 가운데 단기 방향 판단은 프레임워크의 범위 밖이다. 이익 수정이 상향이라 주식은 중립으로 본다.",
+        "mid_3_12m_ko": "높은 실질금리와 높은 EPS 증가 기대가 겹쳐 기대 하향 위험이 남는다. 주식과 신용은 신중하게 본다."
+      },
+      "confidence": 0.5,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "실질금리 2.80%는 장기 현금흐름 비중이 큰 자산의 내재 기대치를 부담스럽게 한다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "선행 P/E 16.6배가 5년 평균보다 낮다는 사실만으로 안전마진이 있다고 볼 수 없다. 분기 EPS 증가율 +29.4%의 달성 가능성이 핵심이다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "스프레드가 4주간 +56bp 오른 것은 자본비용 상승의 신호이며 신용 중기 시각은 축소가 맞다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "선행 EPS 수정이 상향인 동안은 경계의 강도를 -1 이상으로 높일 근거가 부족하다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "주가가 하락했고 이익 수정은 상향이어서 기대 변화의 방향이 엇갈린다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "sp500_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "vix",
+            "op": ">",
+            "threshold": 32.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "VIX가 32를 넘으면 단기 중립이 낙관적이었다."
+          }
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.45,
+          "rationale_ko": "실질금리 2.80%와 EPS 증가율 +29.4%의 달성 부담이 겹쳐 기대 하향 위험이 있다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "eps_growth_q",
+            "fwd_pe"
+          ],
+          "falsifier": {
+            "anchor_id": "real10y",
+            "op": "<",
+            "threshold": 2.2,
+            "horizon_weeks": 12,
+            "meaning_ko": "실질금리가 2.2% 아래로 내려가면 축소 시각이 틀린 것이다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "기대치·ROIC 프레임워크로는 1~4주 금리 방향을 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "실질금리가 높아 채권의 보상은 있지만 인상 경로가 남아 방향 판단은 균형이다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "ust10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">",
+            "threshold": 5.3,
+            "horizon_weeks": 12,
+            "meaning_ko": "10년물이 5.3%를 넘으면 중립보다 약세가 맞다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "1~4주 현금 대비 주식 판단은 이 프레임워크의 범위 밖이다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.45,
+          "rationale_ko": "2년물 4.78%는 기대 하향 위험이 있는 주식 대비 현실적인 보상이다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "erp_proxy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<",
+            "threshold": 3.9,
+            "horizon_weeks": 12,
+            "meaning_ko": "2년물이 3.9% 아래로 내려가면 현금의 매력이 줄어든다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 스프레드 변동은 이 프레임워크로 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.45,
+          "rationale_ko": "스프레드가 4주간 +56bp 벌어져 자본비용이 올랐고 금리 인상 경로가 남아 있다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_4w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": "<",
+            "threshold": 3.0,
+            "horizon_weeks": 12,
+            "meaning_ko": "스프레드가 3.0%p 아래로 내려가면 축소 시각이 틀린 것이다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "달러 단기 판단의 근거가 이 프레임워크에 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "환율은 기대치·ROIC 프레임워크의 분석 대상이 아니다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        }
+      ]
+    },
+    "elerian": {
+      "score": -2,
+      "stance_label_ko": "정책 오류·기간 프리미엄 경계",
+      "core_thesis_ko": "근원 PCE 3.3%가 목표를 웃도는 가운데 연준이 인상 국면에 있고, 하이일드 스프레드 1주 +28bp와 VIX 26.23이 금융 여건 긴축을 확인시킨다. 이 프레임워크에서는 10년물이 4.93%로 1주 -15bp 내렸어도 물가 끈적함과 정책 불확실성이 남아 위험자산의 역풍이 이어진다고 본다. 반면 GDP 4.3%, 낮은 청구건수, 선행 EPS 상향은 하방을 제한하므로 경계는 침체 우려가 아니라 정책·금리 위험에 기반한 조건부 경계다.",
+      "evidence": [
+        {
+          "anchor_id": "core_pce_yoy",
+          "interpretation_ko": "근원 PCE 3.3%는 목표를 웃도는 끈적한 물가를 보여주며 추가 긴축 가능성의 근거다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "interpretation_ko": "10년물 4.93%는 1주 -15bp 내렸지만 여전히 높은 수준이어서 기간 프리미엄 부담이 남는다."
+        },
+        {
+          "anchor_id": "hy_oas_chg_4w_bp",
+          "interpretation_ko": "하이일드 스프레드 4주 +56bp 확대는 신용 여건이 조여지고 있음을 시사한다."
+        },
+        {
+          "anchor_id": "vix",
+          "interpretation_ko": "VIX 26.23은 변동성 확대와 위험 회피 심리를 나타낸다."
+        },
+        {
+          "anchor_id": "gdp_real_saar",
+          "interpretation_ko": "실질 GDP 4.3%는 성장 하방이 제한적임을 보여주는 완충 요인이다."
+        },
+        {
+          "anchor_id": "wti_chg_4w_pct",
+          "interpretation_ko": "WTI 4주 -6.0%는 공급 충격 압력이 일부 완화되고 있음을 뜻한다."
+        }
+      ],
+      "key_risks_ko": [
+        "근원 물가가 재가속하면 추가 인상 경로가 굳어지고 장기금리가 다시 오른다.",
+        "AI 투자 자금조달 부담이 커지면 증시 변동성이 더 확대된다.",
+        "중동 긴장이 되살아나 유가가 반등하면 스태그플레이션 우려가 커진다.",
+        "고용 감소가 추세화되면 정책 긴축이 성장 하방으로 전이된다."
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "core_pce_yoy",
+          "op": "<=",
+          "threshold": 2.8,
+          "horizon_weeks": 26,
+          "meaning_ko": "근원 PCE가 2.8% 이하로 내려가면 물가 수렴으로 보고 경계 견해를 접는다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.3,
+          "horizon_weeks": 12,
+          "meaning_ko": "10년물이 5.3% 이상이면 기간 프리미엄 급등으로 경계를 더 강화해야 한다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": "<=",
+          "threshold": 3.2,
+          "horizon_weeks": 8,
+          "meaning_ko": "스프레드가 3.2%p 이하로 좁혀지면 금융 여건 긴축 판단이 틀린 것이다."
+        },
+        {
+          "anchor_id": "breakeven10y",
+          "op": ">",
+          "threshold": 2.6,
+          "horizon_weeks": 12,
+          "meaning_ko": "기대인플레이션이 2.6%를 넘으면 경계 강도를 높인다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "단기에는 변동성이 높고 금리 하락이 반등을 낳을 수 있으나 물가와 정책 불확실성이 남아 주식은 중립, 현금성 자산이 유리하다.",
+        "mid_3_12m_ko": "중기에는 인상 경로와 기간 프리미엄 부담이 할인율을 압박해 주식과 장기채에 역풍이며, 성장과 이익이 이를 일부 상쇄한다."
+      },
+      "confidence": 0.55,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "근원 PCE 3.3%가 유지되는 한 연준의 인상 경로는 일회성이 아니며 정책 불확실성이 위험자산의 역풍이다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "하이일드 스프레드 4주 +56bp와 VIX 26.23은 금융 여건이 조여지고 있음을 보여준다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "GDP 4.3%와 낮은 청구건수 때문에 경계의 근거는 침체가 아니라 정책 오류와 장기금리 위험이다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "유가 하락은 공급 충격 우려를 덜지만 근원 물가가 내려오기 전에는 분산 전략을 유지해야 한다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "주식은 4주 -6.6% 하락해 일부 조정이 반영됐지만 변동성과 정책 불확실성이 남아 방향을 정하기 어렵다. 이익 수정 상향이 하방을 제한한다.",
+          "evidence_anchor_ids": [
+            "sp500_chg_4w_pct",
+            "vix",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_chg_4w_pct",
+            "op": "<=",
+            "threshold": -10.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "S&P 500 4주 낙폭이 10%에 이르면 중립이 아니라 축소가 맞았다."
+          }
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "근원 PCE 3.3%와 실질금리 2.80%가 할인율 부담을 유지하고 추가 인상 경로가 남아 있다. 이익 상향은 부분적 완충이다.",
+          "evidence_anchor_ids": [
+            "core_pce_yoy",
+            "real10y",
+            "fed_upper"
+          ],
+          "falsifier": {
+            "anchor_id": "core_pce_yoy",
+            "op": "<=",
+            "threshold": 2.8,
+            "horizon_weeks": 26,
+            "meaning_ko": "근원 PCE가 2.8% 이하면 주식 축소 견해가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "10년물이 1주 -15bp 내려 반등했으나 물가와 인상 기조가 추가 하락을 제약한다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "ust10y_chg_1w_bp",
+            "core_pce_yoy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">",
+            "threshold": 5.3,
+            "horizon_weeks": 4,
+            "meaning_ko": "10년물이 5.3%를 넘으면 중립 견해를 접고 금리 상승으로 본다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "물가가 목표를 웃도는 상태가 길어지면 기대인플레이션과 기간 프리미엄이 장기금리를 끌어올린다. 30년물 5.30%도 높은 기간 프리미엄을 반영한다.",
+          "evidence_anchor_ids": [
+            "ust30y",
+            "core_pce_yoy",
+            "ust10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": "<",
+            "threshold": 4.3,
+            "horizon_weeks": 26,
+            "meaning_ko": "10년물이 4.3% 아래로 내려가면 장기채 축소 견해가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "확대",
+          "confidence": 0.5,
+          "rationale_ko": "2년물 4.78%의 금리 수취와 높은 변동성 환경에서 단기 현금성 자산이 주식보다 유리하다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "vix",
+            "sp500_chg_1w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_chg_4w_pct",
+            "op": ">=",
+            "threshold": 5.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "S&P 500 4주 변화가 +5% 이상이면 현금 우위 견해가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.5,
+          "rationale_ko": "인상 경로가 이어지면 단기금리가 높게 유지되고, 할인율 부담이 주식 대비 현금의 상대 매력을 지킨다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "fed_upper",
+            "core_pce_yoy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<",
+            "threshold": 4.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "2년물이 4.0% 아래로 내려가면 현금 우위가 약해진다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "스프레드가 4주 +56bp 확대됐지만 3.76%p 수준은 아직 스트레스 구간이 아니다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_4w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 4.2,
+            "horizon_weeks": 4,
+            "meaning_ko": "스프레드가 4.2%p 이상이면 중립이 아니라 축소가 맞았다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.45,
+          "rationale_ko": "긴축 지속과 AI 자금조달 부담이 신용 여건을 더 조일 수 있고 현재 스프레드는 이를 충분히 반영하지 않는다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_1w_bp",
+            "fed_upper"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": "<=",
+            "threshold": 3.2,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드가 3.2%p 이하로 좁혀지면 신용 축소 견해가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "인상 기조는 달러에 우호적이나 위험 회피와 금리 하락이 엇갈려 방향성이 약하다.",
+          "evidence_anchor_ids": [
+            "usd_broad",
+            "ust2y"
+          ],
+          "falsifier": {
+            "anchor_id": "usd_broad",
+            "op": ">",
+            "threshold": 126.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "달러 지수가 126을 넘으면 중립 견해를 접고 강세로 본다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "금리 우위와 정책 신뢰 훼손 우려가 상쇄되어 달러 방향은 중립이다.",
+          "evidence_anchor_ids": [
+            "usd_broad",
+            "fed_upper"
+          ],
+          "falsifier": {
+            "anchor_id": "usd_broad",
+            "op": "<",
+            "threshold": 119.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "달러 지수가 119 아래로 내려가면 중립 견해를 접고 약세로 본다."
+          }
+        }
+      ]
+    },
+    "marks": {
+      "score": -1,
+      "stance_label_ko": "약한 경계, 공포 초입 관찰",
+      "core_thesis_ko": "이 프레임워크에서는 VIX 26.23과 하이일드 스프레드 3.76%p로 진자가 무관심에서 불안 쪽으로 움직였지만 아직 강제 매도형 공포는 아니라고 본다. 10년물 4.93%, 기준금리 상단 4.25%, 근원 PCE 3.3%의 높은 금리 환경에서 위험 프리미엄 대용치 3.22%p는 넉넉하지 않아 채권·단기 자산의 상대 매력이 유지된다. 선행 P/E 16.6배가 5년 평균 19.7배보다 낮고 선행 EPS 수정이 상향이므로 더 비관하지 않고 선별과 신중함의 중간 포지션을 택한다.",
+      "evidence": [
+        {
+          "anchor_id": "hy_oas",
+          "interpretation_ko": "스프레드 3.76%p는 4주간 +56bp 벌어졌지만 공포 극단으로 보기에는 낮은 수준이다."
+        },
+        {
+          "anchor_id": "vix",
+          "interpretation_ko": "VIX 26.23은 1주 +7.77로 불안이 커졌음을 보여주나 패닉 구간은 아니다."
+        },
+        {
+          "anchor_id": "erp_proxy",
+          "interpretation_ko": "위험 프리미엄 대용치 3.22%p는 높은 실질금리 대비 주식 보상이 보통 수준이라는 뜻이다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "interpretation_ko": "고점 대비 −9.6%는 조정이 진행 중이나 가격이 가치보다 확연히 낮다고 보기는 이르다."
+        },
+        {
+          "anchor_id": "fwd_pe",
+          "interpretation_ko": "선행 P/E 16.6배는 5년 평균 19.7배 아래라 밸류에이션 부담이 완화됐다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "interpretation_ko": "10년물 4.93%는 채권·신용의 기대수익이 주식에 견줄 만한 환경을 유지시킨다."
+        }
+      ],
+      "key_risks_ko": [
+        "공포가 확산돼 스프레드가 급등하면 신용 손실과 강제 매도가 이어질 수 있다",
+        "AI 투자 자금조달 우려가 심화되면 주식 심리가 급속히 악화될 수 있다",
+        "물가 재가속과 추가 인상으로 금리가 더 오르면 주식·채권이 함께 압박받는다",
+        "신중론이 길어지는 사이 반등을 놓칠 수 있다"
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 5.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "스프레드가 5.0%p 이상이면 공포 극단화로 보고 신중 기조를 역발상 매수로 전환한다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "op": ">=",
+          "threshold": -2.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "고점 대비 −2% 이내로 회복하면 신중론이 과도했다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.3,
+          "horizon_weeks": 8,
+          "meaning_ko": "10년물이 5.3% 이상이면 금리 압력이 더 강해 중립 판단이 틀린 것이다."
+        },
+        {
+          "anchor_id": "vix",
+          "op": "<=",
+          "threshold": 15.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "VIX가 15 이하면 무관심이 복귀해 방어를 더 높여야 한다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "시점 예측은 피하며 단기 방향 판단은 하지 않는다. 공포 지표가 올라 관찰 구간이다.",
+        "mid_3_12m_ko": "높은 금리와 중간 수준의 위험 프리미엄에서 주식은 중립, 단기 금리 자산은 유리하며, 스프레드가 더 벌어지면 역발상 기회를 찾는다."
+      },
+      "confidence": 0.5,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "VIX 26.23과 스프레드 3.76%p는 불안의 시작이지 강제 매도형 공포가 아니므로 역발상 매수 시점이 아니다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "기준금리 상단 4.25%와 10년물 4.93%에서는 채권·단기 자산의 상대 매력이 주식 위험 프리미엄 3.22%p보다 낮지 않다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "선행 P/E 16.6배와 상향 중인 선행 EPS 덕분에 주식 밸류에이션은 위험 신호가 아니며 중기 중립이 적절하다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "스프레드가 5.0%p에 근접하면 신용 확대가 유리해진다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "사이클 프레임워크는 1~4주 방향을 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.5,
+          "rationale_ko": "조정과 낮아진 선행 P/E는 부담을 덜었으나 위험 프리미엄 대용치 3.22%p는 높은 금리 대비 넉넉하지 않아 선별적 중간 포지션이 맞다.",
+          "evidence_anchor_ids": [
+            "erp_proxy",
+            "fwd_pe",
+            "sp500_from_52w_high_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 5.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드 5.0%p 이상이면 공포 극단으로 주식 확대가 맞다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 금리 방향은 프레임워크 밖이다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "높은 금리는 이자 매력을 주지만 재정·기간 프리미엄 압력이 남아 방향 판단은 균형이다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "real10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">=",
+            "threshold": 5.3,
+            "horizon_weeks": 26,
+            "meaning_ko": "10년물이 5.3% 이상이면 중립이 틀리고 채권 약세가 맞다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 상대 성과는 타이밍 판단이라 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.45,
+          "rationale_ko": "2년물 4.78%는 주식 위험 프리미엄 3.22%p 대비 방어적 대안으로 충분한 보상을 준다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "erp_proxy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<=",
+            "threshold": 3.8,
+            "horizon_weeks": 26,
+            "meaning_ko": "2년물이 3.8% 이하로 내려가면 현금 이점이 줄어 판단이 약해진다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 스프레드 방향은 판단 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.45,
+          "rationale_ko": "스프레드 3.76%p는 4주간 확대됐지만 아직 보상이 크지 않아 가격 결정 전까지 중립이며 5.0%p 부근이면 매수 쪽이다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_4w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">=",
+            "threshold": 5.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드 5.0%p 이상이면 신용 확대가 맞다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "환율 방향은 이 프레임워크의 범위 밖이다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "신용 사이클·심리 프레임워크에는 달러 판단 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        }
+      ]
+    },
+    "dalio": {
+      "score": -3,
+      "stance_label_ko": "구조적 경계, 신용·변동성 스트레스 부상",
+      "core_thesis_ko": "이 프레임워크에서는 30년물 5.30%와 10년물 4.93%의 높은 장기금리, 실질금리 2.80%를 부채 사이클 후반부의 자금 비용 부담으로 본다. 최근 1주 장기금리는 내려갔지만 하이일드 스프레드 +28bp, VIX +7.77, S&P 500 1주 -3.2%가 겹쳐 금리 하락이 수요 회복이 아니라 위험회피 성격이 강하다. 기대인플레이션 2.09%로 안정돼 화폐가치 붕괴 신호는 약하나, 신용 압력이 확산되어 점수를 -3으로 낮춘다.",
+      "evidence": [
+        {
+          "anchor_id": "ust30y",
+          "interpretation_ko": "30년물 5.30%는 높은 수준이며 1주 -12bp 하락에도 장기 국채 수요가 견조하다고 보기에는 부족하다."
+        },
+        {
+          "anchor_id": "real10y",
+          "interpretation_ko": "실질금리 2.80%는 위험자산 할인율에 부담이다."
+        },
+        {
+          "anchor_id": "breakeven10y",
+          "interpretation_ko": "기대인플레이션 2.09%로 화폐가치 하락 우려보다 긴축 기대가 금리의 주된 동인이다."
+        },
+        {
+          "anchor_id": "hy_oas_chg_1w_bp",
+          "interpretation_ko": "스프레드 1주 +28bp 확대는 자금 비용 압력이 신용으로 번지는 초기 신호다."
+        },
+        {
+          "anchor_id": "vix",
+          "interpretation_ko": "VIX 26.23으로 변동성이 뚜렷이 올라 꼬리 위험이 커졌다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "interpretation_ko": "선행 EPS 4주 +1.7%는 이익 수정이 아직 상향이라 경계 강도를 -4까지 올리지 않는 근거다."
+        }
+      ],
+      "key_risks_ko": [
+        "장기금리 상승과 달러 약세가 동시에 나타나면 국채 수요 약화 신호가 확정된다",
+        "AI 투자 집중 위험과 자금조달 우려가 주식과 신용에 동시에 번질 수 있다",
+        "지정학 긴장 완화로 유가 하락과 금리 안정이 이어지면 경계가 과도했을 수 있다",
+        "GDP 4.3%의 경기 회복력과 이익 상향이 지속되면 구조적 경계가 앞서간 것이 된다"
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "ust30y",
+          "op": "<",
+          "threshold": 4.8,
+          "horizon_weeks": 12,
+          "meaning_ko": "30년물이 4.8% 아래로 내려가면 장기 국채 수요가 견조하다는 뜻으로 구조적 경계가 틀린 것이다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": "<",
+          "threshold": 3.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "스프레드가 3.0%p 아래로 줄면 자금 비용 압력이 해소된 것이다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "horizon_weeks": 6,
+          "meaning_ko": "스프레드가 4.5%p를 넘으면 신용 스트레스가 본격화되어 -3보다 강한 경계가 맞다."
+        },
+        {
+          "anchor_id": "real10y",
+          "op": "<",
+          "threshold": 2.2,
+          "horizon_weeks": 12,
+          "meaning_ko": "실질금리가 2.2% 아래로 내려가면 할인율 부담이 해소되어 경계가 과도했던 것이다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "변동성과 신용 스프레드가 동시에 오르는 구간이라 주식은 방어적으로 보고, 금리 하락은 위험회피 성격이 강해 장기채는 제한적으로 본다.",
+        "mid_3_12m_ko": "높은 장기금리와 실질금리, 구조적 재정 부담이 상수로 남아 장기채와 신용은 신중하게 보고, 분산과 단기 금리 자산을 선호한다."
+      },
+      "confidence": 0.55,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "30년물 5.30%와 실질금리 2.80%는 부채 사이클 후반부의 자금 비용 부담을 보여주며 주식 할인율에 구조적 부담이다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "최근 장기금리 하락은 하이일드 스프레드 +28bp와 VIX 상승이 동반된 위험회피 성격이라 장기 국채 수요 회복으로 보기 어렵다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "기대인플레이션 2.09%로 안정돼 화폐가치 하락 신호는 아직 약하고, 문제는 인플레이션보다 자금 비용이다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "선행 EPS 4주 +1.7%의 이익 상향이 유지되는 한 주식은 축소보다 중립이 맞다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "VIX와 스프레드가 오르지만 이미 고점 대비 -9.6% 조정됐고 이익 수정은 상향이라 방향 판단은 균형이다.",
+          "evidence_anchor_ids": [
+            "vix",
+            "sp500_from_52w_high_pct",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">",
+            "threshold": 4.5,
+            "horizon_weeks": 4,
+            "meaning_ko": "스프레드가 4.5%p를 넘으면 중립이 아니라 축소가 맞다."
+          }
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "실질금리 2.80%의 할인율 부담과 GDP 4.3%, 이익 상향이 맞서 균형이다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "gdp_real_saar",
+            "fwd_eps_chg_4w_pct"
+          ],
+          "falsifier": {
+            "anchor_id": "real10y",
+            "op": ">",
+            "threshold": 3.3,
+            "horizon_weeks": 26,
+            "meaning_ko": "실질금리가 3.3%를 넘으면 중립이 아니라 축소가 맞다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "최근 10년물 -15bp 하락은 위험회피 반영이나 높은 수준의 금리와 구조적 공급 부담이 상쇄한다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "ust10y_chg_1w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">",
+            "threshold": 5.3,
+            "horizon_weeks": 4,
+            "meaning_ko": "10년물이 5.3%를 넘으면 축소가 맞다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "30년물 5.30%와 재정·기간 프리미엄 부담은 장기 국채 수요 약화 위험을 키운다.",
+          "evidence_anchor_ids": [
+            "ust30y",
+            "real10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": "<",
+            "threshold": 4.3,
+            "horizon_weeks": 26,
+            "meaning_ko": "10년물이 4.3% 아래로 내려가면 장기채 수요가 견조하다는 증거로 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "확대",
+          "confidence": 0.5,
+          "rationale_ko": "2년물 4.78%의 캐리와 변동성 상승 국면에서 현금성 자산의 방어력이 유리하다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "vix"
+          ],
+          "falsifier": {
+            "anchor_id": "sp500_from_52w_high_pct",
+            "op": ">",
+            "threshold": -2.0,
+            "horizon_weeks": 4,
+            "meaning_ko": "S&P 500이 고점 근처로 회복되면 현금보다 주식이 유리하다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.45,
+          "rationale_ko": "긴축 지속 가능성과 구조적 부채 위험 속에서 단기 금리 자산이 분산과 안정성을 제공한다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "fed_upper",
+            "real10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<",
+            "threshold": 4.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "2년물이 4.0% 아래로 내려가면 현금의 이점이 줄어 확대가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "축소",
+          "confidence": 0.45,
+          "rationale_ko": "스프레드가 1주 +28bp, 4주 +56bp 확대돼 자금 비용 압력이 신용에 전이되는 중이다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_1w_bp",
+            "vix"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": "<",
+            "threshold": 3.2,
+            "horizon_weeks": 4,
+            "meaning_ko": "스프레드가 3.2%p 아래로 되돌아가면 단기 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "높은 실질금리와 부채 부담 속에서 스프레드 3.76%p는 보상이 충분하지 않다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "real10y",
+            "hy_oas_chg_4w_bp"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": "<",
+            "threshold": 3.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드가 3.0%p 아래로 줄면 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "달러 지수는 12월 4일 단일 관측뿐이고 변화 앵커가 없어 단기 판단 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "장기금리 높고 재정 부담은 달러 신뢰에 부담이나 달러 약세 확증이 없어 중립이다.",
+          "evidence_anchor_ids": [
+            "usd_broad",
+            "ust30y"
+          ],
+          "falsifier": {
+            "anchor_id": "usd_broad",
+            "op": "<",
+            "threshold": 118.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "달러 지수가 118 아래로 내려가면 약세 국면으로 중립이 틀린 것이다."
+          }
+        }
+      ]
+    },
+    "grantham": {
+      "score": -2,
+      "stance_label_ko": "완화된 장기 경계",
+      "core_thesis_ko": "이 프레임워크에서는 선행 P/E 16.6배가 10년 평균 19.1배보다 낮아 배수만으로 거품을 단정할 수 없다고 본다. 그러나 10년 실질금리 2.80%와 위험 프리미엄 대용치 3.22%p는 보상이 충분하지 않고, 선행 EPS가 높은 이익 수준을 전제하므로 이익률 평균회귀 위험이 남는다. 그랜섬 에이전트는 점수를 -2로 유지하며 단기 타이밍은 판단하지 않는다.",
+      "evidence": [
+        {
+          "anchor_id": "fwd_pe",
+          "interpretation_ko": "선행 P/E 16.6배는 10년 평균 19.1배 아래여서 배수 기준 거품 논거는 약하다."
+        },
+        {
+          "anchor_id": "real10y",
+          "interpretation_ko": "실질금리 2.80%는 할인율 부담을 유지시켜 높은 배수의 지속 가능성을 제약한다."
+        },
+        {
+          "anchor_id": "erp_proxy",
+          "interpretation_ko": "위험 프리미엄 대용치 3.22%p는 주식 보상이 넉넉하지 않음을 시사한다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "interpretation_ko": "고점 대비 -9.6%는 조정이지만 추세 회귀 수준의 하락은 아니다."
+        },
+        {
+          "anchor_id": "hy_oas_chg_4w_bp",
+          "interpretation_ko": "스프레드 4주 +56bp는 신용 여건이 악화되는 방향이다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "interpretation_ko": "선행 EPS 4주 +1.7%는 이익 수정이 아직 양호하다는 반대 근거다."
+        }
+      ],
+      "key_risks_ko": [
+        "이익률이 구조적으로 높아져 평균회귀가 늦어질 위험",
+        "AI 투자 수익이 실증되어 높은 이익 수준이 유지될 위험",
+        "금리 인상과 신용 악화가 겹쳐 조정이 예상보다 깊어질 위험"
+      ],
+      "falsifiers": [
+        {
+          "anchor_id": "erp_proxy",
+          "op": ">=",
+          "threshold": 4.0,
+          "horizon_weeks": 26,
+          "meaning_ko": "위험 프리미엄 대용치가 4.0%p 이상이면 주식 보상이 충분해져 축소 시각이 틀린 것이다."
+        },
+        {
+          "anchor_id": "real10y",
+          "op": "<",
+          "threshold": 2.0,
+          "horizon_weeks": 26,
+          "meaning_ko": "실질금리가 2.0% 아래로 내려가면 할인율 부담이 완화되어 경계 논리가 약해진다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": ">=",
+          "threshold": 5.0,
+          "horizon_weeks": 8,
+          "meaning_ko": "선행 EPS 4주 변화가 5.0% 이상으로 가속하면 이익 개선이 평균회귀 논리를 압도한 것이다."
+        }
+      ],
+      "horizon_views": {
+        "short_1_4w_ko": "장기 밸류에이션 프레임워크로는 1~4주 판단 근거가 약해 방향을 제시하지 않는다.",
+        "mid_3_12m_ko": "실질금리가 높고 위험 프리미엄이 얇아 주식 기대수익은 낮다고 본다. 반면 단기채 금리 4.78%는 현금 대안으로 의미가 있다."
+      },
+      "confidence": 0.55,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text_ko": "선행 P/E 16.6배가 10년 평균 19.1배보다 낮아 현재 미국 주식을 거품 후반부로 단정할 수 없다."
+        },
+        {
+          "claim_id": "c2",
+          "text_ko": "실질금리 2.80%와 위험 프리미엄 대용치 3.22%p를 감안하면 중기 주식 기대수익은 낮다."
+        },
+        {
+          "claim_id": "c3",
+          "text_ko": "선행 EPS 상향 수정이 이어져도 높은 이익 수준의 평균회귀 위험은 해소되지 않는다."
+        },
+        {
+          "claim_id": "c4",
+          "text_ko": "스프레드가 4주간 +56bp 벌어져 신용의 보상은 얇고 방향은 불리하다."
+        }
+      ],
+      "asset_views": [
+        {
+          "asset": "us_equity",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "장기 밸류에이션 프레임워크는 1~4주 주가 방향을 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "us_equity",
+          "horizon": "mid",
+          "view": "축소",
+          "confidence": 0.5,
+          "rationale_ko": "실질금리 2.80%와 위험 프리미엄 대용치 3.22%p는 보상이 얇고 이익 평균회귀 위험이 남는다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "erp_proxy",
+            "fwd_pe"
+          ],
+          "falsifier": {
+            "anchor_id": "erp_proxy",
+            "op": ">=",
+            "threshold": 4.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "위험 프리미엄 대용치가 4.0%p 이상이면 축소가 틀린 것이다."
+          }
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 금리 움직임은 이 프레임워크의 판단 범위 밖이다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "ust_long",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.35,
+          "rationale_ko": "실질금리 2.80%는 매력적 수준이지만 금리 인상 경로가 있어 방향을 확신하기 어렵다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "ust10y"
+          ],
+          "falsifier": {
+            "anchor_id": "ust10y",
+            "op": ">",
+            "threshold": 5.5,
+            "horizon_weeks": 26,
+            "meaning_ko": "10년물이 5.5%를 넘으면 중립이 틀리고 채권 약세가 맞는 것이다."
+          }
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 상대 성과는 이 프레임워크로 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "cash_short",
+          "horizon": "mid",
+          "view": "확대",
+          "confidence": 0.5,
+          "rationale_ko": "2년물 4.78%는 얇은 위험 프리미엄 3.22%p의 주식 대비 경쟁력이 있다.",
+          "evidence_anchor_ids": [
+            "ust2y",
+            "erp_proxy"
+          ],
+          "falsifier": {
+            "anchor_id": "ust2y",
+            "op": "<",
+            "threshold": 3.5,
+            "horizon_weeks": 26,
+            "meaning_ko": "2년물이 3.5% 아래로 내려가면 현금의 상대 매력이 낮아져 시각이 틀린 것이다."
+          }
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 스프레드 변동은 장기 밸류에이션 프레임워크의 범위 밖이다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "hy_credit",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.4,
+          "rationale_ko": "스프레드 3.76%p는 보상이 넉넉하지 않지만 청구건수가 낮아 부도 위험이 급하지 않다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "claims_4wk"
+          ],
+          "falsifier": {
+            "anchor_id": "hy_oas",
+            "op": ">",
+            "threshold": 4.5,
+            "horizon_weeks": 26,
+            "meaning_ko": "스프레드가 4.5%p를 넘으면 중립이 틀리고 신용 약세가 맞는 것이다."
+          }
+        },
+        {
+          "asset": "usd",
+          "horizon": "short",
+          "view": "기권",
+          "confidence": 0.0,
+          "rationale_ko": "단기 환율은 이 프레임워크로 판단할 근거가 없다.",
+          "evidence_anchor_ids": [],
+          "falsifier": null
+        },
+        {
+          "asset": "usd",
+          "horizon": "mid",
+          "view": "중립",
+          "confidence": 0.3,
+          "rationale_ko": "달러 지수 124.59에 대해 밸류에이션 렌즈로 뚜렷한 방향 근거가 없다.",
+          "evidence_anchor_ids": [
+            "usd_broad"
+          ],
+          "falsifier": {
+            "anchor_id": "usd_broad",
+            "op": ">",
+            "threshold": 130.0,
+            "horizon_weeks": 26,
+            "meaning_ko": "달러 지수가 130을 넘으면 중립이 틀리고 달러 강세가 맞는 것이다."
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "yardeni": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "sonders": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "mauboussin": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "elerian": {
+      "regenerations": 1,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "marks": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "dalio": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "grantham": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    }
+  }
+}

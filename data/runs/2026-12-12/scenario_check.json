@@ -1,0 +1,107 @@
+{
+  "previous_run": "2026-12-05",
+  "items": [
+    {
+      "event_id": "fomc-2026-12-09",
+      "event_ko": "FOMC 통화정책 결정(12/08~09일 회의)",
+      "date_et": "2026-12-09",
+      "outcome": "중간",
+      "branches": [
+        {
+          "label": "A",
+          "anchor_id": "fed_upper",
+          "op": ">=",
+          "threshold": 4.5,
+          "outcome_ko": "50bp 이상 인상은 시장 기대보다 매파적인 긴축 가속으로, 할인율 부담이 주식과 장기채에 동시에 실린다.",
+          "changes": [
+            {
+              "asset": "us_equity",
+              "horizon": "short",
+              "new_view": "축소"
+            },
+            {
+              "asset": "ust_long",
+              "horizon": "short",
+              "new_view": "축소"
+            }
+          ],
+          "status": "not_occurred",
+          "current_display": "4.25%",
+          "released_at": "2026-12-11"
+        },
+        {
+          "label": "B",
+          "anchor_id": "fed_upper",
+          "op": "<=",
+          "threshold": 4.0,
+          "outcome_ko": "동결은 가격에 반영된 인상 기대가 되돌려진다는 뜻으로, 단기·장기 금리가 내려간다.",
+          "changes": [
+            {
+              "asset": "ust_long",
+              "horizon": "short",
+              "new_view": "확대"
+            },
+            {
+              "asset": "cash_short",
+              "horizon": "short",
+              "new_view": "중립"
+            }
+          ],
+          "status": "not_occurred",
+          "current_display": "4.25%",
+          "released_at": "2026-12-11"
+        }
+      ],
+      "followthrough": []
+    },
+    {
+      "event_id": "cpi-2026-12-10",
+      "event_ko": "미국 소비자물가(CPI) 2026년 11월분",
+      "date_et": "2026-12-10",
+      "outcome": "중간",
+      "branches": [
+        {
+          "label": "A",
+          "anchor_id": "core_cpi_mom",
+          "op": ">=",
+          "threshold": 0.4,
+          "outcome_ko": "근원 물가 재가속은 인상이 일회성이 아닌 경로라는 뜻으로, 장기금리와 주식 밸류에이션을 압박한다.",
+          "changes": [
+            {
+              "asset": "us_equity",
+              "horizon": "short",
+              "new_view": "축소"
+            },
+            {
+              "asset": "ust_long",
+              "horizon": "short",
+              "new_view": "축소"
+            }
+          ],
+          "status": "not_occurred",
+          "current_display": "+0.2%",
+          "released_at": "2026-12-10"
+        },
+        {
+          "label": "B",
+          "anchor_id": "core_cpi_mom",
+          "op": "<=",
+          "threshold": 0.2,
+          "outcome_ko": "근원 물가 둔화는 추가 인상 압력을 낮춰 장기금리 하락 여지를 연다.",
+          "changes": [
+            {
+              "asset": "ust_long",
+              "horizon": "short",
+              "new_view": "확대"
+            }
+          ],
+          "status": "not_occurred",
+          "current_display": "+0.2%",
+          "released_at": "2026-12-10"
+        }
+      ],
+      "followthrough": []
+    }
+  ],
+  "note_ko": "2026-12-05 회차 이벤트 시나리오 2건 판정"
+}

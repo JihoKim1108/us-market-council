@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-12",
+  "backend": "claude_cli",
+  "models": {
+    "agent": "sonnet",
+    "brief": "sonnet",
+    "cio": "opus",
+    "judge": "sonnet",
+    "fallback": "sonnet"
+  },
+  "commit_sha": "f3103cda0bcdb7d12362a1bc6ebd40953f0545bf",
+  "started_at_utc": "2026-12-12T12:19:52Z",
+  "finished_at_utc": "2026-12-12T12:27:19Z",
+  "status": "ok",
+  "exit_code": 0,
+  "warnings": [],
+  "validation": {
+    "initial_violations": 0,
+    "final_violations": 0,
+    "regenerations": 1,
+    "quotes_removed": 0,
+    "schema_retries": 0,
+    "replaced_sentences": 0
+  },
+  "replacements": [],
+  "agents_ok": [
+    "dalio",
+    "elerian",
+    "grantham",
+    "marks",
+    "mauboussin",
+    "sonders",
+    "yardeni"
+  ],
+  "brief_status": "ok"
+}

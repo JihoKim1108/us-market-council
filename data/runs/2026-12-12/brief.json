@@ -1,0 +1,64 @@
+{
+  "status": "ok",
+  "as_of": "2026-12-12",
+  "events": [
+    {
+      "date": "2026-12-11",
+      "title_ko": "유가 6% 급락, 브렌트 4개월 저점",
+      "summary_ko": "미 하원의 이란 전쟁 제한 표결과 네타냐후 총리 퇴진으로 지정학 위험 프리미엄이 줄며 브렌트유가 약 6% 내린 85달러 안팎을 기록했다. 항공주가 급등했고(유나이티드 약 +10.8%), IEA는 석유 수요 둔화 가능성을 언급했다.",
+      "category": "에너지",
+      "source_url": "https://www.cp24.com/news/money/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/",
+      "source_name": "CP24 (AP)"
+    },
+    {
+      "date": "2026-12-11",
+      "title_ko": "미 하원 이란 전쟁 제한 표결·네타냐후 퇴진",
+      "summary_ko": "미 하원이 이란 전쟁을 제한하는 표결을 했고 네타냐후가 이스라엘 총리직에서 물러나며 중동 긴장 완화 기대가 커졌다. 다만 이란과의 전쟁 자체는 계속 진행 중이다.",
+      "category": "지정학",
+      "source_url": "https://www.koreatimes.co.kr/world/20261212/wall-st-bounces-back-as-oil-price-slump-powers-ai-recovery",
+      "source_name": "The Korea Times"
+    },
+    {
+      "date": "2026-12-11",
+      "title_ko": "AI 주 반등: 브로드컴 급등, 엔비디아 소폭 회복",
+      "summary_ko": "전날 5.5% 급락했던 엔비디아가 1.4% 반등했고 브로드컴은 약 8.7% 올라 S&P 500 반등을 이끌었다. 다만 AI 밸류에이션과 데이터센터 투자 둔화 우려는 남아 있고, 엔비디아는 중국 반출 관련 조사 부담도 안고 있다.",
+      "category": "AI 투자",
+      "source_url": "https://www.cp24.com/news/money/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/",
+      "source_name": "CP24 (AP)"
+    },
+    {
+      "date": "2026-12-10",
+      "title_ko": "11월 물가 3.7%, 미 증시 S&P500 2.9% 급락",
+      "summary_ko": "지난달 물가 상승률이 3.7%로 연준 목표를 크게 웃돌았다는 보고서가 나왔고, 이날 S&P 500은 2.9% 하락했다. 일본·한국·유럽 증시도 크게 밀렸으며, 10년물 국채금리는 4.9% 안팎에서 움직였다.",
+      "category": "물가·고용",
+      "source_url": "https://www.cp24.com/news/money/2026/12/11/world-shares-sink-after-inflation-report-sends-us-stocks-tumbling-while-brent-crude-falls-5/",
+      "source_name": "CP24 (AP)"
+    },
+    {
+      "date": "2026-12-09",
+      "title_ko": "연준, 만장일치로 0.25%p 금리 인상(4.00~4.25%)",
+      "summary_ko": "연준이 올해 두 번째 인상으로 기준금리를 4.00~4.25%로 올렸고, 위원 전원이 찬성했다. 전망치는 2027년에 최소 두 차례 추가 인상을 시사했으며, 트럼프 대통령의 인하 압박 속에서 결정됐다.",
+      "category": "연준",
+      "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-09",
+      "title_ko": "Nscale, 앤트로픽용 데이터센터 공사 중단으로 AI 자금조달 우려 재부각",
+      "summary_ko": "엔비디아가 후원하는 Nscale이 앤트로픽에 컴퓨팅 용량을 공급할 웨스트버지니아 데이터센터 건설을 일시 중단했다. AI 인프라 투자 수익성과 부채 조달 부담 우려가 커지며 코어위브·IREN·네비우스 등이 5.9~9.3% 하락했다.",
+      "category": "AI 투자",
+      "source_url": "https://www.koreatimes.co.kr/world/20261212/wall-st-bounces-back-as-oil-price-slump-powers-ai-recovery",
+      "source_name": "The Korea Times"
+    },
+    {
+      "date": "2026-12-04",
+      "title_ko": "11월 고용 6천 명 감소, 실업률 4.0%",
+      "summary_ko": "11월 비농업 고용이 6,000명 줄어 시장 예상(약 9만 명 증가)을 크게 밑돌았다. 실업률은 노동 참가 감소 영향으로 4.1%에서 4.0%로 내렸다.",
+      "category": "물가·고용",
+      "source_url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+      "source_name": "CNBC"
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

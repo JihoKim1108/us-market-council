@@ -1,0 +1,301 @@
+{
+  "pairing": {
+    "ranked": [
+      "yardeni",
+      "sonders",
+      "mauboussin",
+      "marks",
+      "elerian",
+      "grantham",
+      "dalio"
+    ],
+    "targets": {
+      "yardeni": [
+        "dalio"
+      ],
+      "sonders": [
+        "grantham"
+      ],
+      "mauboussin": [
+        "elerian"
+      ],
+      "marks": [
+        "yardeni",
+        "dalio"
+      ],
+      "elerian": [
+        "mauboussin"
+      ],
+      "grantham": [
+        "sonders"
+      ],
+      "dalio": [
+        "yardeni"
+      ]
+    },
+    "median_agent": "marks"
+  },
+  "outputs": {
+    "yardeni": {
+      "rebuttals": [
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c4",
+          "argument_ko": "이익 상향이 유지되는 한 주식은 축소보다 중립이 맞다는 결론에는 동의하지만, 이 프레임워크에서는 중립에 그치지 않고 약한 낙관을 유지한다. 선행 EPS 4주 변화가 +1.7%이고 분기 EPS 증가율이 +29.4%다. 그런데 S&P 500은 4주 −6.6%, 52주 고점 대비 −9.6%다. 이익은 오르는데 주가가 빠졌으니 선행 P/E는 16.6배로 5년 평균 19.7배보다 낮다. 위험 프리미엄 대용치도 3.22%p다. 이익이 유지되는 조정은 매수 기회라는 규칙이 적용되는 국면이며, 달리오 에이전트의 −3 점수는 자신의 c4와도 어긋난다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "eps_growth_q",
+            "sp500_chg_4w_pct",
+            "fwd_pe"
+          ]
+        },
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c1",
+          "argument_ko": "30년물 5.30%와 실질금리 2.80%를 구조적 할인율 부담으로 본 점은 일부 타당하다. 그러나 채권 자경단 신호는 금리가 급등할 때 나타나는데, 10년물은 4.93%에서 1주 −15bp, 4주 −17bp로 오히려 내려왔다. 30년물도 1주 −12bp다. 금리 수준은 높지만 방향은 밸류에이션 압박을 완화하는 쪽이다. 이익수익률이 실질금리를 3.22%p 웃도는 점도 할인율 부담이 이미 주가에 상당 부분 반영됐다는 뜻이다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "ust10y_chg_4w_bp",
+            "ust30y_chg_1w_bp",
+            "erp_proxy"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "하이일드 스프레드 1주 +28bp와 VIX 상승이 동반된 금리 하락이므로 위험회피 성격이 섞여 있다는 지적은 인정한다. 멜트다운 시나리오 확률을 관리해야 하는 근거다.",
+        "기대인플레이션 2.09%가 안정적이어서 문제가 인플레이션보다 자금 비용이라는 진단은 인정한다."
+      ]
+    },
+    "sonders": {
+      "rebuttals": [
+        {
+          "target_agent": "grantham",
+          "target_claim_id": "c3",
+          "argument_ko": "이 프레임워크에서는 이익 수준의 평균회귀 위험을 부정하지 않지만, 평균회귀는 실물 약화가 확인될 때 현실화되는 경로로 본다. 현재 하드 데이터는 아직 꺾이지 않았다. 청구 4주 평균은 191,750건으로 낮고 실업률은 4.0%이며 GDP는 4.3%다. 선행 EPS는 4주간 +1.7% 수정됐고 Q4 EPS 증가율 추정은 +29.4%다. 가이던스도 긍정 57개 대 부정 53개로 이익 사이클이 당장 꺾이는 신호는 아니다. 따라서 평균회귀 위험은 상시 경고로 두되, 시점 근거로 쓰기에는 후행 확인이 부족하다. 11월 고용 −6천 명이 여러 업종으로 번지는지가 관건이다.",
+          "evidence_anchor_ids": [
+            "claims_4wk",
+            "unrate",
+            "fwd_eps_chg_4w_pct",
+            "eps_growth_q"
+          ]
+        },
+        {
+          "target_agent": "grantham",
+          "target_claim_id": "c4",
+          "argument_ko": "스프레드 4주 +56bp는 방향이 불리하다는 점에서 맞다. 다만 수준은 3.76%p로 아직 금융 스트레스 국면이라 보기 어렵다. 이 프레임워크에서는 신용 시장이 실물보다 먼저 반응한 것인지, 실물 약화를 정확히 앞서 읽은 것인지를 청구 추세로 검증한다. 청구 193,000건과 4주 평균 191,750건은 아직 해고 증가를 보여주지 않는다. 그래서 신용 보상이 얇다는 판단은 수용하되, 하드 데이터 확인 전에 신용 악화를 침체 신호로 단정하는 것은 이르다고 본다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_4w_bp",
+            "claims",
+            "claims_4wk"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "스프레드가 4주간 +56bp 벌어져 신용 시장의 방향이 불리하다는 점은 인정한다.",
+        "선행 P/E 16.6배가 10년 평균 19.1배보다 낮아 거품 후반부로 단정하기 어렵다는 점은 이 프레임워크에서도 동의한다."
+      ]
+    },
+    "mauboussin": {
+      "rebuttals": [
+        {
+          "target_agent": "elerian",
+          "target_claim_id": "c1",
+          "argument_ko": "근원 PCE 3.3%가 높다는 점은 맞지만, 인상 경로가 이어진다는 전제는 앵커 표와 맞지 않는다. 기준금리는 상단 4.25%로 최근 변경일이 2026-12-10이고, 2년물은 4.78%에서 1주 −8bp 움직였다. 근원 CPI 전월비도 +0.2%에 그쳤다. 이 프레임워크에서는 정책 경로 자체보다 시장이 이미 얼마나 반영했는지가 핵심이다. 선행 P/E는 16.6배로 5년 평균 19.7배보다 낮아, 정책 불확실성이 상당 부분 가격에 반영됐을 가능성이 있다. 정책 역풍을 근거로 -2까지 내리는 것은 기대치 대비로는 과하다.",
+          "evidence_anchor_ids": [
+            "core_pce_yoy",
+            "fed_upper",
+            "ust2y_chg_1w_bp",
+            "fwd_pe"
+          ]
+        },
+        {
+          "target_agent": "elerian",
+          "target_claim_id": "c2",
+          "argument_ko": "하이일드 스프레드의 4주 +56bp와 VIX 26.23이 여건 악화를 가리킨다는 점은 R1에서도 자본비용 상승으로 반영했다. 그러나 스프레드 수준은 3.76%p이다. 변화 속도만으로 금융 스트레스를 단정하기는 어렵다. 같은 시점에 선행 EPS 4주 변화율은 +1.7%로 상향이고 위험 프리미엄 대용치는 3.22%p이다. 기대치 수정이 꺾이지 않았다면 가격 하락은 기대 악화보다 할인율과 심리의 재조정에 가깝다. 따라서 경계는 -1 수준의 조건부 신중으로 충분하다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_4w_bp",
+            "vix",
+            "fwd_eps_chg_4w_pct"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "GDP 4.3%와 낮은 청구건수가 보여주듯 경계의 근거는 침체가 아니라 정책과 장기금리 위험이라는 점은 인정한다.",
+        "10년 실질금리 2.80%가 할인율 부담을 유지한다는 점에서 장기금리 위험을 강조한 방향은 이 프레임워크와 일치한다."
+      ]
+    },
+    "elerian": {
+      "rebuttals": [
+        {
+          "target_agent": "mauboussin",
+          "target_claim_id": "c4",
+          "argument_ko": "선행 EPS 수정이 상향이라는 이유만으로 경계 강도를 -1에 묶어둘 근거는 약하다. 이 프레임워크에서는 이익 수정보다 할인율과 금융 여건이 먼저 움직인다고 본다. 선행 EPS 4주 변화율은 +1.7%지만 같은 기간 S&P 500은 -6.6%, 하이일드 스프레드는 +56bp, VIX는 +7.53 올랐다. 이익 신호와 시장 가격이 엇갈리는 것은 정책·금리 위험이 이익 개선을 상쇄한다는 뜻이다. 근원 PCE가 3.3%로 끈적한데 연준 상단 금리가 4.25%인 상황에서는 정책 오류 위험이 남는다. 따라서 -2가 -1보다 정합적이다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "sp500_chg_4w_pct",
+            "hy_oas_chg_4w_bp",
+            "core_pce_yoy"
+          ]
+        },
+        {
+          "target_agent": "mauboussin",
+          "target_claim_id": "c2",
+          "argument_ko": "분기 EPS 증가율 +29.4%의 달성 가능성이 핵심이라는 점은 맞다. 다만 그 판단의 중심에 이익만 놓는 것은 불충분하다. 선행 P/E 16.6배는 5년 평균 19.7배보다 낮고 위험 프리미엄 대용치도 3.22%p라서 밸류에이션 압박은 크지 않다. 문제는 분모인 금리 경로다. 10년물이 4.93%, 실질금리가 2.80%인 상태에서 부정적 가이던스 53개가 긍정적 57개와 거의 맞서 있다. 이익 달성 여부와 별개로 할인율 변동이 멀티플을 다시 흔들 수 있다. 안전마진 판단에는 이익 가시성과 금리 안정이 함께 필요하다.",
+          "evidence_anchor_ids": [
+            "fwd_pe",
+            "fwd_pe_5y_avg",
+            "erp_proxy",
+            "guidance_neg"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "실질금리 2.80%가 장기 현금흐름 자산에 부담이라는 모부신 에이전트의 지적(c1)은 이 프레임워크의 기간 프리미엄 경계와 같은 방향이라 인정한다.",
+        "분기 EPS 증가율 +29.4%의 달성 가능성이 밸류에이션 판단의 핵심이라는 점은 인정한다."
+      ]
+    },
+    "marks": {
+      "rebuttals": [
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c3",
+          "argument_ko": "이 프레임워크에서는 고용 −6천 명을 노이즈로 치부하는 것이 가장 약한 주장이라고 본다. 청구 4주 평균 191,750건이 낮은 것은 해고가 적다는 뜻일 뿐 신규 채용이 멈췄다는 사실을 가리지 못한다. 실업률은 4.0%로 전월 대비 −0.1%p 내려 노동시장이 아직 버티고 있지만, 같은 시기에 하이일드 스프레드가 4주간 +56bp 벌어지고 VIX가 26.23으로 올랐다. 신용시장이 노이즈라고 보지 않는다는 신호다. 막스 에이전트는 고용을 노이즈로 단정하기보다 진자가 불안 쪽으로 움직이는 증거 중 하나로 본다.",
+          "evidence_anchor_ids": [
+            "payrolls_chg",
+            "claims_4wk",
+            "hy_oas_chg_4w_bp",
+            "vix"
+          ]
+        },
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c2",
+          "argument_ko": "장기금리 하락을 위험회피일 뿐 국채 수요 회복이 아니라고 본 해석은 과하다. 10년물이 1주 −15bp, 30년물이 1주 −12bp 내려온 것은 하이일드 스프레드 +28bp와 같은 방향으로 움직인 결과다. 이는 신용 사이클에서 흔한 질적 이동 패턴이지만, 그렇다고 장기 국채의 매력이 없다는 결론이 나오지는 않는다. 10년물 4.93%와 실질금리 2.80%는 정상화된 금리 환경에서 채권의 기대수익이 이미 의미 있는 수준임을 보여준다. 이 프레임워크에서는 동기가 위험회피이든 아니든 이 수준의 금리는 채권의 상대 매력으로 읽는다. 따라서 수요 회복 여부를 단정하기보다 금리 수준 자체를 근거로 삼아야 한다.",
+          "evidence_anchor_ids": [
+            "ust10y_chg_1w_bp",
+            "ust30y_chg_1w_bp",
+            "hy_oas_chg_1w_bp",
+            "real10y"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "야데니 에이전트의 지적처럼 선행 P/E 16.6배가 5년 평균 19.7배보다 낮고 선행 EPS 4주 변화가 +1.7%라서, 이번 조정은 아직 이익 훼손형이 아니라는 점은 인정한다.",
+        "달리오 에이전트의 지적처럼 높은 자금 비용이 주식 할인율에 부담이라는 점과, 기대인플레이션 2.09%가 안정적이어서 문제가 인플레이션보다 자금 비용에 있다는 점은 인정한다."
+      ]
+    },
+    "dalio": {
+      "rebuttals": [
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c1",
+          "argument_ko": "이 프레임워크에서는 조정을 밸류에이션 압축으로만 읽는 해석에 동의하지 않는다. 선행 EPS 4주 변화가 +1.7%로 유지되더라도, 같은 기간 하이일드 스프레드는 +56bp 넓어졌고 1주에도 +28bp 확대됐다. 이익 추정치가 버티는 동안 자금 비용이 먼저 반응하는 것은 부채 사이클에서 신용 시장이 선행 경보를 내는 전형적 순서다. 주식 가격 하락과 신용 스프레드 확대가 동시에 나타나면 이는 단순한 멀티플 조정이 아니라 자금 조달 여건 악화의 신호이며, 이익 수정치는 후행하기 쉽다. 따라서 이익 훼손이 아니라는 결론은 이르다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "hy_oas_chg_4w_bp",
+            "hy_oas_chg_1w_bp",
+            "sp500_chg_4w_pct"
+          ]
+        },
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c4",
+          "argument_ko": "10년물의 1주 -15bp 하락을 자경단 신호가 약해진 증거로 쓰는 것은 방향을 잘못 읽은 것이다. 같은 주에 VIX는 +7.77 올랐고 S&P 500은 -3.2% 내려, 금리 하락은 성장·재정 안도가 아니라 위험회피 수요로 보는 편이 맞다. 또한 수준 자체가 10년물 4.93%, 30년물 5.30%이고 실질금리가 2.80%로 높아 자금 비용 부담은 그대로다. 변화가 아니라 수준과 하락의 원인을 함께 봐야 하며, 기대인플레이션 2.09%가 안정돼 있어 화폐 붕괴 신호는 약하다는 점은 인정하나 부담이 해소된 것은 아니다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "ust10y_chg_1w_bp",
+            "vix_chg_1w",
+            "real10y"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "선행 P/E 16.6배가 5년 평균 19.7배보다 낮아 멜트업 구간이 아니라는 점은 인정한다.",
+        "청구 4주 평균 191,750건이 낮아 고용 -6천 명만으로 추세 전환을 단정하기 어렵다는 점은 인정한다."
+      ]
+    },
+    "grantham": {
+      "rebuttals": [
+        {
+          "target_agent": "sonders",
+          "target_claim_id": "c3",
+          "argument_ko": "이 프레임워크의 관점에서 밸류에이션 상방 제한은 연준 경로보다 할인율 수준이 좌우한다. 기준금리는 상단 4.25%이고 10년 실질금리는 2.80%로 높아, 선행 P/E 16.6배가 10년 평균 19.1배보다 낮아도 위험 프리미엄 대용치는 3.22%p에 그친다. 따라서 상방 제한의 핵심 근거는 연준의 완화 여지 부재가 아니라 실질금리가 만드는 낮은 보상이다. 연준이 인상 국면이라는 서술은 앵커 표에서 확인되지 않는다. 최근 변경일이 2026-12-10이라는 사실만 확인된다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "erp_proxy",
+            "fwd_pe",
+            "fwd_pe_10y_avg"
+          ]
+        },
+        {
+          "target_agent": "sonders",
+          "target_claim_id": "c4",
+          "argument_ko": "선행 EPS 4주 +1.7%는 이익 수정 방향을 보여주지만, 중기 시각의 근거로는 약하다. 이 프레임워크는 이익률 평균회귀를 핵심 위험으로 본다. 분기 EPS 증가율 +29.4%는 이미 높은 이익 수준을 전제하므로 상향 수정이 이어져도 기저 효과와 마진 정상화 위험이 남는다. 하이일드 스프레드 4주 +56bp와 VIX 26.23은 시장이 그 위험을 가격에 반영하기 시작했음을 시사한다. 축소 근거가 부족하다는 주장에는 동의하지만, 그렇다고 확대할 근거가 되지는 않는다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "eps_growth_q",
+            "hy_oas_chg_4w_bp",
+            "vix"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "청구 4주 평균 191,750건이 낮아 고용 −6천 명만으로 추세 전환을 단정하기 어렵다는 점은 인정한다.",
+        "하이일드 스프레드 4주 +56bp와 VIX 상승이 시장의 선행 경계 신호라는 해석은 인정한다."
+      ]
+    }
+  },
+  "checks": {
+    "yardeni": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "sonders": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "mauboussin": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "elerian": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "marks": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "dalio": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "grantham": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    }
+  }
+}
