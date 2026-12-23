@@ -109,3 +109,30 @@ def test_newer_edition_than_asof_is_skipped():
         return b"%PDF 120426" if "EarningsInsight_120326.pdf" in url else None
     with pytest.raises(E.EarningsError):
         E.fetch_latest(date(2026, 12, 3), get, text_of=fixture_earnings_text)
+
+
+def test_parse_ignores_twelve_month_target_closing_price():
+    # Dec 11 2026 edition: the year-ahead topic says analysts predict 'a closing price of 9,045.40 in 12 months'
+    # before the real index close appears; that target must not be read as the index close.
+    text = ("December 11, 2026 Industry analysts have historically overestimated the closing price of the index. "
+            "Industry analysts in aggregate predict the S&P 500 will have a closing price of 9,045.40 in 12 months. "
+            "On December 10, the bottom-up target price for the S&P 500 was 9,045.40, which was 28.4% above "
+            "the closing price of 7,046.57. The forward 12-month P/E ratio for the S&P 500 is 16.6.")
+    s = E.parse_report(text, "u", "t")
+    assert s.index_close == 7046.57
+    assert s.fwd_eps_implied == pytest.approx(7046.57 / 16.6)
+
+
+def test_parse_rejects_close_equal_to_target():
+    text = ("December 11, 2026 The bottom-up target price for the S&P 500 is 9,045.40. Analysts see a closing "
+            "price of 9,045.40 next year. The forward 12-month P/E ratio for the S&P 500 is 16.6.")
+    s = E.parse_report(text, "u", "t")
+    assert s.index_close is None and s.fwd_eps_implied is None
+
+
+def test_implausible_eps_jump_is_flagged():
+    prev = [snap("2026-12-04", 17.5, 7405.98, 4.8)]
+    bad = snap("2026-12-11", 16.6, 9045.40, 5.1)
+    good = snap("2026-12-11", 16.6, 7046.57, 5.1)
+    assert E.implausible_eps_jump(prev, bad)
+    assert E.implausible_eps_jump(prev, good) is None

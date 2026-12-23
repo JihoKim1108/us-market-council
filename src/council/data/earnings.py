@@ -81,6 +81,22 @@ def pdf_text(data: bytes) -> str:
     return "\n".join((p.extract_text() or "") for p in reader.pages)
 
 
+def _index_close(t: str) -> re.Match | None:
+    """Index close used by the report. The phrase 'closing price of N' also appears for the analysts'
+    12-month bottom-up *target* ('will have a closing price of 9,045.40 in 12 months', Dec 11 2026 edition),
+    so prefer the 'target is X% above/below the closing price of N' sentence and never take a value that is
+    followed by 'in 12 months' or that equals the bottom-up target price."""
+    m = _search(r"(?:above|below) (?:yesterday[’']s |the )?closing price of ([\d,]+\.\d+)", t)
+    if m is None:
+        m = _search(r"closing price of ([\d,]+\.\d+)(?! in 12 months)", t)
+    if m is None:
+        return None
+    target = _search(r"bottom-up target price for the S&P 500 (?:is|was) ([\d,]+\.\d+)", t)
+    if target and target.group(1) == m.group(1):
+        return None
+    return m
+
+
 def parse_report(text: str, source_url: str, fetched_at_utc: str) -> Snapshot:
     t = re.sub(r"\s+", " ", text)
     m = _search(r"(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})", t)
@@ -95,7 +111,7 @@ def parse_report(text: str, source_url: str, fetched_at_utc: str) -> Snapshot:
                   r"(?:above|below|equal to) the 10-year average(?: of)? \(?(\d+(?:\.\d+)?)", t)
     p5 = val.group(1) if val else None
     p10 = val.group(2) if val else None
-    close = _search(r"closing price of ([\d,]+\.\d+)", t)
+    close = _index_close(t)
     rev = _search(r"forward 12-month EPS estimate has (increased|decreased) by ([\d.]+)%", t)
     qe = _search(r"Since the end of the \w+ quarter \((\w+) (\d{1,2})\)", t)
     gr = _search(r"For (Q\d \d{4}), the (estimated|blended) \(year-over-year\) earnings growth rate for the S&P 500 is (-?[\d.]+)%", t)
@@ -187,6 +203,30 @@ def history(con: sqlite3.Connection, upto: str) -> list[Snapshot]:
     return [Snapshot(**dict(zip(cols, r))) for r in rows]
 
 
+MAX_WEEKLY_EPS_JUMP_PCT = 5.0   # FactSet forward EPS rarely moves more than ~1-2% in a week
+
+
+def implausible_eps_jump(prev: list[Snapshot], snap: Snapshot) -> str | None:
+    """Reject an implied EPS (index / P/E) that moves far more than FactSet's own 'change since quarter
+    end' series allows: that means the index close was misread, not that earnings moved."""
+    if not snap.fwd_eps_implied:
+        return None
+    base = [h for h in prev if h.report_date < snap.report_date and h.fwd_eps_implied]
+    if not base:
+        return None
+    b = base[-1]
+    jump = (snap.fwd_eps_implied / b.fwd_eps_implied - 1) * 100
+    expected = None
+    if snap.qe_date and b.qe_date == snap.qe_date and snap.since_qe_pct is not None and b.since_qe_pct is not None:
+        expected = ((1 + snap.since_qe_pct / 100) / (1 + b.since_qe_pct / 100) - 1) * 100
+    gap = abs(jump - expected) if expected is not None else abs(jump)
+    if gap > MAX_WEEKLY_EPS_JUMP_PCT:
+        return (f"{b.report_date}→{snap.report_date} implied EPS {jump:+.1f}%"
+                + (f" vs FactSet revision {expected:+.1f}%" if expected is not None else "")
+                + f" (index close {snap.index_close})")
+    return None
+
+
 def eps_change_4w(hist: list[Snapshot]) -> tuple[float | None, str]:
     """Forward-EPS 4-week change (proxy for the direction of estimate revisions).
     Same quarter base: chain FactSet's 'change since quarter end' (precise to 0.1%).
@@ -232,6 +272,12 @@ def build_earnings_anchors(asof: date, db: Path, get: Getter | None = None, real
     log_entry: dict = {"source": SOURCE_NAME, "status": "ok"}
     try:
         snap = fetch_latest(asof, get or http_getter(), text_of)
+        bad = implausible_eps_jump(history(con, snap.report_date), snap)
+        if bad:
+            log.warning("implied forward EPS rejected: %s", bad)
+            log_entry["eps_rejected"] = bad
+            snap.index_close = None
+            snap.fwd_eps_implied = None
         save(con, snap)
         log_entry.update(report_date=snap.report_date, url=snap.source_url)
     except (EarningsError, httpx.HTTPError, OSError, ValueError) as e:
