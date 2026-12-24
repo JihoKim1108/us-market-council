@@ -17,3 +17,30 @@ reasons:
   - {id: ust10y, label_ko: "10년물 금리", anchor_ids: [ust10y_chg_1w_bp], min_abs: 15}
   - {id: vix, label_ko: "VIX", anchor_ids: [vix_chg_1w], min_abs: 5}
   - {id: wti, label_ko: "WTI 유가", anchor_ids: [wti_chg_1w_pct], min_abs: 7}
+
+# 반증 점검과 "다음에 볼 조건"에서 임계값에 가깝다고 볼 거리(지표 단위 그대로). 운영자가 정한 고정 규칙이며 통계 추정치가 아니다.
+# 여기에 없는 지표는 "가까움"으로 판정하지 않고 위원별 목록에만 둔다.
+near:
+  ust2y: 0.2
+  ust10y: 0.2
+  ust30y: 0.2
+  real10y: 0.15
+  breakeven10y: 0.1
+  curve_10y2y: 0.1
+  fed_upper: 0.25
+  hy_oas: 0.3
+  hy_oas_chg_4w_bp: 20
+  vix: 3
+  usd_broad: 1.5
+  wti: 5
+  sp500_from_52w_high_pct: 3
+  sp500_chg_4w_pct: 3
+  claims: 10000
+  claims_4wk: 10000
+  payrolls_chg: 50
+  unrate: 0.1
+  core_pce_yoy: 0.1
+  gdp_real_saar: 0.5
+  fwd_pe: 0.5
+  fwd_eps_chg_4w_pct: 0.5
+  erp_proxy: 0.2

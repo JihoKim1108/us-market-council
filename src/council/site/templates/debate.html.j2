@@ -1,0 +1,236 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import term with context %}
+{% block title %}토론 전문 · 미국 시장 주간 브리핑 · {{ run_date }}{% endblock %}
+{% block bodyclass %}{% if is_mock %}is-mock{% endif %}{% endblock %}
+{% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true"><span>테스트 데이터</span></div>{% endif %}{% endblock %}
+{% block content %}
+{% set av = assets_vm %}
+<header class="ru-report-head" id="report-head">
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 7인 AI 에이전트 위원회</span><span class="us-eyebrow-date">기준 {{ run_date }}</span></p>
+  <h1 class="ru-title">위원 7명 토론 전문</h1>
+  <p class="ru-lede">위원마다 낸 판단과 근거, 서로의 반박, 최종 점수를 정한 이유를 모두 싣습니다. 위원은 실존 투자자의 공개 글에 근거한 판단 틀을 적용한 AI이며 본인 견해가 아닙니다.</p>
+  <p><a class="ru-btn" href="index.html">이 회차 요약으로 돌아가기</a></p>
+</header>
+<nav class="ru-subnav" aria-label="이 페이지 목차"><ol>
+  <li><a href="#sec-spectrum">점수</a></li>
+  <li><a href="#sec-crosscheck">합의·충돌</a></li>
+  <li><a href="#sec-asset-detail">자산군 판단</a></li>
+  <li><a href="#sec-agent-detail">주장과 근거</a></li>
+  <li><a href="#sec-compare">토론 전문</a></li>
+  <li><a href="#sec-matrix">의견 일치표</a></li>
+</ol></nav>
+<section id="sec-spectrum" class="ru-section card-section">
+  <h2 class="ru-h2">위원 7명 점수</h2>
+  {% if glance %}  <div class="glance-score">
+    <div class="glance-num"><span class="muted">위원회 평균</span><strong>{{ glance.mean|score }}</strong><span class="pill">{{ glance.stance }}</span></div>
+    {% set sh = (glance.max_stack - 1) * 13 %}
+    <svg viewBox="0 0 680 {{ 70 + sh }}" class="glance-track" role="img" aria-label="위원회 평균 {{ glance.mean|score }}, 위원 7명 점수 분포">
+      <line x1="60" y1="{{ 34 + sh }}" x2="620" y2="{{ 34 + sh }}" class="gt-line"/>
+      <line x1="340" y1="{{ 22 + sh }}" x2="340" y2="{{ 46 + sh }}" class="gt-zero"/>
+      {% for d in glance.dots %}{% set cy = d.y + (glance.max_stack - 1) * 13 %}{% set tip %}<title>{{ d.name }} {{ d.score|score }} · {{ d.group }}</title>{% endset %}{% if d.css == 'g-cond' %}<rect x="{{ d.x - 5.5 }}" y="{{ cy - 5.5 }}" width="11" height="11" class="gt-dot {{ d.css }}">{{ tip }}</rect>{% elif d.css == 'g-val' %}<path d="M{{ d.x }} {{ cy - 7 }} l7 7 l-7 7 l-7 -7 z" class="gt-dot {{ d.css }}">{{ tip }}</path>{% else %}<circle cx="{{ d.x }}" cy="{{ cy }}" r="6" class="gt-dot {{ d.css }}">{{ tip }}</circle>{% endif %}{% endfor %}
+      <path d="M{{ glance.mean_x }} 12 l-7 -10 h14 z" class="gt-mean"/>
+      <text x="60" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">−5 경계</text><text x="340" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">0</text><text x="620" y="{{ 64 + sh }}" text-anchor="middle" class="gt-lab">+5 낙관</text>
+    </svg>
+    <p class="muted glance-legend">점 = 위원 7명의 최종(R3) 점수(색·모양: {% for k, gr in groups.items() %}<span class="lg {{ gr.css }}"><i></i>{{ gr.label }}</span>{% if not loop.last %} {% endif %}{% endfor %}) · ▼ = 평균 · 중앙값 {{ glance.median|score }} · 표준편차 {{ '%.2f'|format(glance.stdev) }} (코드 계산)</p>
+  </div>
+  {% endif %}
+  {% if agents_run %}
+  <p class="legend">
+    {% for k, g in groups.items() %}<span class="lg {{ g.css }}"><i></i>{{ g.label }}</span>{% endfor %}
+    <span class="muted">· −5 강한 경계 ↔ +5 강한 낙관 · 정렬: {{ term('R1·R2·R3', 'R1') }} 점수순</span>
+  </p>
+  <div class="spectrum">
+  {% for a in agents %}
+    <button type="button" class="srow {{ a.group.css }}" data-agent="{{ a.id }}" aria-label="{{ a.name_ko }} 상세 보기">
+      <span class="sname"><span class="avatar" aria-hidden="true">{{ a.initials }}</span>{{ a.name_ko }}<small>{{ a.group.label }}</small></span>
+      <span class="sbar"><span class="zero"></span><span class="fill {{ 'pos' if a.bar_score >= 0 else 'neg' }}" style="width: {{ a.bar_score|pct }}"></span></span>
+      <span class="sscore"><strong>{{ a.bar_score|score }}</strong> {{ (a.r1.stance_label_ko) }}
+        <small class="drift">R1 {{ a.score_r1|score }} → R3 {{ a.score_r3|score }} {% if a.delta is not none %}{{ '▲' if a.delta > 0 else ('▼' if a.delta < 0 else '＝') }}{% endif %}</small></span>
+    </button>
+  {% endfor %}
+  </div>
+  {% if stats.r3 and stats.r3.mean is not none %}
+  <p class="stats-line">위원회(R3) 평균 <strong>{{ stats.r3.mean|score }}</strong> · 중앙값 <strong>{{ stats.r3.median|score }}</strong> · 표준편차 <strong>{{ '%.2f'|format(stats.r3.stdev) }}</strong> · 범위 {{ stats.r3.min|score }}~{{ stats.r3.max|score }} · 규칙 기반 스탠스: <span class="pill">{{ stats.stance_label_ko }}</span>
+  <br><span class="muted">R1 평균 {{ stats.r1.mean|score }} → R3 평균 {{ stats.r3.mean|score }} · 점수 변경 {{ stats.drift.n_changed }}명 (통계는 코드가 계산)</span></p>
+  {% endif %}
+  {% else %}<p class="empty-note">에이전트 미실행 — 이번 회차는 데이터 전용 모드입니다.</p>{% endif %}
+</section>
+
+<section id="sec-crosscheck" class="ru-section card-section">
+  <h2 class="ru-h2">합의와 충돌</h2>
+  {% if cio %}
+  <div class="two-col">
+    <div><h3>합의점</h3>
+    {% for c in cio.consensus %}{% set chk = cio_checks.consensus[loop.index0] if cio_checks else none %}
+      <div class="xcard"><h4>{{ c.title_ko }} {% if chk and not chk.verified %}<span class="pill tone-warn">코드 검증 실패</span>{% else %}<span class="pill tone-pos">코드 검증 통과</span>{% endif %}</h4>
+      <p>{{ c.detail_ko }}</p>
+      <p>{% for s in c.supporting_agents %}<span class="chip agree">{{ names.get(s, s) }}</span>{% endfor %}</p></div>
+    {% endfor %}</div>
+    <div><h3>충돌점</h3>
+    {% for c in cio.conflicts %}
+      <div class="xcard"><h4>{{ c.axis_title_ko }}</h4><p>{{ c.detail_ko }}</p>
+      <p class="vs">{% for s in c.side_a_agents %}<span class="chip side-a">A · {{ names.get(s, s) }}</span>{% endfor %} <strong>vs</strong> {% for s in c.side_b_agents %}<span class="chip side-b">B · {{ names.get(s, s) }}</span>{% endfor %}</p></div>
+    {% endfor %}</div>
+  </div>
+  {% elif agents_run %}<p class="empty-note">CIO 종합이 실패해 교차 검증 결과가 없습니다. 부록의 토론 흐름에서 라운드별 결과를 볼 수 있습니다.</p>
+  {% else %}<p class="empty-note">에이전트 미실행 — 교차 검증 없음.</p>{% endif %}
+</section>
+
+<section id="sec-asset-detail" class="ru-section card-section">
+  <h2 class="ru-h2">위원별 자산군 판단과 근거</h2>
+  {% if av.has %}
+  <p class="muted">위원마다 판단·확신도·근거 지표·반증 조건을 보여 줍니다. R1에서 바뀐 판단은 "R1 ○○에서 변경"으로 표시합니다. 위원 이름을 누르면 주간 판단 기록으로 이동합니다.</p>
+  {% for d in av.details %}
+  <details class="asset-detail">
+    <summary>{{ d.label }}</summary>
+    {% for ag in d.agents %}
+    <div class="ad-row">
+      <a class="ad-name" href="{{ base }}agents/{{ ag.agent }}.html">{{ ag.name }}</a>
+      <div class="ad-cells">
+      {% for c in ag.cells %}
+        <div class="ad-cell">
+          <span class="muted">{{ c.label }}</span> <span class="view-chip tone-{{ c.tone }}">{{ c.view }}</span>{% if c.view != '기권' %} <span class="muted">확신도 {{ '%.1f'|format(c.confidence) }}</span>{% endif %}{% if c.changed_from %} <span class="muted">· R1 {{ c.changed_from }}에서 변경</span>{% endif %}
+          <p>{{ c.rationale }}</p>
+          {% if c.evidence %}<p class="muted">근거 지표: {{ c.evidence|join(', ') }}</p>{% endif %}
+          {% if c.falsifier %}<p class="muted">반증 조건: {{ c.falsifier.label }} {{ c.falsifier.threshold }} {{ c.falsifier.op }} (현재 {{ c.falsifier.current }})</p>{% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </details>
+  {% endfor %}
+  {% else %}<p class="empty-note">자산군 시각 도입 전 회차라 위원별 자산군 판단이 없습니다.</p>{% endif %}
+</section>
+
+<section id="sec-agent-detail" class="ru-section card-section">
+  <h2 class="ru-h2">위원별 주장과 근거</h2>
+  {% if agents_run %}
+  <div class="switcher" role="group" aria-label="에이전트 전환">{% for a in agents %}<button type="button" class="chip-btn" data-agent="{{ a.id }}">{{ a.name_ko }}</button>{% endfor %}</div>
+  {% for a in agents %}
+  <article class="agent-panel{% if loop.first %} active{% endif %}" id="agent-{{ a.id }}" data-agent-panel="{{ a.id }}">
+    <div class="ap-head"><span class="avatar big" aria-hidden="true">{{ a.initials }}</span>
+      <div><h3>{{ a.name_ko }} <small>{{ a.name_en }}</small></h3>
+      <p class="persona-note">{{ persona_note }}</p>
+      <p class="muted">렌즈: {{ a.lens }}</p></div>
+      <span class="score-badge {{ 'pos' if a.bar_score >= 0 else 'neg' }}">{{ a.bar_score|score }}<small>{{ a.r1.stance_label_ko }}</small></span>
+    </div>
+    <p class="thesis">{{ a.r1.core_thesis_ko }}</p>
+    {% if a.r3 %}<p class="muted">R3 수정: {{ a.r3.reason_ko }}</p>{% endif %}
+    <h4>주요 근거</h4>
+    <ul>{% for e in a.path.evidence %}<li><a href="index.html#anchor-row-{{ e.anchor_id }}" class="anchor-link" title="{{ e.anchor_id }}">{{ e.label }} {{ e.display }}</a> — {{ e.why }}</li>{% endfor %}</ul>
+    <h4>주시 리스크</h4>
+    <ul>{% for r in a.r1.key_risks_ko %}<li>{{ r }}</li>{% endfor %}</ul>
+    <h4>반증 조건 (기계 판독형{% if a.r3 %}, R3 최종{% endif %})</h4>
+    <ul class="mono-list">{% for f in a.path.falsifiers %}<li><span title="{{ f.anchor_id }}">{{ f.label }} {{ thr(f.threshold, f.anchor_id) }} {{ f.op|opko }}</span> (현재 {{ f.current }}) · {{ f.horizon_weeks }}주 · {{ f.meaning_ko }}</li>{% endfor %}</ul>
+    <h4>기간별 시각</h4>
+    <p><strong>단기(1~4주)</strong> {{ a.r1.horizon_views.short_1_4w_ko }}<br><strong>중기(3~12개월)</strong> {{ a.r1.horizon_views.mid_3_12m_ko }}</p>
+    {% if a.r3 %}
+    <h4>공감·충돌</h4>
+    <p>{% for x in a.r3.agrees_with %}<span class="chip agree" title="{{ x.reason_ko }}">공감 · {{ names[x.agent] }}</span>{% endfor %}
+       {% for x in a.r3.disagrees_with %}<span class="chip disagree" title="{{ x.reason_ko }}">충돌 · {{ names[x.agent] }}</span>{% endfor %}
+       {% if not a.r3.agrees_with and not a.r3.disagrees_with %}<span class="muted">명시한 관계 없음</span>{% endif %}</p>
+    {% endif %}
+    <p><a href="#sec-compare" class="to-thread" data-thread="{{ a.id }}">이 위원의 라운드별 토론 흐름 보기 →</a> · <a href="{{ base }}agents/{{ a.id }}.html">주간 판단 기록 →</a></p>
+    <details><summary>프레임워크 출처 ({{ a.sources|length }}개)</summary>
+      <p class="muted">소속: {{ a.affiliation }}</p>
+      <ul>{% for s in a.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> · {{ s.date }} · {{ s.type }}</li>{% endfor %}</ul>
+    </details>
+  </article>
+  {% endfor %}
+  {% else %}<p class="empty-note">에이전트 미실행 — 상세 패널이 없습니다.</p>{% endif %}
+</section>
+
+<section id="sec-debate-map" class="ru-section card-section">
+  <h2 class="ru-h2">누가 누구를 반박했나</h2>
+  {% if debate_map %}
+  <p class="muted">R1 점수 순으로 1↔7, 2↔6, 3↔5를 짝지어 서로의 주장을 반박하고, 가운데(4위) 위원은 양 끝을 반박합니다. 점수가 움직인 위원은 <span class="moved-mark">●</span>로 표시합니다.</p>
+  <div class="map-grid">
+  {% for g in debate_map %}
+    <div class="map-card">
+      <div class="map-members">{% for m in g.members %}<button type="button" class="map-agent" data-thread="{{ m.agent }}"><b>{{ names[m.agent] }}</b> <span class="score-move{% if m.moved %} moved{% endif %}">{{ m.r1|score }} → {{ m.r3|score }}{% if m.moved %} <span class="moved-mark" aria-label="점수 변경">●</span>{% endif %}</span></button>{% if not loop.last %}<span class="vs">⇄</span>{% endif %}{% endfor %}{% if g.median %}<span class="muted"> 가운데 위원</span>{% endif %}</div>
+      <ul class="map-edges">{% for e in g.edges %}<li>{{ names[e.src] }} → {{ names[e.tgt] }}의 주장 {{ e.claims|join('·') }}</li>{% endfor %}</ul>
+    </div>
+  {% endfor %}
+  </div>
+  {% else %}<p class="empty-note">에이전트 미실행 — 반박 기록이 없습니다.</p>{% endif %}
+</section>
+
+<section id="sec-compare" class="ru-section card-section">
+  <h2 class="ru-h2">에이전트별 토론 흐름</h2>
+  {% if agents_run %}
+  <p class="muted">위원을 고르면 첫 판단(R1) 주장마다 받은 반박을 바로 아래에 붙여 보여 주고, 마지막에 R3에서 점수를 어떻게 정했는지 보여 줍니다. 긴 글은 앞 1~2문장만 보이며 "전체 보기"로 펼칩니다.</p>
+  <div class="switcher" role="group" aria-label="토론 흐름 위원 선택">{% for a in agents %}<button type="button" class="chip-btn thread-btn{% if loop.first %} active{% endif %}" data-thread="{{ a.id }}">{{ a.name_ko }} <small>{{ a.score_r1|score }}→{{ a.score_r3|score }}</small></button>{% endfor %}</div>
+  {% for a in agents %}{% set t = a.thread %}
+  <article class="thread{% if loop.first %} active{% endif %}" data-thread-panel="{{ a.id }}" aria-label="{{ a.name_ko }} 토론 흐름">
+    <header class="thread-head">
+      <span class="avatar big" aria-hidden="true">{{ a.initials }}</span>
+      <div><h3>{{ a.name_ko }} <small>{{ a.name_en }}</small></h3>
+        <p class="persona-note">{{ persona_note }}</p>
+        <p class="thread-sub">R1 {{ a.score_r1|score }} {{ a.r1.stance_label_ko }} → R3 {{ a.score_r3|score }} · 받은 반박 {{ t.received_n }}건 · 보낸 반박 {{ t.sent|length }}건 · <a href="{{ base }}agents/{{ a.id }}.html">주간 판단 기록</a></p></div>
+    </header>
+
+    <div class="round-label">R1 · 블라인드 판단</div>
+    <div class="thesis"><p>{{ t.thesis.lead }}</p>{% if t.thesis.rest %}<details class="more"><summary>전체 보기</summary><p>{{ t.thesis.rest }}</p></details>{% endif %}</div>
+    <p class="muted">근거 지표: {% for e in a.path.evidence %}<span class="chip" title="{{ e.anchor_id }}: {{ e.why }}">{{ e.label }} {{ e.display }}</span>{% endfor %}</p>
+
+    <div class="round-label">R1 주장과 R2에서 받은 반박</div>
+    {% for c in t.claims %}
+    <div class="claim{% if not c.rebuttals %} quiet{% endif %}">
+      <div class="claim-no">주장 {{ c.no }}{% if not c.rebuttals %} · 받은 반박 없음{% else %} · 반박 {{ c.rebuttals|length }}건{% endif %}</div>
+      <p class="claim-text">{{ c.text }}</p>
+      {% for rb in c.rebuttals %}
+      <div class="rebut">
+        <div class="rebut-head"><span class="rebut-who">← {{ names[rb.from] }}의 반박</span>
+          {% if rb.response %}<span class="pill tone-{{ rb.response.tone }}">R3 {{ rb.response.verdict }}</span>{% endif %}</div>
+        <p>{{ rb.lead }}</p>
+        {% if rb.rest %}<details class="more"><summary>전체 보기</summary><p>{{ rb.rest }}</p></details>{% endif %}
+        {% if rb.response %}<p class="response">↳ {{ a.name_ko }}의 답: {{ rb.response.note }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    {% for rb in t.orphan %}<div class="claim"><div class="claim-no">대상 주장 불명</div><div class="rebut"><div class="rebut-head"><span class="rebut-who">← {{ names[rb.from] }}의 반박</span></div><p>{{ rb.lead }}</p></div></div>{% endfor %}
+
+    <div class="round-label">R3 · 최종 판단</div>
+    <div class="verdict-box">
+      <div class="verdict-score">{{ a.score_r1|score }} → {{ a.score_r3|score }} <span class="muted">({{ '유지' if a.delta == 0 else ('상향' if (a.delta or 0) > 0 else '하향') }})</span></div>
+      {% if t.r3 %}<p>{{ t.r3.lead }}</p>{% if t.r3.rest %}<details class="more"><summary>전체 보기</summary><p>{{ t.r3.rest }}</p></details>{% endif %}{% endif %}
+      {% if t.received_n and not t.has_responses %}<p class="muted">이 회차는 반박별 수용 여부를 따로 기록하기 전 형식이라, 수용 내용은 위 R3 이유에 서술로만 들어 있습니다.</p>{% endif %}
+      {% if a.r3 %}<p>{% for x in a.r3.agrees_with %}<span class="chip agree" title="{{ x.reason_ko }}">공감 · {{ names[x.agent] }}</span>{% endfor %}{% for x in a.r3.disagrees_with %}<span class="chip disagree" title="{{ x.reason_ko }}">충돌 · {{ names[x.agent] }}</span>{% endfor %}</p>{% endif %}
+      <details class="more"><summary>최종 반증 조건 {{ a.path.falsifiers|length }}개</summary><ul class="mono-list">{% for f in a.path.falsifiers %}<li>{{ f.label }} {{ thr(f.threshold, f.anchor_id) }} {{ f.op|opko }} · 현재 {{ f.current }} · {{ f.horizon_weeks }}주</li>{% endfor %}</ul></details>
+    </div>
+
+    {% if t.sent %}
+    <div class="round-label">R2에서 보낸 반박</div>
+    {% for s in t.sent %}
+    <div class="sent">
+      <div class="sent-head">→ {{ names[s.to] }}의 주장 {{ s.target_no or '?' }}</div>
+      {% if s.target_text %}<p class="quote-target">{{ s.target_text }}</p>{% endif %}
+      <p>{{ s.lead }}</p>{% if s.rest %}<details class="more"><summary>전체 보기</summary><p>{{ s.rest }}</p></details>{% endif %}
+    </div>
+    {% endfor %}
+    {% if t.concessions %}<p class="muted">상대 주장에서 인정한 점: {{ t.concessions|join(' / ') }}</p>{% endif %}
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% else %}<p class="empty-note">에이전트 미실행 — 비교할 라운드 결과가 없습니다.</p>{% endif %}
+</section>
+
+<section id="sec-matrix" class="ru-section card-section">
+  <h2 class="ru-h2">의견 일치·충돌 매트릭스</h2>
+  {% if matrix %}
+  <p class="muted">값 범위 −1(충돌) ~ +1(일치). 색과 함께 숫자를 표시합니다. 계산 규칙: 두 위원이 R3에서 서로를 공감(+1)·충돌(−1)·미지목(0)으로 본 값의 평균과, R3 점수 차이로 만든 근접도(1 − 2×|점수 차|÷10)를 반반 섞은 값입니다(코드 계산).</p>
+  <div class="ru-table-wrap"><table class="ru-table heat"><thead><tr><th></th>{% for b in matrix.agents %}<th scope="col">{{ names[b] }}</th>{% endfor %}</tr></thead><tbody>
+  {% for row in matrix.rows %}<tr><th scope="row">{{ names[matrix.agents[loop.index0]] }}</th>{% for v, color in row %}<td style="background: {{ color }}">{{ v|plain2s }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table></div>
+  {% if cio %}
+  <div class="two-col">
+    <div><h3>합의 축</h3><ul>{% for c in cio.consensus %}<li><strong>{{ c.title_ko }}</strong> ({{ c.supporting_agents|length }}명)</li>{% endfor %}</ul></div>
+    <div><h3>충돌 축</h3><ul>{% for c in cio.conflicts %}<li><strong>{{ c.axis_title_ko }}</strong>: {{ c.side_a_agents|names_of(names) }} vs {{ c.side_b_agents|names_of(names) }}</li>{% endfor %}</ul></div>
+  </div>
+  <p class="oneline">CIO 요약: {{ cio.one_line_summary_ko }}</p>
+  {% endif %}
+  {% else %}<p class="empty-note">에이전트 미실행 — 동의 행렬이 없습니다.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,158 @@
+"""First screen and folding (D-033): what changed, the closest conditions, scorecard line, debate digest.
+Everything is built by code from stored outputs; nothing here rewrites an agent's text."""
+from __future__ import annotations
+
+import html
+import re
+
+from council.config import CONFIG_DIR, load_yaml
+from council.numfmt import fmt_threshold
+
+OP_KO = {">": "초과", "<": "미만", ">=": "이상", "<=": "이하"}
+
+
+def near_table() -> dict[str, float]:
+    return load_yaml(CONFIG_DIR / "moves.yaml").get("near") or {}
+
+
+def near_display(anchors_doc: dict) -> dict[str, dict]:
+    amap = {a["anchor_id"]: a for a in anchors_doc.get("anchors") or []}
+    return {k: {"label": (amap.get(k) or {}).get("label_ko", k), "text": fmt_threshold(v, amap.get(k))} for k, v in near_table().items()}
+
+
+def closeness(anchor_id: str, threshold: float, value: float | None, near: dict[str, float]) -> float | None:
+    """Distance to the threshold in units of config/moves.yaml `near` (1 or less = near). None = cannot tell."""
+    if value is None or not near.get(anchor_id):
+        return None
+    return abs(float(threshold) - float(value)) / near[anchor_id]
+
+
+def _gap_text(anchor_id: str, threshold: float, amap: dict) -> str:
+    a = amap.get(anchor_id) or {}
+    if a.get("value") is None:
+        return "-"
+    d = int(a.get("decimals") or 0)
+    t = fmt_threshold(round(abs(float(threshold) - round(float(a["value"]), d)), d), a).lstrip("+")
+    return t[:-1] + "%p" if t.endswith("%") else t
+
+
+def falsifier_vm(fc: dict, amap: dict, names: dict) -> dict:
+    """Met and near conditions first (same condition from several members merged), the rest folded per member."""
+    near, items = near_table(), fc.get("items") or []
+    groups: dict[tuple, dict] = {}
+    owners: dict[str, list[dict]] = {}
+    for i in items:
+        a = amap.get(i["anchor_id"]) or {}
+        c = closeness(i["anchor_id"], i["threshold"], i.get("current_value"), near)
+        row = {"cond": f"{a.get('label_ko', i['anchor_id'])} {fmt_threshold(i['threshold'], a or None)} {OP_KO.get(i['op'], i['op'])}",
+               "current": i.get("current_display") or "-", "meaning": i["meaning_ko"], "status": i["status"],
+               "who": names.get(i["owner"], "CIO"), "close": c}
+        owners.setdefault(row["who"], []).append(row)
+        if i["status"] == "triggered" or (i["status"] == "not_triggered" and c is not None and c <= 1):
+            g = groups.setdefault((i["anchor_id"], i["op"], float(i["threshold"])),
+                                  {**row, "whos": [], "gap": _gap_text(i["anchor_id"], i["threshold"], amap)})
+            if row["who"] not in g["whos"]:
+                g["whos"].append(row["who"])
+    first = sorted(groups.values(), key=lambda g: (g["status"] != "triggered", g["close"] if g["close"] is not None else 9))
+    return {"n": len(items), "met": sum(i["status"] == "triggered" for i in items),
+            "no_data": sum(i["status"] == "no_data" for i in items),
+            "near_n": sum(g["status"] != "triggered" for g in first), "first": first,
+            "owners": [{"who": w, "rows": r, "met": sum(x["status"] == "triggered" for x in r)} for w, r in owners.items()]}
+
+
+def next_conditions(scenarios: list[dict], amap: dict, n: int = 3) -> list[dict]:
+    """The n committee conditions closest to being met; views that share one condition are merged."""
+    near, merged = near_table(), {}
+    for s in scenarios:
+        c = closeness(s["anchor_id"], s["raw_threshold"], (amap.get(s["anchor_id"]) or {}).get("value"), near)
+        m = merged.setdefault((s["anchor_id"], s["op"], s["raw_threshold"]),
+                              {"cond": f"{s['label']} {s['threshold']} {s['op']}", "current": s["current"], "close": c,
+                               "gap": _gap_text(s["anchor_id"], s["raw_threshold"], amap), "effects": []})
+        m["effects"].append(f"{s['asset']} {s['short']} {s['view']} → {s['new_view']}")
+    return sorted(merged.values(), key=lambda m: m["close"] if m["close"] is not None else 1e9)[:n]
+
+
+def score_vm(sc: dict | None, first_due: dict | None) -> dict:
+    """No scored view yet: one line. Afterwards: the committee next to 'always neutral'."""
+    sc = sc or {}
+    if sc.get("scored"):
+        rows = []
+        for h, lab in (("short", "단기(4주 뒤)"), ("mid", "중기(12주 뒤)")):
+            c = (sc["by_owner"].get("cio") or {}).get(h) or {}
+            b = ((sc.get("baselines") or {}).get("always_neutral") or {}).get(h) or {}
+            rows.append({"label": lab, **{k: (f"{r['rate'] * 100:.0f}% ({r['hits']}/{r['n']})" if r.get("rate") is not None else "채점 전")
+                                          for k, r in (("cio", c), ("neutral", b))}})
+        return {"rows": rows, "line": None}
+    due = min((d for d in (first_due or {}).values() if d), default=None)
+    if not due:
+        return {"rows": [], "line": "채점할 자산군 판단이 아직 없습니다."}
+    _, m, d = due.split("-")
+    n = sc.get("pending_count")
+    return {"rows": [], "line": f"첫 채점 예정일 {int(m)}/{int(d)}" + (f", 대기 {n:,}건" if n else "")}
+
+
+def headings(vm: dict) -> dict[str, str]:
+    """Section titles say what the section shows; numbers come from the same view model."""
+    amap = {a["anchor_id"]: a for a in vm["anchors"]}
+    f, wow = vm["fcv"], vm["assets_vm"]["wow"]
+    pe, avg = amap.get("fwd_pe") or {}, amap.get("fwd_pe_10y_avg") or {}
+    moved = [a for a in vm["agents"] if a["delta"]]
+    n_ev = len(vm["calv"]["events"])
+    return {
+        "wow": "" if not wow else f"{wow['gap']['label']} 대비 달라진 것",
+        "review": f"지난 조건 {f['n']}개 가운데 {f['met']}개 충족" if f["n"] else "지난 조건 점검",
+        "calendar": f"다음 7일 공식 일정 {n_ev}건" if n_ev else "다음 7일에는 공식 일정이 없음",
+        "assets": "자산군마다 왜 이렇게 보나",
+        "charts": "금리·위험·주가·정책 흐름",
+        "earnings": (f"선행 P/E {pe['display']}, 10년 평균 {avg['display']}" if pe.get("value") is not None and avg.get("value") is not None
+                     else "S&P 500 이익·밸류에이션"),
+        "anchors": "판단에 쓴 거시 지표",
+        "debate": (f"위원 {len(vm['agents'])}명 토론, 점수를 바꾼 위원 {len(moved)}명" if vm["agents"] else "위원 토론"),
+        "appendix": "뉴스 맥락과 데이터 한계"}
+
+
+def latest_extras(vm: dict) -> dict:
+    """Home card: two numbers and one change (the hub falls back to the summary without them)."""
+    amap = {a["anchor_id"]: a for a in vm["anchors"]}
+    facts = []
+    for aid, lab, arrow in (("sp500_chg_1w_pct", "S&P 500 1주", True), ("ust10y", "미 국채 10년", False)):
+        a = amap.get(aid) or {}
+        if a.get("value") is not None:
+            mark = ("▲ " if a["value"] > 0 else "▼ " if a["value"] < 0 else "") if arrow else ""
+            facts.append({"label": lab, "value": mark + a["display"]})
+    out: dict = {"facts": facts}
+    wow = vm["assets_vm"]["wow"]
+    if wow:
+        c = wow["changes"]
+        out["change"] = (f"{c[0]['asset']} {c[0]['short']} {c[0]['before']} → {c[0]['after']}" + (f" 외 {len(c) - 1}건" if len(c) > 1 else "")
+                         if c else "자산군 시각 그대로")
+    if vm["cio"]:
+        out["headline"] = vm["cio"]["regime_label_ko"]
+    return out
+
+
+# Short explanations added once, after the first use in body text.
+GLOSS = [("실질금리", "물가를 뺀 금리"), ("하이일드", "신용등급이 낮은 회사채"), ("위험 프리미엄", "국채 대신 주식을 들 때 더 받는 수익"),
+         ("반증 조건", "판단이 틀렸다고 볼 조건"), ("근원 PCE", "식품·에너지를 뺀 물가"), ("선행 EPS", "앞으로 1년 예상 주당순이익"),
+         ("VIX", "주가 변동성 지수"), ("기대인플레이션", "시장이 예상하는 물가 상승률")]
+_VOID = {"br", "img", "input", "hr", "meta", "link", "path", "line", "circle", "rect", "polyline", "polygon"}
+_SKIP = {"script", "style", "svg", "button", "a", "h1", "h2", "h3", "h4", "summary", "head", "header", "footer", "nav", "th", "figure"}
+
+
+def gloss(page: str) -> str:
+    left, out, stack = dict(GLOSS), [], []
+    for part in re.split(r"(<[^>]+>)", page):
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                tag = m.group(2).lower()
+                if m.group(1):
+                    while stack and stack.pop()[0] != tag:
+                        pass
+                elif tag not in _VOID and not part.endswith("/>"):
+                    stack.append((tag, tag in _SKIP or 'class="term"' in part or "ru-sr" in part))
+        elif left and part.strip() and any(t in ("p", "li", "td") for t, _ in stack) and not any(s for _, s in stack):
+            for w in [w for w in left if w in part]:
+                part = part.replace(w, f'{w}<span class="ru-gloss">({html.escape(left.pop(w))})</span>', 1)
+        out.append(part)
+    return "".join(out)
