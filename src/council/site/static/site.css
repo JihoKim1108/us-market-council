@@ -62,7 +62,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 .sbar .fill { position: absolute; top: 0; bottom: 0; border-radius: 7px; }
 .sbar .fill.pos { left: 50%; background: var(--pos); } .sbar .fill.neg { right: 50%; background: var(--neg); }
 .sscore small { display: block; color: var(--muted); }
-.avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; flex: none; }
 .avatar.big { width: 48px; height: 48px; font-size: 16px; }
 .stats-line { margin-top: 10px; }
 .switcher { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
