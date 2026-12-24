@@ -1,0 +1,23 @@
+name: fred-key-check
+on:
+  push:
+    branches: [check/fred-key]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+    steps:
+      - name: FRED API with key (value never printed)
+        run: |
+          if [ -z "${FRED_API_KEY}" ]; then echo "FRED_API_KEY set: False"; exit 1; fi
+          echo "FRED_API_KEY set: True"
+          code=$(curl -s -o out.json -w "%{http_code}" "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json&sort_order=desc&limit=1&api_key=${FRED_API_KEY}")
+          echo "API HTTP ${code}"
+          python3 -c "import json;d=json.load(open('out.json'));o=d.get('observations') or [];print('latest DGS10', o[0]['date'] if o else None, o[0]['value'] if o else d.get('error_message'))"
+          csv=$(curl -s -o /dev/null -w "%{http_code}" -A "us-market-council/0.1" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10")
+          echo "keyless CSV HTTP ${csv}"
+          [ "${code}" = "200" ]
