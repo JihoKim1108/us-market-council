@@ -318,6 +318,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "fcv": brief_mod.falsifier_vm(fc, amap, names),
         "next3": brief_mod.next_conditions(asset_vm["scenarios"], amap),
         "score": brief_mod.score_vm(asset_vm["scorecard"], asset_vm["first_due"]),
+        "rounds": brief_mod.rounds_vm(all_runs, asset_vm["scorecard"], run["run_date"], names),
         "moved": [a for a in agents if a["delta"]],
         "debate_url": "debate.html" if base else f"runs/{run['run_date']}/debate.html",
         "moved_ids": DEBATE_LINKS,

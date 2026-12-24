@@ -75,6 +75,17 @@
   </div></details>
   {% else %}<p>{{ score.line }}</p>{% endif %}
 </div>
+{% if rounds %}<div id="sec-rounds">
+  <h3>토론이 판단을 낫게 했나</h3>
+  <p>{{ rounds.lead }} {{ rounds.verdict }}</p>
+  {% if rounds.rows %}<div class="ru-table-wrap"><table class="ru-table ru-compact"><thead><tr><th>기간</th><th class="num">토론 전(R1)</th><th class="num">토론 후(R3)</th><th class="num">채점된 바뀐 판단</th></tr></thead><tbody>{% for r in rounds.rows %}<tr><td>{{ r.label }}</td><td class="num" data-label="토론 전">{{ r.r1 }}</td><td class="num" data-label="토론 후">{{ r.r3 }}</td><td class="num" data-label="바뀐 판단">{{ r.changed }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+  {% if rounds.note %}<p class="muted">참고용(표본 부족): 채점된 바뀐 판단이 {{ rounds.min_changed }}건 미만이라 토론의 효과를 말하기 이릅니다.</p>{% endif %}
+  <details class="ru-details"><summary>{% if rounds.changes %}바뀐 판단 {{ rounds.changes|length }}건과 위원별 비교{% else %}위원별 비교{% endif %}</summary><div class="ru-details-body">
+  {% if rounds.changes %}<div class="ru-table-wrap"><table class="ru-table ru-compact" data-phone-rows="5" data-more-label="바뀐 판단 모두 보기"><thead><tr><th>회차</th><th>위원</th><th>자산군</th><th>전 → 후</th><th>결과</th></tr></thead><tbody>{% for c in rounds.changes %}<tr><td>{{ c.date }}</td><td data-label="위원">{{ c.name }}</td><td data-label="자산군">{{ c.slot }}</td><td data-label="전 → 후">{{ c.r1 }} → {{ c.r3 }}</td><td data-label="결과">{{ c.result }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+  <div class="ru-table-wrap"><table class="ru-table ru-compact"><thead><tr><th>위원</th><th class="num">판단</th><th class="num">바뀜</th><th class="num">토론 전</th><th class="num">토론 후</th></tr></thead><tbody>{% for a in rounds.agents %}<tr><td><a href="{{ base }}agents/{{ a.id }}.html">{{ a.name }}</a></td><td class="num" data-label="판단">{{ a.n }}</td><td class="num" data-label="바뀜">{{ a.changed }}</td><td class="num" data-label="토론 전">{{ a.r1 }}</td><td class="num" data-label="토론 후">{{ a.r3 }}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="muted">계산 기준은 <a href="{{ base }}methodology.html#m-rounds">방법론</a>에 있습니다.</p>
+  </div></details>
+</div>{% endif %}
 </section>
 
 <section id="sec-calendar" class="ru-section card-section">
