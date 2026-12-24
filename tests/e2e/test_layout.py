@@ -48,13 +48,22 @@ def test_only_met_and_near_conditions_come_first_and_none_is_lost(site):
 
 
 def test_scorecard_is_one_line_until_something_is_scored(site):
-    sec = site["html"].split('id="sec-scorecard"')[1].split("</section>")[0]
+    sec = site["html"].split('id="sec-scorecard"')[1].split('id="sec-rounds"')[0]
     assert "첫 채점 예정일 12/26, 대기 174건" in sec and "<table" not in sec
     r = {"n": 4, "hits": 3, "rate": 0.75}
     sc = {"scored": [1], "by_owner": {"cio": {"short": r, "mid": {"n": 0, "hits": 0, "rate": None}}},
           "baselines": {"always_neutral": {"short": {"n": 4, "hits": 2, "rate": 0.5}, "mid": {}}}}
     rows = brief.score_vm(sc, None)["rows"]
     assert (rows[0]["cio"], rows[0]["neutral"], rows[1]["cio"]) == ("75% (3/4)", "50% (2/4)", "채점 전")
+
+
+def test_before_after_debate_comparison_uses_only_stored_runs(site):
+    sec = re.sub(r"<[^>]+>", " ", site["html"].split('id="sec-rounds"')[1].split("</section>")[0])
+    assert "4개 회차에서 토론 전후로 모두 낸 판단 195건 가운데 토론 뒤 바뀐 것은 11건입니다" in sec
+    assert "아직 채점되지 않았습니다(가장 이른 예정일 1/9)" in sec and "참고용" not in sec
+    first = (site["out"] / "runs" / "2026-11-28" / "index.html").read_text().split('id="sec-rounds"')[1].split("</section>")[0]
+    assert "1개 회차에서" in first and "바뀐 것은 3건" in first      # an old issue never counts later issues
+    assert 'id="m-rounds"' in (site["out"] / "methodology.html").read_text()
 
 
 def test_debate_moved_without_losing_text_or_old_anchors(site):

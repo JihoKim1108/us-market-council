@@ -5,8 +5,9 @@ from __future__ import annotations
 import html
 import re
 
-from council.config import CONFIG_DIR, load_yaml
+from council.config import CONFIG_DIR, assets, load_yaml
 from council.numfmt import fmt_threshold
+from council.scoring import round_pairs, round_summary
 
 OP_KO = {">": "초과", "<": "미만", ">=": "이상", "<=": "이하"}
 
@@ -89,6 +90,58 @@ def score_vm(sc: dict | None, first_due: dict | None) -> dict:
     _, m, d = due.split("-")
     n = sc.get("pending_count")
     return {"rows": [], "line": f"첫 채점 예정일 {int(m)}/{int(d)}" + (f", 대기 {n:,}건" if n else "")}
+
+
+MIN_CHANGED = 26   # below this many scored changes the comparison is labelled "참고용"
+
+
+def _md(iso: str) -> str:
+    _, m, d = iso.split("-")
+    return f"{int(m)}/{int(d)}"
+
+
+def _hit_rate(hits: int, n: int) -> str:
+    return f"{hits / n * 100:.0f}% ({hits}/{n})" if n else "채점 전"
+
+
+def rounds_vm(runs: list[dict], sc: dict | None, as_of: str, names: dict) -> dict | None:
+    """Hit rate before (R1) and after (R3) the debate, and what became of the views the debate changed (D-034)."""
+    data = round_pairs(runs, sc, as_of)
+    pairs = data["pairs"]
+    if not pairs:
+        return None
+    cfg = assets()
+    alab = {a["id"]: a["label_ko"] for a in cfg["assets"]}
+    t = round_summary(pairs)
+    lead = (f"{data['runs']}개 회차에서 토론 전후로 모두 낸 판단 {t['n']:,}건 가운데 "
+            + (f"토론 뒤 바뀐 것은 {t['changed']:,}건입니다." if t["changed"] else "토론 뒤 바뀐 것은 없습니다."))
+    waiting = [p["due_date"] for p in pairs if p["changed"] and p["realised"] is None]
+    if t["changed_scored"]:
+        verdict = (f"바뀐 판단 중 채점된 {t['changed_scored']}건: 토론 뒤 맞게 됨 {t['improved']}건, "
+                   f"틀리게 됨 {t['worsened']}건, 전후 모두 틀림 {t['both_missed']}건.")
+    else:
+        verdict = ("바뀐 판단은 아직 채점되지 않았습니다" + (f"(가장 이른 예정일 {_md(min(waiting))})" if waiting else "")
+                   + (". 그때까지 전후 적중률은 같습니다." if t["scored"] else ".")) if t["changed"] else ""
+    rows, agents = [], []
+    if t["scored"]:
+        for h, lab in (("short", "단기(4주 뒤)"), ("mid", "중기(12주 뒤)")):
+            s = round_summary([p for p in pairs if p["horizon"] == h])
+            rows.append({"label": lab, "r1": _hit_rate(s["r1_hits"], s["scored"]), "r3": _hit_rate(s["r3_hits"], s["scored"]),
+                         "changed": f"{s['changed_scored']}건"})
+    for a in dict.fromkeys(p["agent"] for p in pairs):
+        s = round_summary([p for p in pairs if p["agent"] == a])
+        agents.append({"id": a, "name": names.get(a, a), "n": s["n"], "changed": s["changed"],
+                       "r1": _hit_rate(s["r1_hits"], s["scored"]), "r3": _hit_rate(s["r3_hits"], s["scored"])})
+    def result(p: dict) -> str:
+        if p["realised"] is None:
+            return f"채점 전({_md(p['due_date'])} 예정)" if p["due_date"] > as_of else "채점 대기(지표 미발표)"
+        return f"실제 {p['realised']}: " + ("맞게 됨" if p["r3_hit"] else "틀리게 됨" if p["r1_hit"] else "전후 모두 틀림")
+    changes = [{"date": p["run_date"], "name": names.get(p["agent"], p["agent"]),
+                "slot": f"{alab.get(p['asset'], p['asset'])} {'단기' if p['horizon'] == 'short' else '중기'}",
+                "r1": p["r1"], "r3": p["r3"], "result": result(p)}
+               for p in sorted(pairs, key=lambda p: p["run_date"], reverse=True) if p["changed"]]
+    return {"lead": lead, "verdict": verdict, "rows": rows, "agents": agents, "changes": changes,
+            "note": bool(t["scored"]) and t["changed_scored"] < MIN_CHANGED, "min_changed": MIN_CHANGED}
 
 
 def headings(vm: dict) -> dict[str, str]:
