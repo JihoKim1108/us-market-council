@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
 from council import issues
+from council.site import brief as brief_mod
 from council.site import sections, shell_dom, ui
 from council.site.og import render_og
 from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
@@ -291,7 +292,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         t0 = datetime.strptime(meta["started_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
         t1 = datetime.strptime(meta["finished_at_utc"], "%Y-%m-%dT%H:%M:%SZ")
         wall = f"{(t1 - t0).total_seconds() / 60:.1f}"
-    return {
+    vm = {
         "base": base, "run": run, "meta": meta, "anchors": anchors, "core": core, "fed_lower": fed_lower,
         "agents": agents, "names": names, "r1": r1, "r2": r2, "r3": r3, "cio": cio, "cio_checks": cio_doc.get("checks"),
         "stats": stats, "brief": brief, "fc": fc, "usage": usage, "watch": watch, "matrix": matrix,
@@ -314,7 +315,15 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "page_kind": "index",
         "gap": issues.gap(prev_date, run["run_date"]),
         "footer_generated": footer_generated(meta, usage, wall, base),
+        "fcv": brief_mod.falsifier_vm(fc, amap, names),
+        "next3": brief_mod.next_conditions(asset_vm["scenarios"], amap),
+        "score": brief_mod.score_vm(asset_vm["scorecard"], asset_vm["first_due"]),
+        "moved": [a for a in agents if a["delta"]],
+        "debate_url": "debate.html" if base else f"runs/{run['run_date']}/debate.html",
+        "moved_ids": DEBATE_LINKS,
     }
+    vm["h"] = brief_mod.headings(vm)
+    return vm
 
 
 def track_x(score: int | None) -> float:
@@ -423,11 +432,14 @@ VIEW_TONE = {"확대": "pos", "중립": "neu", "축소": "neg", "기권": "abs",
 OP_KO = {">": "초과", "<": "미만", ">=": "이상", "<=": "이하"}
 
 
+HZ_SHORT = {"short": "단기", "mid": "중기"}
+
+
 def _trigger_text(t: dict, amap: dict) -> dict:
     a = amap.get(t["anchor_id"]) or {}
     return {"label": a.get("label_ko", t["anchor_id"]), "op": OP_KO.get(t["op"], t["op"]),
             "threshold": fmt_threshold(t["threshold"], a or None),
-            "current": a.get("display", "앵커 없음"), "anchor_id": t["anchor_id"]}
+            "current": a.get("display", "앵커 없음"), "anchor_id": t["anchor_id"], "raw_threshold": t["threshold"]}
 
 
 def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -> dict:
@@ -462,7 +474,7 @@ def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -
                 "trigger": ({**_trigger_text(c["trigger"], amap), "new_view": c["trigger"]["new_view"],
                              "meaning": c["trigger"]["meaning_ko"]} if c else None)})
             if c:
-                scenarios.append({"asset": spec["label_ko"], "horizon": hz_labels[h], "view": c["view"],
+                scenarios.append({"asset": spec["label_ko"], "horizon": hz_labels[h], "short": HZ_SHORT[h], "view": c["view"],
                                   **_trigger_text(c["trigger"], amap), "new_view": c["trigger"]["new_view"],
                                   "meaning": c["trigger"]["meaning_ko"]})
         rows.append(row)
@@ -493,9 +505,13 @@ def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -
     if prev:
         p = prev[-1]
         pcalls = {(c["asset"], c["horizon"]): c["view"] for c in p["cio"]["output"]["asset_calls"]}
-        changes = [{"asset": next(s_["label_ko"] for s_ in cfg["assets"] if s_["id"] == a), "horizon": hz_labels[h],
+        changes = [{"asset": next(s_["label_ko"] for s_ in cfg["assets"] if s_["id"] == a), "horizon": hz_labels[h], "short": HZ_SHORT[h], "id": (a, h),
                     "before": pcalls.get((a, h)), "after": c["view"]}
                    for (a, h), c in calls.items() if pcalls.get((a, h)) and pcalls[(a, h)] != c["view"]]
+        before = {c["id"]: c["before"] for c in changes}
+        for row in rows:
+            for hz in row["horizons"]:
+                hz["before"] = before.get((row["id"], hz["h"]))
         wow = {"prev_date": p["run_date"], "gap": issues.gap(p["run_date"], run["run_date"]), "changes": changes}
     fc = run.get("falsifier_check") or {}
     triggered = [i for i in fc.get("items", []) if i.get("status") == "triggered"]
@@ -691,7 +707,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         vm = view_model(latest, runs, base="")
         vm.update(share_meta(vm, out / "og.png", ""))
         p = out / "index.html"
-        _write_html(p, e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        _write_html(p, brief_mod.gloss(e.get_template("index.html.j2").render(**vm)), encoding="utf-8")
         pages.append(p)
     else:
         p = out / "index.html"
@@ -702,8 +718,11 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         d = out / "runs" / r["run_date"]
         vm.update(share_meta(vm, d / "og.png", f"runs/{r['run_date']}/index.html"))
         d.mkdir(parents=True, exist_ok=True)
-        _write_html((d / "index.html"), e.get_template("index.html.j2").render(**vm), encoding="utf-8")
+        _write_html((d / "index.html"), brief_mod.gloss(e.get_template("index.html.j2").render(**vm)), encoding="utf-8")
         pages.append(d / "index.html")
+        dvm = {**vm, "page_kind": "debate", "page_url": site_url() + f"runs/{r['run_date']}/debate.html"}
+        _write_html((d / "debate.html"), e.get_template("debate.html.j2").render(**dvm), encoding="utf-8")
+        pages.append(d / "debate.html")
         data_dir = out / "data" / "runs" / r["run_date"]
         data_dir.mkdir(parents=True, exist_ok=True)
         for name in RUN_FILES:
@@ -716,7 +735,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
              "median": (r.get("stats") or {}).get("r3", {}).get("median"),
              "regime": ((r.get("cio") or {}).get("output") or {}).get("regime_label_ko")} for r in reversed(runs)]
     common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
-    write_latest_json(out, latest)
+    write_latest_json(out, latest, runs)
     p = out / "archive.html"
     _write_html(p, e.get_template("archive.html.j2").render(page_kind="archive", runs=archive_rows(arch), chart=trend_svg(list(reversed(arch))),
                                                          page_url=site_url() + "archive.html", **common),
@@ -735,7 +754,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         cards=[all_cards()[a] for a in agent_ids()], series=indicators()["series"],
         excluded=indicators().get("excluded", []), badge_rules=badge_rules_display(latest), settings=settings(),
         groups=GROUPS, glossary=GLOSSARY, assets_cfg=assets(), usage=(latest or {}).get("usage") or {},
-        usage_date=(latest or {}).get("run_date"), page_url=site_url() + "methodology.html", **common),
+        usage_date=(latest or {}).get("run_date"), near=brief_mod.near_display((latest or {}).get("anchors") or {}), page_url=site_url() + "methodology.html", **common),
         encoding="utf-8")
     pages.append(p)
     return pages
@@ -747,7 +766,7 @@ def published_kst(meta: dict) -> str | None:
     return fmt_kst(t)[:10] if t else None
 
 
-def write_latest_json(out: Path, latest: dict | None) -> None:
+def write_latest_json(out: Path, latest: dict | None, runs: list[dict] | None = None) -> None:
     """Hub card data (RV-18): title, date, one-line summary, link. Mock runs are never described as real."""
     url = site_url()
     if latest is None:
@@ -762,6 +781,8 @@ def write_latest_json(out: Path, latest: dict | None) -> None:
         d = {"title": title, "date": latest["run_date"], "label": "미국 · 7인 AI 에이전트 위원회",
              "summary": cio.get("one_line_summary_ko", "지표·일정·반증 점검만 제공하는 회차"), "url": url,
              "status": meta.get("status"), "published": published_kst(meta)}
+        if meta.get("backend") != "mock":
+            d.update(brief_mod.latest_extras(view_model(latest, runs or [latest], base="")))
     (out / "latest.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
@@ -793,12 +814,15 @@ def trend_svg(points: list[dict]) -> str:
 
 # ------------------------------------------------------------------ structure check
 # RV-12 page order (top-level sections of the index page, in this DOM order)
-ORDER_IDS = ["sec-glance", "sec-charts", "sec-calendar", "sec-assets", "sec-earnings", "sec-review", "sec-anchors",
-             "sec-appendix"]
-REQUIRED_IDS = ["site-header", "report-head", "summary-md", *ORDER_IDS, "sec-asset-detail", "sec-triggers",
-                "sec-wow", "sec-falsifier-check", "sec-scorecard", "sec-spectrum", "sec-agent-detail", "sec-crosscheck",
-                "sec-cio", "sec-debate-map", "sec-compare", "sec-matrix", "sec-brief", "sec-limits", "site-footer",
-                "disclaimer"]
+ORDER_IDS = ["sec-glance", "sec-review", "sec-calendar", "sec-assets", "sec-charts", "sec-earnings", "sec-anchors",
+             "sec-debate", "sec-appendix"]
+REQUIRED_IDS = ["site-header", "report-head", "summary-md", *ORDER_IDS, "sec-triggers", "sec-wow", "sec-falsifier-check",
+                "sec-scorecard", "sec-cio", "sec-brief", "sec-limits", "site-footer", "disclaimer"]
+# sections that moved to runs/<date>/debate.html; the issue page keeps a link with the old id so old #anchors still land
+DEBATE_LINKS = [("sec-spectrum", "위원 7명 점수"), ("sec-crosscheck", "합의와 충돌 전체"), ("sec-asset-detail", "위원별 자산군 판단"),
+                ("sec-agent-detail", "위원별 주장과 근거"), ("sec-debate-map", "누가 누구를 반박했나"),
+                ("sec-compare", "토론 전문"), ("sec-matrix", "의견 일치표")]
+DEBATE_IDS = ["site-header", "report-head", *[i for i, _ in DEBATE_LINKS], "site-footer", "disclaimer"]
 
 
 class _IdText(HTMLParser):
@@ -868,8 +892,8 @@ def check_page(path: Path, required: list[str]) -> list[str]:
 # ------------------------------------------------------------------ rendered-output checks (RV-05, RV-14)
 _NUM_BAD = [re.compile(r"(?<![\w\-])-\d"),                                          # ASCII hyphen as minus
             re.compile(r"(?<![\d.,\-/A-Za-z])\d{5,}(?:\.\d+)?(?![\d\-/A-Za-z])")]  # 240000 without separators
-MAIN_IDS = ["sec-glance", "sec-charts", "sec-calendar", "sec-assets", "sec-asset-detail", "sec-earnings",
-            "sec-review", "sec-anchors"]
+MAIN_IDS = ["sec-glance", "sec-review", "sec-calendar", "sec-assets", "sec-asset-detail", "sec-charts", "sec-earnings",
+            "sec-anchors", "sec-debate"]
 
 
 def _visible(fragment: str) -> str:
@@ -905,7 +929,7 @@ def style_render_problems(page: str, name: str = "index.html") -> list[str]:
     for k, (pos, sid) in enumerate(starts):
         if sid not in MAIN_IDS:
             continue
-        end = next((p for p, i in starts[k + 1:] if i in MAIN_IDS or i == "sec-appendix"), len(page))
+        end = next((p for p, i in starts[k + 1:] if i in MAIN_IDS or i in ("sec-appendix", "sec-agent-detail")), len(page))
         hyp, hedge = style_counts(_visible(page[pos:end]))
         if sid == "sec-asset-detail":       # one written rationale per committee member and asset
             continue
@@ -931,7 +955,12 @@ def check_site(out: Path) -> list[str]:
     probs = []
     if not (out / "index.html").exists():
         return ["index.html missing"]
-    probs += check_page(out / "index.html", REQUIRED_IDS)
+    for d in [out, *sorted((out / "runs").glob("*"))]:
+        probs += check_page(d / "index.html", REQUIRED_IDS)
+        page = (d / "index.html").read_text(encoding="utf-8")
+        probs += [f"{d.name}/index.html: old anchor #{i} is gone" for i, _ in DEBATE_LINKS if f'id="{i}"' not in page]
+        if d != out:
+            probs += check_page(d / "debate.html", DEBATE_IDS)
     allowed: set[str] = set()
     for af in out.glob("data/runs/*/anchors.json"):
         allowed |= {a.get("display") or "" for a in json.loads(af.read_text(encoding="utf-8")).get("anchors", [])} - {""}

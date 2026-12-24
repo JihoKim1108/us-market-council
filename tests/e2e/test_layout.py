@@ -1,0 +1,111 @@
+"""D-033: conclusion-first page, folded conditions, debate page. Uses the committed runs (no LLM)."""
+import json
+import re
+
+import pytest
+
+from council.site import brief
+from council.site.build import DEBATE_LINKS, build_site, check_site
+from council.store import RunStore
+from council.config import resolve
+
+RUN = "2026-12-24"
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("layout")
+    out = tmp / "site"
+    build_site(RunStore(resolve("data/runs"), tmp / "db.sqlite"), out)
+    d = out / "runs" / RUN
+    return {"out": out, "html": (d / "index.html").read_text(), "debate": (d / "debate.html").read_text(),
+            "data": {n: json.loads((resolve("data/runs") / RUN / f"{n}.json").read_text())
+                     for n in ("cio", "r1", "r2", "r3", "falsifier_check", "scorecard", "anchors")}}
+
+
+def test_published_runs_pass_the_site_check(site):
+    assert check_site(site["out"]) == []
+
+
+def test_first_screen_has_conclusion_changes_views_and_three_conditions(site):
+    head = site["html"].split('id="report-head"')[1].split("</header>")[0]
+    cio = site["data"]["cio"]["output"]
+    assert cio["regime_label_ko"] in head and cio["one_line_summary_ko"] in head
+    text = re.sub(r"<[^>]+>", "", head)
+    for s in ("단기채·현금 단기: 확대 → 중립", "하이일드 신용 단기: 축소 → 중립", "달러 중기: 중립 → 판단 보류"):
+        assert s in text
+    assert head.count('<th scope="row">') == 5 and head.split('class="us-next"')[1].count("<li>") == 3
+    assert head.index('id="sec-wow"') < head.index('id="sec-glance"')
+    assert "직전 회차(12/12, 12일 전) 대비" in text and "지난주 대비" not in text
+
+
+def test_only_met_and_near_conditions_come_first_and_none_is_lost(site):
+    fc = site["data"]["falsifier_check"]
+    sec = site["html"].split('id="sec-falsifier-check"')[1].split('id="sec-scorecard"')[0]
+    first, rest = sec.split("<details", 1)
+    assert first.count(">충족</span>") == 2 and "82개 가운데 2개 충족" in site["html"]
+    assert rest.count("<b>충족</b>") == 2 and rest.count("<b>충족</b>") + rest.count("<b>미충족</b>") == len(fc["items"])
+
+
+def test_scorecard_is_one_line_until_something_is_scored(site):
+    sec = site["html"].split('id="sec-scorecard"')[1].split("</section>")[0]
+    assert "첫 채점 예정일 12/26, 대기 174건" in sec and "<table" not in sec
+    r = {"n": 4, "hits": 3, "rate": 0.75}
+    sc = {"scored": [1], "by_owner": {"cio": {"short": r, "mid": {"n": 0, "hits": 0, "rate": None}}},
+          "baselines": {"always_neutral": {"short": {"n": 4, "hits": 2, "rate": 0.5}, "mid": {}}}}
+    rows = brief.score_vm(sc, None)["rows"]
+    assert (rows[0]["cio"], rows[0]["neutral"], rows[1]["cio"]) == ("75% (3/4)", "50% (2/4)", "채점 전")
+
+
+def test_debate_moved_without_losing_text_or_old_anchors(site):
+    main, deb = site["html"], site["debate"]
+    for i, _ in DEBATE_LINKS:
+        assert f'id="{i}" href="debate.html#{i}"' in main and f'<section id="{i}"' in deb
+    plain = re.sub(r"\s+", " ", deb).replace("−", "-")
+    import html
+    plain = html.unescape(plain)
+    for a, o in site["data"]["r1"]["outputs"].items():
+        assert f'id="agent-{a}"' in deb and f'id="agent-{a}"' not in main
+        for c in o["claims"]:
+            assert re.sub(r"\s+", " ", c["text_ko"]).replace("−", "-") in plain
+    assert 'href="runs/2026-12-24/debate.html"' in (site["out"] / "index.html").read_text()
+
+
+def test_titles_have_no_circled_numbers_and_nav_is_short(site):
+    for p in site["out"].rglob("*.html"):
+        assert not re.search("[①-⑳]", p.read_text()), p
+    nav = site["html"].split('class="ru-subnav"')[1].split("</nav>")[0]
+    links = re.findall(r'href="#([^"]+)"', nav)
+    assert len(links) <= 6 and all(f'id="{i}"' in site["html"] for i in links)
+
+
+def test_published_pages_have_no_raw_errors(site):
+    for p in site["out"].rglob("*.html"):
+        t = p.read_text()
+        assert not re.search(r"Traceback|ConnectionResetError|계산 필요|\{\{|\{%", t), p
+
+
+def test_near_rule():
+    near = brief.near_table()
+    assert brief.closeness("vix", 20, 17.35, near) < 1 < brief.closeness("vix", 25, 17.35, near)
+    assert brief.closeness("vix", 20, None, near) is None and brief.closeness("no_such", 1, 1, near) is None
+
+
+def test_hub_card_fields(site):
+    d = json.loads((site["out"] / "latest.json").read_text())
+    if d["date"] == RUN:
+        assert d["headline"] == site["data"]["cio"]["output"]["regime_label_ko"] and len(d["facts"]) == 2
+        assert d["change"] == "단기채·현금 단기 확대 → 중립 외 2건"
+
+
+def test_methodology_matches_the_code(site):
+    t = (site["out"] / "methodology.html").read_text()
+    limits = t.split('id="m-limits"')[1]
+    assert "선행 PER" not in limits and "S&amp;P 500의 선행 P/E와" in t and "EPS 컨센서스 추정치" not in limits
+    assert 'id="m-near"' in t
+
+
+def test_gap_text_is_rounded_and_unsigned():
+    amap = {"usd_broad": {"value": 125.8799, "decimals": 2, "unit": "index", "anchor_id": "usd_broad"},
+            "x": {"value": -5.62, "decimals": 1, "unit": "%", "anchor_id": "x"}}
+    assert brief._gap_text("usd_broad", 128, amap) == "2.12" and brief._gap_text("x", -4, amap) == "1.6%p"

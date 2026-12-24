@@ -25,7 +25,7 @@ series:
 
 # Indicators deliberately excluded (no free official source) -> shown in "데이터 한계"
 excluded:
-  - {label_ko: "S&P 500 선행 PER", reason: "무료 공식 소스 없음(FRED 미제공)"}
-  - {label_ko: "S&P 500 EPS 컨센서스 추정치", reason: "무료 공식 소스 없음(FRED 미제공)"}
+  # 선행 P/E와 선행 EPS는 FactSet 공개 보고서 값을 쓴다(D-030). 여기 두면 화면의 이익 표와 어긋난다.
+  - {label_ko: "애널리스트별 이익 추정치 상향·하향 건수", reason: "무료 공개 출처 없음(선행 EPS 4주 변화율을 대용치로 씀)"}
   - {label_ko: "시장 내부 확산도(advance/decline, % above 200dma)", reason: "무료 공식 소스 없음(FRED 미제공)"}
   - {label_ko: "투자심리 설문(AAII 등)", reason: "무료 공식 API 없음"}

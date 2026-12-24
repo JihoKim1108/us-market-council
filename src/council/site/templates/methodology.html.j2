@@ -9,7 +9,7 @@
 <p><strong>투자 권유가 아닙니다.</strong> 7개 에이전트는 실존 투자자의 <strong>공개 저작에 근거한 투자 프레임워크</strong>를 AI가 적용한 것이며, 해당 인물의 실제 견해·발언이 아닙니다. 인물 사진·로고는 쓰지 않고 이니셜 아바타만 씁니다. 페르소나는 공개 자료 기반의 근사치이므로 실제 인물의 판단과 다를 수 있습니다.</p></section>
 
 <section id="m-data" class="ru-section card-section"><h2 class="ru-h2">데이터 출처</h2>
-<p>모든 수치는 미국 세인트루이스 연준의 FRED에서 키 없이 CSV로 수집합니다(<code>fredgraph.csv?id=…</code>). 지표마다 값, 단위, 관측일, 수집 시각(UTC), 출처 URL, 신선도를 저장합니다. 변화폭·전년비·4주 평균·52주 고점 대비 같은 파생값은 코드가 계산합니다.</p>
+<p>거시 지표는 모두 미국 세인트루이스 연준의 FRED에서 키 없이 CSV로 수집합니다(<code>fredgraph.csv?id=…</code>). 지표마다 값, 단위, 관측일, 수집 시각(UTC), 출처 URL, 신선도를 저장합니다. 변화폭·전년비·4주 평균·52주 고점 대비 같은 파생값은 코드가 계산합니다. S&amp;P 500의 선행 P/E와 이익 지표는 <a href="#m-earnings">FactSet 공개 보고서</a>의 숫자를 씁니다.</p>
 <p>신선도 기준(관측 기간 종료일부터): 일간 {{ settings.freshness.daily_business_days }}영업일, 주간 {{ settings.freshness.weekly_days }}일, 월간 {{ settings.freshness.monthly_days }}일, 분기 {{ settings.freshness.quarterly_days }}일. 기준월이 결측이면(예: 2025년 10월 CPI 공백) 전년비를 "산출 불가"로 표시하고 보간하지 않습니다.</p>
 <div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>key</th><th>FRED ID</th><th>지표</th><th>주기</th></tr></thead><tbody>
 {% for s in series %}<tr><td><code>{{ s.key }}</code></td><td><a href="https://fred.stlouisfed.org/series/{{ s.fred_id }}" rel="noopener">{{ s.fred_id }}</a></td><td>{{ s.label_ko }}</td><td>{{ s.frequency }}</td></tr>{% endfor %}
@@ -67,9 +67,14 @@
 <li><strong>숫자 대조</strong>: 모든 서술 필드에서 숫자를 뽑아(%, bp, 천 단위 구분, 만·천 단위 정규화) 앵커 값(표시 자릿수보다 한 자리 덜까지 반올림 허용), 코드 파생값, 화이트리스트(연도·날짜·점수 −5~+5·기간·순번·정책 상수), 같은 출력이 선언한 반증 임계값과 대조합니다. 맞지 않는 숫자가 있으면 최대 {{ settings.retries.number_regenerations }}회 재생성하고, 그래도 남으면 그 문장을 코드가 앵커 값으로 만든 문장(“근거 지표 최신 값: …”)으로 바꿉니다. 바뀐 내역은 실행 기록에만 남깁니다.</li>
 <li><strong>인용 규칙</strong>: 원문 직접 인용은 출처당 1회, 15단어 미만, 카드에 등록된 것만 허용합니다. 등록되지 않은 따옴표 인용은 따옴표를 제거해 서술로 바꿉니다.</li>
 <li><strong>합의 검증</strong>: CIO 합의는 지지 에이전트 4명 이상이고, 각 지지자가 다른 지지자 1명 이상에게 R3에서 공감을 표명했으며 다른 지지자 과반에게 충돌을 표명하지 않았어야 통과입니다.</li>
-<li><strong>반증 조건 자동 점검</strong>: 지난 회차의 모든 반증 조건과 관전 포인트를 이번 앵커 값과 비교해 발동/미발동/데이터 없음으로 표시합니다.</li>
+<li><strong>반증 조건 자동 점검</strong>: 지난 회차의 모든 반증 조건과 관전 포인트를 이번 앵커 값과 비교해 충족/미충족/데이터 없음으로 표시합니다.</li>
 <li><strong>맥락 브리프</strong>: 최근 7~14일 사건만, 출처 URL이 있는 것만 남깁니다. 브리프 속 숫자는 근거로 쓰지 못합니다.</li>
 </ul></section>
+
+<section id="m-near" class="ru-section card-section"><h2 class="ru-h2">"임계값에 가까움" 기준</h2>
+<p>회차 화면은 충족된 조건과 임계값에 가까운 조건을 먼저 보여 줍니다. 현재 값과 임계값의 차이가 아래 거리 이하면 가까운 조건입니다. "다음에 볼 조건"은 남은 거리를 이 값으로 나눈 비율이 작은 순서입니다. 운영자가 정한 고정 규칙이며 확률이 아닙니다.</p>
+<details class="ru-details"><summary>지표별 거리</summary><div class="ru-details-body"><ul>{% for k, v in near.items() %}<li>{{ v.label }}: {{ v.text }}</li>{% endfor %}</ul><p class="muted">여기에 없는 지표는 가까움으로 판정하지 않고 위원별 목록에만 둡니다.</p></div></details>
+</section>
 
 <section id="m-sources" class="ru-section card-section"><h2 class="ru-h2">페르소나 출처 전체 목록</h2>
 {% for c in cards %}
