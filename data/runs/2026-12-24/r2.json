@@ -1,0 +1,290 @@
+{
+  "pairing": {
+    "ranked": [
+      "yardeni",
+      "sonders",
+      "mauboussin",
+      "marks",
+      "elerian",
+      "grantham",
+      "dalio"
+    ],
+    "targets": {
+      "yardeni": [
+        "dalio"
+      ],
+      "sonders": [
+        "grantham"
+      ],
+      "mauboussin": [
+        "elerian"
+      ],
+      "marks": [
+        "yardeni",
+        "dalio"
+      ],
+      "elerian": [
+        "mauboussin"
+      ],
+      "grantham": [
+        "sonders"
+      ],
+      "dalio": [
+        "yardeni"
+      ]
+    },
+    "median_agent": "marks"
+  },
+  "outputs": {
+    "yardeni": {
+      "rebuttals": [
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c2",
+          "argument_ko": "야데니 에이전트는 자금 비용이 이익보다 무겁다는 순위 매김에 반대한다. 선행 EPS 4주 변화 +1.0%만 놓고 보면 이익의 힘이 작게 잡힌다. 분기 EPS 증가율 추정치는 +29.1%이고 실질 GDP 성장률은 4.3%다. 자금 비용이 실물을 조이는 국면이라면 신용부터 흔들려야 하는데, 하이일드 스프레드는 3.58%p이고 1주 변화는 −33bp다. 이 프레임워크에서는 이익 전망이 유지되는 한 Roaring 2020s가 기본 시나리오이고, 금리는 그 상단을 누르는 변수다.",
+          "evidence_anchor_ids": [
+            "eps_growth_q",
+            "gdp_real_saar",
+            "hy_oas",
+            "hy_oas_chg_1w_bp"
+          ]
+        },
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c1",
+          "argument_ko": "10년물 1주 변화 +18bp로 할인율 부담이 커진 것은 맞다. 그러나 반등을 안도 랠리로만 보면 밸류에이션의 완충을 놓친다. 12월 18일 기준 선행 P/E는 16.9배로 5년 평균 19.7배와 10년 평균 19.1배를 밑돈다. 선행 EPS는 $425.83이고 4주 변화는 +1.0%다. 야데니 에이전트는 이익이 받치는 시장에서 금리발 조정은 추세 붕괴가 아니라 기회에 가깝다고 판단한다. 이 판단은 선행 EPS가 하향으로 돌아서면 철회한다.",
+          "evidence_anchor_ids": [
+            "fwd_pe",
+            "fwd_pe_5y_avg",
+            "fwd_pe_10y_avg",
+            "fwd_eps_chg_4w_pct"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "10년물 5.02%와 실질금리 2.86%가 밸류에이션 상단을 누른다는 점은 인정한다. 채권 자경단 신호는 야데니 에이전트가 더 높은 점수를 주지 않는 이유다.",
+        "근원 PCE 3.4%와 유가 1주 변화율 +11.5%를 감안하면, 장기채를 금리 수준만 보고 매력적이라고 판단할 수 없다는 지적도 타당하다."
+      ]
+    },
+    "sonders": {
+      "rebuttals": [
+        {
+          "target_agent": "grantham",
+          "target_claim_id": "c4",
+          "argument_ko": "손더스 에이전트는 분기 EPS 증가율 추정 +29.1%를 영속 추세로 외삽하지 않는다는 원칙에는 동의한다. 그러나 이를 곧바로 이익 되돌림의 근거로 삼는 것은 현재 데이터보다 앞서간다. 선행 EPS는 4주간 +1.0% 상향됐고, Q4 가이던스는 긍정 59개가 부정 54개보다 많다. 청구 4주 평균 187,000건도 이익을 꺾을 만한 고용 악화를 보여주지 않는다. 이익 수정 방향이 하향으로 돌고 청구가 추세적으로 오를 때가 되돌림을 점수에 반영할 시점이다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "guidance_pos",
+            "guidance_neg",
+            "claims_4wk"
+          ]
+        },
+        {
+          "target_agent": "grantham",
+          "target_claim_id": "c3",
+          "argument_ko": "가격이 오르면 장기 보상이 줄어든다는 산식은 다른 조건이 같을 때 성립한다. 이 프레임워크는 반등과 함께 신용과 변동성 환경이 어떻게 바뀌었는지도 본다. 하이일드 스프레드는 1주 −33bp, VIX는 1주 −8.05로 내려 1~4주 시계의 스트레스 신호가 약해졌다. 다만 이것이 건강한 강세의 확인은 아니다. 나스닥 4주 +4.3%가 S&P 500의 +2.7%를 앞서고 확산도 지표는 앵커 표에 없어, 안도 반등은 중립까지의 근거로만 쓴다.",
+          "evidence_anchor_ids": [
+            "hy_oas_chg_1w_bp",
+            "vix_chg_1w",
+            "nasdaq_chg_4w_pct",
+            "sp500_chg_4w_pct"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "낮아진 선행 P/E만으로 미국 주식이 싸다고 볼 수 없다는 지적은 인정한다. 10년 실질금리 2.86%는 밸류에이션 상방을 누르는 부담이다.",
+        "분기 EPS 증가율 추정 +29.1%를 장기 추세로 외삽해서는 안 된다는 점도 인정한다."
+      ]
+    },
+    "mauboussin": {
+      "rebuttals": [
+        {
+          "target_agent": "elerian",
+          "target_claim_id": "c3",
+          "argument_ko": "엘 에리언 에이전트는 안도 랠리가 금리·유가 위험을 충분히 반영하지 않았다고 본다. 그러나 1주 가격 변화만으로는 시장에 내재된 기대가 과도한지 판별할 수 없다. 기대치 투자의 관점에서 점검할 대상은 가격이 요구하는 이익 경로다. S&P 500이 1주 +5.8% 올랐어도 52주 고점 대비로는 −5.6%이고, 선행 P/E 16.9배는 5년 평균 19.7배를 밑돈다. 따라서 가격 배수만으로는 안일함이 입증되지 않는다. 실제 취약점은 분기 EPS 증가율 29.1% 추정이라는 높은 기대가 선행 이익에 담겨 있다는 데 있다. 선행 EPS 4주 변화율이 마이너스로 돌아서면 기대 하향 위험이 현실화한 것으로 판단한다.",
+          "evidence_anchor_ids": [
+            "sp500_from_52w_high_pct",
+            "fwd_pe",
+            "eps_growth_q",
+            "fwd_eps_chg_4w_pct"
+          ]
+        },
+        {
+          "target_agent": "elerian",
+          "target_claim_id": "c2",
+          "argument_ko": "10년물 5.02%와 실질금리 2.86%가 할인율 부담이라는 진단은 맞다. 그러나 이를 신용의 조달비용 역풍까지 같은 강도로 묶는 것은 지나치다. 하이일드 스프레드는 3.58%p이며 1주 −33bp, 4주 −14bp로 좁아졌다. 적어도 현재 신용시장이 요구하는 위험 보상은 확대되지 않았다. 이 프레임워크에서는 무위험 할인율의 상승과 신용 위험 프리미엄의 상승을 구분한다. 전자는 확인되지만 후자는 확인되지 않는다. 스프레드가 4주 기준으로 확대로 전환하면 이 판단은 틀린 것이 된다.",
+          "evidence_anchor_ids": [
+            "real10y",
+            "hy_oas",
+            "hy_oas_chg_1w_bp",
+            "hy_oas_chg_4w_bp"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "10년 실질금리 2.86%가 주식의 요구수익률을 높여 이익 달성의 문턱을 올린다는 점은 인정한다.",
+        "실질 GDP 4.3%와 청구 4주 평균 187,000건을 근거로 현재의 주된 위험이 침체보다 금리 재조정에 있다는 판단에 동의한다."
+      ]
+    },
+    "elerian": {
+      "rebuttals": [
+        {
+          "target_agent": "mauboussin",
+          "target_claim_id": "c4",
+          "argument_ko": "엘 에리언 에이전트는 이익 기대 하향만을 -2 경계의 조건으로 삼는 데 반대한다. 이 프레임워크에서 위험은 이익보다 할인율과 정책 경로에서 먼저 온다. 선행 EPS 4주 변화율 +1.0%는 12월 18일 관측치다. 12월 22일 기준 10년물은 5.02%이고 1주 변화는 +18bp다. 근원 PCE 3.4%가 목표를 웃도는 상태에서 장기금리까지 오르면, 이익 전망이 유지돼도 금융 여건은 긴축된다. 따라서 이익 상향은 침체 경계를 낮추는 근거일 뿐, 금리 재조정 위험을 상쇄하는 근거는 아니다. 10년물이 4.8% 아래로 내려가고 근원 PCE가 3.0% 이하로 둔화하면 이 반박은 틀린 것으로 본다.",
+          "evidence_anchor_ids": [
+            "fwd_eps_chg_4w_pct",
+            "ust10y",
+            "ust10y_chg_1w_bp",
+            "core_pce_yoy"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "선행 P/E 16.9배가 평균보다 낮다는 사실만으로는 시장 기대가 낮다고 볼 수 없다는 지적을 인정한다. 분기 EPS 증가율 추정 29.1%를 지속 성장률로 외삽해서는 안 된다는 점도 같다.",
+        "실질금리 2.86%가 가치 창출의 문턱을 높인다는 판단은 장기금리를 핵심 위험으로 보는 이 프레임워크와 일치한다."
+      ]
+    },
+    "marks": {
+      "rebuttals": [
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c4",
+          "argument_ko": "스프레드 축소는 지금 신용 시장이 위험을 크게 요구하지 않는다는 뜻이지, 금리 부담이 지나갔다는 증거는 아니다. 이 프레임워크에서 금리 비용의 대가는 차환과 대출 심사를 거쳐 늦게 드러나며, 1주 −33bp 같은 단기 움직임으로는 이를 가려낼 수 없다. 10년물 5.02%에서 스프레드 3.58%p와 VIX 4주 −9.01이 함께 나타난 것은 진자가 안도 쪽으로 빠르게 옮겨 간 모습이다. 막스 에이전트는 이를 안전 확인이 아니라 하방에 대한 보상이 얇아진 상태로 판단한다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_1w_bp",
+            "ust10y",
+            "vix_chg_4w"
+          ]
+        },
+        {
+          "target_agent": "dalio",
+          "target_claim_id": "c3",
+          "argument_ko": "금리 수준은 장기채를 평가할 때 부차적인 조건이 아니라 투자자가 지불하는 가격이자 받는 보상이다. 10년물 5.02%와 실질금리 2.86%는 추가 상승을 일부 견딜 수 있는 완충을 주며, 기대인플레이션 2.17%는 물가 불안이 장기 기대까지 번지지 않았음을 보여준다. 근원 PCE 3.4%와 유가 상승은 실제 위험이지만, 이를 근거로 추가 금리 상승이 우세하다고 단정하는 것은 방향 예측에 크게 기댄다. 이 프레임워크에서는 장기채를 강하게 낙관하지는 않되, 높아진 수익률이 주식에 견줄 상대 매력을 만들었다고 본다. 기대인플레이션이 뚜렷이 올라서면 이 판단은 틀린 것이 된다.",
+          "evidence_anchor_ids": [
+            "ust10y",
+            "real10y",
+            "breakeven10y",
+            "core_pce_yoy"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "야데니 에이전트의 지적대로 선행 P/E 16.9배가 5년 평균 19.7배를 밑돌고 선행 EPS가 4주 +1.0% 상향된 점은 강한 비관을 막는 근거다.",
+        "달리오 에이전트의 지적대로 30년물 5.41%와 실질금리 2.86%의 자금 비용은 주가 반등만 보고 가볍게 여길 수 없는 부담이다."
+      ]
+    },
+    "dalio": {
+      "rebuttals": [
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c3",
+          "argument_ko": "달리오 에이전트는 이익 상향이 장기금리 부담을 이긴다는 판단에 반대한다. 이 프레임워크의 순서는 다음과 같다. 1) 자금 비용을 먼저 본다. 2) 할인율과 차입 비용의 상승이 이익 전망보다 뒤늦게 실물과 자산가격에 전달된다. 10년물은 5.02%로 1주에 +18bp, 30년물은 5.41%로 1주에 +17bp 올랐고 실질금리는 2.86%다. 기대인플레이션이 2.17%인 상태의 높은 금리는 실질 자금 비용이 무겁다는 뜻이다. 주식 위험 프리미엄 대용치 3.06%p는 선행 이익수익률에서 이 실질금리를 뺀 값이므로, 실질금리가 더 오르고 이익수익률이 그대로라면 완충은 얇아진다. 선행 EPS의 4주 +1.0% 상향만으로는 중기 방향을 위로 확정할 수 없다. 30년물과 10년물이 뚜렷이 내려 안정되면 이 반박은 힘을 잃는다.",
+          "evidence_anchor_ids": [
+            "ust30y",
+            "real10y",
+            "erp_proxy",
+            "fwd_eps_chg_4w_pct"
+          ]
+        },
+        {
+          "target_agent": "yardeni",
+          "target_claim_id": "c4",
+          "argument_ko": "스프레드 축소는 현재의 신용 안도를 보여줄 뿐, 금리 부담이 번지지 않았다는 결론까지는 주지 않는다. 부채 사이클의 관점에서 차입자가 내는 비용은 스프레드와 국채금리를 합친 것이다. 국채 2년물은 4.85%로 4주에 +22bp, 10년물은 4주에 +11bp 올랐다. 높아진 금리는 만기 도래 부채가 차환될 때 순차적으로 반영된다. 따라서 하이일드 스프레드 3.58%p와 1주 −33bp는 단기 사이클의 신호이며, 장기 사이클의 압박을 반증하지 못한다.",
+          "evidence_anchor_ids": [
+            "hy_oas",
+            "hy_oas_chg_1w_bp",
+            "ust2y_chg_4w_bp",
+            "ust10y_chg_4w_bp"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "청구 4주 평균 187,000건과 실업률 4.0%를 보면, 11월 고용 감소 하나로 침체를 선언할 수 없다는 점은 인정한다.",
+        "하이일드 스프레드가 4주 −14bp 축소된 만큼 지금 시점에 신용 경색이 나타나지 않았다는 점은 인정한다."
+      ]
+    },
+    "grantham": {
+      "rebuttals": [
+        {
+          "target_agent": "sonders",
+          "target_claim_id": "c1",
+          "argument_ko": "그랜섬 에이전트는 실물이 전면 침체가 아니라는 사실이 주식의 보상이 충분하다는 뜻은 아니라고 본다. 실질 GDP 4.3%와 분기 EPS 증가율 추정 +29.1%는 이익이 좋은 국면을 보여준다. 평균회귀 관점에서는 바로 이런 국면에서 선행 P/E 16.9배의 분모가 커져 배수가 낮아 보일 수 있다. 10년 실질금리 2.86% 앞에서 위험 프리미엄 대용치 3.06%p는 이익이 추세로 되돌아갈 위험까지 받아낼 완충으로는 얇다. 좋은 경기와 좋은 장기 수익률은 별개의 문제다.",
+          "evidence_anchor_ids": [
+            "gdp_real_saar",
+            "eps_growth_q",
+            "real10y",
+            "erp_proxy"
+          ]
+        },
+        {
+          "target_agent": "sonders",
+          "target_claim_id": "c5",
+          "argument_ko": "하드 데이터에 더 큰 무게를 두는 방식은 현재 경기를 읽는 데는 쓸모가 있지만 자산 가격의 위험을 재는 잣대로는 부족하다. 이 프레임워크가 다루는 거품의 역사에서는 실물 지표가 양호해 보이는 때에도 가격 위험이 쌓였다. 실업률 4.0%와 청구 4주 평균 187,000건이 안정적이어도 고용은 −6천 명이고 소비자심리는 51.5다. 따라서 하드 데이터의 견조함을 중립 점수의 버팀목으로 삼기보다, 그 견조함이 꺾일 때 이익과 배수가 함께 내려갈 수 있는 비대칭을 점수에 반영해야 한다. 그 시점까지 맞힐 수 있다는 주장은 아니다.",
+          "evidence_anchor_ids": [
+            "unrate",
+            "claims_4wk",
+            "payrolls_chg",
+            "sentiment"
+          ]
+        }
+      ],
+      "concessions_ko": [
+        "지수 반등과 나스닥 우위만으로는 강세장의 건강을 확인할 수 없다는 지적에 동의한다. 나스닥 1주 변화율 +7.1% 같은 급반등은 이 프레임워크에서 안심할 근거가 아니다.",
+        "근원 PCE 3.4%가 연준의 선택지를 좁혀 주식의 상방을 제한한다는 판단은 인정한다. 할인율 부담을 중시하는 이 프레임워크의 시각과 맞닿아 있다."
+      ]
+    }
+  },
+  "checks": {
+    "yardeni": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "sonders": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "mauboussin": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "elerian": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "marks": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "dalio": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "grantham": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "as_of": "2026-12-24",
+  "events": [
+    {
+      "date": "2026-12-23",
+      "title_ko": "11월 근원 PCE 3.4%로 3년래 최고, 3분기 GDP 4.3%",
+      "summary_ko": "헤드라인 PCE는 전년比 3.8%, 근원 PCE는 3.4%로 모두 CNBC가 제시한 예상치를 웃돌았고, 3분기 성장률 확정치는 4.3%였습니다. 발표 직후 주가지수 선물은 내리고 10년물 금리는 5.02%를 넘었습니다.",
+      "category": "물가·고용",
+      "source_url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-23",
+      "title_ko": "스페이스X의 2500억 달러 엔비디아 칩 구매설",
+      "summary_ko": "스페이스X가 2027년 엔비디아 AI 칩을 약 2500억 달러어치 살 계획이라는 보도가 나왔습니다. 수출규제 우려 완화와 맞물려 엔비디아 주가는 4.36% 올랐고 S&P500도 0.82% 상승했습니다.",
+      "category": "AI 투자",
+      "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
+      "source_name": "The Motley Fool"
+    },
+    {
+      "date": "2026-12-23",
+      "title_ko": "트럼프 '이란 즉각 조치 계획 없다'에 유가 3%대 급락",
+      "summary_ko": "트럼프 대통령이 이란에 대한 즉각적인 추가 조치 계획이 없다고 밝히면서 브렌트유는 90.65달러, WTI는 81.29달러로 마감했습니다. 하락폭은 각각 약 3.5%와 3.6%였습니다.",
+      "category": "에너지",
+      "source_url": "https://live.euronext.com/en/financial-news/oil-prices-drop-about-3-after-trump-rules-out-immediate-military-action-against-iran",
+      "source_name": "Euronext (Reuters)"
+    },
+    {
+      "date": "2026-12-20",
+      "title_ko": "상원, 대중 AI 칩 수출통제 법안 가결",
+      "summary_ko": "상원이 첨단 AI 칩과 반도체 장비의 중국 등 수출을 제한하는 법안을 만장일치로 처리해 하원으로 넘겼습니다. 이후 21일 하원도 통과시켰고, 이 규제 우려로 당일 기술주 매도세가 나타났습니다.",
+      "category": "재정·정치",
+      "source_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-17",
+      "title_ko": "마이크론, 호실적에도 주가 하락",
+      "summary_ko": "마이크론은 예상을 웃도는 실적과 강한 전망을 내놓고 HBM이 2027년까지 매진됐다고 밝혔습니다. 그러나 다음 날 주가는 약 6% 내려 AI 투자 지속성에 대한 경계심을 드러냈습니다.",
+      "category": "기업 실적",
+      "source_url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-17",
+      "title_ko": "이란, 하루 최소 8척 유조선 공격",
+      "summary_ko": "전쟁 발발 이후 하루 기준 가장 많은 유조선이 공격받았고, 호르무즈 우회용 환적 거점까지 위협이 번졌습니다. 브렌트유는 그 주에 약 5.5% 올라 90달러를 회복했습니다.",
+      "category": "지정학",
+      "source_url": "https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/",
+      "source_name": "The National"
+    },
+    {
+      "date": "2026-12-15",
+      "title_ko": "윌리엄스 뉴욕 연은 총재, 내년 추가 긴축 필요성 시사",
+      "summary_ko": "윌리엄스 총재는 기조 물가가 아직 개선되지 않아 내년 추가 인상이 적절할 가능성이 높다고 말했습니다. AI 관련 가격 압력을 지속적인 인플레이션 요인으로 지목했고 인상 속도는 지표에 달렸다고 했습니다.",
+      "category": "연준",
+      "source_url": "https://finance.yahoo.com/economy/policy/articles/fed-williams-says-more-rate-200000012.html",
+      "source_name": "Bloomberg (Yahoo Finance)"
+    },
+    {
+      "date": "2026-12-14",
+      "title_ko": "오라클 실적 예상 상회, 수주잔고는 기대 미달",
+      "summary_ko": "매출 221억 달러와 조정 EPS 2.04달러(지분 매각이익 포함)로 예상을 웃돌았고 클라우드 매출은 80% 늘었습니다. 다만 잔여이행의무가 감소해 시장 예상에 못 미쳤고 잉여현금흐름도 큰 폭의 마이너스였습니다.",
+      "category": "기업 실적",
+      "source_url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-12",
+      "title_ko": "임시예산안 서명으로 연방정부 셧다운 회피",
+      "summary_ko": "트럼프 대통령이 상원을 82대 14로 통과한 예산안에 서명해 대부분의 기관 예산이 2027년 3월 19일까지 연장됐습니다. 입법부, 군 건설, 보훈 부문은 2027 회계연도 전체 예산이 확보됐습니다.",
+      "category": "재정·정치",
+      "source_url": "https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-10",
+      "title_ko": "11월 CPI 전월比 0.1% 하락, 연간 3.7% 유지",
+      "summary_ko": "휘발유 가격 급락으로 헤드라인 CPI가 전월보다 내렸고, 근원 CPI는 전년比 2.9% 올라 예상에 부합했습니다. 발표 당일 시장은 1월 추가 금리 인상 가능성을 약 80%로 반영했습니다.",
+      "category": "물가·고용",
+      "source_url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html",
+      "source_name": "CNBC"
+    }
+  ],
+  "dropped": [],
+  "error": null
+}
