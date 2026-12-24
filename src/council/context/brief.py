@@ -87,9 +87,11 @@ def make_brief(backend: Backend, run_date: str, anchors: list, model: str) -> tu
 
 
 def brief_text(brief: dict) -> str:
+    from council.context.moves import moves_text
+    why = moves_text((brief or {}).get("moves"))
     if not brief or not brief.get("events"):
-        return "맥락 브리프 없음(수집 실패 또는 비활성)."
+        return "맥락 브리프 없음(수집 실패 또는 비활성)." + ("\n" + why if why else "")
     lines = ["(주의: 아래 사건 속 숫자는 근거로 쓰지 말 것. 숫자는 앵커 표만 사용)"]
     for e in brief["events"]:
         lines.append(f"- {e['date']} [{e['category']}] {e['title_ko']}: {e['summary_ko']} ({e['source_name']})")
-    return "\n".join(lines)
+    return "\n".join(lines + ([why] if why else []))

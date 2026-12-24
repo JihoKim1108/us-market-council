@@ -1,0 +1,19 @@
+# 큰 움직임 규칙(2-7, 2-8). 수치 기준은 코드가 앵커에 적용한다.
+# topics: 뉴스 문장이 어느 지표를 말하는지 찾는 말. news_big = 뉴스 문장 속 등락률이 이 값(%) 이상이면 큰 변동으로 본다.
+topics:
+  - {series_key: sp500, label_ko: "S&P 500", words: ["S&P\\s?500", "뉴욕\\s?증시", "미국\\s?증시"], news_big: 2}
+  - {series_key: nasdaq, label_ko: "나스닥", words: ["나스닥"], news_big: 2}
+  - {series_key: ust2y, label_ko: "2년물 금리", words: ["2년물"], news_big: null}
+  - {series_key: ust10y, label_ko: "10년물 금리", words: ["10년물", "국채\\s?금리", "장기\\s?금리"], news_big: null}
+  - {series_key: ust30y, label_ko: "30년물 금리", words: ["30년물"], news_big: null}
+  - {series_key: vix, label_ko: "VIX", words: ["VIX", "변동성\\s?지수"], news_big: 15}
+  - {series_key: wti, label_ko: "유가", words: ["WTI", "(?<!휘발)유가(?!증권)", "브렌트유?", "원유\\s?가격"], news_big: 3}
+  - {series_key: hy_oas, label_ko: "하이일드 스프레드", words: ["하이일드"], news_big: null}
+  - {series_key: usd_broad, label_ko: "달러", words: ["달러\\s?지수", "달러\\s?인덱스", "달러화"], news_big: 1}
+
+# 1주 변화가 이 값 이상이면 브리프 단계에서 이유를 따로 찾는다.
+reasons:
+  - {id: equity, label_ko: "미국 주가", anchor_ids: [sp500_chg_1w_pct, nasdaq_chg_1w_pct], min_abs: 3}
+  - {id: ust10y, label_ko: "10년물 금리", anchor_ids: [ust10y_chg_1w_bp], min_abs: 15}
+  - {id: vix, label_ko: "VIX", anchor_ids: [vix_chg_1w], min_abs: 5}
+  - {id: wti, label_ko: "WTI 유가", anchor_ids: [wti_chg_1w_pct], min_abs: 7}

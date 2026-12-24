@@ -30,6 +30,7 @@ class Anchor(Strict):
     derived: bool = False
     note_ko: str = ""
     source_name: str = "FRED"
+    later_ko: str = ""              # 관측일 뒤에 보도된 같은 지표의 큰 변동(D-032). 없으면 빈 문자열
     released_at: str | None = None   # 발표·결정일(B1). 일별 시장 데이터는 관측일
 
 
@@ -46,6 +47,19 @@ class BriefEvent(Strict):
 class Brief(Strict):
     as_of: str
     events: list[BriefEvent] = Field(min_length=1, max_length=12)
+
+
+class MoveReason(Strict):
+    move_id: str
+    found: bool = Field(description="출처를 열어 확인했으면 true")
+    reason_ko: str = Field(description="1~2문장. 확인하지 못했으면 빈 문자열")
+    date: str = Field(description="기사 날짜 YYYY-MM-DD 또는 빈 문자열")
+    source_url: str
+    source_name: str
+
+
+class MoveReasons(Strict):
+    reasons: list[MoveReason] = Field(max_length=8)
 
 
 # ---------------------------------------------------------------- rounds
