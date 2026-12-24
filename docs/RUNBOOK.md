@@ -56,6 +56,8 @@ gh workflow run weekly.yml -f mode=site_only
 
 | 증상 | 원인 | 조치 |
 |---|---|---|
+| `발행 지연: M/D 회차` Issue | 토요일 회차가 없음(`overdue.yml`) | weekly-council 기록에서 실패 단계를 확인하고 다시 실행. 그 주에 못 내면 `config/missed_issues.yaml`에 원인 기록 |
+| doctor `FRED FAIL: HTTP 403` | FRED가 키 없는 CSV 요청을 거부 | 몇 시간 뒤 재실행. 반복되면 `FRED_API_KEY` Secret 등록(API 경로 사용) |
 | `인증 실패로 즉시 중단` (exit 2) | OAuth 토큰 만료·폐기 | 위 "토큰 재발급" |
 | `transient errors exhausted` / rate_limit | 구독 사용 한도·과부하 | 몇 시간 뒤 수동 재실행. 반복되면 `concurrency`를 1~2로 낮추거나 API 키 백엔드로 전환 |
 | 일부 에이전트 누락 (status `partial`, exit 1) | 스키마 위반 반복 | `data/runs/<날짜>/r1.json`의 `checks.<agent>.error` 확인, 프롬프트(`src/council/prompts/`) 조정 |

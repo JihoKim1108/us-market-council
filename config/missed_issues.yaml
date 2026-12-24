@@ -1,0 +1,7 @@
+# 예정된 토요일에 발행하지 못한 회차와 원인. Actions 기록에서 확인한 것만 적는다.
+# 여기에 없는 결번은 화면에 "사유 확인 안 됨"으로 나온다.
+missed:
+  - date: "2026-12-19"
+    reason_ko: "지표 출처(FRED) 접속이 거부돼(HTTP 403) 실행 전 점검에서 중단"
+    source_url: "https://github.com/JihoKim1108/us-market-council/actions/runs/50429562450"
+    checked_on: "2026-12-24"
