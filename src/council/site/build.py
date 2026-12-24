@@ -14,6 +14,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from council.config import agent_ids, assets, indicators, settings
 from council.personas import all_cards
+from council import issues
 from council.site import sections, shell_dom, ui
 from council.site.og import render_og
 from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
@@ -207,6 +208,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
     stats = run.get("stats") or {}
     brief = run.get("brief") or {}
     fc = run.get("falsifier_check") or {}
+    prev_date = fc.get("previous_run") or max((r["run_date"] for r in all_runs if r["run_date"] < run["run_date"]), default=None)
     usage = run.get("usage") or {}
     agents_run = bool(r1)
 
@@ -310,6 +312,7 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "earn": sections.earnings_vm(amap, run.get("anchors") or {}),
         "charts": sections.charts_html(run),
         "page_kind": "index",
+        "gap": issues.gap(prev_date, run["run_date"]),
         "footer_generated": footer_generated(meta, usage, wall, base),
     }
 
@@ -493,7 +496,7 @@ def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -
         changes = [{"asset": next(s_["label_ko"] for s_ in cfg["assets"] if s_["id"] == a), "horizon": hz_labels[h],
                     "before": pcalls.get((a, h)), "after": c["view"]}
                    for (a, h), c in calls.items() if pcalls.get((a, h)) and pcalls[(a, h)] != c["view"]]
-        wow = {"prev_date": p["run_date"], "changes": changes}
+        wow = {"prev_date": p["run_date"], "gap": issues.gap(p["run_date"], run["run_date"]), "changes": changes}
     fc = run.get("falsifier_check") or {}
     triggered = [i for i in fc.get("items", []) if i.get("status") == "triggered"]
     sc = run.get("scorecard") or {}
@@ -715,7 +718,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
     write_latest_json(out, latest)
     p = out / "archive.html"
-    _write_html(p, e.get_template("archive.html.j2").render(page_kind="archive", runs=arch, chart=trend_svg(list(reversed(arch))),
+    _write_html(p, e.get_template("archive.html.j2").render(page_kind="archive", runs=archive_rows(arch), chart=trend_svg(list(reversed(arch))),
                                                          page_url=site_url() + "archive.html", **common),
                  encoding="utf-8")
     pages.append(p)
@@ -738,6 +741,12 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
     return pages
 
 
+def published_kst(meta: dict) -> str | None:
+    """KST calendar date the run finished (the hub's "마지막 갱신")."""
+    t = meta.get("finished_at_utc")
+    return fmt_kst(t)[:10] if t else None
+
+
 def write_latest_json(out: Path, latest: dict | None) -> None:
     """Hub card data (RV-18): title, date, one-line summary, link. Mock runs are never described as real."""
     url = site_url()
@@ -752,8 +761,14 @@ def write_latest_json(out: Path, latest: dict | None) -> None:
             title = "테스트 데이터(mock) — 공개용 아님"
         d = {"title": title, "date": latest["run_date"], "label": "미국 · 7인 AI 에이전트 위원회",
              "summary": cio.get("one_line_summary_ko", "지표·일정·반증 점검만 제공하는 회차"), "url": url,
-             "status": meta.get("status")}
+             "status": meta.get("status"), "published": published_kst(meta)}
     (out / "latest.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def archive_rows(arch: list[dict]) -> list[dict]:
+    """Issues plus the Saturdays without one, newest first."""
+    miss = [{**m, "missing": True} for m in issues.missing([r["date"] for r in arch])]
+    return sorted([*arch, *miss], key=lambda r: r["date"], reverse=True)
 
 
 def trend_svg(points: list[dict]) -> str:

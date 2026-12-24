@@ -27,7 +27,7 @@
   <li><a href="#sec-calendar">③ 다음 주 일정·시나리오</a></li>
   <li><a href="#sec-assets">④ 자산군 시각 상세</a></li>
   <li><a href="#sec-earnings">⑤ 이익·밸류에이션</a></li>
-  <li><a href="#sec-review">⑥ 지난주 대비·점검·적중</a></li>
+  <li><a href="#sec-review">⑥ {{ '지난주' if gap and gap.weekly else '직전 회차' }} 대비·점검·적중</a></li>
   <li><a href="#sec-anchors">⑦ 거시 앵커</a></li>
   <li><a href="#sec-appendix">⑧ 부록</a></li>
 </ol></nav>
@@ -171,16 +171,16 @@
 </section>
 
 <section id="sec-review" class="ru-section card-section">
-  <h2 class="ru-h2">⑥ 지난주 대비 · 반증 점검 · 적중 기록</h2>
+  <h2 class="ru-h2">⑥ {{ '지난주' if gap and gap.weekly else '직전 회차' }} 대비 · 반증 점검 · 적중 기록</h2>
 <div id="sec-wow" class="ru-section card-section">
-  <h3>지난주 대비</h3>
+  <h3>{{ av.wow.gap.label if av.wow else (gap.label if gap else '직전 회차') }} 대비</h3>
   {% if av.wow %}
   <p>{{ av.wow.prev_date }} 회차 대비 위원회 자산군 시각 변경 {{ av.wow.changes|length }}건{% if av.fc_prev %} · 지난 회차 반증 조건 발동 {{ av.triggered|length }}건{% endif %}</p>
   <ul>{% for c in av.wow.changes %}<li>{{ c.asset }} {{ c.horizon }}: {{ c.before }} → <b>{{ c.after }}</b></li>{% else %}<li class="muted">시각 변경 없음</li>{% endfor %}</ul>
   {% else %}<p class="empty-note">비교할 이전 자산군 회차가 없습니다.{% if av.fc_prev %} 지난 회차 반증 조건은 {{ av.triggered|length }}건 발동했습니다(아래 반증 점검 참고).{% endif %}</p>{% endif %}
 </div>
 <div id="sec-falsifier-check" class="ru-section card-section">
-  <h3 id="sec-falsifier-check-h">지난주 {{ term('반증 조건') }} 점검</h3>
+  <h3 id="sec-falsifier-check-h">{{ gap.label if gap else '직전 회차' }} {{ term('반증 조건') }} 점검</h3>
   {% if fc.previous_run %}
   <p>{{ fc.previous_run }} 회차 조건 {{ fc['items']|length }}건 — 발동 <strong>{{ fc.summary.triggered }}</strong> · 미발동 {{ fc.summary.not_triggered }} · 데이터 없음 {{ fc.summary.no_data }} (코드 판정)</p>
   <div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>주체</th><th>조건</th><th>현재 값</th><th>결과</th><th>의미</th></tr></thead><tbody>

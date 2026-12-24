@@ -200,6 +200,22 @@ def cmd_doctor(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_overdue(args) -> int:
+    """Exit 3 and print an issue text when the scheduled Saturday passed without a new run (D-031)."""
+    from council import issues
+    o = issues.overdue(_store("claude_cli").list_runs(), datetime.now(timezone.utc))
+    if not o:
+        print("새 회차가 예정대로 있습니다.")
+        return 0
+    m, d = int(o["slot"][5:7]), int(o["slot"][8:])
+    print(f"발행 지연: {m}/{d} 회차\n")
+    print(f"예정 시각 {o['due']}에서 {o['late_hours']}시간이 지났지만 새 회차가 없습니다(마지막 회차 {o['last'] or '없음'}).\n")
+    print("- Actions의 weekly-council 실행 기록에서 실패한 단계를 확인해 주세요.")
+    print("- 고친 뒤 weekly-council을 직접 실행하면 됩니다.")
+    print(f"- 그 주에 발행하지 못하면 원인을 config/missed_issues.yaml에 {o['slot']}로 적어 주세요. 아카이브에 표시됩니다.")
+    return 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="council", description="US Market Council")
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -239,6 +255,9 @@ def build_parser() -> argparse.ArgumentParser:
     fi.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
     fi.add_argument("--agents"); fi.add_argument("--label", default="initial")
     fi.set_defaults(func=cmd_fidelity)
+
+    o = sub.add_parser("overdue", help="exit 3 when the scheduled issue is missing")
+    o.set_defaults(func=cmd_overdue)
 
     d = sub.add_parser("doctor", help="environment / auth check")
     d.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)

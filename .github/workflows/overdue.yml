@@ -1,0 +1,38 @@
+name: overdue-check
+
+# 예정 시각(토 08:17 KST)이 지나도 새 회차가 없으면 Issue로 알린다. LLM은 부르지 않는다.
+on:
+  schedule:
+    - cron: "30 5 * * 6"    # Sat 14:30 KST
+    - cron: "0 0 * * 0"     # Sun 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -q -e .
+      - name: Check the latest issue date
+        run: |
+          set +e
+          python -m council overdue > overdue.md
+          code=$?
+          cat overdue.md
+          [ "$code" = "0" ] && exit 0
+          [ "$code" = "3" ] || exit "$code"
+          set -e
+          title="$(head -1 overdue.md)"
+          n=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file overdue.md; else gh issue create --title "$title" --body-file overdue.md; fi
