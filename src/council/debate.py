@@ -16,7 +16,8 @@ from pydantic import BaseModel
 from council import falsifiers as fz
 from council import stats as st
 from council.config import ROOT, agent_ids, assets, paths_for, settings
-from council.context.brief import brief_text, make_brief
+from council.context import moves as mv
+from council.context.brief import BRIEF_TOOLS, brief_text, make_brief
 from council.data.anchors import anchors_table_text, build_anchors
 from council.data.earnings import add_earnings_anchors
 from council import calendar as calmod
@@ -151,6 +152,7 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
             rep.violations += timing_violations(parsed, ctx.timing)
         rep.violations += missing_data_violations(parsed, ctx.anchors)
         sem = (semantic(parsed) if semantic else []) + guardrail_problems(parsed) + style_problems(parsed)
+        sem += mv.later_problems(parsed, ctx.anchors)
         if info["initial_violations"] is None:
             info["initial_violations"] = len(rep.violations)
         if rep.ok and not sem:
@@ -176,6 +178,11 @@ def validated_call(ctx: Ctx, stage: str, agent: str, system: str, user: str, sch
         with ctx.lock:
             ctx.replacements += [{"stage": stage, "agent": agent or "cio", **r} for r in repl]
         ctx.warn(f"{stage}/{agent or 'cio'}: 재생성 후에도 앵커(수치·발표일)와 대조되지 않은 문장 {len(repl)}건 — 앵커 기반 대체 문장 적용")
+    if parsed is not None and mv.later_problems(parsed, ctx.anchors):
+        parsed, added = mv.add_later_sentences(parsed, ctx.anchors)
+        info["semantic_problems"] = [p for p in info["semantic_problems"] if "이후 변동 있음" not in p]
+        with ctx.lock:
+            ctx.replacements += [{"stage": stage, "agent": agent or "cio", **r} for r in added]
     if info["semantic_problems"]:
         ctx.warn(f"{stage}/{agent or 'cio'}: 구조 검증 문제 {info['semantic_problems'][:3]}")
     with ctx.lock:
@@ -521,9 +528,16 @@ def run(run_date: str, backend_name: str, backend: Backend | None = None,
             elif use_brief:
                 brief, busage = make_brief(backend, run_date, anchors, models["brief"])
                 _record_usage(ctx, "brief", "", models["brief"], busage, busage is not None)
+                brief["moves"], musage = mv.explain_moves(backend, run_date, anchors, models["brief"], BRIEF_TOOLS)
+                if brief["moves"]:
+                    _record_usage(ctx, "brief_moves", "", models["brief"], musage, musage is not None)
                 if brief["status"] != "ok":
                     ctx.warn(f"맥락 브리프 {brief['status']}: {brief.get('error')}")
+            brief["later_moves"] = mv.later_moves(brief, anchors)
             store.save(run_date, "brief.json", brief)
+            if brief["later_moves"]:
+                anchors = ctx.anchors = mv.annotate_later(anchors, brief["later_moves"])
+                store.save(run_date, "anchors.json", {"anchors": anchors, "fetch_log": fetch_log, "earnings_log": earn_log})
             ctx.timing = TimingContext.build(asof, anchors, cal, brief)
 
             r1, r1c = run_r1(ctx, brief, fc, prev_r1, prev_r3)

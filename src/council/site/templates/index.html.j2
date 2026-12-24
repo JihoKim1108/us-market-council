@@ -226,7 +226,7 @@
     <div class="ru-table-wrap"><table class="ru-table">
       <thead><tr><th>anchor_id</th><th>지표</th><th>값</th><th>배지</th><th>관측일</th><th>발표일</th><th>신선도</th><th>비고</th><th>출처</th></tr></thead>
       <tbody>
-      {% for a in anchors %}<tr id="anchor-row-{{ a.anchor_id }}"><td><code>{{ a.anchor_id }}</code></td><td>{{ a.label_ko }}</td><td class="num">{{ a.display }}</td><td>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</td><td>{{ a.obs_date or '-' }}</td><td>{{ a.released_at or '발표일 미상' }}</td><td class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</td><td>{{ a.note_ko }}</td><td><a href="{{ a.source_url }}" rel="noopener">{{ a.fred_id if a.source_name == 'FRED' else a.source_name }}</a></td></tr>{% endfor %}
+      {% for a in anchors %}<tr id="anchor-row-{{ a.anchor_id }}"><td><code>{{ a.anchor_id }}</code></td><td>{{ a.label_ko }}</td><td class="num">{{ a.display }}</td><td>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</td><td>{{ a.obs_date or '-' }}</td><td>{{ a.released_at or '발표일 미상' }}</td><td class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</td><td>{{ a.note_ko }}{% if a.later_ko %} <strong>{{ a.later_ko }}</strong>{% endif %}</td><td><a href="{{ a.source_url }}" rel="noopener">{{ a.fred_id if a.source_name == 'FRED' else a.source_name }}</a></td></tr>{% endfor %}
       </tbody>
     </table></div>
     <p class="muted">수집 시각(UTC): {{ anchors[0].fetched_at_utc if anchors else '-' }}</p>
@@ -431,6 +431,14 @@
 </section>
 <section id="sec-brief" class="card-section">
   <h3 class="us-app-h">맥락 브리프(보도 기반, 숫자 검증 대상 아님)</h3>
+  {% if brief.moves %}
+  <h4>최근 1주 큰 움직임의 이유</h4>
+  <ul class="events">{% for m in brief.moves %}<li><strong>{{ m.display }}</strong> — {{ m.reason_ko }}{% if m.found %} <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}, {{ m.date }}</a>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if brief.later_moves %}
+  <h4>지표 관측일 이후의 변동</h4>
+  <ul class="events">{% for m in brief.later_moves %}<li><strong>{{ m.label_ko }}</strong> 표의 값은 {{ m.obs_date }} 관측. {{ m.event_date }}에 큰 폭 {{ m.direction }} 보도 <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}</a></li>{% endfor %}</ul>
+  {% endif %}
   {% if brief.events %}
   <p class="muted">기준 {{ brief.as_of }} · 사건 속 숫자는 에이전트의 근거로 쓰이지 않습니다.</p>
   <ul class="events">{% for e in brief.events %}<li><span class="edate">{{ e.date }}</span> <span class="pill">{{ e.category }}</span> <strong>{{ e.title_ko }}</strong> — {{ e.summary_ko }} <a href="{{ e.source_url }}" rel="noopener">{{ e.source_name }}</a></li>{% endfor %}</ul>

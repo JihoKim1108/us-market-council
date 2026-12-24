@@ -15,7 +15,7 @@ import math
 from typing import Any
 
 from council.llm.base import AuthError, Backend, RawResult, TransientError, Usage
-from council.schemas import (Brief, CIOOutput, FidelityAnswer, FidelityJudgement, R1Output, R2Output,
+from council.schemas import (Brief, CIOOutput, FidelityAnswer, FidelityJudgement, MoveReasons, R1Output, R2Output,
                              R3Output)
 
 FABRICATED_SENTENCE = "실질 GDP 성장률은 3.4%로 둔화됐고 10년물은 4.9%에 머물렀다."
@@ -106,7 +106,7 @@ class MockBackend(Backend):
             return RawResult(data={"unexpected": True}, text="", usage=usage)
         fabricate = plan == "fabricate_always" or (plan == "fabricate_once" and meta.get("regen", 0) == 0)
         builder = {
-            "brief": self._brief, "r1": self._r1, "r2": self._r2, "r3": self._r3, "cio": self._cio,
+            "brief": self._brief, "brief_moves": self._brief_moves, "r1": self._r1, "r2": self._r2, "r3": self._r3, "cio": self._cio,
             "fidelity_answer": self._fid_answer, "fidelity_judge": self._fid_judge,
         }[stage]
         data = builder(meta)
@@ -129,6 +129,13 @@ class MockBackend(Backend):
                 "summary_ko": f"{a.label_ko} 최신 관측이 FRED에 게시됐다. (테스트용 mock 브리프)",
                 "category": "기타", "source_url": a.source_url, "source_name": "FRED (St. Louis Fed)"})
         return Brief(as_of=meta["run_date"], events=events).model_dump()
+
+    def _brief_moves(self, meta) -> dict:
+        """첫 항목만 출처가 있고 나머지는 '확인하지 못함'(두 화면을 모두 시험한다)."""
+        return MoveReasons.model_validate({"reasons": [
+            {"move_id": m["id"], "found": i == 0, "reason_ko": "테스트용 이유다." if i == 0 else "",
+             "date": m["obs_date"] if i == 0 else "", "source_url": "https://fred.stlouisfed.org/" if i == 0 else "",
+             "source_name": "FRED" if i == 0 else ""} for i, m in enumerate(meta["moves"])]}).model_dump()
 
     def _r1(self, meta) -> dict:
         card, anchors = meta["card"], meta["anchors"]

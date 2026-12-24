@@ -143,6 +143,14 @@
   "display": "123.60",
   "thr": "123.5978"
  },
+ "usd_broad_chg_1w_pct": {
+  "display": "+0.8%",
+  "thr": "+0.8%"
+ },
+ "usd_broad_chg_4w_pct": {
+  "display": "+1.9%",
+  "thr": "+1.9%"
+ },
  "sp500": {
   "display": "7,182.78",
   "thr": "7,182.78"

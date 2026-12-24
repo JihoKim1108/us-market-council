@@ -211,7 +211,7 @@ def anchors_for_series(spec: dict, series: Series | None, asof: date) -> list[An
             d, v, n = daily_change(series, days, asof, "diff") if series else (None, None, "수집 실패")
             A(f"vix_chg_{tag}", f"VIX {'1주' if tag == '1w' else '4주'} 변화", v, "pt", 2, d,
               derived=True, note=n, signed=True)
-    if key in ("wti", "sp500", "nasdaq"):
+    if key in ("wti", "sp500", "nasdaq", "usd_broad"):
         for days, tag in ((7, "1w"), (28, "4w")):
             d, v, n = daily_change(series, days, asof, "pct") if series else (None, None, "수집 실패")
             A(f"{key}_chg_{tag}_pct", f"{lab} {'1주' if tag == '1w' else '4주'} 변화율", v, "%", 1, d,
@@ -273,5 +273,6 @@ def anchors_table_text(anchors: list[Anchor]) -> str:
     lines = ["anchor_id | 지표 | 값(표시) | 관측일 | 발표일 | 출처 | 신선도 | 비고"]
     for a in anchors:
         lines.append(f"{a.anchor_id} | {a.label_ko} | {a.display} | {a.obs_date or '-'} | "
-                     f"{a.released_at or '발표일 미상'} | {a.source_name} | {a.freshness} | {a.note_ko}")
+                     f"{a.released_at or '발표일 미상'} | {a.source_name} | {a.freshness} | {a.note_ko}"
+                     + (f" ⚠ {a.later_ko}" if a.later_ko else ""))
     return "\n".join(lines)
