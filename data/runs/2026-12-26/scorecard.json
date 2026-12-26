@@ -1,0 +1,527 @@
+{
+  "as_of": "2026-12-26",
+  "scored": [
+    {
+      "run_date": "2026-11-28",
+      "owner": "yardeni",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "yardeni",
+      "asset": "ust_long",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.94,
+      "end_value": 5.02,
+      "value": -8.0,
+      "unit": "bp",
+      "band": 10.0,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": true
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "yardeni",
+      "asset": "cash_short",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.69,
+      "end_value": 4.85,
+      "value": -0.7881,
+      "unit": "%p",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "yardeni",
+      "asset": "hy_credit",
+      "horizon": "short",
+      "view": "축소",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 3.68,
+      "end_value": 3.55,
+      "value": 13.0,
+      "unit": "bp",
+      "band": 15.0,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "sonders",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "sonders",
+      "asset": "ust_long",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.94,
+      "end_value": 5.02,
+      "value": -8.0,
+      "unit": "bp",
+      "band": 10.0,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": true
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "sonders",
+      "asset": "cash_short",
+      "horizon": "short",
+      "view": "확대",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.69,
+      "end_value": 4.85,
+      "value": -0.7881,
+      "unit": "%p",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "sonders",
+      "asset": "hy_credit",
+      "horizon": "short",
+      "view": "축소",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 3.68,
+      "end_value": 3.55,
+      "value": 13.0,
+      "unit": "bp",
+      "band": 15.0,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "mauboussin",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "elerian",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "elerian",
+      "asset": "ust_long",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.94,
+      "end_value": 5.02,
+      "value": -8.0,
+      "unit": "bp",
+      "band": 10.0,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": true
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "elerian",
+      "asset": "cash_short",
+      "horizon": "short",
+      "view": "확대",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.69,
+      "end_value": 4.85,
+      "value": -0.7881,
+      "unit": "%p",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "elerian",
+      "asset": "hy_credit",
+      "horizon": "short",
+      "view": "축소",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 3.68,
+      "end_value": 3.55,
+      "value": 13.0,
+      "unit": "bp",
+      "band": 15.0,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "dalio",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "dalio",
+      "asset": "ust_long",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.94,
+      "end_value": 5.02,
+      "value": -8.0,
+      "unit": "bp",
+      "band": 10.0,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": true
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "dalio",
+      "asset": "cash_short",
+      "horizon": "short",
+      "view": "확대",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.69,
+      "end_value": 4.85,
+      "value": -0.7881,
+      "unit": "%p",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "dalio",
+      "asset": "hy_credit",
+      "horizon": "short",
+      "view": "축소",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 3.68,
+      "end_value": 3.55,
+      "value": 13.0,
+      "unit": "bp",
+      "band": 15.0,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "cio",
+      "asset": "us_equity",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 7297.49,
+      "end_value": 7378.44,
+      "value": 1.1093,
+      "unit": "%",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "cio",
+      "asset": "ust_long",
+      "horizon": "short",
+      "view": "중립",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.94,
+      "end_value": 5.02,
+      "value": -8.0,
+      "unit": "bp",
+      "band": 10.0,
+      "realised": "중립",
+      "hit": true,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": true
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "cio",
+      "asset": "cash_short",
+      "horizon": "short",
+      "view": "확대",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-22",
+      "start_value": 4.69,
+      "end_value": 4.85,
+      "value": -0.7881,
+      "unit": "%p",
+      "band": 1.5,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    },
+    {
+      "run_date": "2026-11-28",
+      "owner": "cio",
+      "asset": "hy_credit",
+      "horizon": "short",
+      "view": "축소",
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-23",
+      "start_value": 3.68,
+      "end_value": 3.55,
+      "value": 13.0,
+      "unit": "bp",
+      "band": 15.0,
+      "realised": "중립",
+      "hit": false,
+      "base_always_neutral": true,
+      "base_always_overweight": false,
+      "base_trend": false
+    }
+  ],
+  "pending_count": 209,
+  "next_due": {
+    "short": "2026-12-26",
+    "mid": "2027-02-20"
+  },
+  "by_owner": {
+    "cio": {
+      "short": {
+        "n": 4,
+        "hits": 2,
+        "rate": 0.5
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "dalio": {
+      "short": {
+        "n": 4,
+        "hits": 2,
+        "rate": 0.5
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "elerian": {
+      "short": {
+        "n": 4,
+        "hits": 2,
+        "rate": 0.5
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "mauboussin": {
+      "short": {
+        "n": 1,
+        "hits": 1,
+        "rate": 1.0
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "sonders": {
+      "short": {
+        "n": 4,
+        "hits": 2,
+        "rate": 0.5
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "yardeni": {
+      "short": {
+        "n": 4,
+        "hits": 3,
+        "rate": 0.75
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    }
+  },
+  "baselines": {
+    "always_neutral": {
+      "short": {
+        "n": 4,
+        "hits": 4,
+        "rate": 1.0
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "always_overweight": {
+      "short": {
+        "n": 4,
+        "hits": 0,
+        "rate": 0.0
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    },
+    "trend": {
+      "short": {
+        "n": 4,
+        "hits": 1,
+        "rate": 0.25
+      },
+      "mid": {
+        "n": 0,
+        "hits": 0,
+        "rate": null
+      }
+    }
+  },
+  "baseline_labels": {
+    "always_neutral": "항상 중립",
+    "always_overweight": "항상 확대",
+    "trend": "직전 추세 추종"
+  },
+  "sample_note": "참고용(표본 부족)"
+}

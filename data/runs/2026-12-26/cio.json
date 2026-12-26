@@ -1,0 +1,307 @@
+{
+  "output": {
+    "regime_label_ko": "이익은 버티고 금리는 누르는 신중한 중립 국면",
+    "consensus": [
+      {
+        "title_ko": "높은 실질금리 앞에서 주식의 위험 보상은 두텁지 않다",
+        "detail_ko": "10년 실질금리 2.86%에서 위험 프리미엄 대용치 3.06%p는 넉넉한 보상이 아니다. 선행 P/E 16.9배가 5년 평균 19.7배를 밑돌지만, 분모인 선행 이익에 높은 성장 기대가 담겨 있어 낮은 배수만으로 싸다고 볼 수 없다. 네 위원은 경계의 강도는 달라도 할인율 부담이 주식의 핵심 제약이라는 데 뜻을 같이한다.",
+        "supporting_agents": [
+          "mauboussin",
+          "marks",
+          "dalio",
+          "grantham"
+        ]
+      },
+      {
+        "title_ko": "이익 상향이 이어지는 동안 강한 경계는 근거가 부족하다",
+        "detail_ko": "선행 EPS 4주 변화율은 +1.0%로 상향 방향이고, 이익 하향은 아직 관측되지 않았다. 야데니 에이전트는 이를 강세의 본체로, 손더스 에이전트는 중립의 지지대로, 모부신 에이전트와 막스 에이전트는 더 강한 경계를 막는 완충으로 읽는다. 해석의 강도는 다르지만 비관을 키울 단계가 아니라는 결론은 같다.",
+        "supporting_agents": [
+          "yardeni",
+          "sonders",
+          "mauboussin",
+          "marks"
+        ]
+      },
+      {
+        "title_ko": "중기에는 단기채·현금이 주식에 견줄 만한 대안이다",
+        "detail_ko": "2년물 4.85%는 기다리는 비용을 낮춘다. 위험 프리미엄 대용치 3.06%p가 두텁지 않은 환경에서 다섯 위원이 중기 단기채·현금에 확대 시각을 냈다. 이는 경기 침체 예측이 아니라 상대 보상의 비교에서 나온 판단이다.",
+        "supporting_agents": [
+          "mauboussin",
+          "elerian",
+          "marks",
+          "dalio",
+          "grantham"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "이익 성장이 주도하는가, 가격과 할인율이 지배하는가",
+        "side_a_agents": [
+          "yardeni"
+        ],
+        "side_b_agents": [
+          "grantham",
+          "marks"
+        ],
+        "detail_ko": "야데니 에이전트는 분기 EPS 증가율 추정 +29.1%와 선행 EPS 상향이 높은 실질금리 부담을 상쇄한다고 본다. 그랜섬 에이전트는 높은 이익도 평균으로 되돌아갈 대상이라고 반박하고, 막스 에이전트는 이익의 방향과 치를 가격은 별개의 문제라고 지적한다. 야데니 에이전트가 장기금리 안정을 강세의 조건으로 추가해 간격은 일부 줄었으나 점수 차이는 그대로다."
+      },
+      {
+        "axis_title_ko": "실물 체력이 자금 비용을 견디는가",
+        "side_a_agents": [
+          "sonders"
+        ],
+        "side_b_agents": [
+          "dalio"
+        ],
+        "detail_ko": "손더스 에이전트는 청구 4주 평균 184,500건과 실업률 4.0%를 들어 금리 부담이 광범위한 악화로 번졌다는 확인이 없다고 본다. 달리오 에이전트는 30년물 5.41%와 실질금리 2.86%의 부담이 단기 경기와 별개로 자산가격을 누른다고 본다. 양쪽 모두 상대 논거를 일부 수용했지만 중립과 경계로 결론이 갈린다."
+      },
+      {
+        "axis_title_ko": "이익 수정이 유지되면 경계 강화를 미뤄도 되는가",
+        "side_a_agents": [
+          "mauboussin"
+        ],
+        "side_b_agents": [
+          "elerian"
+        ],
+        "detail_ko": "모부신 에이전트는 기대 하향이 시작됐다는 증거가 없어 약한 경계로 충분하다고 본다. 엘 에리언 에이전트는 근원 PCE 3.4%와 유가 반등이 정책과 장기금리의 재조정을 밀어붙이면 이익 상향 중에도 하방 위험이 커진다고 본다. 쟁점은 금리 부담의 존재가 아니라 경계를 높이는 기준이다."
+      }
+    ],
+    "short_term": {
+      "title_ko": "안도 반등과 금리 상승이 맞서는 중립",
+      "detail_ko": "VIX는 15.68로 내려왔고 하이일드 스프레드는 1주 −34bp 좁아져 시장은 안도 쪽으로 기울었다. 그러나 10년물은 1주 +18bp 올라 5.02%이며, 반등을 뒷받침할 할인율 완화는 없다. WTI는 1주 +11.5% 급등했으나 관측일 이후 유가가 내렸다는 보도가 있어 공급 충격의 지속은 확인되지 않았다. 단기에는 반등을 추격할 근거도, 하락에 기울 근거도 부족해 중립이 맞다.",
+      "tag_ko": "중립"
+    },
+    "mid_term": {
+      "title_ko": "이익이 높은 자금 비용을 견디는지가 관건",
+      "detail_ko": "실질 GDP 4.3%와 선행 EPS 상향은 침체 중심의 방어를 정당화하지 않는다. 반면 근원 PCE 3.4%와 실질금리 2.86%는 금융 여건이 쉽게 풀리지 않는다는 뜻이며, 주식과 신용의 보상을 얇게 만든다. 따라서 주식은 중립으로 두고, 2년물 4.85%의 단기채·현금을 상대적으로 유리하게 본다. 11월 고용 −6천 명은 낮은 청구 건수와 엇갈려 추세 전환의 증거로는 부족하다.",
+      "tag_ko": "신중한 중립"
+    },
+    "watchlist": [
+      {
+        "title_ko": "10년물 금리의 추가 상승",
+        "anchor_id": "ust10y",
+        "op": ">=",
+        "threshold": 5.3,
+        "why_ko": "장기금리가 더 오르면 주식 할인율과 기업 차환 비용이 함께 압박받는다."
+      },
+      {
+        "title_ko": "선행 EPS 수정의 하향 전환",
+        "anchor_id": "fwd_eps_chg_4w_pct",
+        "op": "<",
+        "threshold": 0.0,
+        "why_ko": "이익 상향은 강한 경계를 막는 핵심 완충이며, 마이너스 전환은 그 완충이 사라졌다는 뜻이다."
+      },
+      {
+        "title_ko": "하이일드 스프레드의 재확대",
+        "anchor_id": "hy_oas",
+        "op": ">=",
+        "threshold": 4.2,
+        "why_ko": "금리 부담이 신용 스트레스로 번졌는지를 가르는 신호다."
+      },
+      {
+        "title_ko": "근원 PCE의 추가 상승",
+        "anchor_id": "core_pce_yoy",
+        "op": ">=",
+        "threshold": 3.6,
+        "why_ko": "물가가 더 오르면 추가 긴축 위험이 커지고 장기금리의 재조정이 이어진다."
+      },
+      {
+        "title_ko": "실업수당 청구의 추세적 증가",
+        "anchor_id": "claims_4wk",
+        "op": ">=",
+        "threshold": 230000.0,
+        "why_ko": "11월 고용 감소가 일시적 변동이 아니라 추세 전환이었는지를 확인한다."
+      }
+    ],
+    "what_would_change_view_ko": "10년물이 5.3% 이상으로 오르거나 선행 EPS 4주 변화율이 마이너스로 돌아서면 경계 쪽으로 옮긴다. 하이일드 스프레드가 4.2%p 이상으로 벌어지면 금리 부담이 신용으로 번진 것으로 보고 경계를 더 높인다. 반대로 이익 상향이 유지되는 가운데 위험 프리미엄 대용치가 4.0%p 이상으로 두터워지면 주식 시각을 높인다.",
+    "one_line_summary_ko": "이익 상향이 하방을 받치지만 10년물 5.02%와 실질금리 2.86%가 상방을 막아, 주식은 중립이고 중기에는 단기채·현금이 상대적으로 유리하다.",
+    "asset_calls": [
+      {
+        "asset": "us_equity",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "VIX 하락과 이익 상향이 지지하지만 10년물이 1주 +18bp 올라 반등의 할인율 여건은 나빠졌다. 어느 쪽으로도 기울 근거가 부족하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "sp500_chg_4w_pct",
+          "op": "<=",
+          "threshold": -6.0,
+          "new_view": "축소",
+          "meaning_ko": "S&P 500 4주 변화가 −6% 이하면 안도 반등이 무너진 것이며 중립은 낙관적이었다."
+        }
+      },
+      {
+        "asset": "us_equity",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "선행 EPS 4주 +1.0% 상향과 위험 프리미엄 대용치 3.06%p의 얇은 보상이 맞선다. 이익 훼손이 관측되지 않아 축소까지 낮추지 않는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": 0.0,
+          "new_view": "축소",
+          "meaning_ko": "이익 수정이 하향으로 돌아서면 높은 할인율을 견딜 완충이 사라진다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "10년물 5.02%는 이미 높은 금리를 제공하지만 1주 +18bp의 상승 흐름이 멈췄다는 증거는 없다. 기대인플레이션 2.17%의 안정이 추가 약세 판단을 막는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.25,
+          "new_view": "축소",
+          "meaning_ko": "10년물이 5.25% 이상이면 금리 상승이 이어지는 것이며 단기 중립은 틀린 것이다."
+        }
+      },
+      {
+        "asset": "ust_long",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "근원 PCE 3.4%는 금리 하락을 막고, 실질금리 2.86%는 장기 보유의 보상을 높인다. 두 힘이 맞서 방향성 시각을 세우지 않는다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.4,
+          "new_view": "축소",
+          "meaning_ko": "10년물이 5.4% 이상이면 물가와 자금 비용 압박이 높은 이자 보상을 압도한 것이다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "2년물 4.85%의 이자는 매력적이지만 1~4주 성과는 주가 변동이 좌우한다. VIX와 스프레드가 안정된 상태에서 현금의 단기 우위를 확정할 신호는 없다.",
+        "majority_note_ko": "확대와 중립이 동률이라 다수가 없다. 단기 주식을 중립으로 보는 판단과 일관되게, 주가 약세 신호가 확인되기 전까지 중립으로 정한다.",
+        "trigger": {
+          "anchor_id": "sp500_chg_4w_pct",
+          "op": "<=",
+          "threshold": -5.0,
+          "new_view": "확대",
+          "meaning_ko": "S&P 500 4주 변화가 −5% 이하면 현금이 주식보다 유리한 국면이다."
+        }
+      },
+      {
+        "asset": "cash_short",
+        "horizon": "mid",
+        "view": "확대",
+        "rationale_ko": "2년물 4.85%는 기다리는 비용을 낮추고, 위험 프리미엄 대용치 3.06%p는 주식의 추가 보상이 두텁지 않음을 보여준다. 근원 PCE 3.4%에서 단기금리가 빠르게 내려갈 근거도 약하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "ust2y",
+          "op": "<",
+          "threshold": 4.0,
+          "new_view": "중립",
+          "meaning_ko": "2년물이 4.0% 아래로 내려가면 현금의 상대적 이점이 줄어든다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "short",
+        "view": "중립",
+        "rationale_ko": "하이일드 스프레드 3.55%p는 1주 −34bp 좁아져 신용 경색의 신호가 없다. 빠르게 좁아진 뒤라 추가 축소를 기대할 근거도 약하다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.0,
+          "new_view": "축소",
+          "meaning_ko": "스프레드가 4.0%p 이상이면 최근의 안도가 되돌려진 것이다."
+        }
+      },
+      {
+        "asset": "hy_credit",
+        "horizon": "mid",
+        "view": "중립",
+        "rationale_ko": "10년물 5.02%의 차환 비용은 부담이지만 실질 GDP 4.3%와 낮은 실업수당 청구가 상환 여력을 받친다. 비용 압박이 신용 악화로 이어졌다는 증거는 아직 없다.",
+        "majority_note_ko": "",
+        "trigger": {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 4.2,
+          "new_view": "축소",
+          "meaning_ko": "스프레드가 4.2%p 이상이면 자금 비용이 신용 스트레스로 번진 것이다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "short",
+        "view": "판단 보류",
+        "rationale_ko": "달러 지수는 4주 +1.8% 올랐으나 시각을 낸 위원이 두 명뿐이다. 토론에서 방향을 정할 만큼 근거가 검증되지 않았다.",
+        "majority_note_ko": "위원 다섯 명이 기권해 다수가 성립하지 않는다. 중립은 방향이 없다는 적극적 판단이므로 보류로 구분한다.",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": ">",
+          "threshold": 128.0,
+          "new_view": "확대",
+          "meaning_ko": "달러 지수가 128을 넘으면 강세 흐름이 이어지는 것으로 본다."
+        }
+      },
+      {
+        "asset": "usd",
+        "horizon": "mid",
+        "view": "판단 보류",
+        "rationale_ko": "높은 실질금리 2.86%는 달러를 지지하지만 다른 나라와의 금리 차이를 보여줄 앵커가 없다. 시각을 낸 위원도 두 명뿐이다.",
+        "majority_note_ko": "위원 다섯 명이 기권해 다수가 성립하지 않는다. 상대국 자료가 없어 중립 대신 보류로 둔다.",
+        "trigger": {
+          "anchor_id": "usd_broad",
+          "op": "<",
+          "threshold": 120.0,
+          "new_view": "축소",
+          "meaning_ko": "달러 지수가 120 아래로 내려가면 높은 금리에도 달러 수요가 약해진 것이다."
+        }
+      }
+    ],
+    "event_scenarios": []
+  },
+  "checks": {
+    "consensus": [
+      {
+        "title_ko": "높은 실질금리 앞에서 주식의 위험 보상은 두텁지 않다",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "title_ko": "이익 상향이 이어지는 동안 강한 경계는 근거가 부족하다",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "title_ko": "중기에는 단기채·현금이 주식에 견줄 만한 대안이다",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "conflicts": [
+      {
+        "axis_title_ko": "이익 성장이 주도하는가, 가격과 할인율이 지배하는가",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "실물 체력이 자금 비용을 견디는가",
+        "problems": [],
+        "verified": true
+      },
+      {
+        "axis_title_ko": "이익 수정이 유지되면 경계 강화를 미뤄도 되는가",
+        "problems": [],
+        "verified": true
+      }
+    ],
+    "numbers": {
+      "regenerations": 0,
+      "initial_violations": 0,
+      "final_violations": [],
+      "quotes_removed": [],
+      "semantic_problems": []
+    },
+    "model_used": "opus"
+  }
+}

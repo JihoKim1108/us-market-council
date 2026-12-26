@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "as_of": "2026-12-26",
+  "events": [
+    {
+      "date": "2026-12-23",
+      "title_ko": "11월 근원 PCE 물가 3.4%로 상승",
+      "summary_ko": "근원 PCE 물가는 전년 대비 3.4%로 10월(3.3%)보다 높아졌고 예상에는 부합했습니다. 헤드라인 PCE는 3.8%로 예상치 3.7%를 약간 웃돌았습니다.",
+      "category": "물가·고용",
+      "source_url": "https://www.foxbusiness.com/economy/november-2026-pce-inflation-report",
+      "source_name": "Fox Business"
+    },
+    {
+      "date": "2026-12-23",
+      "title_ko": "미·중, 무역 휴전 6개월 연장 합의",
+      "summary_ko": "양국은 무역 휴전을 2027년 7월 10일까지 연장해, 미국은 관세를 올리지 않고 중국은 핵심광물 수출 제한을 자제하기로 했습니다. 다만 중국은 새 칩 수출 규제가 시행되면 보복하겠다고 경고했습니다.",
+      "category": "지정학",
+      "source_url": "https://uk.finance.yahoo.com/news/china-says-keep-talking-trade-063546041.html",
+      "source_name": "Yahoo Finance UK"
+    },
+    {
+      "date": "2026-12-23",
+      "title_ko": "트럼프 \"당장 이란 공격 계획 없다\"… 유가 하락",
+      "summary_ko": "트럼프 대통령이 군사행동을 당장 재개할 계획은 없다고 밝히자 브렌트유가 장중 약 2.8% 내린 91달러대에 거래됐습니다. 전날까지는 유조선 공격 격화로 유가가 크게 올랐습니다.",
+      "category": "지정학",
+      "source_url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes",
+      "source_name": "Al-Monitor"
+    },
+    {
+      "date": "2026-12-21",
+      "title_ko": "의회, 대중국 AI 칩 수출 제한 법안 통과",
+      "summary_ko": "상원에 이어 하원도 엔비디아 블랙웰급 칩의 대중 수출 금지를 최소 18개월 유지하는 법안을 통과시켰고, 트럼프 대통령은 서명하겠다고 밝혔습니다. 중국은 대응 조치를 경고했습니다.",
+      "category": "재정·정치",
+      "source_url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill",
+      "source_name": "Al Jazeera"
+    },
+    {
+      "date": "2026-12-17",
+      "title_ko": "이란의 유조선 공격 확대에 유가 4% 급등",
+      "summary_ko": "페르시아만과 호르무즈 해협에서 하루 사이 최소 5척의 유조선이 공격받았습니다. 브렌트유는 89.66달러, WTI는 81.51달러로 각각 4% 올라 마감했습니다.",
+      "category": "에너지",
+      "source_url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+      "source_name": "CNBC"
+    },
+    {
+      "date": "2026-12-17",
+      "title_ko": "마이크론 사상 최대 매출에도 주가 하락",
+      "summary_ko": "마이크론은 분기 매출 636억 달러를 기록하고 다음 분기 약 680억 달러를 제시해 시장 예상을 웃돌았습니다. 그러나 발표 전 급등으로 높아진 기대에 못 미치며 주가는 하락했습니다.",
+      "category": "기업 실적",
+      "source_url": "https://ca.investing.com/news/stock-market-news/weekly-earnings-results-jabil-surges-on-guidance-while-micron-nike-and-accenture-disappoint-93CH-5021591",
+      "source_name": "Investing.com"
+    },
+    {
+      "date": "2026-12-17",
+      "title_ko": "미 대형은행 겨냥 AI 사이버공격, 중국 배후 추정 보도",
+      "summary_ko": "여러 대형은행이 최근 AI 기반 공격의 상당 부분에 중국 등 외국 정부 세력이 관여했을 가능성이 높다고 판단한 것으로 보도됐습니다. 이는 은행들의 자체 평가이며, 중국 측은 구체적 내용을 알지 못한다고 밝혔습니다.",
+      "category": "지정학",
+      "source_url": "https://www.sofx.com/top-u-s-banks-suspect-china-linked-hackers-in-ai-cyberattack-wave/",
+      "source_name": "SOFX (WSJ 보도 인용)"
+    },
+    {
+      "date": "2026-12-16",
+      "title_ko": "11월 소매판매 전월 대비 보합",
+      "summary_ko": "11월 소매판매는 7,487억 달러로 10월과 거의 같았고, 전년 동월보다는 6.2% 늘었습니다. 10월 증가율은 0.2%에서 0.3%로 상향 조정됐습니다.",
+      "category": "기타",
+      "source_url": "https://marketchameleon.com/articles/b/2026/12/16/retail-sales-november-2026",
+      "source_name": "MarketChameleon (미 인구조사국 자료)"
+    },
+    {
+      "date": "2026-12-15",
+      "title_ko": "윌리엄스 뉴욕 연은 총재, 내년 추가 긴축 시사",
+      "summary_ko": "윌리엄스 총재는 물가가 지나치게 높고 상방 위험이 있다며 내년에 어느 정도 추가 긴축이 적절할 가능성이 크다고 밝혔습니다. 인상 시점과 폭은 언급하지 않았습니다.",
+      "category": "연준",
+      "source_url": "https://finance.yahoo.com/economy/policy/articles/fed-williams-calls-more-rate-184716892.html",
+      "source_name": "Yahoo Finance"
+    },
+    {
+      "date": "2026-12-14",
+      "title_ko": "오라클, 예상 웃돈 분기 실적 발표",
+      "summary_ko": "오라클의 분기 매출은 전년 대비 38% 늘어난 221억 달러였고, 클라우드 인프라 매출은 146% 급증했습니다. 수주잔고(RPO)는 6,380억 달러로 늘었으며 연간 매출 900억 달러 초과 전망을 유지했습니다.",
+      "category": "기업 실적",
+      "source_url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+      "source_name": "Oracle Investor Relations"
+    },
+    {
+      "date": "2026-12-14",
+      "title_ko": "클라우드플레어, AI 기업과 86억 달러 이상 장기계약",
+      "summary_ko": "익명의 미국 AI 기업과 7년간 86억 달러가 넘는 계약을 맺었으며, 이 중 79억 달러가 CPU 컴퓨팅 인프라입니다. 이를 위해 약 23억 달러의 추가 설비투자가 예상됩니다.",
+      "category": "AI 투자",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm",
+      "source_name": "SEC (Cloudflare 8-K)"
+    }
+  ],
+  "dropped": [],
+  "error": null,
+  "moves": [
+    {
+      "id": "equity",
+      "label_ko": "미국 주가",
+      "anchor_ids": [
+        "sp500_chg_1w_pct",
+        "nasdaq_chg_1w_pct"
+      ],
+      "display": "S&P 500 1주 변화율 +5.8%, 나스닥 종합 1주 변화율 +3.1%",
+      "obs_date": "2026-12-24",
+      "found": true,
+      "reason_ko": "미·중 무역휴전 6개월 연장으로 관세 불확실성이 줄고 AI 낙관론이 되살아나며 연말 산타 랠리가 이어졌다(12/24 당일 설명). 다만 확인한 종가로 계산한 12/17→12/24 S&P 500 상승률은 약 3.3%로, 제시된 +5.8%는 재현되지 않았다.",
+      "date": "2026-12-24",
+      "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+      "source_name": "The Motley Fool",
+      "rejected": null
+    },
+    {
+      "id": "ust10y",
+      "label_ko": "10년물 금리",
+      "anchor_ids": [
+        "ust10y_chg_1w_bp"
+      ],
+      "display": "미 국채 10년 1주 변화 +18bp",
+      "obs_date": "2026-12-22",
+      "found": true,
+      "reason_ko": "기술주 주도의 증시 반등에 따른 국채 매도, AI 투자가 물가 압력을 키울 수 있다는 뉴욕 연은 총재의 발언, 다음 달 금리 인상 기대가 겹치며 10년물이 5%를 다시 넘었다.",
+      "date": "2026-12-21",
+      "source_url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+      "source_name": "CNBC",
+      "rejected": null
+    },
+    {
+      "id": "vix",
+      "label_ko": "VIX",
+      "anchor_ids": [
+        "vix_chg_1w"
+      ],
+      "display": "VIX 1주 변화 −8.09",
+      "obs_date": "2026-12-23",
+      "found": true,
+      "reason_ko": "11/20 급락일이 1개월 실현변동성 계산에서 빠지고 옵션시장이 혼란이 끝났다는 쪽에 베팅한 가운데, 증시 상승과 미·중 무역휴전 연장이 더해져 VIX가 15.68로 내렸다. 기사는 주로 12/23과 그 직전 흐름을 설명한다.",
+      "date": "2026-12-23",
+      "source_url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
+      "source_name": "TheStreet Pro",
+      "rejected": null
+    },
+    {
+      "id": "wti",
+      "label_ko": "WTI 유가",
+      "anchor_ids": [
+        "wti_chg_1w_pct"
+      ],
+      "display": "WTI 유가 1주 변화율 +11.5%",
+      "obs_date": "2026-12-22",
+      "found": true,
+      "reason_ko": "후티의 사우디 에너지 시설 공격 주장과 호르무즈 해협 인근을 비롯한 유조선 피격이 잇따르며 공급 차질 우려가 커졌고, 유가는 직전의 수개월래 저점에서 급반등했다.",
+      "date": "2026-12-22",
+      "source_url": "https://www.nationthailand.com/news/world/40074950",
+      "source_name": "The Nation Thailand",
+      "rejected": null
+    }
+  ],
+  "later_moves": []
+}
