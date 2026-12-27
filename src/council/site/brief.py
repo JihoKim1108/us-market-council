@@ -73,6 +73,64 @@ def next_conditions(scenarios: list[dict], amap: dict, n: int = 3) -> list[dict]
     return sorted(merged.values(), key=lambda m: m["close"] if m["close"] is not None else 1e9)[:n]
 
 
+# Everyday names for the indicators that decide a view (first screen only; detail pages keep the full labels).
+PLAIN_LABEL = {"ust10y": "미국 10년 국채금리", "ust2y": "미국 2년 국채금리", "ust30y": "미국 30년 국채금리",
+               "real10y": "물가를 뺀 10년 금리", "hy_oas": "위험한 회사채의 가산금리", "vix": "주가 변동성 지수(VIX)",
+               "usd_broad": "달러 지수", "sp500_chg_4w_pct": "S&P 500의 4주 등락률", "core_pce_yoy": "근원 물가(PCE) 상승률",
+               "fwd_eps_chg_4w_pct": "기업 이익 전망의 4주 변화", "erp_proxy": "국채 대신 주식을 들 때 더 기대하는 수익"}
+def _josa(word: str, pair: tuple[str, str]) -> str:
+    """word + the particle that fits its last sound (pair = after a final consonant, after a vowel)."""
+    c = word.rstrip(")")[-1]
+    closed = (ord(c) - 0xAC00) % 28 > 0 if "가" <= c <= "힣" else c in "013678LMN"
+    return word + pair[0 if closed else 1]
+
+
+PLAIN_OP = {">": "넘으면", ">=": "이상이면", "<": "아래로 가면", "<=": "이하이면"}
+
+
+def plain_conditions(scenarios: list[dict], amap: dict, n: int = 3) -> list[dict]:
+    """next_conditions in everyday words: '달러 지수가 128.00을 넘으면' / '달러(단기)를 확대로 바꾼다'."""
+    raw_op = {v: k for k, v in OP_KO.items()}
+    names = {(s["label"], s["threshold"], s["op"]): s for s in scenarios}
+    out = []
+    for c in next_conditions(scenarios, amap, n):
+        s = next(x for k, x in names.items() if f"{k[0]} {k[1]} {k[2]}" == c["cond"])
+        op = raw_op.get(s["op"], s["op"])
+        eff = [f"{x['asset']}({x['short']}) 판단을 {x['new_view']}{'으' if x['new_view'] == '중립' else ''}로 바꾼다" for x in scenarios
+               if (x["anchor_id"], x["op"], x["raw_threshold"]) == (s["anchor_id"], s["op"], s["raw_threshold"])]
+        out.append({**c, "cond": " ".join([_josa(PLAIN_LABEL.get(s["anchor_id"], s["label"]), ("이", "가")),
+                                       _josa(s["threshold"], ("을", "를")) if op == ">" else s["threshold"], PLAIN_OP[op]]),
+                    "effects": eff})
+    return out
+
+
+def lean_line(rows: list[dict]) -> str:
+    """One sentence that points at the views with a direction, so they do not drown among the neutral ones."""
+    lab = {"short": "단기", "mid": "중기"}
+    lean = [f"{r['label']}({lab[h['h']]} {h['call']})" for r in rows for h in r["horizons"] if h["call"] in ("확대", "축소")]
+    if not any(h["call"] for r in rows for h in r["horizons"]):
+        return ""
+    return ("방향이 뚜렷한 판단: " + ", ".join(lean)) if lean else "이번에는 방향이 뚜렷한 자산이 없습니다."
+
+
+def plain_vm(cio: dict | None, written: dict | None, r1: dict, names: dict) -> dict:
+    """First-screen text: the CIO's plain block, else a stored rewrite (plain.json), else the CIO's own wording."""
+    if not cio:
+        return {"headline": None, "summary": None, "reasons": [], "debate": None}
+    p = cio.get("plain") or written or {}
+    c = (cio.get("conflicts") or [None])[0]
+    debate = None
+    if c:
+        def side(key: str, ids: list[str]) -> dict:
+            text = p.get(key) or " ".join(re.split(r"(?<=[.!?])\s+", (r1.get(ids[0]) or {}).get("core_thesis_ko", ""))[:2])
+            return {"who": [names.get(i, i).replace(" 에이전트", "") for i in ids], "text": text}
+        debate = {"question": p.get("question_ko") or c["axis_title_ko"],
+                  "sides": [side("side_a_ko", c["side_a_agents"]), side("side_b_ko", c["side_b_agents"])]}
+    reasons = p.get("reasons") or cio.get("consensus") or []
+    return {"headline": p.get("headline_ko") or cio["regime_label_ko"], "summary": p.get("summary_ko") or cio["one_line_summary_ko"],
+            "reasons": [{"title": x["title_ko"], "detail": x["detail_ko"]} for x in reasons], "debate": debate}
+
+
 def score_vm(sc: dict | None, first_due: dict | None) -> dict:
     """No scored view yet: one line. Afterwards: the committee next to 'always neutral'."""
     sc = sc or {}
@@ -155,7 +213,7 @@ def headings(vm: dict) -> dict[str, str]:
         "wow": "" if not wow else f"{wow['gap']['label']} 대비 달라진 것",
         "review": f"지난 조건 {f['n']}개 가운데 {f['met']}개 충족" if f["n"] else "지난 조건 점검",
         "calendar": f"다음 7일 공식 일정 {n_ev}건" if n_ev else "다음 7일에는 공식 일정이 없음",
-        "assets": "자산군마다 왜 이렇게 보나",
+        "assets": "자산별 자세한 근거",
         "charts": "금리·위험·주가·정책 흐름",
         "earnings": (f"선행 P/E {pe['display']}, 10년 평균 {avg['display']}" if pe.get("value") is not None and avg.get("value") is not None
                      else "S&P 500 이익·밸류에이션"),
@@ -180,7 +238,7 @@ def latest_extras(vm: dict) -> dict:
         out["change"] = (f"{c[0]['asset']} {c[0]['short']} {c[0]['before']} → {c[0]['after']}" + (f" 외 {len(c) - 1}건" if len(c) > 1 else "")
                          if c else "자산군 시각 그대로")
     if vm["cio"]:
-        out["headline"] = vm["cio"]["regime_label_ko"]
+        out["headline"] = vm["plain"]["headline"]
     return out
 
 

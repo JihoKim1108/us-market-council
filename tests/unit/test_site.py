@@ -1,4 +1,4 @@
-from council.site.build import DEBATE_IDS, REQUIRED_IDS, badge_for, check_page, initials
+from council.site.build import DATA_IDS, DEBATE_IDS, RECORD_IDS, REQUIRED_IDS, badge_for, check_page, initials
 
 
 def test_badges_rule_based():
@@ -25,7 +25,7 @@ def test_required_ids_cover_spec():
     for i in ("sec-anchors", "sec-spectrum", "sec-agent-detail", "sec-crosscheck", "sec-cio", "sec-falsifier-check",
               "sec-brief", "sec-limits", "sec-compare", "sec-matrix", "disclaimer", "summary-md",
               "sec-charts", "sec-calendar", "sec-earnings", "sec-review", "sec-appendix"):
-        assert i in REQUIRED_IDS + DEBATE_IDS           # D-033: 토론 섹션은 debate.html에 있다
+        assert i in REQUIRED_IDS + DEBATE_IDS + RECORD_IDS + DATA_IDS           # D-033: 토론 섹션은 debate.html에 있다
 
 
 def test_rv12_order_check_detects_misplaced_section(tmp_path):

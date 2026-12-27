@@ -61,7 +61,8 @@ def site(tmp_path_factory):
     build_site(store, out)
     html = (out / "index.html").read_text()
     v = Visible()
-    v.feed(html)
+    for name in ("index", "record", "data"):
+        v.feed((out / "runs" / DATE / f"{name}.html").read_text())
     return {"out": out, "html": html, "vis": v, "store": store}
 
 
@@ -86,7 +87,7 @@ def test_numbers_are_formatted(site):                                    # RV-05
 
 
 def test_four_charts_with_data(site):                                    # RV-13
-    charts = re.findall(r'<figure class="ru-chart" id="(chart-[a-z]+)">(.*?)</figure>', site["html"], re.S)
+    charts = re.findall(r'<figure class="ru-chart" id="(chart-[a-z]+)">(.*?)</figure>', (site["out"] / "runs" / DATE / "data.html").read_text(), re.S)
     assert [c[0] for c in charts] == ["chart-rates", "chart-risk", "chart-equity", "chart-policy"]
     for cid, body in charts:
         assert re.search(r'<path class="s1" d="M[\d.]+,[\d.]+ L', body), cid

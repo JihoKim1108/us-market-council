@@ -180,6 +180,7 @@ def _scrub(node: Any, ids: list[str], amap: dict) -> Any:
 def load_run(store: RunStore, run_date: str) -> dict[str, Any]:
     d = {name[:-5]: store.load(run_date, name, default={}) for name in RUN_FILES}
     d["run_date"] = run_date
+    d["plain"] = store.load(run_date, "plain.json", default={})   # later rewrite in everyday words; cio.json stays as issued
     # runs stored before RV-04 may contain '[⚠ 미검증 수치] ...' — replace those sentences
     # with the same anchor-built fallback at render time (stored files are left untouched)
     amap = {a["anchor_id"]: Anchor.model_validate(a) for a in (d.get("anchors") or {}).get("anchors", [])}
@@ -286,6 +287,11 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
     md = summary_markdown(run, order, names, amap)
     asset_vm = asset_view_model(run, amap, names, all_runs)
     g = glance(cio, stats, agents, names)
+    plain = brief_mod.plain_vm(cio, run.get("plain"), r1, names)
+    if g and plain["headline"]:
+        g["regime"], g["summary"] = plain["headline"], plain["summary"]
+    all_charts = sections.charts_html(run)
+    here = "" if base else f"runs/{run['run_date']}/"      # the other pages of this issue
     calv = sections.calendar_vm(run, amap, {a["id"]: a["label_ko"] for a in assets()["assets"]}, asset_vm["hz_labels"])
     wall = "-"
     if meta.get("started_at_utc") and meta.get("finished_at_utc"):
@@ -311,17 +317,22 @@ def view_model(run: dict[str, Any], all_runs: list[dict], base: str) -> dict[str
         "key_points": sections.key_points(cio, g, calv["events"], calv["scenarios"]),
         "calv": calv,
         "earn": sections.earnings_vm(amap, run.get("anchors") or {}),
-        "charts": sections.charts_html(run),
+        "charts": all_charts,
+        "main_charts": [c for c in all_charts if 'id="chart-rates"' in c or 'id="chart-equity"' in c],
+        "plain": plain, "lean": brief_mod.lean_line(asset_vm["rows"]),
+        "seats": [{"id": a["id"], "short": a["name_ko"].replace(" 에이전트", ""), "score": a["bar_score"],
+                   "left": round((a["bar_score"] + 5) * 10)} for a in sorted(agents, key=lambda a: -a["bar_score"])],
+        "run_base": here, "record_url": here + "record.html", "data_url": here + "data.html",
         "page_kind": "index",
         "gap": issues.gap(prev_date, run["run_date"]),
         "footer_generated": footer_generated(meta, usage, wall, base),
         "fcv": brief_mod.falsifier_vm(fc, amap, names),
-        "next3": brief_mod.next_conditions(asset_vm["scenarios"], amap),
+        "next3": brief_mod.plain_conditions(asset_vm["scenarios"], amap),
         "score": brief_mod.score_vm(asset_vm["scorecard"], asset_vm["first_due"]),
         "rounds": brief_mod.rounds_vm(all_runs, asset_vm["scorecard"], run["run_date"], names),
         "moved": [a for a in agents if a["delta"]],
-        "debate_url": "debate.html" if base else f"runs/{run['run_date']}/debate.html",
-        "moved_ids": DEBATE_LINKS,
+        "debate_url": here + "debate.html",
+        "moved_ids": [(i, lab, here + page) for page, links in MOVED.items() for i, lab in links],
     }
     vm["h"] = brief_mod.headings(vm)
     return vm
@@ -533,9 +544,10 @@ def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -
 def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> str:
     meta, stats = run.get("run_meta") or {}, run.get("stats") or {}
     cio = (run.get("cio") or {}).get("output")
+    pl = brief_mod.plain_vm(cio, run.get("plain"), {}, names)
     lines = [f"# 미국 시장 7인 AI 에이전트 주간 브리핑 ({run['run_date']})", ""]
     if cio:
-        lines += [f"**국면**: {cio['regime_label_ko']}", f"**한 줄 결론**: {cio['one_line_summary_ko']}", ""]
+        lines += [f"**결론**: {pl['headline']}", pl["summary"], ""]
     if stats.get("r3", {}).get("mean") is not None:
         s = stats["r3"]
         lines.append(f"위원회 R3 평균 {s['mean']:+.2f} · 중앙값 {s['median']:+.1f} · 표준편차 {s['stdev']:.2f} "
@@ -712,7 +724,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         pages.append(p)
     else:
         p = out / "index.html"
-        _write_html(p, e.get_template("empty.html.j2").render(base="", disclaimer=DISCLAIMER), encoding="utf-8")
+        _write_html(p, e.get_template("empty.html.j2").render(base="", run_base="", disclaimer=DISCLAIMER), encoding="utf-8")
         pages.append(p)
     for r in runs:
         vm = view_model(r, runs, base="../../")
@@ -724,6 +736,10 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         dvm = {**vm, "page_kind": "debate", "page_url": site_url() + f"runs/{r['run_date']}/debate.html"}
         _write_html((d / "debate.html"), e.get_template("debate.html.j2").render(**dvm), encoding="utf-8")
         pages.append(d / "debate.html")
+        for kind in ("record", "data"):
+            kvm = {**vm, "page_kind": kind, "page_url": site_url() + f"runs/{r['run_date']}/{kind}.html"}
+            _write_html(d / f"{kind}.html", brief_mod.gloss(e.get_template(f"{kind}.html.j2").render(**kvm)), encoding="utf-8")
+            pages.append(d / f"{kind}.html")
         data_dir = out / "data" / "runs" / r["run_date"]
         data_dir.mkdir(parents=True, exist_ok=True)
         for name in RUN_FILES:
@@ -735,7 +751,8 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
              "mean": (r.get("stats") or {}).get("r3", {}).get("mean"),
              "median": (r.get("stats") or {}).get("r3", {}).get("median"),
              "regime": ((r.get("cio") or {}).get("output") or {}).get("regime_label_ko")} for r in reversed(runs)]
-    common = {"base": "", "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
+    last = f"runs/{latest['run_date']}/" if latest else ""
+    common = {"base": "", "run_base": last, "disclaimer": DISCLAIMER, "latest": latest, "persona_note": PERSONA_NOTE}
     write_latest_json(out, latest, runs)
     p = out / "archive.html"
     _write_html(p, e.get_template("archive.html.j2").render(page_kind="archive", runs=archive_rows(arch), chart=trend_svg(list(reversed(arch))),
@@ -746,7 +763,7 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         ag = agent_history(agent, runs)
         p = out / "agents" / f"{agent}.html"
         p.parent.mkdir(parents=True, exist_ok=True)
-        _write_html(p, e.get_template("agent.html.j2").render(ag=ag, base="../", disclaimer=DISCLAIMER,
+        _write_html(p, e.get_template("agent.html.j2").render(ag=ag, base="../", run_base="../" + last, disclaimer=DISCLAIMER,
                                                            page_url=site_url() + f"agents/{agent}.html",
                                                            og_title=f"{ag['label']} 판단 기록"), encoding="utf-8")
         pages.append(p)
@@ -776,7 +793,8 @@ def write_latest_json(out: Path, latest: dict | None, runs: list[dict] | None = 
     else:
         meta = latest.get("run_meta") or {}
         cio = (latest.get("cio") or {}).get("output") or {}
-        title = f"미국 시장 주간 브리핑: {cio['regime_label_ko']}" if cio else "미국 시장 주간 브리핑(데이터 전용 회차)"
+        head = brief_mod.plain_vm(cio, latest.get("plain"), {}, {})["headline"]
+        title = f"미국 시장 주간 브리핑: {head}" if cio else "미국 시장 주간 브리핑(데이터 전용 회차)"
         if meta.get("backend") == "mock":
             title = "테스트 데이터(mock) — 공개용 아님"
         d = {"title": title, "date": latest["run_date"], "label": "미국 · 7인 AI 에이전트 위원회",
@@ -815,14 +833,18 @@ def trend_svg(points: list[dict]) -> str:
 
 # ------------------------------------------------------------------ structure check
 # RV-12 page order (top-level sections of the index page, in this DOM order)
-ORDER_IDS = ["sec-glance", "sec-review", "sec-calendar", "sec-assets", "sec-charts", "sec-earnings", "sec-anchors",
-             "sec-debate", "sec-appendix"]
-REQUIRED_IDS = ["site-header", "report-head", "summary-md", *ORDER_IDS, "sec-triggers", "sec-wow", "sec-falsifier-check",
-                "sec-scorecard", "sec-cio", "sec-brief", "sec-limits", "site-footer", "disclaimer"]
+ORDER_IDS = ["sec-glance", "sec-why", "sec-debate", "sec-next", "sec-calendar", "sec-assets", "sec-more"]
+REQUIRED_IDS = ["site-header", "report-head", "summary-md", *ORDER_IDS, "sec-triggers", "sec-wow", "sec-cio", "site-footer", "disclaimer"]
 # sections that moved to runs/<date>/debate.html; the issue page keeps a link with the old id so old #anchors still land
 DEBATE_LINKS = [("sec-spectrum", "위원 7명 점수"), ("sec-crosscheck", "합의와 충돌 전체"), ("sec-asset-detail", "위원별 자산군 판단"),
                 ("sec-agent-detail", "위원별 주장과 근거"), ("sec-debate-map", "누가 누구를 반박했나"),
                 ("sec-compare", "토론 전문"), ("sec-matrix", "의견 일치표")]
+RECORD_LINKS = [("sec-review", "지난 조건 점검"), ("sec-falsifier-check", "조건별 결과"), ("sec-scorecard", "적중 기록")]
+DATA_LINKS = [("sec-charts", "차트"), ("sec-earnings", "이익과 밸류에이션"), ("sec-anchors", "거시 지표"),
+              ("sec-appendix", "뉴스와 한계"), ("sec-brief", "뉴스 맥락"), ("sec-limits", "데이터 한계")]
+MOVED = {"debate.html": DEBATE_LINKS, "record.html": RECORD_LINKS, "data.html": DATA_LINKS}
+RECORD_IDS = ["site-header", "report-head", *[i for i, _ in RECORD_LINKS], "site-footer", "disclaimer"]
+DATA_IDS = ["site-header", "report-head", *[i for i, _ in DATA_LINKS], "site-footer", "disclaimer"]
 DEBATE_IDS = ["site-header", "report-head", *[i for i, _ in DEBATE_LINKS], "site-footer", "disclaimer"]
 
 
@@ -893,7 +915,7 @@ def check_page(path: Path, required: list[str]) -> list[str]:
 # ------------------------------------------------------------------ rendered-output checks (RV-05, RV-14)
 _NUM_BAD = [re.compile(r"(?<![\w\-])-\d"),                                          # ASCII hyphen as minus
             re.compile(r"(?<![\d.,\-/A-Za-z])\d{5,}(?:\.\d+)?(?![\d\-/A-Za-z])")]  # 240000 without separators
-MAIN_IDS = ["sec-glance", "sec-review", "sec-calendar", "sec-assets", "sec-asset-detail", "sec-charts", "sec-earnings",
+MAIN_IDS = ["sec-glance", "sec-why", "sec-next", "sec-more", "sec-review", "sec-calendar", "sec-assets", "sec-asset-detail", "sec-charts", "sec-earnings",
             "sec-anchors", "sec-debate"]
 
 
@@ -959,9 +981,10 @@ def check_site(out: Path) -> list[str]:
     for d in [out, *sorted((out / "runs").glob("*"))]:
         probs += check_page(d / "index.html", REQUIRED_IDS)
         page = (d / "index.html").read_text(encoding="utf-8")
-        probs += [f"{d.name}/index.html: old anchor #{i} is gone" for i, _ in DEBATE_LINKS if f'id="{i}"' not in page]
+        probs += [f"{d.name}/index.html: old anchor #{i} is gone" for links in MOVED.values() for i, _ in links if f'id="{i}"' not in page]
         if d != out:
             probs += check_page(d / "debate.html", DEBATE_IDS)
+            probs += check_page(d / "record.html", RECORD_IDS) + check_page(d / "data.html", DATA_IDS)
     allowed: set[str] = set()
     for af in out.glob("data/runs/*/anchors.json"):
         allowed |= {a.get("display") or "" for a in json.loads(af.read_text(encoding="utf-8")).get("anchors", [])} - {""}

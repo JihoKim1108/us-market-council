@@ -220,7 +220,12 @@ class MockBackend(Backend):
                "mid_term": {"title_ko": "중기 조건부", "detail_ko": "중기 판단은 반증 조건 점검에 달려 있다.", "tag_ko": "조건부"},
                "watchlist": watch, "what_would_change_view_ko": "반증 조건이 다수 발동하면 견해를 바꾼다.",
                "one_line_summary_ko": "mock 백엔드 테스트 결론: 위원회는 혼조 판단.",
-               "asset_calls": self._asset_calls(meta)}
+               "asset_calls": self._asset_calls(meta),
+               "plain": {"headline_ko": "지금은 지켜볼 때다(테스트)", "summary_ko": "좋은 신호와 나쁜 신호가 섞여 있다. 지표를 더 확인한다.",
+                         "reasons": [{"title_ko": t, "detail_ko": "테스트용 설명이다."}
+                                     for t in ("성장은 버틴다", "금리가 부담이다", "가격이 싸지 않다")],
+                         "question_ko": "성장이 비싼 가격을 이길까?", "side_a_ko": "성장이 이어지면 괜찮다.",
+                         "side_b_ko": "금리가 높아 가격이 부담이다."}}
         out["event_scenarios"] = self._scenarios(meta, out["asset_calls"])
         return CIOOutput.model_validate(out).model_dump()
 

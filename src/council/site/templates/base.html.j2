@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}미국 시장 주간 브리핑 · 주간 시장 리서치{% endblock %}</title>
+<title>{% block title %}미국 시장 주간 브리핑 · 투자 노트{% endblock %}</title>
 {% set _desc = page_description|default('실존 투자자 7인의 공개 저작 기반 프레임워크를 적용한 AI 에이전트들이 FRED 거시 데이터와 S&P 500 이익·밸류에이션 지표로 토론하는 주간 미국 시장 브리핑. 투자 권유 아님.') %}
 <meta name="description" content="{{ _desc }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="주간 시장 리서치">
+<meta property="og:site_name" content="투자 노트">
 <meta property="og:title" content="{{ og_title|default('미국 시장 7인 AI 에이전트 주간 브리핑') }}">
 <meta property="og:description" content="{{ _desc }}">
 {% if page_url %}<meta property="og:url" content="{{ page_url }}">{% endif %}
@@ -22,9 +22,9 @@
 {{ ru_header|safe }}
 {% block watermark %}{% endblock %}
 <nav class="us-subnav ru-wrap" aria-label="미국 브리핑">
-  <a href="{{ base }}index.html"{% if page_kind == 'index' %} aria-current="page"{% endif %}>최신 회차</a>
-  <a href="{{ base }}archive.html"{% if page_kind == 'archive' %} aria-current="page"{% endif %}>아카이브</a>
-  <a href="{{ base }}methodology.html"{% if page_kind == 'methodology' %} aria-current="page"{% endif %}>방법론·면책</a>
+  {% for kind, url, lab in [('index', base ~ 'index.html', '이번 주'), ('debate', run_base ~ 'debate.html', '위원 토론'), ('record', run_base ~ 'record.html', '검증 기록'), ('data', run_base ~ 'data.html', '데이터'), ('archive', base ~ 'archive.html', '지난 회차'), ('methodology', base ~ 'methodology.html', '방법론')] %}
+  <a href="{{ url }}"{% if page_kind == kind %} aria-current="page"{% endif %}>{{ lab }}</a>
+  {% endfor %}
 </nav>
 <main id="main" class="ru-wrap">
 {% block content %}{% endblock %}

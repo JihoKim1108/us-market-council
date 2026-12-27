@@ -214,6 +214,21 @@ class EventScenario(Strict):
     branches: list[ScenarioBranch] = Field(min_length=2, max_length=2, description="A와 B: 같은 앵커의 반대 방향 조건")
 
 
+class PlainReason(Strict):
+    title_ko: str = Field(description="이유를 한 문장으로, 25자 안팎")
+    detail_ko: str = Field(description="쉬운 말로 1~2문장")
+
+
+class PlainText(Strict):
+    """What the first screen shows, in everyday Korean."""
+    headline_ko: str = Field(description="결론 한 문장, 숫자와 전문용어 없이 40자 이내")
+    summary_ko: str = Field(description="무엇이 좋고 무엇이 걸리는지, 그래서 어떻게 볼지 2문장")
+    reasons: list[PlainReason] = Field(min_length=3, max_length=3)
+    question_ko: str = Field(description="conflicts 첫 항목을 질문 한 문장으로")
+    side_a_ko: str = Field(description="conflicts 첫 항목 A 진영의 주장 1~2문장")
+    side_b_ko: str = Field(description="conflicts 첫 항목 B 진영의 주장 1~2문장")
+
+
 class CIOOutput(Strict):
     regime_label_ko: str
     consensus: list[ConsensusItem] = Field(min_length=2, max_length=3)
@@ -225,6 +240,7 @@ class CIOOutput(Strict):
     one_line_summary_ko: str
     asset_calls: list[AssetCall] = Field(min_length=10, max_length=10, description="자산군 5개 x 기간 2개")
     event_scenarios: list[EventScenario] = Field(max_length=3, description="향후 7일 핵심 이벤트별 결과 A/B 시나리오")
+    plain: PlainText = Field(description="첫 화면에 그대로 싣는 쉬운 설명")
 
 
 # ---------------------------------------------------------------- fidelity

@@ -1,0 +1,93 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import term with context %}
+{% block title %}데이터 · 미국 시장 주간 브리핑 · {{ run_date }}{% endblock %}
+{% block bodyclass %}{% if is_mock %}is-mock{% endif %}{% endblock %}
+{% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true"><span>테스트 데이터</span></div>{% endif %}{% endblock %}
+{% block content %}
+{% set av = assets_vm %}
+<header class="ru-report-head" id="report-head">
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · AI 투자위원회</span><span class="us-eyebrow-date">기준 {{ run_date }}</span></p>
+  <h1 class="ru-title">판단에 쓴 데이터</h1>
+  <p class="ru-lede">위원들이 본 차트와 지표, 참고한 뉴스, 데이터의 한계를 모았습니다.</p>
+</header>
+<nav class="ru-subnav" aria-label="이 페이지 목차"><ol>
+  <li><a href="#sec-charts">차트</a></li>
+  <li><a href="#sec-earnings">기업 이익</a></li>
+  <li><a href="#sec-anchors">거시 지표</a></li>
+  <li><a href="#sec-appendix">뉴스·한계</a></li>
+</ol></nav>
+
+<section id="sec-charts" class="ru-section card-section">
+  <h2 class="ru-h2">{{ h.charts }}</h2>
+  {% if charts %}<div class="ru-charts">{% for c in charts %}{{ c|safe }}{% endfor %}</div>
+  {% else %}<p class="empty-note">이 회차는 차트 데이터를 저장하기 전 형식이라 차트가 없습니다.</p>{% endif %}
+</section>
+
+<section id="sec-earnings" class="ru-section card-section">
+  <h2 class="ru-h2">{{ h.earnings }}</h2>
+  {% if earn.has %}
+  <p class="ru-section-lead">FactSet Earnings Insight {{ earn.report_date }}자 공개 보고서의 수치만 옮기고(문장·차트 미전재), 4주 변화율·EPS 수준·위험 프리미엄 대용치는 코드가 계산합니다. 신선도: {{ earn.fresh }}.</p>
+  <dl class="us-kv">{% for a in earn.rows %}<div><dt>{{ a.label_ko }}</dt><dd><b>{{ a.display }}</b><small>{{ a.note_ko }}</small></dd></div>{% endfor %}</dl>
+  <p class="ru-muted ru-small">"대용치" 표기 지표는 원래 정의(애널리스트별 이익 수정 비율, 정식 주식 위험 프리미엄)를 무료 공개 자료로 구할 수 없어 근사한 값입니다. 출처: <a href="{{ earn.source_url }}" rel="noopener">FactSet Earnings Insight {{ earn.report_date }}</a></p>
+  {% else %}
+  <div class="ru-limits"><strong>데이터 한계</strong> 이 회차에는 이익·밸류에이션 수치가 없습니다{% if earn.log.error %}(수집 실패: 저장 이력도 없음){% else %}(개정 v2 이전 회차){% endif %}. 다음 회차부터 FactSet Earnings Insight 기반 지표가 표시됩니다.</div>
+  {% endif %}
+</section>
+
+<section id="sec-anchors" class="ru-section card-section">
+  <h2 class="ru-h2">{{ h.anchors }}</h2>
+  <p class="muted">모든 값은 FRED에서 코드가 수집·계산한 값입니다(이익·밸류에이션은 위의 FactSet 표). 에이전트는 이 표의 숫자만 쓸 수 있습니다. 화살표는 방향만 나타내며 좋고 나쁨을 뜻하지 않습니다.</p>
+  <div class="grid">
+  {% for a in core %}
+    <article class="acard" id="anchor-{{ a.anchor_id }}">
+      <div class="acard-top"><span class="alabel">{% if a.term %}{{ term(a.term, a.label_ko) }}{% else %}{{ a.label_ko }}{% endif %}</span>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</div>
+      <div class="avalue">{% if a.anchor_id == 'fed_upper' and fed_lower %}{{ fed_lower.display }}~{{ a.display }}{% else %}{{ a.display }}{% endif %}</div>
+      {% if a.lines %}<ul class="achg">{% for l in a.lines %}<li><span class="muted">{{ l.label }}</span> {% if l.arrow %}<span class="arrow" aria-hidden="true">{{ l.arrow }}</span> {% endif %}{{ l.display }}</li>{% endfor %}</ul>
+      {% elif a.note_ko %}<div class="anote">{{ a.note_ko }}</div>{% endif %}
+      <div class="ameta">관측 {{ a.obs_date or '-' }} · <span class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</span> · <a href="{{ a.source_url }}" rel="noopener">{{ a.source_name }}</a></div>
+    </article>
+  {% endfor %}
+  </div>
+  <details class="ru-details all-anchors"><summary>전체 지표 보기 ({{ anchors|length }}개, VIX·장단기 금리차·유가 등 포함)</summary><div class="ru-details-body">
+    <div class="ru-table-wrap"><table class="ru-table">
+      <thead><tr><th>anchor_id</th><th>지표</th><th>값</th><th>배지</th><th>관측일</th><th>발표일</th><th>신선도</th><th>비고</th><th>출처</th></tr></thead>
+      <tbody>
+      {% for a in anchors %}<tr id="anchor-row-{{ a.anchor_id }}"><td><code>{{ a.anchor_id }}</code></td><td>{{ a.label_ko }}</td><td class="num">{{ a.display }}</td><td>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</td><td>{{ a.obs_date or '-' }}</td><td>{{ a.released_at or '발표일 미상' }}</td><td class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</td><td>{{ a.note_ko }}{% if a.later_ko %} <strong>{{ a.later_ko }}</strong>{% endif %}</td><td><a href="{{ a.source_url }}" rel="noopener">{{ a.fred_id if a.source_name == 'FRED' else a.source_name }}</a></td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <p class="muted">수집 시각(UTC): {{ anchors[0].fetched_at_utc if anchors else '-' }}</p>
+  </div></details>
+</section>
+
+<section id="sec-appendix" class="ru-section card-section us-appendix">
+  <h2 class="ru-h2">{{ h.appendix }}</h2>
+<section id="sec-brief" class="card-section">
+  <h3>뉴스 맥락 <small class="muted">보도 기반, 숫자 검증 대상 아님</small></h3>
+  {% if brief.moves %}
+  <h4>최근 1주 큰 움직임의 이유</h4>
+  <ul class="events">{% for m in brief.moves %}<li><strong>{{ m.display }}</strong> — {{ m.reason_ko }}{% if m.found %} <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}, {{ m.date }}</a>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if brief.later_moves %}
+  <h4>지표 관측일 이후의 변동</h4>
+  <ul class="events">{% for m in brief.later_moves %}<li><strong>{{ m.label_ko }}</strong> 표의 값은 {{ m.obs_date }} 관측. {{ m.event_date }}에 큰 폭 {{ m.direction }} 보도 <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  {% if brief.events %}
+  <details class="ru-details"><summary>이번 주 사건 {{ brief.events|length }}건</summary><div class="ru-details-body">
+  <p class="muted">기준 {{ brief.as_of }} · 사건 속 숫자는 에이전트의 근거로 쓰이지 않습니다.</p>
+  <ul class="events">{% for e in brief.events %}<li><span class="edate">{{ e.date }}</span> <span class="pill">{{ e.category }}</span> <strong>{{ e.title_ko }}</strong> — {{ e.summary_ko }} <a href="{{ e.source_url }}" rel="noopener">{{ e.source_name }}</a></li>{% endfor %}</ul>
+  </div></details>
+  {% else %}<p class="empty-note">맥락 브리프 없음 — {{ brief.error or '이번 회차에는 브리프를 수집하지 않았습니다.' }}</p>{% endif %}
+</section><section id="sec-limits" class="card-section">
+  <details class="ru-details"><summary>데이터 한계와 실행 경고</summary><div class="ru-details-body">
+  <h3>무료 공식 소스가 없어 제외한 지표</h3>
+  <ul>{% for x in limits.excluded %}<li>{{ x.label_ko }} — {{ x.reason }}</li>{% endfor %}</ul>
+  <h3>산출 불가·지연 지표</h3>
+  <ul>{% for a in limits.unavailable %}<li><code>{{ a.anchor_id }}</code> {{ a.label_ko }}: 산출 불가 ({{ a.note_ko }})</li>{% endfor %}
+  {% for a in limits.stale %}<li><code>{{ a.anchor_id }}</code> {{ a.label_ko }}: 관측 지연 ({{ a.obs_date }})</li>{% endfor %}
+  {% if not limits.unavailable and not limits.stale %}<li>없음</li>{% endif %}</ul>
+  <h3>실행 경고</h3>
+  <ul>{% for w in limits.warnings %}<li>{{ w }}</li>{% else %}<li>경고 없음</li>{% endfor %}</ul>
+  <p class="muted">숫자 검증: 최초 위반 {{ meta.validation.initial_violations if meta.validation else 0 }}건 → 재생성 {{ meta.validation.regenerations if meta.validation else 0 }}회 → 잔여 {{ meta.validation.final_violations if meta.validation else 0 }}건 · 제거한 비등록 인용 {{ meta.validation.quotes_removed if meta.validation else 0 }}건</p>
+</div></details>
+</section></section>
+{% endblock %}

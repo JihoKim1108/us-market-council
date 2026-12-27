@@ -6,86 +6,60 @@
 {% block content %}
 {% set av = assets_vm %}
 <header class="ru-report-head" id="report-head">
-  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 7인 AI 에이전트 위원회</span><span class="us-eyebrow-date">기준 {{ run_date }}</span></p>
-  <h1 class="ru-title">{% if cio %}{{ cio.regime_label_ko }}{% else %}미국 시장 주간 브리핑{% endif %}</h1>
-  <p class="ru-answer">{% if cio %}{{ cio.one_line_summary_ko }}{% else %}이번 회차는 에이전트를 실행하지 않은 데이터 전용 회차입니다. 지표와 일정, 반증 점검만 제공합니다.{% endif %}</p>
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · AI 투자위원회</span><span class="us-eyebrow-date">{{ run_date }} 회차</span></p>
+  <h1 class="ru-title">{{ plain.headline or '미국 시장 주간 브리핑' }}</h1>
+  <p class="ru-answer">{{ plain.summary or '이번 회차는 위원 토론 없이 지표와 일정만 제공합니다.' }}</p>
   <div class="us-changes" id="sec-wow">
-  {% if av.wow %}<h2>{{ h.wow }}</h2>
-    {% if av.wow.changes %}<ul>{% for c in av.wow.changes %}<li>{{ c.asset }} {{ c.short }}: {{ c.before }} → <b>{{ c.after }}</b></li>{% endfor %}</ul>{% else %}<p>자산군 시각 {{ av.rows|length * 2 }}개가 모두 그대로입니다.</p>{% endif %}
-  {% else %}<p class="muted">자산군 시각을 비교할 이전 회차가 없습니다.</p>{% endif %}
-  </div>
-  <section id="sec-glance" class="us-glance" aria-labelledby="glance-h">
-  <div><h2 id="glance-h">자산군 시각</h2>
-  {% if av.has %}
-  <table class="us-stance"><thead><tr><th scope="col">자산군</th><th scope="col">단기 <small>1~4주</small></th><th scope="col">중기 <small>3~12개월</small></th></tr></thead><tbody>
-  {% for r in av.rows %}<tr><th scope="row">{{ r.label }}</th>{% for hz in r.horizons %}<td>{% if hz.before %}<small class="us-was">{{ hz.before }} →</small> {% endif %}<span class="view-chip tone-{{ hz.tone }}">{{ {'확대':'▲ ','축소':'▼ '}.get(hz.call, '') }}{{ hz.call or '—' }}</span></td>{% endfor %}</tr>
-  {% endfor %}</tbody></table>
-  {% else %}<p class="empty-note">{% if cio %}이 회차는 자산군 시각을 도입하기 전 형식이라 표시할 시각이 없습니다.{% else %}에이전트를 실행하지 않아 자산군 시각이 없습니다.{% endif %}</p>{% endif %}
-  </div>
-  {% if next3 %}<div><h2>다음에 볼 조건 {{ next3|length }}개</h2>
-  <ul class="us-next">{% for c in next3 %}<li><b>{{ c.cond }}</b> <span class="muted">지금 {{ c.current }}, {{ c.gap }} 남음</span><br>{{ c.effects|join(', ') }}</li>{% endfor %}</ul></div>{% endif %}
-  </section>
-  <div class="ru-meta"><span>실행 완료 {{ generated_kst }}</span><span>데이터 FRED · FactSet Earnings Insight</span><span class="ru-pill">{{ persona_note }}</span></div>
-  <div class="ru-actions">
-    <button type="button" class="ru-btn" data-copy-target="summary-md">요약 복사</button>
-    <button type="button" class="ru-btn" data-share="{{ page_url or '' }}">링크 공유</button>
-    <span class="ru-status" role="status" aria-live="polite"></span>
+  {% if av.wow %}<p><b>{{ h.wow }}:</b> {% if av.wow.changes %}{% for c in av.wow.changes %}{{ c.asset }} {{ c.short }}: {{ c.before }} → <b>{{ c.after }}</b>{% if not loop.last %}, {% endif %}{% endfor %}{% else %}없음. 자산 시각 {{ av.rows|length * 2 }}개가 그대로입니다.{% endif %}</p>
+  {% else %}<p class="muted">자산 시각을 비교할 이전 회차가 없습니다.</p>{% endif %}
   </div>
 </header>
 <script type="text/plain" id="summary-md">{{ summary_md }}</script>
 {% if regen %}<details class="us-more" id="regen-note"><summary>{{ regen.label }} ({{ regen.at }})</summary><p>{{ regen.text }}</p></details>{% endif %}
 {% for tone, msg in banners %}<div class="banner banner-{{ tone }}" role="alert"><strong>{{ '주의' if tone == 'danger' else '알림' }}:</strong> {{ msg }}</div>{% endfor %}
-{% if kpis %}<div class="ru-kpis ru-kpis-list" style="--ru-kpi-n: {{ kpis|length }}">{% for k in kpis %}<div class="ru-kpi"><span class="ru-kpi-label">{{ k.label }}</span><span class="ru-kpi-value">{{ k.value }}</span>{% if k.chg %}<span class="ru-chg {{ k.chg.cls }}">{{ k.chg.text }}</span>{% elif k.sub %}<span class="ru-muted ru-small">{{ k.sub }}</span>{% endif %}<span class="ru-kpi-src">{{ k.src }}</span></div>{% endfor %}</div>{% endif %}
-<nav class="ru-subnav" aria-label="이 페이지 목차"><ol>
-  <li><a href="#sec-review">조건 점검</a></li>
-  <li><a href="#sec-calendar">다음 일정</a></li>
-  <li><a href="#sec-assets">자산군 근거</a></li>
-  <li><a href="#sec-charts">차트·이익</a></li>
-  <li><a href="#sec-anchors">거시 지표</a></li>
-  <li><a href="#sec-debate">위원 토론</a></li>
-</ol></nav>
 
-<section id="sec-review" class="ru-section card-section">
-  <h2 class="ru-h2">{{ h.review }}</h2>
-<div id="sec-falsifier-check">
-  {% if fcv.n %}
-  <p>{{ fc.previous_run }} 회차의 {{ term('반증 조건') }}을 이번 값과 코드로 비교했습니다. 충족 {{ fcv.met }}개, 임계값에 가까운 조건 {{ fcv.near_n }}개{% if fcv.no_data %}, 데이터 없음 {{ fcv.no_data }}개{% endif %}입니다.</p>
-  {% if fcv.first %}<div class="ru-table-wrap"><table class="ru-table ru-compact" data-phone-rows="5" data-more-label="가까운 조건 모두 보기"><thead><tr><th>조건</th><th>결과</th><th class="num">현재</th><th class="num">남은 거리</th><th>누가 정했나</th><th>뜻</th></tr></thead><tbody>
-  {% for g in fcv.first %}<tr><td>{{ g.cond }}</td><td><span class="pill tone-{{ 'warn' if g.status == 'triggered' else 'neu' }}">{{ '충족' if g.status == 'triggered' else '가까움' }}</span></td><td class="num" data-label="현재">{{ g.current }}</td><td class="num" data-label="남은 거리">{{ '—' if g.status == 'triggered' else g.gap }}</td><td class="ru-opt" data-label="누가">{{ g.whos|join(', ') }}</td><td class="{{ '' if g.status == 'triggered' else 'ru-opt' }}" data-label="">{{ g.meaning }}</td></tr>
-  {% endfor %}</tbody></table></div>{% endif %}
-  <details class="ru-details"><summary>전체 {{ fcv.n }}개를 위원별로 보기</summary><div class="ru-details-body">
-  {% for o in fcv.owners %}<details class="us-more"><summary>{{ o.who }} {{ o.rows|length }}개{% if o.met %}, 충족 {{ o.met }}개{% endif %}</summary><ul>{% for i in o.rows %}<li><b>{{ {'triggered':'충족','not_triggered':'미충족','no_data':'데이터 없음'}[i.status] }}</b> {{ i.cond }} <span class="muted">(현재 {{ i.current }})</span><br>{{ i.meaning }}</li>{% endfor %}</ul></details>
-  {% endfor %}<p class="muted">"가까움"은 지표마다 정한 거리 안에 들어온 조건입니다. 기준은 <a href="{{ base }}methodology.html#m-near">방법론</a>에 있습니다.</p></div></details>
-  {% else %}<p class="empty-note">점검할 이전 회차 조건이 없습니다. 이번 회차의 조건은 다음 회차에 코드가 점검합니다.</p>{% endif %}
-</div>
-<div id="sec-scorecard">
-  <h3>적중 기록</h3>
-  {% set sc = av.scorecard %}
-  {% if score.rows %}
-  <div class="ru-table-wrap"><table class="ru-table ru-compact"><thead><tr><th>기간</th><th class="num">위원회</th><th class="num">항상 중립</th></tr></thead><tbody>{% for r in score.rows %}<tr><td>{{ r.label }}</td><td class="num" data-label="위원회">{{ r.cio }}</td><td class="num" data-label="항상 중립">{{ r.neutral }}</td></tr>{% endfor %}</tbody></table></div>
-  {% if sc.sample_note %}<p class="muted">{{ sc.sample_note }}: 표본이 26회 미만이라 통계적 의미는 제한적입니다.</p>{% endif %}
-  <details class="ru-details"><summary>위원별 적중과 다른 기준</summary><div class="ru-details-body">
-  <div class="ru-table-wrap"><table class="ru-table score-table"><thead><tr><th>대상</th><th>단기(4주 뒤 채점)</th><th>중기(12주 뒤 채점)</th></tr></thead><tbody>
-    {% set cio_r = sc.by_owner.get('cio') %}
-    {% if cio_r %}<tr><th>위원회(CIO)</th>{% for h in ('short', 'mid') %}<td class="num">{{ '-' if cio_r[h].rate is none else ('%.0f%%'|format(cio_r[h].rate * 100)) }} <span class="muted">({{ cio_r[h].hits }}/{{ cio_r[h].n }})</span></td>{% endfor %}</tr>{% endif %}
-    {% for name, lab in sc.baseline_labels.items() %}<tr class="baseline"><th>기준: {{ lab }}</th>{% for h in ('short', 'mid') %}{% set b = sc.baselines[name][h] %}<td class="num">{{ '-' if b.rate is none else ('%.0f%%'|format(b.rate * 100)) }} <span class="muted">({{ b.hits }}/{{ b.n }})</span></td>{% endfor %}</tr>{% endfor %}
-    {% for owner, r in sc.by_owner.items() if owner != 'cio' %}<tr><th><a href="{{ base }}agents/{{ owner }}.html">{{ av.names.get(owner, owner) }}</a></th>{% for h in ('short', 'mid') %}<td class="num">{% if r[h].n %}{{ '%.0f%%'|format(r[h].rate * 100) }} <span class="muted">({{ r[h].hits }}/{{ r[h].n }})</span>{% else %}<span class="muted">판단 없음(기권)</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
-  </tbody></table></div>
-  <p class="muted">채점 규칙: 기간이 끝난 뒤 지표 변화가 중립 구간을 넘으면 확대·축소, 아니면 중립으로 보고 판단과 같으면 적중. 기권·판단 보류는 채점하지 않습니다. 자세한 기준은 방법론 페이지.</p>
-  </div></details>
-  {% else %}<p>{{ score.line }}</p>{% endif %}
-</div>
-{% if rounds %}<div id="sec-rounds">
-  <h3>토론이 판단을 낫게 했나</h3>
-  <p>{{ rounds.lead }} {{ rounds.verdict }}</p>
-  {% if rounds.rows %}<div class="ru-table-wrap"><table class="ru-table ru-compact"><thead><tr><th>기간</th><th class="num">토론 전(R1)</th><th class="num">토론 후(R3)</th><th class="num">채점된 바뀐 판단</th></tr></thead><tbody>{% for r in rounds.rows %}<tr><td>{{ r.label }}</td><td class="num" data-label="토론 전">{{ r.r1 }}</td><td class="num" data-label="토론 후">{{ r.r3 }}</td><td class="num" data-label="바뀐 판단">{{ r.changed }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
-  {% if rounds.note %}<p class="muted">참고용(표본 부족): 채점된 바뀐 판단이 {{ rounds.min_changed }}건 미만이라 토론의 효과를 말하기 이릅니다.</p>{% endif %}
-  <details class="ru-details"><summary>{% if rounds.changes %}바뀐 판단 {{ rounds.changes|length }}건과 위원별 비교{% else %}위원별 비교{% endif %}</summary><div class="ru-details-body">
-  {% if rounds.changes %}<div class="ru-table-wrap"><table class="ru-table ru-compact" data-phone-rows="5" data-more-label="바뀐 판단 모두 보기"><thead><tr><th>회차</th><th>위원</th><th>자산군</th><th>전 → 후</th><th>결과</th></tr></thead><tbody>{% for c in rounds.changes %}<tr><td>{{ c.date }}</td><td data-label="위원">{{ c.name }}</td><td data-label="자산군">{{ c.slot }}</td><td data-label="전 → 후">{{ c.r1 }} → {{ c.r3 }}</td><td data-label="결과">{{ c.result }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
-  <div class="ru-table-wrap"><table class="ru-table ru-compact"><thead><tr><th>위원</th><th class="num">판단</th><th class="num">바뀜</th><th class="num">토론 전</th><th class="num">토론 후</th></tr></thead><tbody>{% for a in rounds.agents %}<tr><td><a href="{{ base }}agents/{{ a.id }}.html">{{ a.name }}</a></td><td class="num" data-label="판단">{{ a.n }}</td><td class="num" data-label="바뀜">{{ a.changed }}</td><td class="num" data-label="토론 전">{{ a.r1 }}</td><td class="num" data-label="토론 후">{{ a.r3 }}</td></tr>{% endfor %}</tbody></table></div>
-  <p class="muted">계산 기준은 <a href="{{ base }}methodology.html#m-rounds">방법론</a>에 있습니다.</p>
-  </div></details>
-</div>{% endif %}
+<section id="sec-glance" class="us-glance us-first" aria-label="한눈에 보기">
+  <div><h2>자산별 판단</h2>
+  {% if av.has %}
+  {% if lean %}<p class="us-lean">{{ lean }}</p>{% endif %}
+  <table class="us-stance"><thead><tr><th scope="col">자산</th><th scope="col">단기 <small>1~4주</small></th><th scope="col">중기 <small>3~12개월</small></th></tr></thead><tbody>
+  {% for r in av.rows %}<tr><th scope="row">{{ r.label }}</th>{% for hz in r.horizons %}<td>{% if hz.before %}<small class="us-was">{{ hz.before }} →</small> {% endif %}<span class="view-chip tone-{{ hz.tone }}">{{ {'확대':'▲ ','축소':'▼ '}.get(hz.call, '') }}{{ hz.call or '—' }}</span></td>{% endfor %}</tr>
+  {% endfor %}</tbody></table>
+  <p class="muted">확대는 비중을 늘릴 만한 환경, 축소는 줄일 만한 환경이라는 뜻입니다.</p>
+  {% else %}<p class="empty-note">{% if cio %}이 회차는 자산 시각을 도입하기 전 형식이라 표시할 시각이 없습니다.{% else %}위원 토론을 실행하지 않아 자산 시각이 없습니다.{% endif %}</p>{% endif %}
+  </div>
+  <div><h2>위원 7명의 점수</h2>
+  {% if agents_run %}
+  {% if glance %}<p class="us-lean">평균 <b>{{ glance.mean|score }}</b>, {{ glance.stance }}</p>{% endif %}
+  <ul class="us-seats">{% for a in seats %}<li><a href="{{ debate_url }}#agent-{{ a.id }}"><span class="us-seat-name">{{ a.short }}</span><span class="us-seat-track" aria-hidden="true"><i class="{{ 'pos' if a.score > 0 else 'neg' if a.score < 0 else 'zero' }}" style="left: {{ a.left }}%"></i></span><span class="us-seat-score">{{ a.score|score }}</span></a></li>{% endfor %}</ul>
+  <p class="muted us-seat-scale"><span>−5 매우 조심</span><span>0</span><span>+5 매우 낙관</span></p>
+  {% else %}<p class="empty-note">위원 토론을 실행하지 않은 회차입니다.</p>{% endif %}
+  </div>
+</section>
+
+<section id="sec-why" class="ru-section card-section">
+  <h2 class="ru-h2">왜 이렇게 보나</h2>
+  {% if plain.reasons %}<ol class="us-reasons">{% for r in plain.reasons %}<li><h3>{{ r.title }}</h3><p>{{ r.detail }}</p></li>{% endfor %}</ol>{% else %}<p class="empty-note">위원 토론을 실행하지 않아 판단 근거가 없습니다.</p>{% endif %}
+  {% if main_charts %}<div class="ru-charts us-main-charts">{% for c in main_charts %}{{ c|safe }}{% endfor %}</div>{% endif %}
+  <p><a href="{{ data_url }}">차트와 지표 전체 보기</a></p>
+</section>
+
+<section id="sec-debate" class="ru-section card-section">
+  <h2 class="ru-h2">위원들이 가장 크게 갈린 지점</h2>
+  {% if plain.debate %}
+  <p class="us-question">{{ plain.debate.question }}</p>
+  <div class="us-sides">{% for side in plain.debate.sides %}<div><h3>{{ side.who|join(', ') }} 에이전트</h3><p>{{ side.text }}</p></div>{% endfor %}</div>
+  <p class="us-moved">{% if moved %}토론 뒤 점수를 바꾼 위원: {% for a in moved %}{{ a.name_ko }} {{ a.score_r1|score }} → {{ a.score_r3|score }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}토론 뒤에도 점수를 바꾼 위원은 없었습니다.{% endif %}</p>
+  {% else %}<p class="empty-note">위원 토론을 실행하지 않아 의견 대립이 없습니다.</p>{% endif %}
+  <p><a class="ru-btn" href="{{ debate_url }}">위원별 주장과 반박 보기</a></p>
+  <p class="muted">위원은 실존 투자자의 공개 글에 나온 판단 방식을 적용한 AI입니다. 본인의 실제 견해가 아닙니다.</p>
+</section>
+
+<section id="sec-next" class="ru-section card-section">
+  <h2 class="ru-h2">이러면 생각을 바꾼다</h2>
+  {% if next3 %}<ul class="us-next">{% for c in next3 %}<li><b>{{ c.cond }}</b><span>{{ c.effects|join(', ') }}</span><small>지금 {{ c.current }}</small></li>{% endfor %}</ul>
+  <p class="muted">현재 값에서 가장 가까운 조건 {{ next3|length }}개입니다. 다음 회차에 코드가 확인합니다.</p>
+  {% else %}<p class="empty-note">이 회차에는 자산 시각을 바꿀 조건이 없습니다.</p>{% endif %}
 </section>
 
 <section id="sec-calendar" class="ru-section card-section">
@@ -95,7 +69,7 @@
   <div class="ru-table-wrap"><table class="ru-table ru-compact" data-phone-rows="5" data-more-label="전체 일정"><thead><tr><th>일시(한국 시각)</th><th>이벤트</th><th>관련 지표 직전 값</th><th>출처</th></tr></thead><tbody>
   {% for e in calv.events %}<tr><td class="us-cal-when">{{ e.when_ko }}</td><td data-label="">{{ e.event_ko }}{% if e.note_ko %}<br><span class="ru-muted ru-small">{{ e.note_ko }}</span>{% endif %}</td><td data-label="직전 값">{% for p in e.prior %}{{ p.label_ko }} {{ p.display }} <span class="ru-muted ru-small">({{ p.obs_date }})</span>{% if not loop.last %}<br>{% endif %}{% else %}-{% endfor %}</td><td class="ru-opt" data-label="출처"><a href="{{ e.source_url }}" rel="noopener">공식 일정</a></td></tr>{% endfor %}
   </tbody></table></div>
-  {% else %}<p class="empty-note">향후 7일 안에 일정표에 있는 공식 발표가 없습니다.</p>{% endif %}
+  {% else %}<p>일정표에 등록된 연준 회의나 물가·고용·GDP 발표가 없습니다.</p>{% endif %}
   {% if calv.scenarios %}<h3>결과에 따라 시각이 어떻게 바뀌나</h3>{% endif %}
   {% for s in calv.scenarios %}
   <div class="us-scn"><h4>{{ s.event }} <span class="ru-muted ru-small">{{ s.when }}</span></h4><ul>
@@ -106,16 +80,16 @@
   {% if calv.prev %}<details class="ru-details"><summary>{{ calv.prev_run }} 회차 시나리오 판정 {{ calv.prev|length }}건</summary><div class="ru-details-body">
   <ul>{% for it in calv.prev %}<li><b>{{ it.event }}</b>: 결과 {{ it.outcome }} {% for b in it.branches %}<span class="ru-muted ru-small">· {{ b.label }} {{ b.anchor }} {{ b.threshold }} {{ b.op }} → {{ {'occurred':'일어남','not_occurred':'안 일어남','pending':'발표 전(판정 대기)','no_data':'데이터 없음'}[b.status] }}</span> {% endfor %}{% for f in it.followed %}<br><span class="ru-small">시각 반영: {{ f.asset }} {{ f.horizon }} {{ f.new_view }} → {{ '반영됨' if f.followed else '반영 안 됨(현재 ' ~ f.current_view ~ ')' }}</span>{% endfor %}</li>{% endfor %}</ul>
   </div></details>{% endif %}
-  <details class="us-more"><summary>일정과 판정 기준</summary><p>공식 일정표(연준·BLS·BEA, {{ calv.checked_on }} 확인)에서 코드가 향후 7일 일정을 고릅니다. 시장 예상치(컨센서스)는 무료 공식 출처가 없어 싣지 않습니다. 공식 일정표에 발표 시각이 없는 미국 일정(FOMC 결정문 등)은 한국 날짜를 단정할 수 없어 미국 동부 날짜로 적습니다.</p><p>결과 A·B는 양쪽 끝 조건입니다. 실제 값이 두 조건 사이에 들어가면 다음 회차에 "중간"(시나리오 속 시각 변화 없음)으로 판정합니다.</p></details>
+  {% if calv.events %}<details class="us-more"><summary>일정과 판정 기준</summary><p>공식 일정표(연준·BLS·BEA, {{ calv.checked_on }} 확인)에서 코드가 향후 7일 일정을 고릅니다. 시장 예상치(컨센서스)는 무료 공식 출처가 없어 싣지 않습니다. 공식 일정표에 발표 시각이 없는 미국 일정(FOMC 결정문 등)은 한국 날짜를 단정할 수 없어 미국 동부 날짜로 적습니다.</p><p>결과 A·B는 양쪽 끝 조건입니다. 실제 값이 두 조건 사이에 들어가면 다음 회차에 "중간"(시나리오 속 시각 변화 없음)으로 판정합니다.</p></details>{% endif %}
   {% else %}<p class="empty-note">이 회차는 일정 파일을 쓰기 전 형식이라 일정 정보가 없습니다.</p>{% endif %}
 </section>
 
 <section id="sec-assets" class="ru-section card-section">
   <h2 class="ru-h2">{{ h.assets }}</h2>
   {% if av.has %}
-  <p class="muted">{{ term('확대·중립·축소') }} 시각은 다수결이 아니라 {{ term('CIO') }}(종합 담당 AI)가 근거의 질로 정합니다. 종목·상품·비중(%)은 다루지 않습니다.</p>
+  <p class="muted">최종 판단은 다수결이 아니라 종합을 맡은 AI({{ term('CIO') }})가 근거를 따져 정합니다. 종목이나 구체적인 비중은 다루지 않습니다.</p>
   {% for r in av.rows %}
-  <details class="ru-details us-asset" data-open-wide{% if loop.first %} open{% endif %}><summary><span>{{ r.label }}</span> <span class="us-asset-v">{% for hz in r.horizons %}<small>{{ ['단기', '중기'][loop.index0] }}</small> <span class="view-chip tone-{{ hz.tone }}">{{ hz.call or '—' }}</span> {% endfor %}</span></summary><div class="ru-details-body">
+  <details class="ru-details us-asset"><summary><span>{{ r.label }}</span> <span class="us-asset-v">{% for hz in r.horizons %}<small>{{ ['단기', '중기'][loop.index0] }}</small> <span class="view-chip tone-{{ hz.tone }}">{{ hz.call or '—' }}</span> {% endfor %}</span></summary><div class="ru-details-body">
     <p class="muted">{{ r.current_label }} {{ r.current }}</p>
     <div class="us-hz">{% for hz in r.horizons %}<div>
     <h3>{{ hz.label }}: {{ hz.call or '—' }}</h3>
@@ -156,94 +130,19 @@
 </div>
 </section>
 
-<section id="sec-charts" class="ru-section card-section">
-  <h2 class="ru-h2">{{ h.charts }}</h2>
-  {% if charts %}<div class="ru-charts">{{ charts[0]|safe }}</div>
-  {% if charts|length > 1 %}<details class="ru-details" data-open-wide><summary>차트 {{ charts|length - 1 }}개 더 보기</summary><div class="ru-details-body"><div class="ru-charts">{% for c in charts[1:] %}{{ c|safe }}{% endfor %}</div></div></details>{% endif %}
-  {% else %}<p class="empty-note">이 회차는 차트 데이터를 저장하기 전 형식이라 차트가 없습니다.</p>{% endif %}
-</section>
-
-<section id="sec-earnings" class="ru-section card-section">
-  <h2 class="ru-h2">{{ h.earnings }}</h2>
-  {% if earn.has %}
-  <p class="ru-section-lead">FactSet Earnings Insight {{ earn.report_date }}자 공개 보고서의 수치만 옮기고(문장·차트 미전재), 4주 변화율·EPS 수준·위험 프리미엄 대용치는 코드가 계산합니다. 신선도: {{ earn.fresh }}.</p>
-  <dl class="us-kv">{% for a in earn.rows %}<div><dt>{{ a.label_ko }}</dt><dd><b>{{ a.display }}</b><small>{{ a.note_ko }}</small></dd></div>{% endfor %}</dl>
-  <p class="ru-muted ru-small">"대용치" 표기 지표는 원래 정의(애널리스트별 이익 수정 비율, 정식 주식 위험 프리미엄)를 무료 공개 자료로 구할 수 없어 근사한 값입니다. 출처: <a href="{{ earn.source_url }}" rel="noopener">FactSet Earnings Insight {{ earn.report_date }}</a></p>
-  {% else %}
-  <div class="ru-limits"><strong>데이터 한계</strong> 이 회차에는 이익·밸류에이션 수치가 없습니다{% if earn.log.error %}(수집 실패: 저장 이력도 없음){% else %}(개정 v2 이전 회차){% endif %}. 다음 회차부터 FactSet Earnings Insight 기반 지표가 표시됩니다.</div>
-  {% endif %}
-</section>
-
-<section id="sec-anchors" class="ru-section card-section">
-  <h2 class="ru-h2">{{ h.anchors }}</h2>
-  <p class="muted">모든 값은 FRED에서 코드가 수집·계산한 값입니다(이익·밸류에이션은 위의 FactSet 표). 에이전트는 이 표의 숫자만 쓸 수 있습니다. 화살표는 방향만 나타내며 좋고 나쁨을 뜻하지 않습니다.</p>
-  <div class="grid">
-  {% for a in core %}
-    <article class="acard" id="anchor-{{ a.anchor_id }}">
-      <div class="acard-top"><span class="alabel">{% if a.term %}{{ term(a.term, a.label_ko) }}{% else %}{{ a.label_ko }}{% endif %}</span>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</div>
-      <div class="avalue">{% if a.anchor_id == 'fed_upper' and fed_lower %}{{ fed_lower.display }}~{{ a.display }}{% else %}{{ a.display }}{% endif %}</div>
-      {% if a.lines %}<ul class="achg">{% for l in a.lines %}<li><span class="muted">{{ l.label }}</span> {% if l.arrow %}<span class="arrow" aria-hidden="true">{{ l.arrow }}</span> {% endif %}{{ l.display }}</li>{% endfor %}</ul>
-      {% elif a.note_ko %}<div class="anote">{{ a.note_ko }}</div>{% endif %}
-      <div class="ameta">관측 {{ a.obs_date or '-' }} · <span class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</span> · <a href="{{ a.source_url }}" rel="noopener">{{ a.source_name }}</a></div>
-    </article>
-  {% endfor %}
+<section id="sec-more" class="ru-section card-section">
+  <h2 class="ru-h2">더 자세한 기록</h2>
+  <ul class="us-more-links">
+    <li><a href="{{ debate_url }}"><b>위원 토론</b><span>7명의 주장, 반박, 최종 판단</span></a></li>
+    <li><a href="{{ record_url }}"><b>검증 기록</b><span>{{ h.review }}, 적중률</span></a></li>
+    <li><a href="{{ data_url }}"><b>데이터</b><span>차트, 지표 {{ anchors|length }}개, 참고한 뉴스</span></a></li>
+  </ul>
+  <div class="ru-actions">
+    <button type="button" class="ru-btn" data-copy-target="summary-md">요약 복사</button>
+    <button type="button" class="ru-btn" data-share="{{ page_url or '' }}">링크 공유</button>
+    <span class="ru-status" role="status" aria-live="polite"></span>
   </div>
-  <details class="ru-details all-anchors"><summary>전체 지표 보기 ({{ anchors|length }}개, VIX·장단기 금리차·유가 등 포함)</summary><div class="ru-details-body">
-    <div class="ru-table-wrap"><table class="ru-table">
-      <thead><tr><th>anchor_id</th><th>지표</th><th>값</th><th>배지</th><th>관측일</th><th>발표일</th><th>신선도</th><th>비고</th><th>출처</th></tr></thead>
-      <tbody>
-      {% for a in anchors %}<tr id="anchor-row-{{ a.anchor_id }}"><td><code>{{ a.anchor_id }}</code></td><td>{{ a.label_ko }}</td><td class="num">{{ a.display }}</td><td>{% if a.badge %}<span class="pill tone-{{ a.badge.tone }}">{{ a.badge.label }}</span>{% endif %}</td><td>{{ a.obs_date or '-' }}</td><td>{{ a.released_at or '발표일 미상' }}</td><td class="fresh-{{ a.freshness }}">{{ {'fresh':'최신','stale':'지연','unavailable':'산출 불가'}[a.freshness] }}</td><td>{{ a.note_ko }}{% if a.later_ko %} <strong>{{ a.later_ko }}</strong>{% endif %}</td><td><a href="{{ a.source_url }}" rel="noopener">{{ a.fred_id if a.source_name == 'FRED' else a.source_name }}</a></td></tr>{% endfor %}
-      </tbody>
-    </table></div>
-    <p class="muted">수집 시각(UTC): {{ anchors[0].fetched_at_utc if anchors else '-' }}</p>
-  </div></details>
+  <p class="muted">{{ generated_kst }} 작성 · 자료 FRED, FactSet</p>
+  <nav class="us-old-links ru-sr" aria-label="옮긴 항목">{% for i, lab, url in moved_ids %}<a id="{{ i }}" href="{{ url }}#{{ i }}">{{ lab }}</a> {% endfor %}</nav>
 </section>
-
-<section id="sec-debate" class="ru-section card-section">
-  <h2 class="ru-h2">{{ h.debate }}</h2>
-  {% if agents_run %}
-  <div class="glance-two">
-    {% if glance and glance.consensus %}<div><span class="glance-k">가장 넓은 합의</span><p>{{ glance.consensus.title }} <span class="muted">({{ glance.consensus.n }}명)</span></p></div>{% endif %}
-    {% if glance and glance.conflict %}<div><span class="glance-k">가장 큰 충돌</span><p>{{ glance.conflict.title }} <span class="muted">({{ glance.conflict.a|join(', ') }} 대 {{ glance.conflict.b|join(', ') }})</span></p></div>{% endif %}
-  </div>
-  {% if moved %}<h3>토론 뒤 점수를 바꾼 위원</h3>
-  <ul class="us-moved">{% for a in moved %}<li><b>{{ a.name_ko }}</b> {{ a.score_r1|score }} → {{ a.score_r3|score }}<br>{{ a.thread.r3.lead if a.thread.r3 else '' }} <a href="{{ debate_url }}#agent-{{ a.id }}">근거 보기</a></li>{% endfor %}</ul>
-  {% else %}<p>토론 뒤 점수를 바꾼 위원은 없습니다.</p>{% endif %}
-  <p class="muted">점수는 −5(강한 경계)부터 +5(강한 낙관)까지입니다. 위원은 실존 투자자의 공개 글에 근거한 판단 틀을 적용한 AI이며 본인 견해가 아닙니다.</p>
-  {% else %}<p class="empty-note">에이전트를 실행하지 않아 토론이 없습니다.</p>{% endif %}
-  <p><a class="ru-btn" href="{{ debate_url }}">토론 전문 보기</a></p>
-  <ul class="us-links">{% for i, lab in moved_ids %}<li><a id="{{ i }}" href="{{ debate_url }}#{{ i }}">{{ lab }}</a></li>{% endfor %}</ul>
-</section>
-
-<section id="sec-appendix" class="ru-section card-section us-appendix">
-  <h2 class="ru-h2">{{ h.appendix }}</h2>
-<section id="sec-brief" class="card-section">
-  <h3>뉴스 맥락 <small class="muted">보도 기반, 숫자 검증 대상 아님</small></h3>
-  {% if brief.moves %}
-  <h4>최근 1주 큰 움직임의 이유</h4>
-  <ul class="events">{% for m in brief.moves %}<li><strong>{{ m.display }}</strong> — {{ m.reason_ko }}{% if m.found %} <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}, {{ m.date }}</a>{% endif %}</li>{% endfor %}</ul>
-  {% endif %}
-  {% if brief.later_moves %}
-  <h4>지표 관측일 이후의 변동</h4>
-  <ul class="events">{% for m in brief.later_moves %}<li><strong>{{ m.label_ko }}</strong> 표의 값은 {{ m.obs_date }} 관측. {{ m.event_date }}에 큰 폭 {{ m.direction }} 보도 <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}</a></li>{% endfor %}</ul>
-  {% endif %}
-  {% if brief.events %}
-  <details class="ru-details"><summary>이번 주 사건 {{ brief.events|length }}건</summary><div class="ru-details-body">
-  <p class="muted">기준 {{ brief.as_of }} · 사건 속 숫자는 에이전트의 근거로 쓰이지 않습니다.</p>
-  <ul class="events">{% for e in brief.events %}<li><span class="edate">{{ e.date }}</span> <span class="pill">{{ e.category }}</span> <strong>{{ e.title_ko }}</strong> — {{ e.summary_ko }} <a href="{{ e.source_url }}" rel="noopener">{{ e.source_name }}</a></li>{% endfor %}</ul>
-  </div></details>
-  {% else %}<p class="empty-note">맥락 브리프 없음 — {{ brief.error or '이번 회차에는 브리프를 수집하지 않았습니다.' }}</p>{% endif %}
-</section><section id="sec-limits" class="card-section">
-  <details class="ru-details"><summary>데이터 한계와 실행 경고</summary><div class="ru-details-body">
-  <h3>무료 공식 소스가 없어 제외한 지표</h3>
-  <ul>{% for x in limits.excluded %}<li>{{ x.label_ko }} — {{ x.reason }}</li>{% endfor %}</ul>
-  <h3>산출 불가·지연 지표</h3>
-  <ul>{% for a in limits.unavailable %}<li><code>{{ a.anchor_id }}</code> {{ a.label_ko }}: 산출 불가 ({{ a.note_ko }})</li>{% endfor %}
-  {% for a in limits.stale %}<li><code>{{ a.anchor_id }}</code> {{ a.label_ko }}: 관측 지연 ({{ a.obs_date }})</li>{% endfor %}
-  {% if not limits.unavailable and not limits.stale %}<li>없음</li>{% endif %}</ul>
-  <h3>실행 경고</h3>
-  <ul>{% for w in limits.warnings %}<li>{{ w }}</li>{% else %}<li>경고 없음</li>{% endfor %}</ul>
-  <p class="muted">숫자 검증: 최초 위반 {{ meta.validation.initial_violations if meta.validation else 0 }}건 → 재생성 {{ meta.validation.regenerations if meta.validation else 0 }}회 → 잔여 {{ meta.validation.final_violations if meta.validation else 0 }}건 · 제거한 비등록 인용 {{ meta.validation.quotes_removed if meta.validation else 0 }}건</p>
-</div></details>
-</section></section>
 {% endblock %}

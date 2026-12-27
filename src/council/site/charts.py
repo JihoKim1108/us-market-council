@@ -161,8 +161,8 @@ def core_charts(cd: dict | None) -> list[str]:
     out = []
     r10, real = cd["rates"]
     if r10["points"]:
-        out.append(render("chart-rates", f"{_msg_change(r10, '%')}. 실질금리도 같은 방향인지 본다.".replace("..", "."),
-                          "단위 %, 주간(금요일) 값, 최근 1년",
+        out.append(render("chart-rates", _msg_change({**r10, "label": "미국 10년 국채금리"}, "%"),
+                          "파랑 = 10년 국채금리, 주황 점선 = 물가를 뺀 금리 · 단위 %, 주간 값, 최근 1년",
                           f"자료: FRED DGS10·DFII10, 기준일 {asof}",
                           [{"series": [_ser(r10, "10년물"), _ser(real, "실질")]}]))
     hy, vix = cd["risk"]
@@ -173,7 +173,7 @@ def core_charts(cd: dict | None) -> list[str]:
                           [{"series": [_ser(hy, "HY")]}, {"series": [_ser(vix, "VIX")]}]))
     spx, eps = cd["equity"]
     if spx["points"] and len(eps["points"]) >= 4:
-        out.append(render("chart-equity", f"{_msg_change(eps, '달러')}. 위는 같은 기간 S&P 500이다.",
+        out.append(render("chart-equity", _msg_change({**eps, "label": "앞으로 1년 예상 이익(EPS)"}, "달러"),
                           f"위: S&P 500(pt) · 아래: 선행 12개월 EPS(달러, 저장 이력 {eps['points'][0][0]}~) · 주간 값",
                           f"자료: FRED SP500, FactSet Earnings Insight(EPS = 지수÷선행 P/E 역산), 기준일 {asof}",
                           [{"series": [_ser(spx, "S&P")]}, {"series": [_ser(eps, "EPS")]}]))

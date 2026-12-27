@@ -35,10 +35,12 @@
     var id = decodeURIComponent((window.location.hash || "").slice(1));
     if (!id) return;
     if (document.querySelector('[data-agent-panel="' + id.replace(/^agent-/, "") + '"]') && /^agent-/.test(id)) { selectAgent(id.slice(6), true); return; }
-    var link = document.querySelector(".us-links a[href]");
-    if (!first || !link) return;
-    var moved = Array.prototype.some.call(document.querySelectorAll(".us-links a[id]"), function (a) { return a.id === id; });
-    if (moved || /^agent-[a-z]+$/.test(id)) window.location.replace(link.getAttribute("href").split("#")[0] + "#" + id);
+    if (!first) return;
+    // 메인 페이지에서 다른 페이지로 옮긴 위치: 같은 id의 링크가 새 주소를 들고 있다.
+    var moved = document.querySelector('.us-old-links a[id="' + id.replace(/[^a-z0-9-]/gi, "") + '"]');
+    var debate = document.querySelector(".us-old-links a[href]");
+    if (moved) window.location.replace(moved.getAttribute("href"));
+    else if (debate && /^agent-[a-z]+$/.test(id)) window.location.replace(debate.getAttribute("href").split("#")[0] + "#" + id);
   }
   route(true);
   window.addEventListener("hashchange", function () { route(false); });
