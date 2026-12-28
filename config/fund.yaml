@@ -19,10 +19,10 @@ authority:                    # 위원 평균과 기본 비중의 차이를 얼�
   stopped: {share: 0.0, cap: 0.0}
   review_months: 12           # 이 기간 전에는 폭을 바꾸지 않는다
 members:
-  dalio: {dial_ko: 부채·통화 위험, plus_ko: 국채를 줄이고 금을 늘린다, max_shift: 0.10}
-  grantham: {dial_ko: 적정 주가 수준의 구조 변화, plus_ko: 적정 주가를 높게 본다, max_shift: 0.15}
-  marks: {dial_ko: 투자자 심리의 과열, plus_ko: 시장 온도를 높여 방어로 옮긴다, max_shift: 15}
-  mauboussin: {dial_ko: 이익 성장이 과거 사례를 넘을 근거, plus_ko: 높은 기대를 더 인정한다, max_shift: 15}
-  elerian: {dial_ko: 정책 실수와 물가 위험, plus_ko: 나쁜 시나리오의 확률을 올린다, max_shift: 0.20}
-  sonders: {dial_ko: 상승이 여러 종목으로 퍼진 정도, plus_ko: 점검표에 좋은 표 하나를 더한다, max_shift: 1}
-  yardeni: {dial_ko: 강세 시나리오의 확률, plus_ko: 강세 확률을 올린다, max_shift: 0.15}
+  dalio: {dial_ko: 부채·통화 위험, plus_ko: 국채를 줄이고 금을 늘린다, minus_ko: 금을 줄이고 국채를 늘린다, max_shift: 0.10}
+  grantham: {dial_ko: 적정 주가 수준의 구조 변화, plus_ko: 적정 주가를 높게 본다, minus_ko: 적정 주가를 낮게 본다, max_shift: 0.15}
+  marks: {dial_ko: 투자자 심리의 과열, plus_ko: 시장 온도를 높여 방어로 옮긴다, minus_ko: 시장 온도를 낮춰 공격으로 옮긴다, max_shift: 15}
+  mauboussin: {dial_ko: 이익 성장이 과거 사례를 넘을 근거, plus_ko: 높은 기대를 더 인정한다, minus_ko: 높은 기대를 덜 인정한다, max_shift: 15}
+  elerian: {dial_ko: 정책 실수와 물가 위험, plus_ko: 나쁜 시나리오의 확률을 올린다, minus_ko: 나쁜 시나리오의 확률을 내린다, max_shift: 0.20}
+  sonders: {dial_ko: 상승이 여러 종목으로 퍼진 정도, plus_ko: 점검표에 좋은 표 하나를 더한다, minus_ko: 점검표에 나쁜 표 하나를 더한다, max_shift: 1}
+  yardeni: {dial_ko: 강세 시나리오의 확률, plus_ko: 강세 확률을 올린다, minus_ko: 강세 확률을 낮춘다, max_shift: 0.15}

@@ -88,7 +88,7 @@ def member_vm(i: str, doc: dict, ledger: dict, amap: dict) -> dict:
     k = book.perf(ledger["accounts"][f"{i}:code"])
     d = m["dial"]
     dial = ("AI 판단 없음(코드 계산만)" if not m["ai"] else "더한 판단 없음" if d == 0 else
-            f"{mc['dial_ko']} {'+' if d > 0 else '−'}{abs(d):g}: {mc['plus_ko'] if d > 0 else '반대 방향으로 옮긴다'}")
+            f"{mc['dial_ko']} {'+' if d > 0 else '−'}{abs(d):g}: {mc['plus_ko'] if d > 0 else mc['minus_ko']}")
     return {"id": i, "short": short(i), "name_en": card["name_en"], "frame": card["framework_ko"], "seg": seg(m["weights"]), "code_seg": seg(m["code_weights"]),
             "equity": round(m["weights"]["equity"] * 100), "steps": [{**s, "value": num(s["value"])} for s in m["steps"]], "dial": dial, "dial_v": d, "ai": m["ai"],
             "moved": seg(m["weights"]) != seg(m["code_weights"]), "reason": m["reason_ko"], "against": m["against_ko"], "lesson": m["lesson_ko"], "decided_on": m["decided_on"], "why": m["why"],
