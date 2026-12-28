@@ -11,11 +11,15 @@ setup:
 test:
 	$(PY) -m pytest -q
 
+restore-v1:            # 토론형 위원회로 되돌린다(데이터는 그대로). 커밋과 push는 직접 한다
+	git fetch origin backup/v1-council
+	git restore --source=origin/backup/v1-council --staged --worktree -- . ':!data'
+
 run-mock:
-	$(PY) -m council run --backend mock
+	$(PY) -m council fund --backend mock
 
 run-live:
-	$(PY) -m council run --backend claude_cli
+	$(PY) -m council fund --backend claude_cli
 
 site:
 	$(PY) -m council site
@@ -32,6 +36,7 @@ doctor:
 verify:
 	$(PY) -m pytest -q
 	$(PY) scripts/check_no_stubs.py
+	$(PY) -m council fund --backend mock --date 2026-12-26
 	$(PY) -m council run --backend mock --strict
 	$(PY) -m council site --backend mock --check
 	$(PY) scripts/leak_scan.py

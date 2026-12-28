@@ -255,3 +255,47 @@ details.asset-detail > summary::before { content: "▸"; margin-right: 6px; } de
 .us-first .muted, #sec-next .muted, #sec-why > p, #sec-more > p { margin: var(--ru-s3) 0 0; }
 .us-main-charts { align-items: start; }
 .us-reasons { margin-top: var(--ru-s4); }
+
+/* ── 모의 운용(fund) ─ */
+:root { --a-equity: #2a78d6; --a-bond: #1baf7a; --a-gold: #eda100; --a-cash: #7a8699; }
+:root[data-theme="dark"] { --a-equity: #3987e5; --a-bond: #199e70; --a-gold: #c98500; --a-cash: #8b95a5; }
+@media (prefers-color-scheme: dark) { :root[data-theme="system"] { --a-equity: #3987e5; --a-bond: #199e70; --a-gold: #c98500; --a-cash: #8b95a5; } }
+.a-equity { background: var(--a-equity); } .a-bond { background: var(--a-bond); } .a-gold { background: var(--a-gold); } .a-cash { background: var(--a-cash); }
+.fund-bar { display: flex; gap: 2px; height: 40px; margin: var(--ru-s3) 0; }
+.fund-bar span { flex-basis: 0; min-width: 3px; display: grid; place-items: center; font-weight: 700; font-size: var(--ru-fs-14); color: #0b0e13; font-variant-numeric: tabular-nums; }
+.fund-bar span:first-child { border-radius: 6px 0 0 6px; } .fund-bar span:last-child { border-radius: 0 6px 6px 0; }
+.fund-bar.small { height: 26px; margin: 0; } .fund-bar.small span { font-size: var(--ru-fs-12); }
+.fund-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px var(--ru-s4); margin: 0 0 var(--ru-s4); padding: 0; font-size: var(--ru-fs-14); color: var(--ru-text-2); }
+.fund-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.fund-two { display: grid; gap: var(--ru-s6); }
+@media (min-width: 960px) { .fund-two { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--ru-s7); } }
+.us-stance .num { text-align: right; font-variant-numeric: tabular-nums; } .us-stance th small { display: block; font-weight: 400; font-size: var(--ru-fs-12); color: var(--ru-text-2); }
+.fund-mix td:last-child, .fund-mix th:last-child { padding-left: var(--ru-s4); }
+.fund-perf tr.main th, .fund-perf tr.main td, .fund-bt tr.main td { font-weight: 700; }
+.fund-in { display: grid; gap: var(--ru-s2); margin: var(--ru-s3) 0; }
+.fund-in label { display: flex; justify-content: space-between; align-items: center; gap: var(--ru-s3); font-weight: 600; }
+.fund-in label span { font-weight: 400; color: var(--ru-text-2); white-space: nowrap; }
+.fund-in input { font: inherit; width: 9em; min-height: 44px; text-align: right; padding: 0 var(--ru-s3); border: 1px solid var(--ru-border-strong); border-radius: var(--ru-radius-sm); background: var(--ru-surface); color: var(--ru-text); font-variant-numeric: tabular-nums; }
+.fund-out table { width: 100%; border-collapse: collapse; margin: var(--ru-s3) 0; } .fund-out td, .fund-out th { text-align: left; padding: 8px 0; border-top: 1px solid var(--ru-border); } .fund-out td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fund-steps { list-style: none; counter-reset: s; margin: var(--ru-s3) 0; padding: 0; max-width: var(--ru-prose); }
+.fund-steps li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 var(--ru-s4); padding: var(--ru-s3) 0; border-bottom: 1px solid var(--ru-border); } .fund-steps span { color: var(--ru-text-2); }
+.fund-review { border: 1px solid var(--ru-warn-border); background: var(--ru-warn-bg); border-radius: var(--ru-radius); padding: var(--ru-s3) var(--ru-s4); max-width: var(--ru-prose); } .fund-review h3 { margin: 0 0 4px; font-size: var(--ru-fs-16); } .fund-review p { margin: 0; }
+.fund-members, .fund-hist { list-style: none; margin: 0; padding: 0; }
+.fund-members a { display: grid; grid-template-columns: 13em minmax(0, 1fr) auto; gap: var(--ru-s4); align-items: center; padding: var(--ru-s3) 0; border-bottom: 1px solid var(--ru-border); color: inherit; text-decoration: none; }
+.fund-members a:hover .fm-name { text-decoration: underline; } .fm-name { font-weight: 700; } .fm-name small, .fund-member h2 small { display: block; font-weight: 400; font-size: var(--ru-fs-14); color: var(--ru-text-2); } .fm-vs { font-size: var(--ru-fs-14); white-space: nowrap; }
+.fund-hist li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 8em auto; gap: var(--ru-s4); align-items: center; padding: var(--ru-s3) 0; border-bottom: 1px solid var(--ru-border); }
+.fund-dl { margin: 0; } .fund-dl div { display: flex; justify-content: space-between; gap: var(--ru-s4); padding: 7px 0; border-bottom: 1px solid var(--ru-border); } .fund-dl dt { color: var(--ru-text-2); } .fund-dl dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fund-member h3 { font-size: var(--ru-fs-16); margin: 0 0 var(--ru-s2); } .fund-member > p { max-width: var(--ru-prose); }
+.fund-list { max-width: var(--ru-prose); padding-left: 1.2em; } .fund-list li { margin-bottom: var(--ru-s3); }
+.fund-charts { display: grid; gap: var(--ru-s5); margin-top: var(--ru-s5); }
+.fund-plot { position: relative; } .fund-chart .fl { fill: none; stroke-width: 2; } .fund-chart .flab { font: 600 12px var(--ru-font); fill: var(--ru-text); }
+.fund-chart .fl.c-main { stroke: var(--ru-chart-1); stroke-width: 2.5; } .fund-chart .fl.c-alt { stroke: var(--ru-chart-2); } .fund-chart .fl.c-ref { stroke: var(--ru-chart-base); }
+.fund-chart .fd.c-main, .fund-tip .c-main { fill: var(--ru-chart-1); background: var(--ru-chart-1); } .fund-chart .fd.c-alt, .fund-tip .c-alt { fill: var(--ru-chart-2); background: var(--ru-chart-2); } .fund-chart .fd.c-ref, .fund-tip .c-ref { fill: var(--ru-chart-base); background: var(--ru-chart-base); }
+.fund-chart .fx[hidden] { display: none; } .fund-chart .fx { stroke: var(--ru-text-3); stroke-width: 1; }
+.fund-tip { position: absolute; top: 0; pointer-events: none; background: var(--ru-surface-2); border: 1px solid var(--ru-border-strong); border-radius: var(--ru-radius-sm); padding: 6px 10px; font-size: var(--ru-fs-12); white-space: nowrap; } .fund-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; } .fund-tip b { display: block; }
+@media (max-width: 640px) {
+  .fund-steps li, .fund-members a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .fund-hist li { grid-template-columns: 1fr auto; } .fund-hist .fund-bar { grid-column: 1 / -1; grid-row: 2; }
+  .fund-mix th:nth-child(4), .fund-mix td:nth-child(4) { display: none; }
+  .fund-chart .flab { font-size: 19px; }
+}

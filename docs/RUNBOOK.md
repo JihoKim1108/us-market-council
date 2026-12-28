@@ -2,6 +2,17 @@
 
 운영·장애 대응 절차. 모든 명령은 리포 루트에서 실행한다.
 
+## 이전 방식(토론형)으로 되돌리기
+
+바꾸기 전 상태는 원격 브랜치 `backup/v1-council`(커밋 742fbbb)에 있다. 이 브랜치는 지우거나 고치지 않는다.
+```bash
+git checkout main && git pull
+make restore-v1            # 코드·설정·화면만 되돌린다. data/는 그대로 둔다
+git commit -m "토론형 위원회로 되돌림" && git push
+gh workflow run weekly.yml -f mode=site_only      # 사이트 재배포
+```
+홈 카드 문구는 홈페이지 레포에서 해당 커밋을 `git revert` 한다. 모의 운용으로 다시 오려면 되돌림 커밋을 `git revert` 한다.
+
 ## 수동 실행
 
 로컬:
@@ -13,8 +24,8 @@ make fidelity              # 페르소나 충실도 테스트
 make verify                # 테스트·스텁 검사·mock 실행·사이트 검사·유출 스캔·REQ 표
 make serve                 # http://localhost:8765 에서 site_dist 미리보기
 ```
-- 날짜 지정: `.venv/bin/python -m council run --backend claude_cli --date 2026-11-28`
-- 브리프 없이: `--no-brief`
+- 날짜 지정: `.venv/bin/python -m council fund --backend claude_cli --date 2027-01-02`
+- 이전 토론형 회차 실행: `-m council run`(사이트의 첫 화면에는 나오지 않는다)
 - 데이터만: `--backend data_only`
 
 GitHub Actions:

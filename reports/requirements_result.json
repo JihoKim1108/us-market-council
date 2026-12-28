@@ -1,9 +1,9 @@
 {
   "REQ-01": {
     "title": "새 디렉터리·새 리포만 사용, 전역 설정·디렉터리 밖 파일 변경 없음",
-    "state": "pass",
+    "state": "fail",
     "evidence": [
-      "`.venv/bin/python scripts/check_isolation.py` -> isolation: global git config hash unchanged (aa3528f2e4cc)",
+      "`.venv/bin/python scripts/check_isolation.py` -> isolation: global git config hash CHANGED (63adf35d34ff)",
       "remote repo_created: https://github.com/JihoKim1108/us-market-council (PUBLIC, created 2026-11-28T14:50:49Z)"
     ]
   },
@@ -42,7 +42,7 @@
     "state": "pass",
     "evidence": [
       "pytest tests/e2e/test_pipeline.py::test_full_mock_e2e -> .                                                                        [100%]",
-      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)"
+      "data/runs/2026-12-26 (claude_cli, ok, agents 7)"
     ]
   },
   "REQ-07": {
@@ -87,7 +87,7 @@
     "state": "pass",
     "evidence": [
       "pytest tests/unit/test_store.py -> ..                                                                       [100%]",
-      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)"
+      "data/runs/2026-12-26 (claude_cli, ok, agents 7)"
     ]
   },
   "REQ-13": {
@@ -103,22 +103,22 @@
     "title": "비밀값 노출 없음",
     "state": "pass",
     "evidence": [
-      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 423 files + git history, 1 secret value(s) compared in memory"
+      "`.venv/bin/python scripts/leak_scan.py` -> leak_scan: OK — scanned 522 files + git history, 2 secret value(s) compared in memory"
     ]
   },
   "REQ-15": {
     "title": "make verify 전체 통과, 스텁·TODO 없음",
-    "state": "pass",
+    "state": "pending-final",
     "evidence": [
       "`.venv/bin/python scripts/check_no_stubs.py` -> check_no_stubs: OK (0 hits)",
-      "executed as last step of `make verify` (all earlier steps passed)"
+      "run via `make verify`"
     ]
   },
   "REQ-16": {
     "title": "로컬 라이브 1회 + Actions 라이브 1회 성공",
     "state": "pass",
     "evidence": [
-      "data/runs/2026-12-05 (claude_cli, ok_with_warnings, agents 7)",
+      "data/runs/2026-12-26 (claude_cli, ok, agents 7)",
       "remote actions_live_run_success: https://github.com/JihoKim1108/us-market-council/actions/runs/46158552054 backend=claude_cli status=ok"
     ]
   },

@@ -96,7 +96,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          python -m council run --backend ${{ steps.backend.outputs.backend }} --no-site
+          python -m council fund --backend ${{ steps.backend.outputs.backend }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           exit $code
@@ -106,7 +106,7 @@ jobs:
         run: |
           git config user.name "us-market-council-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/runs data/council.sqlite
+          git add data/fund data/history data/council.sqlite
           if git diff --cached --quiet; then
             echo "no data changes"
           else
@@ -156,7 +156,8 @@ jobs:
   # results are published with a banner while the workflow still reports failure.
   deploy:
     needs: council
-    if: ${{ always() && needs.council.outputs.uploaded == 'true' }}
+    # 다른 브랜치에서 시험 실행해도 공개 사이트는 바뀌지 않는다.
+    if: ${{ always() && needs.council.outputs.uploaded == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

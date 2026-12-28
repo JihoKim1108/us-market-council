@@ -570,7 +570,7 @@ def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> st
     return "\n".join(lines)
 
 
-def env() -> Environment:
+def env(fund_site: bool = False) -> Environment:
     e = Environment(loader=FileSystemLoader(str(HERE / "templates")), autoescape=select_autoescape(["html", "j2"]),
                     trim_blocks=True, lstrip_blocks=True)
     e.filters["score"] = score_str
@@ -585,7 +585,8 @@ def env() -> Environment:
     # 정적 파일 캐시 무효화: 내용이 바뀌면 ?v= 값이 바뀐다(GitHub Pages max-age=600)
     import hashlib
     e.globals["asset_v"] = {n: hashlib.sha1((HERE / "static" / n).read_bytes()).hexdigest()[:8]
-                            for n in ("site.css", "app.js")}
+                            for n in ("site.css", "app.js", "fund.js")}
+    e.globals["fund_site"] = fund_site
     e.globals["ru_head"] = ui.head
     e.globals["ru_header"] = ui.site_header()
     e.globals["ru_footer"] = lambda generated="": ui.site_footer(SOURCES_HTML, DISCLAIMER, generated or
@@ -702,7 +703,7 @@ def _write_html(path: Path, page: str, encoding: str = "utf-8") -> None:
     path.write_text(tidy_text(page), encoding=encoding)
 
 
-def build_site(store: RunStore, out: Path) -> list[Path]:
+def build_site(store: RunStore, out: Path, fund_dir: Path | None = None) -> list[Path]:
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -711,7 +712,9 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         shutil.copy2(f, out / "static" / f.name)
     (out / ".nojekyll").write_text("")
     ui.copy_assets(out)
-    e = env()
+    from council.fund import page as fund_page
+    fund = fund_page.load(fund_dir) if fund_dir else None
+    e = env(bool(fund))
     dates = store.list_runs()
     runs = [load_run(store, d) for d in dates]
     pages: list[Path] = []
@@ -775,7 +778,29 @@ def build_site(store: RunStore, out: Path) -> list[Path]:
         usage_date=(latest or {}).get("run_date"), near=brief_mod.near_display((latest or {}).get("anchors") or {}), page_url=site_url() + "methodology.html", **common),
         encoding="utf-8")
     pages.append(p)
+    if fund:
+        pages += build_fund(e, fund, fund_dir, out, last)
     return pages
+
+
+def build_fund(e: Environment, fund: dict, fund_dir: Path, out: Path, last: str) -> list[Path]:
+    """New first page and its siblings; the debate-era pages stay under runs/, agents/ and archive.html."""
+    from council.fund import page as fp
+    v = fp.view(fund)
+    doc = fund["doc"]
+    old = [(i, f"{last}{page}#{i}") for page, links in MOVED.items() for i, _ in links] + [(i, f"{last}index.html#{i}") for i in ("sec-glance", "sec-debate", "sec-next", "sec-calendar", "sec-assets")]
+    gen = (f"<p>생성 {html.escape(fmt_kst(doc['finished_at_utc']))}</p><p>방식 {html.escape(doc['backend'])} · 상태 {html.escape(doc['status'])}</p>"
+           f"<p>커밋 <code>{html.escape(doc['commit_sha'][:12])}</code></p>")
+    ctx = {**v, "bt": fp.backtest_vm(), "base": "", "run_base": last, "fund_page": True, "old_links": old if last else [], "last_old": last, "footer_generated": gen,
+           "og_title": v["note"]["headline_ko"], "page_description": "실존 투자자 7명의 공개 글에 나온 방식을 규칙으로 옮긴 AI 위원들이 모의 자산을 굴린다. 투자 권유 아님."}
+    made = []
+    for kind, tpl in (("index", "fund_index"), ("members", "fund_members"), ("performance", "fund_performance"), ("rules", "fund_rules"), ("history", "fund_history")):
+        p = out / f"{kind}.html"
+        _write_html(p, e.get_template(f"{tpl}.html.j2").render(page_kind=kind, page_url=site_url() + ("" if kind == "index" else f"{kind}.html"), **ctx), encoding="utf-8")
+        made.append(p)
+    shutil.copytree(fund_dir, out / "data" / "fund", dirs_exist_ok=True)
+    (out / "latest.json").write_text(json.dumps(fp.latest_json(v, site_url(), published_kst(doc)), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return made
 
 
 def published_kst(meta: dict) -> str | None:
@@ -978,7 +1003,13 @@ def check_site(out: Path) -> list[str]:
     probs = []
     if not (out / "index.html").exists():
         return ["index.html missing"]
-    for d in [out, *sorted((out / "runs").glob("*"))]:
+    fund = (out / "data" / "fund").exists()
+    if fund:
+        from council.fund.page import FUND_IDS, FUND_PAGES
+        probs += check_page(out / "index.html", FUND_IDS)
+        for n in (*FUND_PAGES, "history"):
+            probs += check_page(out / f"{n}.html", ["site-header", "report-head", "site-footer", "disclaimer"])
+    for d in [*([] if fund else [out]), *sorted((out / "runs").glob("*"))]:
         probs += check_page(d / "index.html", REQUIRED_IDS)
         page = (d / "index.html").read_text(encoding="utf-8")
         probs += [f"{d.name}/index.html: old anchor #{i} is gone" for links in MOVED.values() for i, _ in links if f'id="{i}"' not in page]

@@ -1,0 +1,44 @@
+# 위원별 결정 절차. text는 AI와 화면이 함께 쓰는 설명, sources는 절차의 근거가 된 공식 문서(2026-12-28 확인).
+# ours: 문서에 없어서 우리가 정한 부분. personas/*.yaml의 출처 목록과 함께 읽는다.
+yardeni:
+  text: 앞으로 1년 이익 전망에 주가 배수를 곱해 목표 지수를 내고, 강세와 약세 시나리오에 확률을 매겨 예상 수익률을 구합니다. 현금 이자보다 나을수록 주식을 늘립니다.
+  ours: 이익이 8% 느는 강세(배수는 10년 평균), 이익이 15% 줄고 배수가 15인 약세, 예상 수익률을 비중으로 바꾸는 비율
+  sources:
+    - {title: "The Big Picture: Plunge Protection (2026-11)", url: "https://www.yardeniquicktakes.com/the-big-picture-plunge-protection/", used_ko: 이익 전망 × 주가 배수로 목표 지수를 정하는 방법}
+    - {title: "Proceed With Caution (2026-09)", url: "https://www.yardeniquicktakes.com/proceed-with-caution/", used_ko: 강세 70·약세 30의 주관적 확률}
+sonders:
+  text: 장기 목표 비중을 지키면서 고용, 물가, 이익, 금리차 점검표가 한쪽으로 크게 기울 때만 조금 움직입니다. 비중이 벗어나면 많이 오른 것을 줄이고 덜 오른 것을 채웁니다.
+  ours: 점검표 항목의 기준값, 7%p라는 조정 폭, 장기 목표를 주식 60으로 둔 것
+  sources:
+    - {title: "2027 Outlook: U.S. Stocks and Economy (Schwab, 2026-12-02)", url: "https://advisorservices.schwab.com/story/us-stock-market-outlook", used_ko: 장기 비중 유지, 규율 있는 재조정, 고용·물가·확산도·이익·금리차 점검}
+    - {title: "2027 Market Outlook: U.S. Economy & Equities (Schwab)", url: "https://www.schwabassetmanagement.com/story/2027-market-outlook-us-economy-equities", used_ko: 금리차와 확산도의 의미}
+mauboussin:
+  text: 지금 주가가 요구하는 이익 성장률을 거꾸로 계산해 과거 기업 이익의 10년 성장률 기록과 비교합니다. 기대가 과거 사례보다 높을수록 주식을 줄입니다.
+  ours: 위험 프리미엄 4.5%, 이익의 75%를 주주에게 돌려준다는 가정, 지수 전체에 적용한 것(원래는 개별 기업 분석)
+  sources:
+    - {title: "Bayes and Base Rates (Morgan Stanley, 2026-02-10)", url: "https://www.morganstanley.com/im/en-us/individual-investor/insights/series/consilient-observer.html", used_ko: 예측은 과거 사례의 비율에서 출발한다}
+    - {title: "Probabilities and Payoffs (Morgan Stanley, 2025-02-19)", url: "https://www.morganstanley.com/im/en-us/institutional-investor/insights/series/consilient-observer.html", used_ko: 확률과 결과를 곱한 기댓값으로 판단한다}
+elerian:
+  text: 연착륙, 끈적한 물가, 침체 세 가지 시나리오에 확률을 매기고, 시나리오마다 정해 둔 비중을 확률대로 섞습니다. 위험에 대비할 때 국채보다 현금을 더 씁니다.
+  ours: 시나리오별 비중, 지표에 따라 확률을 5~10%p 옮기는 규칙
+  sources:
+    - {title: "Portfolio regime change? (2026-11)", url: "https://www.koreatimes.co.kr/opinion/20261123/portfolio-regime-change", used_ko: 국채의 방어 역할이 약해져 현금을 더 쓴다}
+    - {title: "Mohamed El-Erian explains how to recalibrate expectations (2024-04)", url: "https://www.interest.co.nz/economy/127470/mohamed-elerian-explains-how-recalibrate-expectations-face-yet-another-forecasting", used_ko: 시나리오별 확률을 공개적으로 매기는 방식}
+marks:
+  text: 회사채 가산금리, 시장의 조용함, 주가 수준으로 시장의 온도를 잽니다. 뜨거울수록 방어로, 차가울수록 공격으로 옮깁니다. 극단까지 가지 않습니다.
+  ours: 세 지표의 평균을 온도로 쓴 것, 온도를 비중으로 바꾸는 비율. 문서가 권하는 신용 자산은 이 모의 계좌에 없어 국채로 대신함
+  sources:
+    - {title: "The Calculus of Value (Oaktree, 2025-08)", url: "https://www.oaktreecapital.com/insights/memo/the-calculus-of-value", used_ko: 가격이 비싸질수록 공격에서 방어로 단계적으로 옮기고 극단은 피한다}
+    - {title: "On Bubble Watch (Oaktree, 2025-01)", url: "https://www.oaktreecapital.com/docs/default-source/memos/on-bubble-watch.pdf", used_ko: 숫자보다 심리가 거품을 잘 알려 준다. 비싸게 사면 10년 수익이 낮다}
+dalio:
+  text: 성장과 물가가 예상보다 높거나 낮은 네 가지 환경에 고르게 대비합니다. 자산마다 위험의 크기가 같아지도록 나누고, 부채와 통화 위험이 커지면 국채 일부를 금으로 옮깁니다.
+  ours: 최근 3년 변동성으로 위험을 잰 것, 돈을 빌리지 않는 것(원래 전략은 국채에 차입을 씀), 금 상한 20
+  sources:
+    - {title: "The All Weather Story (Bridgewater)", url: "https://www.bridgewater.com/resources/all-weather-story.pdf", used_ko: 네 환경에 위험을 똑같이 나누고 예측하지 않는다}
+    - {title: "The All Weather portfolio: Built for any forecast (State Street·Bridgewater)", url: "https://www.ssga.com/us/en/institutional/insights/the-all-weather-portfolio-built-for-any-forecast", used_ko: 돈이 아니라 위험을 나누는 방식}
+grantham:
+  text: 비싼 자산은 7년에 걸쳐 적정 수준으로 돌아간다고 보고 자산별 실질수익률을 예상합니다. 예상 수익이 낮은 자산을 줄이고 그대로 기다립니다.
+  ours: 적정 CAPE를 장기 평균과 1995년 이후 평균의 중간으로 둔 것, 실질 성장률 2%. GMO의 실제 모델은 공개돼 있지 않아 더 단순함
+  sources:
+    - {title: "GMO 7-Year Asset Class Forecast (2026-11)", url: "https://www.gmo.com/contentassets/65d39cdc3f6c4685b7878be5633bed5b/gmo-7-year-asset-class-forecastnov26.pdf", used_ko: 자산별 7년 실질수익률로 비교하는 틀}
+    - {title: "Valuing AI: Extreme Bubble, New Golden Era, or Both (GMO, 2026-01)", url: "https://www.gmo.com/americas/research-library/valuing-ai-extreme-bubble-new-golden-era-or-both/", used_ko: 거품은 장기 추세로 돌아간다. 비싸게 사면 이후 수익이 낮다}

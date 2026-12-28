@@ -1,6 +1,6 @@
 # us-market-council
 
-미국 증시를 AI 투자위원 7명이 매주 토론해 결론을 내는 프로젝트. 자세한 내용은 `README.md`, 결정과 이유는 `docs/DECISIONS.md`(메인 페이지 구성은 D-035).
+AI 투자위원 7명이 모의 자산을 굴리는 프로젝트. 개요는 `README.md`, 설계는 `docs/fund/DESIGN.md`, 결정과 이유는 `docs/DECISIONS.md`(D-036).
 
 ## 작업 규칙
 
@@ -10,14 +10,17 @@
 - 화면 문장은 쉬운 한국어로 쓴다.
 - 위원은 실존 투자자의 공개 글에 나온 판단 방식을 적용한 AI다. "본인의 실제 견해가 아니다"라는 표기를 지우지 않는다.
 - 모의 실행(mock) 결과는 공개하지 않는다.
-- 지난 회차의 `data/runs/<날짜>/cio.json`은 고치지 않는다.
+- 지난 기록(`data/fund/`, `data/runs/`)은 고치거나 지우지 않는다. 모의 성과를 믿을 수 있는 이유가 이것이다.
+- 결과를 본 뒤 운용 규칙을 바꾸면 `docs/fund/DESIGN.md` 변경 기록에 이유를 남긴다.
+- AI 문장에는 비중(%)·종목·매매 지시를 쓰지 않는다. 비중은 코드만 정한다.
+- 원격 브랜치 `backup/v1-council`은 되돌림 지점이다. 지우거나 고치지 않는다.
 
 ## 레포 네 개
 
 | 레포 | 맡는 것 | 주소 |
 |---|---|---|
 | `jihokim1108.github.io` | 랜딩페이지, 공통 디자인 원본 | https://jihokim1108.github.io/ |
-| `us-market-council` | 미국 증시(AI 투자위원회, 매주) | /us-market-council/ |
+| `us-market-council` | 미국 증시(AI 투자위원회 모의 운용, 매주) | /us-market-council/ |
 | `kr-analyst-weekly` | 한국 증시(주간 보고서, 매주) | /kr-analyst-weekly/ |
 | `apt` | 아파트(갈아타기 계산기, 매일) | /apt/ |
 

@@ -62,3 +62,45 @@ def stats(rs: list[tuple[str, float]], cash: dict[str, float]) -> dict[str, floa
     sd = math.sqrt(sum((e - mean) ** 2 for e in ex) / (n - 1))
     return {"cagr": lvl ** (12 / n) - 1, "vol": sd * math.sqrt(12), "sharpe": mean / sd * math.sqrt(12), "mdd": mdd,
             "worst_12m": min(math.prod(1 + r for r in x[i:i + 12]) - 1 for i in range(max(1, n - 11))), "months": n}
+
+
+PERIODS = {"전체": ("1975-01", "9999"), "1975–1999": ("1975-01", "1999-12"), "2000–2012": ("2000-01", "2012-12"),
+           "2013–최근": ("2013-01", "9999")}
+SIXTY_FORTY = {"equity": 0.6, "bond": 0.4}
+
+
+def cut_period(rs, span):
+    return [(ym, r) for ym, r in rs if span[0] <= ym <= span[1]]
+
+
+def run_all(ms: list[Month]) -> dict:
+    """Preregistered test (docs/fund/PREREGISTRATION.md): main rule, benchmarks, neighbours, verdict."""
+    start = PERIODS["전체"][0]
+    cash = {m.ym: m.cash for m in ms}
+    static = {**BASE}
+    series = {"base": simulate(ms, trend_weights, start), "static": simulate(ms, fixed(static), start),
+              "sixty_forty": simulate(ms, fixed(SIXTY_FORTY), start),
+              "sp500": simulate(ms, fixed({"equity": 1.0}), start, cost=0.0)}
+    table = {k: {p: stats(cut_period(rs, span), cash) for p, span in PERIODS.items()} for k, rs in series.items()}
+    ref = table["sixty_forty"]
+    better = lambda t: t["sharpe"] > ref["전체"]["sharpe"] and t["mdd"] >= 0.8 * ref["전체"]["mdd"]  # noqa: E731
+    neighbours = []
+    for n in (8, 9, 10, 11, 12):
+        for c in (0.5, 1.0):
+            for g in (0.10, 0.15, 0.20):
+                if (n, c, g) == (10, 0.5, 0.15):
+                    continue
+                b = {"equity": 0.60, "bond": 0.40 - g, "gold": g}
+                t = stats(simulate(ms, lambda lv, b=b, n=n, c=c: trend_weights(lv, b, n, c), start), cash)
+                neighbours.append({"months": n, "cut": c, "gold": g, **t, "ok": better(t)})
+    b = table["base"]
+    subs = [p for p in PERIODS if p != "전체"]
+    checks = {
+        "sharpe": b["전체"]["sharpe"] > ref["전체"]["sharpe"] and sum(b[p]["sharpe"] > ref[p]["sharpe"] for p in subs) >= 2,
+        "mdd": b["전체"]["mdd"] >= 0.8 * ref["전체"]["mdd"],
+        "cagr": b["전체"]["cagr"] >= ref["전체"]["cagr"] - 0.005,
+        "robust": sum(x["ok"] for x in neighbours) >= 0.8 * len(neighbours),
+        "trend_earns_place": b["전체"]["mdd"] >= 0.9 * table["static"]["전체"]["mdd"]
+        and b["전체"]["sharpe"] >= table["static"]["전체"]["sharpe"]}
+    return {"last_month": ms[-1].ym, "table": table, "neighbours": neighbours, "checks": checks,
+            "passed": all(checks[k] for k in ("sharpe", "mdd", "cagr", "robust")), "series": series}

@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block title %}성과 · 미국 증시 모의 운용{% endblock %}
+{% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span></p>
+<h1 class="ru-title">효과가 있는지 숫자로 확인합니다</h1>
+<p class="ru-lede">AI 위원회의 실력은 앞으로 쌓이는 기록으로만 봅니다. 과거 검증은 AI가 들어가지 않는 기본 규칙만 했습니다.</p></header>
+<section id="sec-live" class="ru-section card-section"><h2 class="ru-h2">모의 운용 기록</h2>
+{% if live.since %}<p>{{ live.since }}부터 {{ live.until }}까지입니다.{% if not live.chart %} 기록이 4주 쌓이면 그래프가 나옵니다.{% endif %}</p>{{ live.chart|safe }}{% else %}<p>첫 거래 전입니다. 다음 토요일 회차부터 표에 숫자가 들어갑니다.</p>{% endif %}
+<table class="us-stance fund-perf"><thead><tr><th scope="col">무엇</th><th scope="col" class="num">수익률</th><th scope="col" class="num">최대 손실</th></tr></thead><tbody>{% for r in live.rows %}<tr{% if r.main %} class="main"{% endif %}><th scope="row">{{ r.name }}</th><td class="num">{{ r.ret }}</td><td class="num">{{ r.mdd }}</td></tr>{% endfor %}</tbody></table>
+<p class="muted">"최종 포트폴리오"와 "AI 판단을 뺀 포트폴리오"의 차이가 AI가 더한 성과입니다. "기본 포트폴리오"와의 차이는 위원회 전체가 더한 성과입니다.</p></section>
+<section id="sec-backtest" class="ru-section card-section"><h2 class="ru-h2">기본 규칙의 과거 검증</h2>
+<p>1975년 1월부터 {{ bt.last }}까지입니다. 합격 기준은 결과를 보기 전에 적어 두었고, 네 가지를 모두 {{ '통과했습니다' if bt.res.passed else '통과하지는 못했습니다' }}. 규칙의 숫자를 조금씩 바꾼 {{ bt.n }}가지 중 {{ bt.ok }}가지도 같은 기준을 통과했습니다.</p>
+<div class="ru-table-wrap"><table class="ru-table fund-bt"><thead><tr><th rowspan="2">무엇</th>{% for p in bt.periods %}<th colspan="2">{{ p }}</th>{% endfor %}</tr><tr>{% for p in bt.periods %}<th class="num">연 수익률</th><th class="num">최대 손실</th>{% endfor %}</tr></thead><tbody>
+{% for r in bt.table %}<tr{% if r.main %} class="main"{% endif %}><td>{{ r.name }}</td>{% for c in r.cells %}<td class="num" data-label="{{ c.p }} 연 수익률">{{ c.cagr }}</td><td class="num" data-label="{{ c.p }} 최대 손실">{{ c.mdd }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<div class="fund-charts">{% for c in bt.charts %}{{ c|safe }}{% endfor %}</div></section>
+<section id="sec-caveats" class="ru-section card-section"><h2 class="ru-h2">이 숫자를 그대로 믿으면 안 되는 이유</h2>
+<ul class="fund-list"><li><b>수익률은 S&P 500보다 낮았습니다.</b> 주식이 오래 오른 1975~1999년과 2013년 이후에는 S&P 500만 가진 쪽이 더 벌었습니다.</li>
+<li><b>실제 손실은 표보다 컸습니다.</b> 한 달 평균 가격을 썼기 때문에 그 달 안의 급락이 가려집니다. 비교 대상도 같은 자료를 썼습니다.</li>
+<li><b>지난 50년은 채권에 유리했습니다.</b> 금리가 크게 내려간 시기가 길었습니다. 앞으로도 같다고 볼 수 없습니다.</li>
+<li><b>세금과 환율은 빠져 있습니다.</b> 원화로 투자하면 달러 가치에 따라 결과가 달라집니다.</li>
+<li><b>규칙을 고른 사람(AI)은 지난 역사를 알고 있었습니다.</b> 그래서 과거 검증은 참고이고, 앞으로의 기록이 진짜 시험입니다.</li></ul></section>
+{% endblock %}

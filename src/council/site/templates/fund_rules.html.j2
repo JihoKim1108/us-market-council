@@ -1,0 +1,27 @@
+{% extends "base.html.j2" %}
+{% block title %}운용 규칙 · 미국 증시 모의 운용{% endblock %}
+{% block bodyclass %}fund{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span></p>
+<h1 class="ru-title">돈은 이 규칙대로만 움직입니다</h1><p class="ru-lede">AI가 마음대로 비중을 정하지 못하게, 움직일 수 있는 폭과 책임을 미리 정해 두었습니다.</p></header>
+<section id="r-flow" class="ru-section card-section"><h2 class="ru-h2">매주 하는 일</h2><ol class="fund-steps">
+<li><b>매주 토요일</b><span>지표와 모의 계좌를 갱신하고, 위원이 정한 조건이 충족됐는지 확인합니다.</span></li>
+<li><b>매달 첫 토요일</b><span>기본 비중과 위원 7명의 비중을 다시 계산하고 최종 비중을 정합니다.</span></li>
+<li><b>조건이 충족되면</b><span>해당 위원만 먼저 다시 판단하고 최종 비중을 다시 합칩니다.</span></li>
+<li><b>거래</b><span>결정한 날 다음에 열리는 시장의 종가로 거래한 것으로 보고, 옮긴 금액의 {{ '%.1f'|format(cfg.cost_one_way * 100) }}%를 비용으로 뺍니다.</span></li></ol></section>
+<section id="r-base" class="ru-section card-section"><h2 class="ru-h2">기본 포트폴리오</h2><p>주식 60, 국채 25, 금 15입니다. 배당을 포함한 가격이 최근 {{ cfg.trend.months }}개월 평균보다 낮으면 그 자산의 절반을 현금으로 옮깁니다. AI는 들어가지 않습니다.</p></section>
+<section id="r-limits" class="ru-section card-section"><h2 class="ru-h2">AI 위원회의 권한</h2><ul class="fund-list">
+<li>위원 평균과 기본 비중의 차이 중 처음에는 {{ '%.0f'|format(cfg.authority.start.share * 100) }}%만 반영합니다. 자산마다 최대 {{ '%.0f'|format(cfg.authority.start.cap * 100) }}%p까지입니다.</li>
+<li>기록이 {{ cfg.authority.review_months }}개월 쌓인 뒤 기본 포트폴리오를 충분히 앞서면 {{ '%.0f'|format(cfg.authority.grown.share * 100) }}%로 늘립니다. 뒤지면 0으로 줄여 기본 포트폴리오만 씁니다.</li>
+<li>위원의 몫은 처음 {{ cfg.authority.review_months }}개월 동안 똑같습니다. 그 뒤에는 성적에 따라 늘거나 줄지만, 평균의 절반에서 1.5배 사이로 제한합니다.</li>
+<li>주식은 {{ '%.0f'|format(cfg.limits.equity[0] * 100) }}~{{ '%.0f'|format(cfg.limits.equity[1] * 100) }}%, 금은 {{ '%.0f'|format(cfg.limits.gold[1] * 100) }}%까지입니다. 한 번에 전체의 {{ '%.0f'|format(cfg.limits.max_monthly_turnover * 100) }}%까지만 옮기고, 모든 자산의 변화가 {{ '%.0f'|format(cfg.limits.min_change * 100) }}%p보다 작으면 거래하지 않습니다.</li>
+<li>가장 높았던 때보다 {{ '%.0f'|format(cfg.limits.drawdown_guard * -100) }}% 넘게 잃으면 위원회는 위험을 줄이는 쪽으로만 움직일 수 있습니다.</li>
+<li>어떤 자산이든 한 번에 10%p 이상 바뀌면 AI 하나가 반대 이유를 찾습니다. 이유가 강하면 절반만 옮깁니다.</li></ul></section>
+<section id="r-ai" class="ru-section card-section"><h2 class="ru-h2">AI가 정하는 것</h2><p>위원마다 아래 한 가지만 −1에서 +1 사이로 정합니다. 나머지 계산은 코드가 합니다. 그래서 AI가 성과에 준 영향을 따로 잴 수 있습니다.</p>
+<div class="ru-table-wrap"><table class="ru-table"><thead><tr><th>위원</th><th>AI가 정하는 것</th><th>올리면</th></tr></thead><tbody>{% for m in members|sort(attribute='short') %}<tr><td>{{ m.short }}</td><td data-label="정하는 것">{{ cfg.members[m.id].dial_ko }}</td><td data-label="올리면">{{ cfg.members[m.id].plus_ko }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section id="r-limit" class="ru-section card-section"><h2 class="ru-h2">실제 돈에 쓰기 전에</h2><ul class="fund-list">
+<li>모의 성과는 S&P 500 지수와 배당 추정, 국채 금리, 월별 금 가격으로 계산합니다. 실제 ETF 가격과 조금 다릅니다. 금은 새 월평균이 나올 때만 바뀝니다.</li>
+<li>해외 ETF의 환율, 거래 수수료, 양도소득세와 배당세는 계산에 없습니다.</li>
+<li>기록이 쌓이기 전에는 AI 위원회가 도움이 되는지 알 수 없습니다. 적어도 1년은 기본 포트폴리오와 비교해 보세요.</li>
+<li>이 페이지는 개인 사정을 모릅니다. 투자 권유가 아니며, 결정과 책임은 투자하는 본인에게 있습니다.</li></ul></section>
+{% endblock %}

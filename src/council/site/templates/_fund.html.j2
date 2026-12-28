@@ -1,0 +1,2 @@
+{% macro bar(seg, small=False) %}<div class="fund-bar{{ ' small' if small }}" role="img" aria-label="{% for s in seg %}{{ s.label }} {{ s.pct }}%{% if not loop.last %}, {% endif %}{% endfor %}">{% for s in seg if s.pct > 0 %}<span class="a-{{ s.id }}" style="flex-grow: {{ s.pct }}">{% if s.pct >= (14 if small else 9) %}{{ s.pct }}%{% endif %}</span>{% endfor %}</div>{% endmacro %}
+{% macro legend(seg) %}<ul class="fund-legend">{% for s in seg %}<li><i class="a-{{ s.id }}"></i>{{ s.label }}</li>{% endfor %}</ul>{% endmacro %}

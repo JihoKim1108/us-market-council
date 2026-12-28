@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% import "_fund.html.j2" as f %}
+{% block title %}위원 7명 · 미국 증시 모의 운용{% endblock %}
+{% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span><span class="us-eyebrow-date">{{ com.decided_on }} 결정</span></p>
+<h1 class="ru-title">위원 7명은 어떻게 결정하나</h1>
+<p class="ru-lede">위원마다 자기 방식으로 모의 자산을 굴립니다. 비중은 코드가 계산하고, AI는 숫자가 놓치는 한 가지만 판단합니다.</p>{{ f.legend(seg) }}</header>
+<nav class="ru-subnav" aria-label="위원 목차"><ol>{% for m in members %}<li><a href="#{{ m.id }}">{{ m.short }}</a></li>{% endfor %}</ol></nav>
+{% for m in members %}
+<section id="{{ m.id }}" class="ru-section card-section fund-member">
+  <h2 class="ru-h2">{{ m.short }} <small>{{ m.frame }}</small></h2>
+  {{ f.bar(m.seg) }}
+  <p>{{ m.proc.text }}</p>
+  <div class="fund-two">
+  <div><h3>이번 계산</h3><dl class="fund-dl">{% for s in m.steps %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}{{ s.unit }}</dd></div>{% endfor %}</dl></div>
+  <div><h3>AI의 판단</h3><p><b>{{ m.dial }}</b></p>
+  {% if m.ai %}<p>{{ m.reason }}</p>
+  {% if m.moved %}<p class="muted">AI 판단 전 비중: {% for s in m.code_seg %}{{ s.label }} {{ s.pct }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  <h4>반대 근거</h4><p>{{ m.against }}</p>
+  {% if m.lesson %}<h4>지난 판단에서 배운 점</h4><p>{{ m.lesson }}</p>{% endif %}
+  {% if m.evidence %}<p class="muted">본 지표: {{ m.evidence|join(', ') }}</p>{% endif %}{% endif %}
+  {% if m.exits %}<h4>이러면 다시 판단</h4><ul>{% for e in m.exits %}<li>{{ e.cond }} <span class="muted">(지금 {{ e.now }})</span>. {{ e.why }}</li>{% endfor %}</ul>{% endif %}
+  <p class="muted">{{ m.decided_on }} {{ m.why }}. 최종 결정에서 차지하는 몫 {{ m.share }}{% if m.ret %}. 모의 수익률 {{ m.ret }}(기본 대비 {{ m.vs }}, AI 판단이 더한 몫 {{ m.added }}){% endif %}</p></div></div>
+  <details class="us-more"><summary>근거 문서와 우리가 정한 부분</summary>
+  <p><b>결정 절차의 근거</b></p><ul>{% for s in m.proc.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>: {{ s.used_ko }}</li>{% endfor %}</ul>
+  <p><b>문서에 없어 우리가 정한 부분</b></p><p>{{ m.proc.ours }}</p>
+  <p><b>함께 읽은 문서</b></p><ul>{% for s in m.docs %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> <span class="muted">{{ s.date }}</span></li>{% endfor %}</ul></details>
+</section>{% endfor %}
+<p class="muted">{{ members|map(attribute='name_en')|join(', ') }}의 공개 글에 나온 방식을 규칙으로 옮긴 AI입니다. 본인이나 소속 회사의 실제 견해가 아니며 아무 관련이 없습니다.</p>
+{% endblock %}

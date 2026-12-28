@@ -1,0 +1,28 @@
+# 모의 운용 설정. 숫자를 바꾸면 docs/fund/DESIGN.md의 변경 기록에 이유를 남긴다.
+base: {equity: 0.60, bond: 0.25, gold: 0.15}     # 나머지는 현금. 검증: docs/fund/BACKTEST.md
+trend: {months: 10, cut: 0.5}
+cost_one_way: 0.001
+assets:
+  equity: {label_ko: 미국 주식, meaning_ko: S&P 500 전체, etf: [VOO, SPY]}
+  bond: {label_ko: 미 국채, meaning_ko: 만기 7~10년 국채, etf: [IEF]}
+  gold: {label_ko: 금, meaning_ko: 금 현물 가격, etf: [IAU, GLD]}
+  cash: {label_ko: 현금, meaning_ko: 만기 3개월 안팎 국채, etf: [SGOV, BIL]}
+limits:                       # 최종 포트폴리오 한도 (코드가 강제)
+  equity: [0.20, 0.75]
+  gold: [0.0, 0.25]
+  max_monthly_turnover: 0.25
+  min_change: 0.02            # 모든 자산의 변화가 이보다 작으면 거래하지 않는다
+  drawdown_guard: -0.12       # 고점 대비 이만큼 잃으면 AI 조정은 위험을 줄이는 방향만 허용
+authority:                    # 위원 평균과 기본 비중의 차이를 얼마나 반영하나(share), 자산별로 최대 얼마까지(cap)
+  start: {share: 0.30, cap: 0.10}
+  grown: {share: 0.60, cap: 0.20}
+  stopped: {share: 0.0, cap: 0.0}
+  review_months: 12           # 이 기간 전에는 폭을 바꾸지 않는다
+members:
+  dalio: {dial_ko: 부채·통화 위험, plus_ko: 국채를 줄이고 금을 늘린다, max_shift: 0.10}
+  grantham: {dial_ko: 적정 주가 수준의 구조 변화, plus_ko: 적정 주가를 높게 본다, max_shift: 0.15}
+  marks: {dial_ko: 투자자 심리의 과열, plus_ko: 시장 온도를 높여 방어로 옮긴다, max_shift: 15}
+  mauboussin: {dial_ko: 이익 성장이 과거 사례를 넘을 근거, plus_ko: 높은 기대를 더 인정한다, max_shift: 15}
+  elerian: {dial_ko: 정책 실수와 물가 위험, plus_ko: 나쁜 시나리오의 확률을 올린다, max_shift: 0.20}
+  sonders: {dial_ko: 상승이 여러 종목으로 퍼진 정도, plus_ko: 점검표에 좋은 표 하나를 더한다, max_shift: 1}
+  yardeni: {dial_ko: 강세 시나리오의 확률, plus_ko: 강세 확률을 올린다, max_shift: 0.15}

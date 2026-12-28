@@ -1,0 +1,11 @@
+{% extends "base.html.j2" %}
+{% import "_fund.html.j2" as f %}
+{% block title %}지난 기록 · 미국 증시 모의 운용{% endblock %}
+{% block bodyclass %}fund{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span></p><h1 class="ru-title">지난 기록</h1><p class="ru-lede">결정은 지우거나 고치지 않고 그대로 쌓습니다.</p></header>
+<section id="h-list" class="ru-section card-section"><h2 class="ru-h2">모의 운용 회차</h2>{{ f.legend(seg) }}
+<ul class="fund-hist">{% for h in history %}<li><b>{{ h.date }}</b>{{ f.bar(h.seg, True) }}<span>{{ h.why or '비중 유지' }}</span><a href="data/fund/decisions/{{ h.date }}.json">원자료</a></li>{% endfor %}</ul></section>
+<section id="h-old" class="ru-section card-section"><h2 class="ru-h2">이전 방식(토론형)</h2><p>2026년 12월까지는 위원들이 토론해 점수를 매기는 방식이었습니다. 그때의 회차와 채점 기록은 그대로 볼 수 있습니다.</p>
+<ul class="us-more-links">{% if last_old %}<li><a href="{{ last_old }}index.html"><b>마지막 토론형 회차</b><span>결론과 위원별 점수</span></a></li>{% endif %}<li><a href="archive.html"><b>토론형 회차 전체</b><span>날짜별 목록</span></a></li><li><a href="methodology.html"><b>토론형 방법론</b><span>당시의 규칙과 출처</span></a></li></ul></section>
+{% endblock %}

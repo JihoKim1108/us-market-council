@@ -1,0 +1,76 @@
+{% extends "base.html.j2" %}
+{% import "_fund.html.j2" as f %}
+{% block title %}미국 증시 모의 운용 · 투자 노트{% endblock %}
+{% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
+{% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true"><span>테스트 데이터</span></div>{% endif %}{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head">
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span><span class="us-eyebrow-date">{{ com.decided_on }} 결정</span></p>
+  <h1 class="ru-title">{{ note.headline_ko }}</h1>
+  <p class="ru-answer">{{ note.summary_ko }}</p>
+  <p class="muted">다음 정기 결정은 {{ next }}입니다. 그 전에 위원이 정한 조건이 충족되면 먼저 바꿉니다.</p>
+</header>
+{% if doc.status == 'missing_data' %}<div class="banner banner-warn" role="alert"><strong>알림:</strong> 이번 주에 필요한 지표를 받지 못해 지난 결정을 유지했습니다.</div>{% endif %}
+{% if ai_n < 7 %}<div class="banner banner-warn"><strong>알림:</strong> {% if ai_n == 0 %}아직 AI 판단이 들어가지 않은 화면입니다. 비중은 모두 코드가 계산했습니다.{% else %}위원 {{ 7 - ai_n }}명은 AI 응답을 받지 못해 코드 계산만 썼습니다.{% endif %}</div>{% endif %}
+
+<section id="sec-mix" class="us-first fund-two">
+  <div>
+    <h2>지금 비중</h2>
+    {{ f.bar(seg) }}{{ f.legend(seg) }}
+    <table class="us-stance fund-mix"><thead><tr><th scope="col">자산</th><th scope="col" class="num">비중</th><th scope="col" class="num">지난 결정</th><th scope="col" class="num">기본</th><th scope="col">예시 ETF</th></tr></thead><tbody>
+    {% for r in rows %}<tr><th scope="row">{{ r.label }}<small>{{ r.meaning }}</small></th><td class="num"><b>{{ r.now }}%</b></td><td class="num">{{ r.prev ~ '%' if r.prev is not none else '—' }}</td><td class="num">{{ r.base }}%</td><td>{{ r.etf }}</td></tr>
+    {% endfor %}</tbody></table>
+    <p class="muted">기본은 AI 없이 규칙으로만 정한 비중입니다. 여기에 위원 7명의 의견을 {{ share_pct }}만 반영합니다. ETF는 자산별로 널리 쓰이는 예시이며 추천이 아닙니다.</p>
+    {% for n in com.notes %}<p class="muted">{{ n }}</p>{% endfor %}
+  </div>
+  <div id="sec-calc" class="fund-calc" data-mix='{{ calc }}'>
+    <h2>내 금액으로 계산하기</h2>
+    <p class="muted">지금 가진 금액을 자산별로 넣으면 비중을 맞추는 데 필요한 금액이 나옵니다. 처음이면 현금 칸에만 넣으세요.</p>
+    <div class="fund-in">{% for r in rows %}<label>{{ r.label }}<span><input type="text" inputmode="numeric" autocomplete="off" data-asset="{{ r.id }}" aria-label="{{ r.label }} 보유 금액(만원)"> 만원</span></label>{% endfor %}</div>
+    <div class="fund-out" aria-live="polite"></div>
+    <p class="muted">입력한 금액은 이 브라우저에만 저장됩니다. 모든 자산이 목표와 5%p 안쪽이면 옮기지 않아도 된다고 나옵니다. 수수료, 환율, 세금은 넣지 않았습니다.</p>
+  </div>
+</section>
+
+<section id="sec-why" class="ru-section card-section">
+  <h2 class="ru-h2">왜 이렇게 담았나</h2>
+  {% if note.reasons %}<ol class="us-reasons">{% for r in note.reasons %}<li><h3>{{ r.title_ko }}</h3><p>{{ r.detail_ko }}</p></li>{% endfor %}</ol>{% endif %}
+  <ol class="fund-steps">
+    <li><b>기본 비중</b><span>주식 60, 국채 25, 금 15에서 출발합니다. {% if weak %}{{ weak|join(', ') }} 값이 최근 10개월 평균보다 낮아 그 몫의 절반을 현금으로 옮겼습니다.{% else %}세 자산 모두 최근 10개월 평균보다 높아 그대로 둡니다.{% endif %}</span></li>
+    <li><b>위원 7명의 평균</b><span>위원마다 자기 방식으로 정한 비중을 평균하고, 기본 비중과의 차이 중 {{ share_pct }}를 반영합니다. 자산마다 최대 {{ cap }}까지입니다.</span></li>
+    <li><b>반영 비율</b><span>{{ com.authority_ko }}</span></li>
+  </ol>
+  {% if review %}<div class="fund-review"><h3>반대 검토: {{ review.verdict }}</h3><p>{{ review.objection_ko }}</p></div>{% endif %}
+</section>
+
+<section id="sec-members" class="ru-section card-section">
+  <h2 class="ru-h2">위원 7명은 이렇게 담았다</h2>
+  {{ f.legend(seg) }}
+  <ul class="fund-members">{% for m in members %}<li><a href="members.html#{{ m.id }}"><span class="fm-name">{{ m.short }}<small>{{ m.frame }}</small></span>{{ f.bar(m.seg, True) }}{% if m.vs %}<span class="fm-vs">기본 대비 {{ m.vs }}</span>{% endif %}</a></li>{% endfor %}</ul>
+  <p class="muted">주식을 많이 담은 순서입니다. 위원은 실존 투자자의 공개 글에 나온 방식을 규칙으로 옮긴 AI입니다. 본인의 실제 견해가 아닙니다.</p>
+</section>
+
+<section id="sec-split" class="ru-section card-section">
+  <h2 class="ru-h2">가장 크게 갈린 지점</h2>
+  {% set a, b = members[0], members[-1] %}
+  <p class="us-question">{{ note.question_ko or '주식을 얼마나 담을 것인가?' }}</p>
+  <div class="us-sides"><div><h3>{{ a.short }}: 주식 {{ a.equity }}%</h3><p>{{ note.side_a_ko or a.proc.text }}</p></div><div><h3>{{ b.short }}: 주식 {{ b.equity }}%</h3><p>{{ note.side_b_ko or b.proc.text }}</p></div></div>
+</section>
+
+<section id="sec-change" class="ru-section card-section">
+  <h2 class="ru-h2">이러면 다시 결정한다</h2>
+  {% if exits %}<ul class="us-next">{% for e in exits %}<li><b>{{ e.cond }}</b><span>{{ e.why }}</span><small>{{ e.who }} · 지금 {{ e.now }}</small></li>{% endfor %}</ul>
+  <p class="muted">위원들이 정한 조건 {{ exits_n }}개 중 지금 값에서 가까운 {{ exits|length }}개입니다. 매주 토요일에 코드가 확인합니다.</p>
+  {% else %}<p>AI 판단이 들어간 첫 회차부터 위원별 조건이 표시됩니다. 그 전에는 매달 첫 토요일에 다시 계산합니다.</p>{% endif %}
+</section>
+
+<section id="sec-perf" class="ru-section card-section">
+  <h2 class="ru-h2">지금까지 성과</h2>
+  {% if live.since %}<p>{{ live.since }}부터 {{ live.until }}까지의 모의 성과입니다.</p>
+  <table class="us-stance fund-perf"><thead><tr><th scope="col">무엇</th><th scope="col" class="num">수익률</th><th scope="col" class="num">최대 손실</th></tr></thead><tbody>{% for r in live.rows %}<tr{% if r.main %} class="main"{% endif %}><th scope="row">{{ r.name }}</th><td class="num">{{ r.ret }}</td><td class="num">{{ r.mdd }}</td></tr>{% endfor %}</tbody></table>
+  {% else %}<p>아직 첫 거래 전입니다. 결정한 날 다음에 열리는 시장의 종가로 산 것으로 계산하고, 그때부터 기록이 쌓입니다.</p>{% endif %}
+  <p>규칙만으로 정한 기본 포트폴리오는 1975년 이후 연 {{ bt.headline.base[0] }}, 최대 손실 {{ bt.headline.base[1] }}였습니다. 같은 기간 S&P 500은 연 {{ bt.headline.sp[0] }}, 최대 손실 {{ bt.headline.sp[1] }}였습니다. 수익을 조금 덜 얻는 대신 크게 잃지 않는 것이 목표입니다.</p>
+  <p><a class="ru-btn" href="performance.html">성과와 과거 검증 보기</a></p>
+</section>
+<nav class="us-old-links" aria-label="이전 방식 기록" hidden>{% for i, url in old_links %}<a id="{{ i }}" href="{{ url }}">{{ i }}</a>{% endfor %}</nav>
+{% endblock %}

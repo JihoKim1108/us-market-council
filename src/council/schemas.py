@@ -251,3 +251,26 @@ class FidelityAnswer(Strict):
 class FidelityJudgement(Strict):
     verdict: Literal["consistent", "partially", "inconsistent"]
     rationale_ko: str
+
+
+# ---------------------------------------------------------------- paper fund (docs/fund/DESIGN.md)
+class Exit(Strict):
+    anchor_id: str
+    op: Op
+    threshold: float
+    meaning_ko: str = Field(description="이 조건이 되면 왜 판단을 다시 하는지 1문장")
+
+
+class FundJudgement(Strict):
+    dial: Literal[-1, -0.5, 0, 0.5, 1]
+    reason_ko: str = Field(description="이 값을 고른 이유 2문장 이내. 쉬운 말")
+    against_ko: str = Field(description="내 판단에 대한 가장 강한 반대 근거 1문장")
+    evidence_anchor_ids: list[str] = Field(min_length=1, max_length=4)
+    exits: list[Exit] = Field(min_length=1, max_length=3)
+    lesson_ko: str = Field(description="지난 판단에서 배운 점 1문장. 지난 판단이 없으면 빈 문자열")
+
+
+class FundReview(Strict):
+    objection_ko: str = Field(description="이번 비중 변경이 틀릴 수 있는 가장 큰 이유 2문장 이내")
+    evidence_anchor_ids: list[str] = Field(min_length=1, max_length=4)
+    verdict: Literal["그대로", "절반만"]

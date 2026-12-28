@@ -107,6 +107,7 @@ class MockBackend(Backend):
         fabricate = plan == "fabricate_always" or (plan == "fabricate_once" and meta.get("regen", 0) == 0)
         builder = {
             "brief": self._brief, "brief_moves": self._brief_moves, "r1": self._r1, "r2": self._r2, "r3": self._r3, "cio": self._cio,
+            "fund_member": self._fund_member, "fund_review": self._fund_review, "fund_note": self._fund_note,
             "fidelity_answer": self._fid_answer, "fidelity_judge": self._fid_judge,
         }[stage]
         data = builder(meta)
@@ -120,6 +121,22 @@ class MockBackend(Backend):
         return RawResult(data=data, text="", usage=usage)
 
     # ------------------------------------------------------------ builders
+    def _fund_member(self, meta) -> dict:
+        a = _pick_anchors(meta["card"], meta["anchors"], 2)
+        return {"dial": 0.5 if _mid(meta["card"]) > 0 else -0.5 if _mid(meta["card"]) < -2 else 0,
+                "reason_ko": "숫자에 없는 사건을 반영했다. (테스트용)", "against_ko": "반대 근거가 있다. (테스트용)",
+                "evidence_anchor_ids": [x.anchor_id for x in a],
+                "exits": [{"anchor_id": a[0].anchor_id, "op": ">", "threshold": _threshold(a[0], ">"), "meaning_ko": "이 값을 넘으면 다시 본다."}],
+                "lesson_ko": ""}
+
+    def _fund_review(self, meta) -> dict:
+        return {"objection_ko": "반대 이유가 있다. (테스트용)", "evidence_anchor_ids": [_usable(meta["anchors"])[0].anchor_id], "verdict": "절반만"}
+
+    def _fund_note(self, meta) -> dict:
+        return {"headline_ko": "주식을 조금 덜 담았다. 값이 비싸기 때문이다. (테스트용)", "summary_ko": "테스트용 설명이다.",
+                "reasons": [{"title_ko": f"이유 {k}", "detail_ko": "테스트용 이유다."} for k in ("가", "나", "다")],
+                "question_ko": "주식이 비싼가?", "side_a_ko": "이익이 받쳐 준다.", "side_b_ko": "기대가 지나치다."}
+
     def _brief(self, meta) -> dict:
         anchors = [a for a in _usable(meta["anchors"]) if a.frequency == "daily" and not a.derived]
         events = []

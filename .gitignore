@@ -14,3 +14,4 @@ data/council_mock.sqlite
 reports/tmp/
 reports/fidelity_mock/
 site_dist_mock/
+data/fund_mock/

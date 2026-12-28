@@ -22,14 +22,18 @@
 {{ ru_header|safe }}
 {% block watermark %}{% endblock %}
 <nav class="us-subnav ru-wrap" aria-label="미국 브리핑">
-  {% for kind, url, lab in [('index', base ~ 'index.html', '이번 주'), ('debate', run_base ~ 'debate.html', '위원 토론'), ('record', run_base ~ 'record.html', '검증 기록'), ('data', run_base ~ 'data.html', '데이터'), ('archive', base ~ 'archive.html', '지난 회차'), ('methodology', base ~ 'methodology.html', '방법론')] %}
+  {% if fund_site %}{% for kind, url, lab in [('index', base ~ 'index.html', '이번 결정'), ('members', base ~ 'members.html', '위원 7명'), ('performance', base ~ 'performance.html', '성과'), ('rules', base ~ 'rules.html', '운용 규칙'), ('history', base ~ 'history.html', '지난 기록')] %}
+  <a href="{{ url }}"{% if (page_kind if fund_page else 'history') == kind %} aria-current="page"{% endif %}>{{ lab }}</a>
+  {% endfor %}{% else %}{% for kind, url, lab in [('index', base ~ 'index.html', '이번 주'), ('debate', run_base ~ 'debate.html', '위원 토론'), ('record', run_base ~ 'record.html', '검증 기록'), ('data', run_base ~ 'data.html', '데이터'), ('archive', base ~ 'archive.html', '지난 회차'), ('methodology', base ~ 'methodology.html', '방법론')] %}
   <a href="{{ url }}"{% if page_kind == kind %} aria-current="page"{% endif %}>{{ lab }}</a>
-  {% endfor %}
+  {% endfor %}{% endif %}
 </nav>
 <main id="main" class="ru-wrap">
+{% if fund_site and not fund_page %}<p class="banner banner-warn"><strong>이전 방식 기록:</strong> 위원들이 토론해 점수를 매기던 때의 페이지입니다. {% if run_base is defined and page_kind in ('index', 'debate', 'record', 'data') %}<a href="{{ run_base }}index.html">결론</a> · <a href="{{ run_base }}debate.html">토론</a> · <a href="{{ run_base }}record.html">채점</a> · <a href="{{ run_base }}data.html">데이터</a> · {% endif %}<a href="{{ base }}index.html">지금의 모의 운용 보기</a></p>{% endif %}
 {% block content %}{% endblock %}
 </main>
 {{ ru_footer(footer_generated|default(''))|safe }}
 <script src="{{ base }}static/app.js?v={{ asset_v["app.js"] }}" defer></script>
+{% if fund_page %}<script src="{{ base }}static/fund.js?v={{ asset_v["fund.js"] }}" defer></script>{% endif %}
 </body>
 </html>

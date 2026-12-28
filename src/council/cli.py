@@ -109,6 +109,24 @@ def cmd_run(args) -> int:
     return code
 
 
+def cmd_fund(args) -> int:
+    """Weekly run of the paper fund (docs/fund/DESIGN.md). Dated by the Korean calendar: Saturday, after Friday's close."""
+    from council import issues
+    from council.fund import engine
+    folder = resolve("data/fund_mock") if args.backend == "mock" else engine.FUND_DIR
+    doc = engine.run(args.date or datetime.now(issues.KST).date().isoformat(), args.backend, folder=folder)
+    print(json.dumps({k: doc[k] for k in ("run_date", "backend", "status", "decided", "marked", "validation")}, ensure_ascii=False))
+    print(json.dumps(doc["committee"].get("weights"), ensure_ascii=False))
+    for w in doc["warnings"]:
+        print(f"WARN {w}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write(f"## 모의 운용 {doc['run_date']}\n\n- 방식 `{doc['backend']}`, 상태 **{doc['status']}**, 결정 {'함' if doc['decided'] else '없음(점검만)'}\n"
+                     f"- 비중 `{doc['committee'].get('weights')}`\n- AI 호출 {len(doc['usage'])}회, 검증 `{doc['validation']}`\n" + "".join(f"- ⚠ {w}\n" for w in doc["warnings"]))
+    return 0 if doc["status"] in ("ok", "ok_with_warnings") else 4
+
+
 def cmd_site(args) -> int:
     from council.site.build import build_site, check_site
     backend = args.backend or "auto"
@@ -118,7 +136,9 @@ def cmd_site(args) -> int:
     out = resolve(args.out or settings()["paths"]["site_dir"])
     if backend == "mock":
         out = resolve(args.out or "site_dist_mock")
-    pages = build_site(store, out)
+    from council.fund.engine import FUND_DIR, list_decisions
+    fund_dir = resolve("data/fund_mock") if backend == "mock" else FUND_DIR
+    pages = build_site(store, out, fund_dir if list_decisions(fund_dir) else None)
     print(f"site built: {out} ({len(pages)} pages)")
     if getattr(args, "check", False):
         problems = check_site(out)
@@ -203,7 +223,8 @@ def cmd_doctor(args) -> int:
 def cmd_overdue(args) -> int:
     """Exit 3 and print an issue text when the scheduled Saturday passed without a new run (D-031)."""
     from council import issues
-    o = issues.overdue(_store("claude_cli").list_runs(), datetime.now(timezone.utc))
+    from council.fund.engine import list_decisions
+    o = issues.overdue(_store("claude_cli").list_runs() + list_decisions(), datetime.now(timezone.utc))
     if not o:
         print("새 회차가 예정대로 있습니다.")
         return 0
@@ -245,6 +266,11 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "run":
             r.add_argument("--no-site", action="store_true")
         r.set_defaults(func=fn)
+
+    r = sub.add_parser("fund", help="weekly run of the paper fund")
+    r.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
+    r.add_argument("--date")
+    r.set_defaults(func=cmd_fund)
 
     s = sub.add_parser("site", help="build static site")
     s.add_argument("--backend", default="auto", choices=BACKENDS + ["auto"])
