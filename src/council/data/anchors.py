@@ -264,10 +264,6 @@ def build_anchors(asof: date, fetcher: Fetcher | None = None,
     return anchors, log_entries
 
 
-def anchor_map(anchors: list[Anchor]) -> dict[str, Anchor]:
-    return {a.anchor_id: a for a in anchors}
-
-
 def anchors_table_text(anchors: list[Anchor]) -> str:
     """Compact table given to agents in prompts."""
     lines = ["anchor_id | 지표 | 값(표시) | 관측일 | 발표일 | 출처 | 신선도 | 비고"]

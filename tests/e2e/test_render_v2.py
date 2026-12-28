@@ -13,7 +13,6 @@ from council.site.build import ORDER_IDS, build_site, check_site
 from council.store import RunStore
 from tests.conftest import fixture_earnings_get, fixture_earnings_text, fixture_fetcher
 from tests.unit.test_numfmt import unformatted_hits
-from council.validate import HEDGE_RE
 
 DATE = "2026-11-28"
 

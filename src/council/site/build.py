@@ -18,7 +18,7 @@ from council import issues
 from council.site import brief as brief_mod
 from council.site import sections, shell_dom, ui
 from council.site.og import render_og
-from council.numfmt import fmt_distance, fmt_int, fmt_pct_rate, fmt_plain, fmt_score, fmt_threshold, fmt_usd, fmt_value
+from council.numfmt import fmt_distance, fmt_plain, fmt_score, fmt_threshold
 from council.schemas import Anchor
 from council.store import RUN_FILES, RunStore
 from council.validate import _anchor_ids_in, scrub_legacy_marks
@@ -542,7 +542,7 @@ def asset_view_model(run: dict, amap: dict, names: dict, all_runs: list[dict]) -
 
 
 def summary_markdown(run: dict, order: list[str], names: dict, amap: dict) -> str:
-    meta, stats = run.get("run_meta") or {}, run.get("stats") or {}
+    stats = run.get("stats") or {}
     cio = (run.get("cio") or {}).get("output")
     pl = brief_mod.plain_vm(cio, run.get("plain"), {}, names)
     lines = [f"# 미국 시장 7인 AI 에이전트 주간 브리핑 ({run['run_date']})", ""]

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from council.schemas import CIOOutput, R1Output
+from council.schemas import R1Output
 from council.validate import (UNVERIFIED_MARK, NumberValidator, consensus_problems, enforce_quotes, extract_numbers,
                               fallback_sentence, replace_unverified, scrub_legacy_marks)
 from tests.conftest import FIXTURES

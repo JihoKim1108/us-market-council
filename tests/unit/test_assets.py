@@ -8,7 +8,7 @@ from council.scoring import outcome, realised_view, score_all
 from council.stats import asset_distribution
 from council.store import RunStore
 from council.validate import asset_call_problems, asset_view_problems, guardrail_problems
-from tests.conftest import ASOF, fixture_fetcher
+from tests.conftest import fixture_fetcher
 
 VALID = {"sp500", "ust10y", "ust2y", "hy_oas", "usd_broad"}
 

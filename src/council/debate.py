@@ -30,8 +30,7 @@ from council.schemas import Anchor, CIOOutput, R1Output, R2Output, R3Output
 from council.store import RunStore
 from council.validate import (NumberValidator, anchor_id_problems, asset_call_problems, asset_view_problems,
                               conflict_problems, consensus_problems, enforce_quotes, guardrail_problems,
-                              missing_data_violations, replace_unverified, response_problems, style_problems,
-                              threshold_candidates)
+                              missing_data_violations, replace_unverified, response_problems, style_problems)
 
 log = logging.getLogger(__name__)
 

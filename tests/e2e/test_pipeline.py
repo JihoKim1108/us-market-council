@@ -2,10 +2,8 @@
 plus failure injection (REQ-06, REQ-19)."""
 import json
 
-import pytest
 
 from council import debate
-from council.llm.base import AuthError
 from council.llm.mock import MockBackend
 from council.site.build import build_site, check_site
 from council.store import RUN_FILES, RunStore

@@ -113,15 +113,3 @@ def fmt_pct_rate(rate: float | None) -> str:
     if rate is None:
         return "-"
     return f"{round(rate * 100):.0f}%"
-
-
-def fmt_int(n: int | float | None) -> str:
-    if n is None:
-        return "-"
-    return f"{int(round(n)):,}"
-
-
-def fmt_usd(x: float | None) -> str:
-    if x is None:
-        return "-"
-    return f"${x:,.2f}"

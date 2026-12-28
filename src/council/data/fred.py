@@ -6,7 +6,7 @@ import io
 import logging
 import os
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 
 import httpx
@@ -27,7 +27,6 @@ class Series:
     fetched_at_utc: str
     source_url: str
     via: str = "csv"
-    missing_dates: list[date] = field(default_factory=list)
 
     def valid(self) -> list[tuple[date, float]]:
         return [(d, v) for d, v in self.observations if v is not None]
@@ -124,7 +123,6 @@ def fetch_series(fred_id: str, client: httpx.Client | None = None) -> Series:
             fetched_at_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             source_url=public_url(fred_id),
             via=via,
-            missing_dates=[d for d, v in obs if v is None],
         )
     finally:
         if own:
@@ -147,5 +145,4 @@ def series_from_csv_text(fred_id: str, text: str, fetched_at_utc: str) -> Series
         fetched_at_utc=fetched_at_utc,
         source_url=public_url(fred_id),
         via="fixture",
-        missing_dates=[d for d, v in obs if v is None],
     )
