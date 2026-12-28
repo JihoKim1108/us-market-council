@@ -33,6 +33,9 @@ SOURCES_HTML = ("<p>거시 지표: FRED(미 세인트루이스 연준, 시리즈
                 "FactSet Earnings Insight 공개 보고서의 수치만 발행일과 함께 인용(문장·차트 미전재). "
                 "일정: 연준·BLS·BEA 공식 일정표. 가공·해석은 본 사이트의 책임이다.</p>")
 
+FUND_SOURCES = "<p>FRED, FactSet Earnings Insight, Shiller S&amp;P 500, 월평균 금 가격</p>"
+FUND_DISCLAIMER = "투자 권유가 아닙니다. 위원은 공개된 글을 바탕으로 만든 AI이며, 본인의 실제 견해가 아닙니다."
+
 GROUPS = {
     "growth": {"label": "성장·수급 우호", "css": "g-growth"},
     "conditional": {"label": "선별·조건부 경계", "css": "g-cond"},
@@ -589,7 +592,7 @@ def env(fund_site: bool = False) -> Environment:
     e.globals["fund_site"] = fund_site
     e.globals["ru_head"] = ui.head
     e.globals["ru_header"] = ui.site_header()
-    e.globals["ru_footer"] = lambda generated="": ui.site_footer(SOURCES_HTML, DISCLAIMER, generated or
+    e.globals["ru_footer"] = lambda generated="", fund=False: ui.site_footer(FUND_SOURCES if fund else SOURCES_HTML, FUND_DISCLAIMER if fund else DISCLAIMER, generated or
                                                                   "<p>정적 페이지 · 매주 토요일 자동 발행</p>")
     return e
 
@@ -789,8 +792,7 @@ def build_fund(e: Environment, fund: dict, fund_dir: Path, out: Path, last: str)
     v = fp.view(fund)
     doc = fund["doc"]
     old = [(i, f"{last}{page}#{i}") for page, links in MOVED.items() for i, _ in links] + [(i, f"{last}index.html#{i}") for i in ("sec-glance", "sec-debate", "sec-next", "sec-calendar", "sec-assets")]
-    gen = (f"<p>생성 {html.escape(fmt_kst(doc['finished_at_utc']))}</p><p>방식 {html.escape(doc['backend'])} · 상태 {html.escape(doc['status'])}</p>"
-           f"<p>커밋 <code>{html.escape(doc['commit_sha'][:12])}</code></p>")
+    gen = (f"<p>{html.escape(fmt_kst(doc['finished_at_utc']))}</p><p>매주 토요일</p>")
     ctx = {**v, "bt": fp.backtest_vm(), "base": "", "run_base": last, "fund_page": True, "old_links": old if last else [], "last_old": last, "footer_generated": gen,
            "og_title": v["note"]["headline_ko"], "page_description": "실존 투자자 7명의 공개 글에 나온 방식을 규칙으로 옮긴 AI 위원들이 모의 자산을 굴린다. 투자 권유 아님."}
     made = []

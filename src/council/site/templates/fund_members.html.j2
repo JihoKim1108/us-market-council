@@ -16,16 +16,16 @@
   <div><h3>이번 계산</h3><dl class="fund-dl">{% for s in m.steps %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}{{ s.unit }}</dd></div>{% endfor %}</dl></div>
   <div><h3>AI의 판단</h3><p><b>{{ m.dial }}</b></p>
   {% if m.ai %}<p>{{ m.reason }}</p>
-  {% if m.moved %}<p class="muted">AI 판단 전 비중: {% for s in m.code_seg %}{{ s.label }} {{ s.pct }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if m.moved %}<p class="muted">AI 판단 전: {% for s in m.code_seg %}{{ s.label }} {{ s.pct }}%{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   <h4>반대 근거</h4><p>{{ m.against }}</p>
   {% if m.lesson %}<h4>지난 판단에서 배운 점</h4><p>{{ m.lesson }}</p>{% endif %}
-  {% if m.evidence %}<p class="muted">본 지표: {{ m.evidence|join(', ') }}</p>{% endif %}{% endif %}
+  {% if m.evidence %}<p class="muted">참고 지표: {{ m.evidence|join(', ') }}</p>{% endif %}{% endif %}
   {% if m.exits %}<h4>이러면 다시 판단</h4><ul>{% for e in m.exits %}<li>{{ e.cond }} <span class="muted">(지금 {{ e.now }})</span>. {{ e.why }}</li>{% endfor %}</ul>{% endif %}
-  <p class="muted">{{ m.decided_on }} {{ m.why }}. 최종 결정에서 차지하는 몫 {{ m.share }}{% if m.ret %}. 모의 수익률 {{ m.ret }}(기본 대비 {{ m.vs }}, AI 판단이 더한 몫 {{ m.added }}){% endif %}</p></div></div>
+  <p class="muted">{{ m.decided_on }} 결정{% if m.ret %} · 수익률 {{ m.ret }} · 기본 대비 {{ m.vs }} · AI 효과 {{ m.added }}{% endif %}</p></div></div>
   <details class="us-more"><summary>근거 문서와 우리가 정한 부분</summary>
   <p><b>결정 절차의 근거</b></p><ul>{% for s in m.proc.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a>: {{ s.used_ko }}</li>{% endfor %}</ul>
   <p><b>문서에 없어 우리가 정한 부분</b></p><p>{{ m.proc.ours }}</p>
   <p><b>함께 읽은 문서</b></p><ul>{% for s in m.docs %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a> <span class="muted">{{ s.date }}</span></li>{% endfor %}</ul></details>
 </section>{% endfor %}
-<p class="muted">{{ members|map(attribute='name_en')|join(', ') }}의 공개 글에 나온 방식을 규칙으로 옮긴 AI입니다. 본인이나 소속 회사의 실제 견해가 아니며 아무 관련이 없습니다.</p>
+<p class="muted">공개된 글을 바탕으로 만든 AI이며, 본인이나 소속 회사의 실제 견해가 아닙니다.</p>
 {% endblock %}

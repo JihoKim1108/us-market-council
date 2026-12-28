@@ -17,7 +17,7 @@ def authority(ledger: dict, c: dict) -> tuple[dict, str]:
     com, base = perf(ledger["accounts"]["committee"]), perf(ledger["accounts"]["base"])
     n = months_between(com["since"], com["until"]) if com else 0.0
     if not com or not base or n < au["review_months"]:
-        return au["start"], f"기록이 {au['review_months']}개월 쌓이기 전이라 위원회 의견을 처음 정한 만큼만 반영합니다."
+        return au["start"], f"첫 {au['review_months']}개월은 {au['start']['share']:.0%}로 고정합니다."
     gap = com["ret"] - base["ret"]
     if gap <= 0:
         return au["stopped"], "기본 포트폴리오보다 성과가 나빠 AI 조정을 멈췄습니다."

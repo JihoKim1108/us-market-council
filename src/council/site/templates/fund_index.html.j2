@@ -8,7 +8,7 @@
   <p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span><span class="us-eyebrow-date">{{ com.decided_on }} 결정</span></p>
   <h1 class="ru-title">{{ note.headline_ko }}</h1>
   <p class="ru-answer">{{ note.summary_ko }}</p>
-  <p class="muted">다음 정기 결정은 {{ next }}입니다. 그 전에 위원이 정한 조건이 충족되면 먼저 바꿉니다.</p>
+  <p class="muted">다음 결정 {{ next }}</p>
 </header>
 {% if doc.status == 'missing_data' %}<div class="banner banner-warn" role="alert"><strong>알림:</strong> 이번 주에 필요한 지표를 받지 못해 지난 결정을 유지했습니다.</div>{% endif %}
 {% if ai_n < 7 %}<div class="banner banner-warn"><strong>알림:</strong> {% if ai_n == 0 %}아직 AI 판단이 들어가지 않은 화면입니다. 비중은 모두 코드가 계산했습니다.{% else %}위원 {{ 7 - ai_n }}명은 AI 응답을 받지 못해 코드 계산만 썼습니다.{% endif %}</div>{% endif %}
@@ -20,15 +20,15 @@
     <table class="us-stance fund-mix"><thead><tr><th scope="col">자산</th><th scope="col" class="num">비중</th><th scope="col" class="num">지난 결정</th><th scope="col" class="num">기본</th><th scope="col">예시 ETF</th></tr></thead><tbody>
     {% for r in rows %}<tr><th scope="row">{{ r.label }}<small>{{ r.meaning }}</small></th><td class="num"><b>{{ r.now }}%</b></td><td class="num">{{ r.prev ~ '%' if r.prev is not none else '—' }}</td><td class="num">{{ r.base }}%</td><td>{{ r.etf }}</td></tr>
     {% endfor %}</tbody></table>
-    <p class="muted">기본은 AI 없이 규칙으로만 정한 비중입니다. 여기에 위원 7명의 의견을 {{ share_pct }}만 반영합니다. ETF는 자산별로 널리 쓰이는 예시이며 추천이 아닙니다.</p>
+    <p class="muted">기본: AI 없이 규칙으로 계산한 비중</p>
     {% for n in com.notes %}<p class="muted">{{ n }}</p>{% endfor %}
   </div>
   <div id="sec-calc" class="fund-calc" data-mix='{{ calc }}'>
     <h2>내 금액으로 계산하기</h2>
-    <p class="muted">지금 가진 금액을 자산별로 넣으면 비중을 맞추는 데 필요한 금액이 나옵니다. 처음이면 현금 칸에만 넣으세요.</p>
+    <p class="muted">보유 금액을 넣으세요. 처음이면 현금 칸에 전액을 넣으면 됩니다.</p>
     <div class="fund-in">{% for r in rows %}<label>{{ r.label }}<span><input type="text" inputmode="numeric" autocomplete="off" data-asset="{{ r.id }}" aria-label="{{ r.label }} 보유 금액(만원)"> 만원</span></label>{% endfor %}</div>
     <div class="fund-out" aria-live="polite"></div>
-    <p class="muted">입력한 금액은 이 브라우저에만 저장됩니다. 모든 자산이 목표와 5%p 안쪽이면 옮기지 않아도 된다고 나옵니다. 수수료, 환율, 세금은 넣지 않았습니다.</p>
+    <p class="muted">이 브라우저에만 저장 · 수수료, 환율, 세금 제외</p>
   </div>
 </section>
 
@@ -47,7 +47,7 @@
   <h2 class="ru-h2">위원 7명은 이렇게 담았다</h2>
   {{ f.legend(seg) }}
   <ul class="fund-members">{% for m in members %}<li><a href="members.html#{{ m.id }}"><span class="fm-name">{{ m.short }}<small>{{ m.frame }}</small></span>{{ f.bar(m.seg, True) }}{% if m.vs %}<span class="fm-vs">기본 대비 {{ m.vs }}</span>{% endif %}</a></li>{% endfor %}</ul>
-  <p class="muted">주식을 많이 담은 순서입니다. 위원은 실존 투자자의 공개 글에 나온 방식을 규칙으로 옮긴 AI입니다. 본인의 실제 견해가 아닙니다.</p>
+  <p class="muted">AI가 내린 결정이며, 본인의 실제 견해가 아닙니다.</p>
 </section>
 
 <section id="sec-split" class="ru-section card-section">
@@ -60,7 +60,7 @@
 <section id="sec-change" class="ru-section card-section">
   <h2 class="ru-h2">이러면 다시 결정한다</h2>
   {% if exits %}<ul class="us-next">{% for e in exits %}<li><b>{{ e.cond }}</b><span>{{ e.why }}</span><small>{{ e.who }} · 지금 {{ e.now }}</small></li>{% endfor %}</ul>
-  <p class="muted">위원들이 정한 조건 {{ exits_n }}개 중 지금 값에서 가까운 {{ exits|length }}개입니다. 매주 토요일에 코드가 확인합니다.</p>
+  <p class="muted">전체 {{ exits_n }}개 중 기준에 가까운 {{ exits|length }}개</p>
   {% else %}<p>AI 판단이 들어간 첫 회차부터 위원별 조건이 표시됩니다. 그 전에는 매달 첫 토요일에 다시 계산합니다.</p>{% endif %}
 </section>
 

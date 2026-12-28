@@ -32,7 +32,7 @@
 {% if fund_site and not fund_page %}<p class="banner banner-warn"><strong>이전 방식 기록:</strong> 위원들이 토론해 점수를 매기던 때의 페이지입니다. {% if run_base is defined and page_kind in ('index', 'debate', 'record', 'data') %}<a href="{{ run_base }}index.html">결론</a> · <a href="{{ run_base }}debate.html">토론</a> · <a href="{{ run_base }}record.html">채점</a> · <a href="{{ run_base }}data.html">데이터</a> · {% endif %}<a href="{{ base }}index.html">지금의 모의 운용 보기</a></p>{% endif %}
 {% block content %}{% endblock %}
 </main>
-{{ ru_footer(footer_generated|default(''))|safe }}
+{{ ru_footer(footer_generated|default(''), fund_page|default(false))|safe }}
 <script src="{{ base }}static/app.js?v={{ asset_v["app.js"] }}" defer></script>
 {% if fund_page %}<script src="{{ base }}static/fund.js?v={{ asset_v["fund.js"] }}" defer></script>{% endif %}
 </body>

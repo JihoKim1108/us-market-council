@@ -8,7 +8,7 @@
 <section id="sec-live" class="ru-section card-section"><h2 class="ru-h2">모의 운용 기록</h2>
 {% if live.since %}<p>{{ live.since }}부터 {{ live.until }}까지입니다.{% if not live.chart %} 기록이 4주 쌓이면 그래프가 나옵니다.{% endif %}</p>{{ live.chart|safe }}{% else %}<p>첫 거래 전입니다. 다음 토요일 회차부터 표에 숫자가 들어갑니다.</p>{% endif %}
 <table class="us-stance fund-perf"><thead><tr><th scope="col">무엇</th><th scope="col" class="num">수익률</th><th scope="col" class="num">최대 손실</th></tr></thead><tbody>{% for r in live.rows %}<tr{% if r.main %} class="main"{% endif %}><th scope="row">{{ r.name }}</th><td class="num">{{ r.ret }}</td><td class="num">{{ r.mdd }}</td></tr>{% endfor %}</tbody></table>
-<p class="muted">"최종 포트폴리오"와 "AI 판단을 뺀 포트폴리오"의 차이가 AI가 더한 성과입니다. "기본 포트폴리오"와의 차이는 위원회 전체가 더한 성과입니다.</p></section>
+<p class="muted">AI 효과 = 최종 포트폴리오 − AI 판단을 뺀 포트폴리오</p></section>
 <section id="sec-backtest" class="ru-section card-section"><h2 class="ru-h2">기본 규칙의 과거 검증</h2>
 <p>1975년 1월부터 {{ bt.last }}까지입니다. 합격 기준은 결과를 보기 전에 적어 두었고, 네 가지를 모두 {{ '통과했습니다' if bt.res.passed else '통과하지는 못했습니다' }}. 규칙의 숫자를 조금씩 바꾼 {{ bt.n }}가지 중 {{ bt.ok }}가지도 같은 기준을 통과했습니다.</p>
 <div class="ru-table-wrap"><table class="ru-table fund-bt"><thead><tr><th rowspan="2">무엇</th>{% for p in bt.periods %}<th colspan="2">{{ p }}</th>{% endfor %}</tr><tr>{% for p in bt.periods %}<th class="num">연 수익률</th><th class="num">최대 손실</th>{% endfor %}</tr></thead><tbody>

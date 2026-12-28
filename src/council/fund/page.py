@@ -166,8 +166,8 @@ def backtest_vm() -> dict:
     b, s6, sp = (res["table"][k]["전체"] for k in ("base", "sixty_forty", "sp500"))
     return {"res": res, "table": table, "periods": list(backtest.PERIODS), "last": res["last_month"], "ok": sum(n["ok"] for n in res["neighbours"]), "n": len(res["neighbours"]),
             "headline": {"base": (pct(b["cagr"]), pct(b["mdd"])), "sixty": (pct(s6["cagr"]), pct(s6["mdd"])), "sp": (pct(sp["cagr"]), pct(sp["mdd"]))},
-            "charts": [line_chart("chart-growth", "1975년에 넣은 1이 얼마가 됐나", "세로축은 몇 배가 됐는지(로그 눈금). 배당 포함, 세금 제외", src, growth, [1, 3, 10, 30, 100, 300, 1000], lambda v: f"{v:,.0f}배" if v >= 10 else f"{v:.1f}배", tick=lambda v: f"{v:,.0f}배", log=True),
-                       line_chart("chart-dd", "가장 높았던 때보다 얼마나 내려갔나", "월평균 가격 기준이라 실제 하락은 이보다 컸습니다", src, dd, [-0.5, -0.4, -0.3, -0.2, -0.1, 0], lambda v: pct(v, 0))]}
+            "charts": [line_chart("chart-growth", "1975년에 넣은 1이 얼마가 됐나", "배당 포함, 세전, 로그 눈금", src, growth, [1, 3, 10, 30, 100, 300, 1000], lambda v: f"{v:,.0f}배" if v >= 10 else f"{v:.1f}배", tick=lambda v: f"{v:,.0f}배", log=True),
+                       line_chart("chart-dd", "가장 높았던 때보다 얼마나 내려갔나", "월평균 가격 기준", src, dd, [-0.5, -0.4, -0.3, -0.2, -0.1, 0], lambda v: pct(v, 0))]}
 
 
 def live_vm(ledger: dict) -> dict:
@@ -183,7 +183,7 @@ def live_vm(ledger: dict) -> dict:
         vals = [v for s in ser for _, v in s["points"]]
         from council.site.charts import nice_ticks
         tk = nice_ticks(min(vals), max(vals))
-        chart = line_chart("chart-live", "모의 운용을 시작한 뒤", "시작할 때 100", "공개 지수로 계산한 모의 성과", ser, tk, lambda v: f"{v:.1f}", tick=lambda v: f"{v:g}", years=1)
+        chart = line_chart("chart-live", "모의 운용을 시작한 뒤", "시작 = 100", "자료: FRED, 금 월평균 가격", ser, tk, lambda v: f"{v:.1f}", tick=lambda v: f"{v:g}", years=1)
     pend = ledger["accounts"]["committee"]["pending"]
     return {"rows": rows, "since": p["since"] if p else None, "until": p["until"] if p else None, "chart": chart, "pending": pend}
 
@@ -202,6 +202,8 @@ def load(folder: Path = FUND_DIR) -> dict | None:
 def view(f: dict) -> dict:
     doc, ledger, amap, c = f["doc"], f["ledger"], f["amap"], members.cfg()
     com = doc["committee"]
+    if com["authority_ko"].startswith("기록이"):      # wording stored with the 2026-12-28 issue; the record itself is not edited
+        com = {**com, "authority_ko": f"첫 {c['authority']['review_months']}개월은 {com['authority']['share']:.0%}로 고정합니다."}
     note = doc.get("note") or fallback_note(com)
     prev = com.get("previous")
     ms = sorted((member_vm(i, doc, ledger, amap) for i in agent_ids()), key=lambda m: -m["equity"])
