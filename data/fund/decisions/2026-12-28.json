@@ -1,0 +1,820 @@
+{
+  "run_date": "2026-12-28",
+  "backend": "claude_cli",
+  "status": "ok",
+  "started_at_utc": "2026-12-28T10:40:54Z",
+  "finished_at_utc": "2026-12-28T10:42:56Z",
+  "commit_sha": "41d0b3c4b4c04b3c7af3d60b6519a0151db98981",
+  "decided": true,
+  "marked": "2026-12-22",
+  "committee": {
+    "decided_on": "2026-12-28",
+    "weights": {
+      "equity": 0.54,
+      "bond": 0.19,
+      "gold": 0.08,
+      "cash": 0.19
+    },
+    "previous": null,
+    "base": {
+      "equity": 0.6,
+      "bond": 0.125,
+      "gold": 0.075,
+      "cash": 0.20000000000000007
+    },
+    "code_only": {
+      "equity": 0.55,
+      "bond": 0.19,
+      "gold": 0.08,
+      "cash": 0.18
+    },
+    "authority": {
+      "share": 0.3,
+      "cap": 0.1
+    },
+    "authority_ko": "기록이 12개월 쌓이기 전이라 위원회 의견을 처음 정한 만큼만 반영합니다.",
+    "shares": {
+      "yardeni": 0.14285714285714285,
+      "sonders": 0.14285714285714285,
+      "mauboussin": 0.14285714285714285,
+      "elerian": 0.14285714285714285,
+      "marks": 0.14285714285714285,
+      "dalio": 0.14285714285714285,
+      "grantham": 0.14285714285714285
+    },
+    "notes": [],
+    "trend": {
+      "equity": true,
+      "bond": false,
+      "gold": false
+    }
+  },
+  "members": {
+    "yardeni": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": -0.5,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.6544538674699963,
+        "bond": 0.20732767951800218,
+        "gold": 0.03455461325300037,
+        "cash": 0.10366383975900112
+      },
+      "weights": {
+        "equity": 0.5692040694191888,
+        "bond": 0.25847755834848674,
+        "gold": 0.04307959305808112,
+        "cash": 0.1292387791742434
+      },
+      "steps": [
+        {
+          "label": "강세 확률",
+          "value": 62.0,
+          "unit": "%"
+        },
+        {
+          "label": "강세일 때 1년 뒤 S&P 500",
+          "value": 8784.0,
+          "unit": ""
+        },
+        {
+          "label": "약세일 때 1년 뒤 S&P 500",
+          "value": 5429.0,
+          "unit": ""
+        },
+        {
+          "label": "1년 예상 수익률",
+          "value": 3.1,
+          "unit": "%"
+        }
+      ],
+      "reason_ko": "성장과 이익은 튼튼하지만, AI 투자에 돈을 대는 부담과 유조선 공격에 따른 원유 공급 불안은 계산 숫자에 다 담기지 않았을 수 있습니다. 장기금리까지 다시 올라 채권 자경단(금리를 끌어올려 경고하는 채권 투자자)이 움직일 수 있으므로, 야데니식 'Roaring 2020s' 강세 확률을 조금만 낮춥니다.",
+      "against_ko": "이익 전망이 오르고 실업수당 청구가 낮은 수준이라, 이런 걱정은 지나가는 소음이고 강세 확률을 낮출 이유가 없다는 반론이 강합니다.",
+      "exits": [
+        {
+          "anchor_id": "ust10y",
+          "op": ">=",
+          "threshold": 5.3,
+          "meaning_ko": "장기금리가 더 급하게 오르면 주가 배수를 누르는 압박이 커지므로 다시 판단합니다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": 0.0,
+          "meaning_ko": "이익 전망이 내려가기 시작하면 강세 시나리오의 뼈대가 흔들리므로 다시 판단합니다."
+        },
+        {
+          "anchor_id": "claims_4wk",
+          "op": ">",
+          "threshold": 220000.0,
+          "meaning_ko": "실업수당 청구가 뚜렷하게 늘면 경제가 버틴다는 전제를 다시 봐야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "ust10y",
+        "ust10y_chg_1w_bp",
+        "wti_chg_1w_pct",
+        "fwd_eps_chg_4w_pct"
+      ]
+    },
+    "sonders": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": 0,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.6699999999999999,
+        "bond": 0.18000000000000005,
+        "gold": 0.05,
+        "cash": 0.1
+      },
+      "weights": {
+        "equity": 0.6699999999999999,
+        "bond": 0.18000000000000005,
+        "gold": 0.05,
+        "cash": 0.1
+      },
+      "steps": [
+        {
+          "label": "고용이 늘었다",
+          "value": "아니오",
+          "unit": ""
+        },
+        {
+          "label": "실업수당 청구가 25만 건보다 적다",
+          "value": "예",
+          "unit": ""
+        },
+        {
+          "label": "근원 물가가 한 달 0.25% 이하로 올랐다",
+          "value": "예",
+          "unit": ""
+        },
+        {
+          "label": "이익 전망이 올라가고 있다",
+          "value": "예",
+          "unit": ""
+        },
+        {
+          "label": "장단기 금리차(10년-3개월)가 0.6%p보다 크다",
+          "value": "예",
+          "unit": ""
+        },
+        {
+          "label": "좋은 표에서 나쁜 표를 뺀 값",
+          "value": 3,
+          "unit": "표"
+        }
+      ],
+      "reason_ko": "상승이 여러 종목으로 퍼졌는지 직접 보여주는 지표가 없어 코드 계산에 표를 더하거나 뺄 근거가 부족합니다. 최근에는 나스닥이 S&P 500보다 강했지만, 이것만으로는 소수 종목만 오르는 장이라고 단정하기 어렵습니다.",
+      "against_ko": "나스닥의 4주 상승률 +6.8%가 S&P 500의 +2.7%를 크게 앞섰고 AI 투자 자금에 대한 우려도 나와, 소수 기술주에 기댄 상승일 수 있으니 더 조심해야 한다는 반론이 가능합니다.",
+      "exits": [
+        {
+          "anchor_id": "claims_4wk",
+          "op": ">",
+          "threshold": 220000.0,
+          "meaning_ko": "실업수당 청구가 이만큼 늘면 고용 체력이 약해지는 신호일 수 있어 다시 판단합니다."
+        },
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "op": "<",
+          "threshold": -10.0,
+          "meaning_ko": "주가가 고점에서 이만큼 밀리면 시장 내부가 넓게 약해졌는지 다시 확인해야 합니다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "meaning_ko": "신용이 낮은 기업의 돈 빌리는 부담이 이만큼 커지면 위험 신호로 보고 다시 판단합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "nasdaq_chg_4w_pct",
+        "sp500_chg_4w_pct"
+      ]
+    },
+    "mauboussin": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": -0.5,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.44534606205250593,
+        "bond": 0.33279236276849644,
+        "gold": 0.05546539379474941,
+        "cash": 0.16639618138424825
+      },
+      "weights": {
+        "equity": 0.4003460620525059,
+        "bond": 0.35979236276849647,
+        "gold": 0.05996539379474941,
+        "cash": 0.17989618138424826
+      },
+      "steps": [
+        {
+          "label": "주가에 담긴 10년 실질 이익 성장률",
+          "value": 4.5,
+          "unit": "%"
+        },
+        {
+          "label": "과거 10년 성장률의 중간값",
+          "value": 2.5,
+          "unit": "%"
+        },
+        {
+          "label": "기대가 과거 사례보다 높은 정도",
+          "value": 83.0,
+          "unit": "점"
+        }
+      ],
+      "reason_ko": "AI 대규모 투자가 투자한 돈의 수익률(ROIC)로 돌아온다는 증거는 아직 부족하고, 일부 기업은 현금흐름이 적자이며 자금 조달 부담도 드러났습니다. 그래서 이익 성장이 과거 사례를 넘을 것이라는 기대를 조금 덜 인정합니다.",
+      "against_ko": "분기 이익 증가율 추정치가 29.1%로 높고 선행 이익 전망도 올라가고 있어, AI가 과거 기록을 넘는 구조적 예외일 가능성을 과소평가했을 수 있습니다.",
+      "exits": [
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<",
+          "threshold": 0.0,
+          "meaning_ko": "이익 전망이 내려가기 시작하면 주가에 담긴 성장 기대가 흔들리는지 다시 봐야 합니다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "meaning_ko": "위험한 기업의 돈 빌리는 비용이 크게 오르면 투자 자금 조달과 자본비용을 다시 따져야 합니다."
+        },
+        {
+          "anchor_id": "fwd_pe",
+          "op": ">",
+          "threshold": 19.7,
+          "meaning_ko": "선행 P/E가 5년 평균을 넘으면 시장의 기대가 더 높아진 것이므로 다시 판단해야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "eps_growth_q",
+        "fwd_eps_chg_4w_pct",
+        "hy_oas"
+      ]
+    },
+    "elerian": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": 0.5,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.48500000000000004,
+        "bond": 0.195,
+        "gold": 0.085,
+        "cash": 0.235
+      },
+      "weights": {
+        "equity": 0.44083333333333335,
+        "bond": 0.2025,
+        "gold": 0.09083333333333334,
+        "cash": 0.26583333333333337
+      },
+      "steps": [
+        {
+          "label": "연착륙 확률",
+          "value": 30.0,
+          "unit": "%"
+        },
+        {
+          "label": "끈적한 물가·고금리 확률",
+          "value": 41.0,
+          "unit": "%"
+        },
+        {
+          "label": "침체·금융 불안 확률",
+          "value": 29.0,
+          "unit": "%"
+        }
+      ],
+      "reason_ko": "이란의 유조선 공격으로 호르무즈 해협의 원유 공급이 막힐 위험이 커졌는데, 지난달 물가 지표에는 이 위험이 아직 담기지 않았습니다. 엘 에리언 방식에서는 이런 공급 충격이 끈적한 물가 위에 겹치면 연준의 선택이 어려워지므로 나쁜 시나리오의 확률을 조금 올립니다.",
+      "against_ko": "미국이 이란을 당장 공격하지 않겠다고 밝혀 확전 우려가 누그러졌고, 기대인플레이션도 아직 안정적이어서 계산된 확률을 그대로 두는 편이 맞을 수 있습니다.",
+      "exits": [
+        {
+          "anchor_id": "wti",
+          "op": ">",
+          "threshold": 100.0,
+          "meaning_ko": "유가가 이 선을 넘으면 공급 충격이 현실이 된 것으로 보고 물가와 성장 위험을 다시 따져야 합니다."
+        },
+        {
+          "anchor_id": "ust10y",
+          "op": ">",
+          "threshold": 5.35,
+          "meaning_ko": "장기금리가 이 선을 넘으면 금융 여건이 크게 조여진 것으로 보고 위험자산 판단을 다시 해야 합니다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "meaning_ko": "신용 위험의 가격이 이 선을 넘으면 자금 조달 부담이 금융 불안으로 번지는지 다시 점검해야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "core_pce_yoy",
+        "wti",
+        "ust10y",
+        "breakeven10y"
+      ]
+    },
+    "marks": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": 0,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.3677328942115696,
+        "bond": 0.41097361876247973,
+        "gold": 0.03161335528942152,
+        "cash": 0.18968013173652912
+      },
+      "weights": {
+        "equity": 0.3677328942115696,
+        "bond": 0.41097361876247973,
+        "gold": 0.03161335528942152,
+        "cash": 0.18968013173652912
+      },
+      "steps": [
+        {
+          "label": "회사채 가산금리가 낮은 정도",
+          "value": 88.0,
+          "unit": "점"
+        },
+        {
+          "label": "시장이 조용한 정도(VIX)",
+          "value": 63.0,
+          "unit": "점"
+        },
+        {
+          "label": "주가가 비싼 정도(CAPE)",
+          "value": 98.0,
+          "unit": "점"
+        },
+        {
+          "label": "시장 온도(높을수록 과열)",
+          "value": 83.0,
+          "unit": "점"
+        }
+      ],
+      "reason_ko": "AI에 돈을 대는 일에 의심과 부담이 보여, 투자자가 가격을 전혀 따지지 않는 도취 상태라고 보기는 어렵습니다. 낮은 가산금리와 비싼 주가는 이미 계산에 들어갔으니, 심리 과열을 이유로 더 움직일 근거는 부족합니다.",
+      "against_ko": "AI 투자를 위한 자금 조달이 커지고 일부 기업의 현금흐름이 적자인 점은, 다음 하강기에 손실이 드러날 신용 과열의 신호일 수 있습니다.",
+      "exits": [
+        {
+          "anchor_id": "hy_oas",
+          "op": ">",
+          "threshold": 4.5,
+          "meaning_ko": "회사채 가산금리가 크게 벌어지면 시장이 신용 위험을 다시 따지기 시작한 것이므로, 공포의 정도와 기회를 다시 살펴야 합니다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": "<",
+          "threshold": 3.0,
+          "meaning_ko": "가산금리가 더 크게 좁아지면 위험에 무관심한 심리가 짙어진 것이므로, 더 방어적으로 볼지 다시 판단해야 합니다."
+        },
+        {
+          "anchor_id": "vix",
+          "op": ">",
+          "threshold": 28.0,
+          "meaning_ko": "공포 지표가 급등하면 시장의 심리가 조용함에서 불안으로 바뀐 것이므로 판단을 다시 해야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "hy_oas",
+        "vix",
+        "sp500_from_52w_high_pct",
+        "ust10y"
+      ]
+    },
+    "dalio": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": 0,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.25565451465365097,
+        "bond": 0.5289548870957388,
+        "gold": 0.16539059825061017,
+        "cash": 0.050000000000000044
+      },
+      "weights": {
+        "equity": 0.25565451465365097,
+        "bond": 0.5289548870957388,
+        "gold": 0.16539059825061017,
+        "cash": 0.050000000000000044
+      },
+      "steps": [
+        {
+          "label": "주식 최근 3년 변동성",
+          "value": 10.6,
+          "unit": "%"
+        },
+        {
+          "label": "국채 최근 3년 변동성",
+          "value": 5.1,
+          "unit": "%"
+        },
+        {
+          "label": "금 최근 3년 변동성",
+          "value": 16.3,
+          "unit": "%"
+        },
+        {
+          "label": "국채에서 금으로 옮긴 몫",
+          "value": 0.0,
+          "unit": "%p"
+        }
+      ],
+      "reason_ko": "장기금리는 올랐지만 달러는 약해지지 않았고 기대인플레이션도 크게 높지 않아, 국채와 통화에 대한 믿음이 함께 흔들린다고 보기는 이릅니다. 유조선 공격 같은 지정학 위험은 크지만, 부채와 통화 위험을 더 높게 볼 새 근거로는 아직 부족합니다.",
+      "against_ko": "장기금리가 높은 수준에서 더 오르는 것은 장기 국채를 사려는 힘이 약해지는 빅 사이클 후반의 초기 신호일 수 있고, 달러 자료는 최신이 아니어서 그 뒤의 약세를 놓쳤을 수 있습니다.",
+      "exits": [
+        {
+          "anchor_id": "ust30y",
+          "op": ">",
+          "threshold": 5.7,
+          "meaning_ko": "장기금리가 여기까지 오르면 국채 수요가 약해지고 이자 부담의 악순환이 커지는지 다시 봐야 합니다."
+        },
+        {
+          "anchor_id": "usd_broad_chg_4w_pct",
+          "op": "<",
+          "threshold": -1.5,
+          "meaning_ko": "금리가 높은데 달러가 뚜렷하게 약해지면 통화에 대한 믿음이 흔들리는 신호일 수 있습니다."
+        },
+        {
+          "anchor_id": "breakeven10y",
+          "op": ">",
+          "threshold": 2.5,
+          "meaning_ko": "기대인플레이션이 이만큼 높아지면 돈의 가치가 떨어질 위험을 더 크게 봐야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "ust30y",
+        "ust30y_chg_4w_bp",
+        "usd_broad_chg_4w_pct",
+        "breakeven10y"
+      ]
+    },
+    "grantham": {
+      "decided_on": "2026-12-28",
+      "why": "첫 결정",
+      "dial": 0,
+      "ai": true,
+      "code_weights": {
+        "equity": 0.2,
+        "bond": 0.48,
+        "gold": 0.12,
+        "cash": 0.2
+      },
+      "weights": {
+        "equity": 0.2,
+        "bond": 0.48,
+        "gold": 0.12,
+        "cash": 0.2
+      },
+      "steps": [
+        {
+          "label": "지금 CAPE(10년 평균 이익 대비 주가)",
+          "value": 38.3,
+          "unit": "배"
+        },
+        {
+          "label": "7년 뒤 돌아갈 적정 CAPE",
+          "value": 23.3,
+          "unit": "배"
+        },
+        {
+          "label": "주식 7년 예상 실질수익률",
+          "value": -3.8,
+          "unit": "%"
+        },
+        {
+          "label": "국채 예상 실질수익률",
+          "value": 2.9,
+          "unit": "%"
+        },
+        {
+          "label": "현금 예상 실질수익률",
+          "value": 2.2,
+          "unit": "%"
+        }
+      ],
+      "reason_ko": "기업 이익 전망은 강하지만, AI 투자가 이익률을 오래 높인다는 것은 아직 확인되지 않았습니다. AI 자금 조달 부담과 현금흐름 적자 소식은 경계할 신호이지만 적정 주가 수준 자체를 바꿀 근거로는 부족해, 코드 계산을 그대로 둡니다.",
+      "against_ko": "이익 증가가 매우 빠르고 선행 이익 전망도 오르고 있어, AI가 이익의 기본 수준을 높였는데도 적정 주가를 너무 낮게 잡고 있을 수 있습니다.",
+      "exits": [
+        {
+          "anchor_id": "sp500_from_52w_high_pct",
+          "op": "<=",
+          "threshold": -20.0,
+          "meaning_ko": "주가가 고점에서 크게 떨어지면 비싼 정도가 달라지므로 경계를 얼마나 풀지 다시 봐야 합니다."
+        },
+        {
+          "anchor_id": "hy_oas",
+          "op": ">=",
+          "threshold": 5.0,
+          "meaning_ko": "신용이 낮은 기업의 돈 빌리는 비용이 크게 뛰면 AI 투자 자금줄과 이익의 바탕이 흔들리는지 다시 봐야 합니다."
+        },
+        {
+          "anchor_id": "fwd_eps_chg_4w_pct",
+          "op": "<=",
+          "threshold": -2.0,
+          "meaning_ko": "이익 전망이 뚜렷하게 꺾이면 높아진 이익률이 오래간다는 주장이 약해지는지 다시 봐야 합니다."
+        }
+      ],
+      "lesson_ko": "",
+      "evidence_anchor_ids": [
+        "eps_growth_q",
+        "fwd_eps_chg_4w_pct",
+        "real10y",
+        "hy_oas"
+      ]
+    }
+  },
+  "note": {
+    "headline_ko": "주식을 덜고 국채와 금을 더 담았어요. 주가가 비싸기 때문이에요.",
+    "summary_ko": "기업 이익과 경제 성장은 튼튼하지만, 주가가 이미 비싸고 물가와 원유 공급 불안이 남아 있습니다. 그래서 주식을 기본보다 줄이고 현금도 조금 덜어, 국채와 금을 더 담은 모의 결정으로 보면 됩니다.",
+    "reasons": [
+      {
+        "title_ko": "주가가 이익에 비해 비쌉니다",
+        "detail_ko": "지금 주가는 지난 10년 평균 이익의 38.3배로, 한 위원이 적정하다고 본 23.3배보다 훨씬 높습니다. 비싸게 사면 앞으로 얻을 수익이 작아질 수 있습니다."
+      },
+      {
+        "title_ko": "물가와 원유 공급이 불안합니다",
+        "detail_ko": "소비자물가는 1년 전보다 3.7% 올랐고, 유가는 한 주 사이 11.5% 뛰었습니다. 유조선 공격으로 원유 공급이 막히면 물가가 다시 오를 수 있다는 걱정이 있습니다."
+      },
+      {
+        "title_ko": "반대로 기업 이익은 튼튼합니다",
+        "detail_ko": "앞으로 1년 이익 전망이 4주 사이 1.0% 높아졌고, 새로 실업수당을 신청한 사람도 181,000건으로 적습니다. 주식을 줄이되 계속 담아 두는 쪽에 힘을 싣는 이유입니다."
+      }
+    ],
+    "question_ko": "기업 이익이 튼튼하다는 점을 믿고, 비싼 주식을 넉넉히 담아도 될까요?",
+    "side_a_ko": "이익 전망이 올라가고 실업수당 신청도 적어, 좋은 신호가 나쁜 신호보다 많습니다. 소수 종목만 오르는 장이라고 단정할 근거도 부족합니다.",
+    "side_b_ko": "주가가 너무 비싸서 앞으로 7년 동안 주식의 예상 수익이 물가를 빼면 해마다 -3.8%로, 국채의 2.9%보다 낮습니다. AI 투자가 기업의 이익률을 오래 높여 줄지도 아직 확인되지 않았습니다."
+  },
+  "review": null,
+  "brief": {
+    "status": "ok",
+    "as_of": "2026-12-28",
+    "events": [
+      {
+        "date": "2026-12-23",
+        "title_ko": "11월 PCE 물가 3.8%, 근원 3.4%",
+        "summary_ko": "11월 PCE 물가는 전년 대비 3.8%, 근원 PCE는 3.4% 올라 연준 목표 2%를 크게 웃돌았다. 전월 대비 상승률은 각각 0.1%와 0.2%였고 실질 소비는 0.3% 늘었다.",
+        "category": "물가·고용",
+        "source_url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+        "source_name": "미 경제분석국(BEA)"
+      },
+      {
+        "date": "2026-12-23",
+        "title_ko": "3분기 GDP 확정치 연율 4.3% 유지",
+        "summary_ko": "3분기 실질 GDP 성장률은 3차 추정에서도 연율 4.3%로 유지됐다. 투자와 수출은 상향, 소비지출은 하향 조정됐다.",
+        "category": "기타",
+        "source_url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+        "source_name": "미 경제분석국(BEA)"
+      },
+      {
+        "date": "2026-12-23",
+        "title_ko": "주간 신규 실업수당 청구 18만1천 건으로 낮은 수준 지속",
+        "summary_ko": "12월 19일로 끝난 주의 신규 청구는 18만1천 건으로 예상치(약 19만 건)를 밑돌며 3주 연속 같은 수준을 보였다. 4주 평균은 18만4,500건으로 1969년 6월 이후 가장 낮았다.",
+        "category": "물가·고용",
+        "source_url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/",
+        "source_name": "StockAnalysis"
+      },
+      {
+        "date": "2026-12-23",
+        "title_ko": "미·중 무역 휴전 6개월 연장 발표",
+        "summary_ko": "트럼프 행정부는 무역 휴전을 2027년 7월 10일까지 연장해 낮은 관세와 수출 제한 완화를 유지하기로 했다고 밝혔다. 다만 반도체 수출통제 법안이 휴전을 흔들 변수로 남아 있다.",
+        "category": "지정학",
+        "source_url": "https://www.pbs.org/newshour/politics/trump-administration-says-the-u-s-and-china-have-agreed-to-extend-their-trade-truce-for-6-months",
+        "source_name": "PBS NewsHour (AP)"
+      },
+      {
+        "date": "2026-12-23",
+        "title_ko": "트럼프 \"이란 즉각 공격 계획 없다\"… 유가 하락",
+        "summary_ko": "트럼프 대통령이 이란에 대한 군사행동을 당장 재개할 계획이 없다고 밝히자 확전 우려가 완화됐다. 브렌트유는 이날 장중 약 3% 내려 배럴당 90달러대 초반에서 거래됐다.",
+        "category": "에너지",
+        "source_url": "https://www.al-monitor.com/originals/2026/12/oil-falls-3-after-trump-says-no-immediate-plans-iran-strikes",
+        "source_name": "Al-Monitor"
+      },
+      {
+        "date": "2026-12-22",
+        "title_ko": "S&P, 엔비디아 신용등급 AA에서 AA-로 하향",
+        "summary_ko": "S&P 글로벌이 엔비디아의 장기 신용등급을 한 단계 낮췄다. 엔비디아는 올해 AI 관련 기업에 최소 700억 달러를 투자했고 수출 규정 준수 등을 둘러싼 당국 조사도 받고 있다.",
+        "category": "AI 투자",
+        "source_url": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html",
+        "source_name": "CNBC"
+      },
+      {
+        "date": "2026-12-21",
+        "title_ko": "미 의회, 대중 AI 반도체 수출통제 강화 법안 통과",
+        "summary_ko": "상원에 이어 하원이 12월 21일 331대 0으로 법안을 가결해 대통령 서명 절차로 넘겼다. 첨단 칩의 위치 검증과 수출 제한 강화 등이 핵심이며, 중국은 대응 조치를 경고해 왔다.",
+        "category": "재정·정치",
+        "source_url": "https://www.ibtimes.co.uk/us-senate-ai-chip-tracking-bill-china-1840175",
+        "source_name": "IBTimes UK"
+      },
+      {
+        "date": "2026-12-17",
+        "title_ko": "마이크론 호실적에도 주가 약 6% 하락",
+        "summary_ko": "마이크론은 예상을 웃도는 실적과 전년 대비 약 3배의 매출 전망을 내놓았고 HBM은 2027년까지 완판됐다고 밝혔다. 그럼에도 다음 날 주가는 약 6% 떨어져 AI 투자 지속성에 대한 의구심이 남았음을 보여줬다.",
+        "category": "기업 실적",
+        "source_url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+        "source_name": "CNBC"
+      },
+      {
+        "date": "2026-12-16",
+        "title_ko": "11월 소매판매 전월 대비 보합",
+        "summary_ko": "11월 소매판매는 7,487억 달러로 전월과 같았고 전년 대비로는 6.2% 늘었다. 주유소 매출이 5.3% 줄었지만 자동차·휘발유를 제외한 판매는 0.7% 증가했다.",
+        "category": "물가·고용",
+        "source_url": "https://stockanalysis.com/news/us-retail-sales-november-2026/",
+        "source_name": "StockAnalysis"
+      },
+      {
+        "date": "2026-12-16",
+        "title_ko": "AI 자금 조달 부담 부각: 앤트로픽·오픈AI 추가 자금 모색",
+        "summary_ko": "앤트로픽은 엔비디아 칩 구매용으로 약 170억 달러 조달을 추진하고, 오픈AI는 추가 자금 조달에서 미국 은행들의 저항에 부딪힌 것으로 전해졌다. 대형 대출기관이 AI 인프라 투자를 계속 뒷받침할지가 시험대에 올랐다.",
+        "category": "AI 투자",
+        "source_url": "https://www.semafor.com/article/12/16/2026/ai-cash-crunch-intensifies-as-anthropic-openai-seek-new-funds",
+        "source_name": "Semafor"
+      },
+      {
+        "date": "2026-12-16",
+        "title_ko": "이란, 24시간 동안 유조선 최소 8척 공격",
+        "summary_ko": "12월 16일부터 17일 새벽 사이 이란이 최소 8척의 유조선을 공격해 전쟁 발발 이후 하루 최다를 기록했다. 이 가운데 6척은 원유를 싣고 있어 호르무즈 해협의 공급 차질 우려가 커졌다.",
+        "category": "지정학",
+        "source_url": "https://aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+        "source_name": "Al Jazeera"
+      },
+      {
+        "date": "2026-12-14",
+        "title_ko": "오라클 분기 실적: 클라우드 인프라 급성장, 현금흐름은 적자",
+        "summary_ko": "오라클의 2027회계연도 2분기 매출은 221억 달러로 38% 늘었고 클라우드 인프라 매출은 146% 증가했다. 다만 AI 설비투자 확대로 잉여현금흐름은 -244억 달러를 기록했다.",
+        "category": "기업 실적",
+        "source_url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+        "source_name": "Oracle Investor Relations"
+      }
+    ],
+    "dropped": [],
+    "error": null
+  },
+  "history_status": {
+    "sp500": "ok",
+    "gold": "ok",
+    "gs10": "ok",
+    "tb3": "ok",
+    "cpi": "ok",
+    "checked_on": "2026-12-28"
+  },
+  "earnings_status": "ok",
+  "events": [],
+  "warnings": [],
+  "usage": [
+    {
+      "call_id": "fund_member:sonders:0",
+      "stage": "fund_member",
+      "agent": "sonders",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1068,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 11140,
+      "cost_usd": 0.055244,
+      "duration_ms": 6534,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:yardeni:0",
+      "stage": "fund_member",
+      "agent": "yardeni",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1133,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 11018,
+      "cost_usd": 0.055406,
+      "duration_ms": 7411,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:mauboussin:0",
+      "stage": "fund_member",
+      "agent": "mauboussin",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1213,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 11059,
+      "cost_usd": 0.05637,
+      "duration_ms": 7577,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:sonders:1",
+      "stage": "fund_member",
+      "agent": "sonders",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 954,
+      "cache_read_tokens": 4502,
+      "cache_creation_tokens": 6838,
+      "cost_usd": 0.0373462,
+      "duration_ms": 5882,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:marks:0",
+      "stage": "fund_member",
+      "agent": "marks",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1096,
+      "cache_read_tokens": 2053,
+      "cache_creation_tokens": 9378,
+      "cost_usd": 0.0486813,
+      "duration_ms": 7091,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:elerian:0",
+      "stage": "fund_member",
+      "agent": "elerian",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1261,
+      "cache_read_tokens": 2053,
+      "cache_creation_tokens": 9008,
+      "cost_usd": 0.0488513,
+      "duration_ms": 8186,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:dalio:0",
+      "stage": "fund_member",
+      "agent": "dalio",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1216,
+      "cache_read_tokens": 2053,
+      "cache_creation_tokens": 9018,
+      "cost_usd": 0.0484413,
+      "duration_ms": 7780,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_member:grantham:0",
+      "stage": "fund_member",
+      "agent": "grantham",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1039,
+      "cache_read_tokens": 2053,
+      "cache_creation_tokens": 9266,
+      "cost_usd": 0.0476633,
+      "duration_ms": 6094,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "fund_note:-:0",
+      "stage": "fund_note",
+      "agent": "",
+      "model": "opus",
+      "model_reported": "claude-opus-5-6",
+      "input_tokens": 2,
+      "output_tokens": 954,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 9709,
+      "cost_usd": 0.09676000000000001,
+      "duration_ms": 11317,
+      "attempts": 1,
+      "ok": true
+    }
+  ],
+  "validation": {
+    "initial_violations": 1,
+    "final_violations": 0,
+    "regenerations": 1,
+    "quotes_removed": 0,
+    "schema_retries": 0
+  }
+}

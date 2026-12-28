@@ -1,0 +1,386 @@
+{
+  "accounts": {
+    "committee": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.54,
+        "bond": 0.19,
+        "gold": 0.08,
+        "cash": 0.19
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.54,
+          "bond": 0.19,
+          "gold": 0.08,
+          "cash": 0.19
+        }
+      },
+      "trades": []
+    },
+    "base": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.6,
+        "bond": 0.125,
+        "gold": 0.075,
+        "cash": 0.2
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.6,
+          "bond": 0.125,
+          "gold": 0.075,
+          "cash": 0.2
+        }
+      },
+      "trades": []
+    },
+    "code_only": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.55,
+        "bond": 0.19,
+        "gold": 0.08,
+        "cash": 0.18
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.55,
+          "bond": 0.19,
+          "gold": 0.08,
+          "cash": 0.18
+        }
+      },
+      "trades": []
+    },
+    "sixty_forty": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.6,
+        "bond": 0.4,
+        "gold": 0.0,
+        "cash": 0.0
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.6,
+          "bond": 0.4,
+          "gold": 0.0,
+          "cash": 0.0
+        }
+      },
+      "trades": []
+    },
+    "sp500": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 1.0,
+        "bond": 0.0,
+        "gold": 0.0,
+        "cash": 0.0
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 1.0,
+          "bond": 0.0,
+          "gold": 0.0,
+          "cash": 0.0
+        }
+      },
+      "trades": []
+    },
+    "yardeni": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.5692,
+        "bond": 0.2585,
+        "gold": 0.0431,
+        "cash": 0.1292
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.5692,
+          "bond": 0.2585,
+          "gold": 0.0431,
+          "cash": 0.1292
+        }
+      },
+      "trades": []
+    },
+    "sonders": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.67,
+        "bond": 0.18,
+        "gold": 0.05,
+        "cash": 0.1
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.67,
+          "bond": 0.18,
+          "gold": 0.05,
+          "cash": 0.1
+        }
+      },
+      "trades": []
+    },
+    "mauboussin": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.4003,
+        "bond": 0.3598,
+        "gold": 0.06,
+        "cash": 0.1799
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.4003,
+          "bond": 0.3598,
+          "gold": 0.06,
+          "cash": 0.1799
+        }
+      },
+      "trades": []
+    },
+    "elerian": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.4408,
+        "bond": 0.2025,
+        "gold": 0.0908,
+        "cash": 0.2658
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.4408,
+          "bond": 0.2025,
+          "gold": 0.0908,
+          "cash": 0.2658
+        }
+      },
+      "trades": []
+    },
+    "marks": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.3677,
+        "bond": 0.411,
+        "gold": 0.0316,
+        "cash": 0.1897
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.3677,
+          "bond": 0.411,
+          "gold": 0.0316,
+          "cash": 0.1897
+        }
+      },
+      "trades": []
+    },
+    "dalio": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.2557,
+        "bond": 0.529,
+        "gold": 0.1654,
+        "cash": 0.05
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.2557,
+          "bond": 0.529,
+          "gold": 0.1654,
+          "cash": 0.05
+        }
+      },
+      "trades": []
+    },
+    "grantham": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.2,
+        "bond": 0.48,
+        "gold": 0.12,
+        "cash": 0.2
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.2,
+          "bond": 0.48,
+          "gold": 0.12,
+          "cash": 0.2
+        }
+      },
+      "trades": []
+    },
+    "yardeni:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.6545,
+        "bond": 0.2073,
+        "gold": 0.0346,
+        "cash": 0.1037
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.6545,
+          "bond": 0.2073,
+          "gold": 0.0346,
+          "cash": 0.1037
+        }
+      },
+      "trades": []
+    },
+    "sonders:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.67,
+        "bond": 0.18,
+        "gold": 0.05,
+        "cash": 0.1
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.67,
+          "bond": 0.18,
+          "gold": 0.05,
+          "cash": 0.1
+        }
+      },
+      "trades": []
+    },
+    "mauboussin:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.4453,
+        "bond": 0.3328,
+        "gold": 0.0555,
+        "cash": 0.1664
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.4453,
+          "bond": 0.3328,
+          "gold": 0.0555,
+          "cash": 0.1664
+        }
+      },
+      "trades": []
+    },
+    "elerian:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.485,
+        "bond": 0.195,
+        "gold": 0.085,
+        "cash": 0.235
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.485,
+          "bond": 0.195,
+          "gold": 0.085,
+          "cash": 0.235
+        }
+      },
+      "trades": []
+    },
+    "marks:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.3677,
+        "bond": 0.411,
+        "gold": 0.0316,
+        "cash": 0.1897
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.3677,
+          "bond": 0.411,
+          "gold": 0.0316,
+          "cash": 0.1897
+        }
+      },
+      "trades": []
+    },
+    "dalio:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.2557,
+        "bond": 0.529,
+        "gold": 0.1654,
+        "cash": 0.05
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.2557,
+          "bond": 0.529,
+          "gold": 0.1654,
+          "cash": 0.05
+        }
+      },
+      "trades": []
+    },
+    "grantham:code": {
+      "nav": [],
+      "w": null,
+      "target": {
+        "equity": 0.2,
+        "bond": 0.48,
+        "gold": 0.12,
+        "cash": 0.2
+      },
+      "pending": {
+        "decided_on": "2026-12-28",
+        "w": {
+          "equity": 0.2,
+          "bond": 0.48,
+          "gold": 0.12,
+          "cash": 0.2
+        }
+      },
+      "trades": []
+    }
+  },
+  "gold": 3821.0,
+  "marked": "2026-12-22"
+}
