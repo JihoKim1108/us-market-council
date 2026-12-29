@@ -1,14 +1,16 @@
 {% extends "base.html.j2" %}
-{% block title %}성과 · 미국 증시 모의 운용{% endblock %}
+{% import "_fund.html.j2" as f %}
+{% block title %}성과 · 미국 위원회 분석 · 투자 노트{% endblock %}
 {% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
 {% block content %}
-<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span></p>
+{{ f.sub(page_kind) }}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 위원회 분석</span></p>
 <h1 class="ru-title">기본 규칙은 연 {{ bt.headline.base[0] }}, 최대 손실 {{ bt.headline.base[1] }}였습니다</h1>
 <p class="ru-lede">1975년부터 AI 없이 규칙만 적용한 결과입니다. AI 위원회의 실력은 앞으로 쌓이는 기록으로만 알 수 있습니다.</p></header>
 {% if live.since %}<section id="sec-live" class="ru-section card-section"><h2 class="ru-h2">모의 운용 기록</h2>
 {% if live.since %}<p>{{ live.since }}부터 {{ live.until }}까지입니다.{% if not live.chart %} 기록이 4주 쌓이면 그래프가 나옵니다.{% endif %}</p>{{ live.chart|safe }}
 <table class="us-stance fund-perf"><thead><tr><th scope="col">무엇</th><th scope="col" class="num">수익률</th><th scope="col" class="num">최대 손실</th></tr></thead><tbody>{% for r in live.rows %}<tr{% if r.main %} class="main"{% endif %}><th scope="row">{{ r.name }}</th><td class="num">{{ r.ret }}</td><td class="num">{{ r.mdd }}</td></tr>{% endfor %}</tbody></table>
-<p class="muted">AI 효과 = 최종 포트폴리오 − AI 판단을 뺀 포트폴리오</p>{% else %}<p>아직 첫 거래 전입니다. 다음 토요일 회차부터 최종 포트폴리오를 AI 판단을 뺀 포트폴리오, 기본 포트폴리오, S&P 500과 비교해 보여 줍니다.</p>{% endif %}</section>
+<p class="muted">AI 효과 = 최종 포트폴리오 − AI 판단을 뺀 포트폴리오{% if report_since %}. {{ report_since }} 결정부터 위원들이 주간 보고서를 읽고 판단합니다.{% endif %}</p>{% else %}<p>아직 첫 거래 전입니다. 다음 토요일 회차부터 최종 포트폴리오를 AI 판단을 뺀 포트폴리오, 기본 포트폴리오, S&P 500과 비교해 보여 줍니다.</p>{% endif %}</section>
 {% endif %}
 <section id="sec-backtest" class="ru-section card-section"><h2 class="ru-h2">기본 규칙의 과거 검증</h2>
 <p>1975년 1월부터 {{ bt.last }}까지입니다. 합격 기준은 결과를 보기 전에 적어 두었고, 네 가지를 모두 {{ '통과했습니다' if bt.res.passed else '통과하지는 못했습니다' }}. 규칙의 숫자를 조금씩 바꾼 {{ bt.n }}가지 중 {{ bt.ok }}가지도 같은 기준을 통과했습니다.</p>
@@ -24,6 +26,6 @@
 {% if not live.since %}<section id="sec-live" class="ru-section card-section"><h2 class="ru-h2">모의 운용 기록</h2>
 {% if live.since %}<p>{{ live.since }}부터 {{ live.until }}까지입니다.{% if not live.chart %} 기록이 4주 쌓이면 그래프가 나옵니다.{% endif %}</p>{{ live.chart|safe }}
 <table class="us-stance fund-perf"><thead><tr><th scope="col">무엇</th><th scope="col" class="num">수익률</th><th scope="col" class="num">최대 손실</th></tr></thead><tbody>{% for r in live.rows %}<tr{% if r.main %} class="main"{% endif %}><th scope="row">{{ r.name }}</th><td class="num">{{ r.ret }}</td><td class="num">{{ r.mdd }}</td></tr>{% endfor %}</tbody></table>
-<p class="muted">AI 효과 = 최종 포트폴리오 − AI 판단을 뺀 포트폴리오</p>{% else %}<p>아직 첫 거래 전입니다. 다음 토요일 회차부터 최종 포트폴리오를 AI 판단을 뺀 포트폴리오, 기본 포트폴리오, S&P 500과 비교해 보여 줍니다.</p>{% endif %}</section>
+<p class="muted">AI 효과 = 최종 포트폴리오 − AI 판단을 뺀 포트폴리오{% if report_since %}. {{ report_since }} 결정부터 위원들이 주간 보고서를 읽고 판단합니다.{% endif %}</p>{% else %}<p>아직 첫 거래 전입니다. 다음 토요일 회차부터 최종 포트폴리오를 AI 판단을 뺀 포트폴리오, 기본 포트폴리오, S&P 500과 비교해 보여 줍니다.</p>{% endif %}</section>
 {% endif %}
 {% endblock %}

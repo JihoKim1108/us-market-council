@@ -169,6 +169,8 @@ def _matches(tok: NumToken, cand: Allowed) -> bool:
     tol = tok.step / 2 + 1e-9 * max(1.0, c)
     if abs(x - c) > tol:
         return False
+    if tok.mult != 1.0 and abs(x - c) <= 1e-6 * max(1.0, c):
+        return True                    # "4.7만 명"처럼 표시값을 그대로 옮긴 경우
     # precision may not be coarser than one decimal below display precision (or 0.1% relative)
     max_step = max(10 ** -(cand.decimals - 1) if cand.decimals >= 1 else 1.0, 0.001 * c)
     if tok.mult != 1.0:

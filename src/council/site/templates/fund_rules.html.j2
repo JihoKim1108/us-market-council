@@ -1,8 +1,10 @@
 {% extends "base.html.j2" %}
-{% block title %}운용 규칙 · 미국 증시 모의 운용{% endblock %}
+{% import "_fund.html.j2" as f %}
+{% block title %}운용 규칙 · 미국 위원회 분석 · 투자 노트{% endblock %}
 {% block bodyclass %}fund{% endblock %}
 {% block content %}
-<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span></p>
+{{ f.sub(page_kind) }}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 위원회 분석</span></p>
 <h1 class="ru-title">돈은 이 규칙대로만 움직입니다</h1><p class="ru-lede">AI가 마음대로 비중을 정하지 못하게, 움직일 수 있는 폭과 책임을 미리 정해 두었습니다.</p></header>
 <section id="r-flow" class="ru-section card-section"><h2 class="ru-h2">매주 하는 일</h2><ol class="fund-steps">
 <li><b>매주 토요일</b><span>지표와 모의 계좌를 갱신하고, 위원이 정한 조건이 충족됐는지 확인합니다.</span></li>

@@ -116,7 +116,7 @@ def test_shared_design_system_markup(site):                              # RV-16
     h = site["html"]
     assert 'class="ru-site" id="site-header"' in h and 'class="ru-footer" id="site-footer"' in h
     assert 'href="vendor/research-ui/v2/tokens.css"' in h and (site["out"] / "vendor/research-ui/v2/ui.js").exists()
-    assert 'aria-current="page">미국</a>' in h.replace('" data-s="us" aria-current="page">', '" aria-current="page">')
+    assert 'data-s="inv" aria-current="page">투자 분석</a>' in h and 'aria-current="true">미국</a>' in h
 
 
 def test_latest_json_for_hub(site):                                      # RV-18

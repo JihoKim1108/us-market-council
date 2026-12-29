@@ -274,3 +274,32 @@ class FundReview(Strict):
     objection_ko: str = Field(description="이번 비중 변경이 틀릴 수 있는 가장 큰 이유 2문장 이내")
     evidence_anchor_ids: list[str] = Field(min_length=1, max_length=4)
     verdict: Literal["그대로", "절반만"]
+
+
+# ---------------------------------------------------------------- weekly report and committee reading (council.weekly)
+class WeeklyText(Strict):
+    headline_ko: str = Field(description="이번 주에 함께 일어난 일을 묶은 한 문장, 40자 이내")
+    lead_ko: str = Field(description="이번 주를 요약하는 2문장")
+    points_ko: list[str] = Field(min_length=3, max_length=3, description="핵심 사실 3개, 각각 1~2문장")
+    rates_ko: str = Field(description="금리와 물가 2~4문장")
+    growth_ko: str = Field(description="고용과 경기 2~4문장")
+    earnings_ko: str = Field(description="기업 이익과 주가 수준 2~4문장")
+    credit_ko: str = Field(description="신용, 변동성, 달러, 유가 2~4문장")
+
+
+class WeeklyView(Strict):
+    tone: Literal["긍정", "중립", "경계"]
+    read_ko: str = Field(description="보고서를 읽은 결론 한 문장, 45자 이내")
+    focus_ko: str = Field(description="보고서에서 가장 중요하게 본 사실과 그 뜻 2문장")
+    worry_ko: str = Field(description="이 해석이 틀렸다면 무엇 때문일지 1문장")
+    evidence_anchor_ids: list[str] = Field(min_length=1, max_length=3)
+
+
+class WeeklyCouncil(Strict):
+    headline_ko: str = Field(description="위원들의 해석을 묶은 한 문장, 45자 이내")
+    common_ko: str = Field(description="여러 위원이 함께 본 점 2문장 이내")
+    question_ko: str = Field(description="가장 크게 갈린 점을 질문 한 문장으로")
+    side_a_ko: str
+    side_a_agents: list[str] = Field(min_length=1, max_length=6)
+    side_b_ko: str
+    side_b_agents: list[str] = Field(min_length=1, max_length=6)

@@ -31,7 +31,7 @@ def head(base: str) -> str:
 
 
 def site_header() -> str:
-    return partial("site-header.html", CUR_HOME="", CUR_US=' aria-current="page"', CUR_KR="", CUR_APT="")
+    return partial("site-header.html", CUR_HOME="", CUR_PF="", CUR_INV=' aria-current="page"', CUR_APT="")
 
 
 def site_footer(sources_html: str, disclaimer: str, generated_html: str) -> str:

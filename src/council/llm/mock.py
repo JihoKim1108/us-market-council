@@ -108,6 +108,7 @@ class MockBackend(Backend):
         builder = {
             "brief": self._brief, "brief_moves": self._brief_moves, "r1": self._r1, "r2": self._r2, "r3": self._r3, "cio": self._cio,
             "fund_member": self._fund_member, "fund_review": self._fund_review, "fund_note": self._fund_note,
+            "weekly_report": self._weekly_report, "weekly_view": self._weekly_view, "weekly_council": self._weekly_council,
             "fidelity_answer": self._fid_answer, "fidelity_judge": self._fid_judge,
         }[stage]
         data = builder(meta)
@@ -121,6 +122,21 @@ class MockBackend(Backend):
         return RawResult(data=data, text="", usage=usage)
 
     # ------------------------------------------------------------ builders
+    def _weekly_report(self, meta) -> dict:
+        from council.weekly.report import code_text
+        t = code_text(meta["rows"])
+        return {**t, "lead_ko": t["lead_ko"] + " (테스트용)"}
+
+    def _weekly_view(self, meta) -> dict:
+        a = _pick_anchors(meta["card"], meta["anchors"], 1)[0]
+        return {"tone": "긍정" if _mid(meta["card"]) > 0 else "경계" if _mid(meta["card"]) < -1 else "중립", "read_ko": "보고서를 읽은 결론입니다. (테스트용)", "focus_ko": f"{a.label_ko} {a.display}을 봅니다.",
+                "worry_ko": "반대로 움직이면 틀립니다.", "evidence_anchor_ids": [a.anchor_id]}
+
+    def _weekly_council(self, meta) -> dict:
+        ids = meta["ids"]
+        return {"headline_ko": "위원들의 해석이 갈렸습니다. (테스트용)", "common_ko": "함께 본 점입니다.", "question_ko": "주가가 비싼가?", "side_a_ko": "이익이 받쳐 줍니다.", "side_a_agents": ids[:2],
+                "side_b_ko": "기대가 높습니다.", "side_b_agents": ids[-2:]}
+
     def _fund_member(self, meta) -> dict:
         a = _pick_anchors(meta["card"], meta["anchors"], 2)
         return {"dial": 0.5 if _mid(meta["card"]) > 0 else -0.5 if _mid(meta["card"]) < -2 else 0,

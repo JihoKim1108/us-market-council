@@ -114,7 +114,9 @@ def cmd_fund(args) -> int:
     from council import issues
     from council.fund import engine
     folder = resolve("data/fund_mock") if args.backend == "mock" else engine.FUND_DIR
-    doc = engine.run(args.date or datetime.now(issues.KST).date().isoformat(), args.backend, folder=folder)
+    from council.weekly import report, views
+    day, mock = args.date or datetime.now(issues.KST).date().isoformat(), args.backend == "mock"
+    doc = engine.run(day, args.backend, folder=folder, report=report.load(day, report.MOCK_DIR if mock else report.DIR), views=views.load(day, views.MOCK_DIR if mock else views.DIR))
     print(json.dumps({k: doc[k] for k in ("run_date", "backend", "status", "decided", "marked", "validation")}, ensure_ascii=False))
     print(json.dumps(doc["committee"].get("weights"), ensure_ascii=False))
     for w in doc["warnings"]:
@@ -125,6 +127,46 @@ def cmd_fund(args) -> int:
             fh.write(f"## 모의 운용 {doc['run_date']}\n\n- 방식 `{doc['backend']}`, 상태 **{doc['status']}**, 결정 {'함' if doc['decided'] else '없음(점검만)'}\n"
                      f"- 비중 `{doc['committee'].get('weights')}`\n- AI 호출 {len(doc['usage'])}회, 검증 `{doc['validation']}`\n" + "".join(f"- ⚠ {w}\n" for w in doc["warnings"]))
     return 0 if doc["status"] in ("ok", "ok_with_warnings") else 4
+
+
+def _today_kst() -> str:
+    from council import issues
+    return datetime.now(issues.KST).date().isoformat()
+
+
+def _summary(title: str, doc: dict) -> None:
+    for w in doc["warnings"]:
+        print(f"WARN {w}")
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        tok = sum((u.get("input_tokens") or 0) + (u.get("cache_read_tokens") or 0) + (u.get("cache_creation_tokens") or 0) for u in doc["usage"]), sum(u.get("output_tokens") or 0 for u in doc["usage"])
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"## {title} {doc['run_date']}\n\n- 방식 `{doc['backend']}`, 상태 **{doc['status']}**, AI 호출 {len(doc['usage'])}회(입력 {tok[0]:,}, 출력 {tok[1]:,} 토큰), 검증 `{doc['validation']}`\n"
+                     + "".join(f"- ⚠ {w}\n" for w in doc["warnings"]))
+
+
+def cmd_report(args) -> int:
+    """주간 보고서(사실만)."""
+    from council.weekly import indicators, report
+    mock = args.backend == "mock"
+    doc = report.run(args.date or _today_kst(), args.backend, folder=report.MOCK_DIR if mock else report.DIR, ind_path=resolve("data/indicators_mock.json") if mock else indicators.PATH)
+    print(json.dumps({k: doc[k] for k in ("run_date", "backend", "status", "data_end", "validation")}, ensure_ascii=False))
+    print(doc["text"]["headline_ko"])
+    _summary("주간 보고서", doc)
+    return 0 if doc["status"] in ("ok", "data_only") else 4
+
+
+def cmd_views(args) -> int:
+    """위원 7명이 그날 보고서를 읽고 남기는 해석."""
+    from council.weekly import report, views
+    mock = args.backend == "mock"
+    doc = views.run(args.date or _today_kst(), args.backend, folder=views.MOCK_DIR if mock else views.DIR, reports=report.MOCK_DIR if mock else report.DIR)
+    if doc is None:
+        print("보고서가 없거나 AI를 쓰지 않는 실행이라 위원회 해석을 만들지 않았습니다.")
+        return 0
+    print(json.dumps({"run_date": doc["run_date"], "status": doc["status"], "members": {k: v["tone"] for k, v in doc["members"].items()}, "validation": doc["validation"]}, ensure_ascii=False))
+    _summary("위원회 해석", doc)
+    return 0 if doc["status"] == "ok" else 4
 
 
 def cmd_site(args) -> int:
@@ -138,7 +180,10 @@ def cmd_site(args) -> int:
         out = resolve(args.out or "site_dist_mock")
     from council.fund.engine import FUND_DIR, list_decisions
     fund_dir = resolve("data/fund_mock") if backend == "mock" else FUND_DIR
-    pages = build_site(store, out, fund_dir if list_decisions(fund_dir) else None)
+    from council.weekly import indicators, report, views
+    from council.weekly import page as week_page
+    week = week_page.load(report.MOCK_DIR, views.MOCK_DIR, resolve("data/indicators_mock.json")) if backend == "mock" else week_page.load(report.DIR, views.DIR, indicators.PATH)
+    pages = build_site(store, out, fund_dir if list_decisions(fund_dir) else None, week)
     print(f"site built: {out} ({len(pages)} pages)")
     if getattr(args, "check", False):
         problems = check_site(out)
@@ -224,7 +269,8 @@ def cmd_overdue(args) -> int:
     """Exit 3 and print an issue text when the scheduled Saturday passed without a new run (D-031)."""
     from council import issues
     from council.fund.engine import list_decisions
-    o = issues.overdue(_store("claude_cli").list_runs() + list_decisions(), datetime.now(timezone.utc))
+    from council.weekly.report import list_reports
+    o = issues.overdue(_store("claude_cli").list_runs() + list_decisions() + list_reports(), datetime.now(timezone.utc))
     if not o:
         print("새 회차가 예정대로 있습니다.")
         return 0
@@ -271,6 +317,12 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
     r.add_argument("--date")
     r.set_defaults(func=cmd_fund)
+
+    for name, fn, hlp in (("report", cmd_report, "weekly fact report"), ("views", cmd_views, "the committee reads the report")):
+        w = sub.add_parser(name, help=hlp)
+        w.add_argument("--backend", default=settings()["backend"], choices=BACKENDS)
+        w.add_argument("--date")
+        w.set_defaults(func=fn)
 
     s = sub.add_parser("site", help="build static site")
     s.add_argument("--backend", default="auto", choices=BACKENDS + ["auto"])

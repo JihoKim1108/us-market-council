@@ -1,0 +1,45 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ t.headline_ko }} · 미국 주간 보고서 · 투자 노트{% endblock %}
+{% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
+{% block watermark %}{% if is_mock %}<div class="watermark" aria-hidden="true"><span>테스트 데이터</span></div>{% endif %}{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head">
+  <p class="ru-eyebrow"><span class="ru-badge us-badge">주간 보고서</span><span class="us-eyebrow-date">{{ doc.run_date }}</span></p>
+  <h1 class="ru-title">{{ t.headline_ko }}</h1>
+  <p class="ru-answer">{{ t.lead_ko }}</p>
+  <ul class="ru-facts" id="head-facts">{% for h in head %}<li><span>{{ h.label }}</span><b{% if h.cls %} class="ru-chg {{ h.cls }}"{% endif %}>{{ h.value }}</b></li>{% endfor %}</ul>
+  <div class="ru-meta"><span>시장 자료 {{ doc.data_end }}까지</span>{% if not is_latest %}<a href="{{ base }}index.html">최신 보고서</a>{% endif %}</div>
+</header>
+{% if not doc.ai %}<div class="banner banner-warn" role="alert"><strong>알림:</strong> 이번 회차는 AI가 문장을 쓰지 못해 코드가 만든 문장만 실었습니다.</div>{% endif %}
+<section class="ru-keypoints" aria-labelledby="kp-title"><h2 id="kp-title">핵심 사실</h2><ol>{% for p in t.points_ko %}<li>{{ p }}</li>{% endfor %}</ol></section>
+{% if council and council.note %}<aside class="wk-council"><p><b>AI 위원 7명은 이렇게 읽었습니다</b><span>{{ council.note.headline_ko }}</span></p><a class="ru-btn" href="{{ base }}council.html">위원회 분석</a></aside>{% endif %}
+
+<section id="sec-main" class="ru-section card-section">
+  <h2 class="ru-h2">주가와 금리</h2>
+  <figure class="xp-box xp-fig" data-xp="main" data-years="3" data-h="170"><svg role="img"></svg></figure>
+  <p><a href="{{ base }}explore.html">2006년부터 비교하기</a></p>
+</section>
+{% for s in secs %}
+<section id="{{ s.id }}" class="ru-section card-section">
+  <h2 class="ru-h2">{{ s.title }}</h2>
+  <p class="wk-text">{{ s.text }}</p>
+  <div class="ru-table-wrap"><table class="ru-table ru-compact wk-table"><thead><tr><th>지표</th><th class="num">최신</th><th class="num">직전 대비</th><th class="num">1년 전</th><th>10년 중 위치</th><th>기준</th></tr></thead><tbody>
+  {% for r in s.rows %}<tr><td>{{ r.label }}</td><td class="num" data-label="최신"><b>{{ r.now }}</b></td><td class="num" data-label="직전 대비">{% if r.chg == '—' %}—{% else %}<span class="ru-chg {{ 'up' if r.way > 0 else 'down' if r.way < 0 else 'flat' }}">{{ r.chg }}</span>{% endif %}</td><td class="num" data-label="1년 전">{{ r.y1 }}</td><td class="ru-opt" data-label="위치">{{ r.rank }}</td><td class="ru-opt" data-label="기준">{{ r.asof }}</td></tr>
+  {% endfor %}</tbody></table></div>
+  {% if s.chart %}<figure class="xp-box xp-fig" data-xp="{{ s.chart }}" data-years="3" data-h="{{ 110 if s.chart == 'jobs' else 140 }}"><svg role="img"></svg></figure>{% endif %}
+</section>
+{% endfor %}
+{% if news or moves %}<section id="sec-news" class="ru-section card-section">
+  <h2 class="ru-h2">이번 주 사건</h2>
+  {% if moves %}<h3>크게 움직인 지표와 확인된 이유</h3><ul class="wk-news">{% for m in moves %}<li><b>{{ m.display }}</b><span>{{ m.reason_ko }} <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}</a></span></li>{% endfor %}</ul>{% endif %}
+  {% if news %}{% if moves %}<h3>그 밖의 소식</h3>{% endif %}<ul class="wk-news">{% for e in news %}<li><b>{{ e.title_ko }}<small>{{ e.date }} · {{ e.category }}</small></b><span>{{ e.summary_ko }} <a href="{{ e.source_url }}" rel="noopener">{{ e.source_name }}</a></span></li>{% endfor %}</ul>{% endif %}
+</section>{% endif %}
+{% if events %}<section id="sec-calendar" class="ru-section card-section">
+  <h2 class="ru-h2">다가오는 발표</h2>
+  <ul class="wk-news">{% for e in events %}<li><b>{{ e.when }}</b><span>{{ e.event }}{% if e.prior %}<br><small>지금 값: {{ e.prior }}</small>{% endif %} <a href="{{ e.src }}" rel="noopener">공식 일정</a></span></li>{% endfor %}</ul>
+</section>{% endif %}
+<p class="muted">직전 대비는 주간 자료가 1주 전, 월간 자료가 한 달 전, 분기 자료가 직전 분기와 비교한 값입니다. bp는 0.01%p입니다. ISM 지수는 무료로 다시 실을 수 있는 자료가 없어 넣지 않습니다.</p>
+{% if is_latest %}<nav class="us-old-links" aria-label="이전 주소" hidden>{% for i, url in old_links %}<a id="{{ i }}" href="{{ url }}">{{ i }}</a>{% endfor %}</nav>{% endif %}
+<script id="xp-data" type="application/json">{{ xp|safe }}</script>
+<script src="{{ base }}vendor/research-ui/v2/explorer.js" defer></script>
+{% endblock %}
