@@ -148,6 +148,7 @@ def collect(asof: date, get: Callable[[str], Series] | None = None, db: Path | N
             continue
         obs = _transform(raw[sid], how)
         if freq == "w":
+            obs = [o for o in obs if o[0] <= end]          # 최신값, 1주 변화, 기준일이 모두 같은 날을 가리키게 한다
             v = _weekly(obs, end, n, max(d, 2))
         else:
             by = {_shift(x.isoformat()[:7], 2 if freq == "q" else 0): y for x, y in obs}          # 분기 값은 그 분기의 마지막 달에 둔다

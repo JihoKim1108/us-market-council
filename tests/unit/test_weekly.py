@@ -62,6 +62,15 @@ def test_week_change_uses_the_series_own_last_day():
     assert d["recess"] == [["2020-03-01", "2020-05-01"]]
 
 
+def test_latest_value_and_change_share_one_date():
+    """S&P 500보다 며칠 더 나온 지표도 표에서는 같은 날까지만 쓴다."""
+    late = date(2026, 12, 21)
+    d = indicators.collect(date(2026, 12, 26), lambda f: Series(f, [o for o in fake(f).observations if o[0] <= late], "x", "u") if f == "SP500" else fake(f))
+    raw = dict(fake("NASDAQCOM").observations)
+    s = next(x for x in d["series"] if x["id"] == "nasdaq")
+    assert d["end"] == s["obs"] == "2026-12-21" and s["v"][-1] == raw[late] and s["wk"] == raw[date(2026, 12, 14)]
+
+
 def test_missing_month_is_a_gap_not_a_guess():
     s = [(date(2025, 9, 1), 100.0), (date(2025, 11, 1), 101.0), (date(2026, 10, 1), 103.0), (date(2026, 11, 1), 104.0)]
     assert [d for d, _ in indicators._transform(s, "yoy")] == [date(2026, 11, 1)]

@@ -31,6 +31,7 @@
 {% endfor %}
 {% if news or moves %}<section id="sec-news" class="ru-section card-section">
   <h2 class="ru-h2">이번 주 사건</h2>
+  <p class="muted">기사 속 숫자는 기사 기준이라 위 표와 조금 다를 수 있습니다.</p>
   {% if moves %}<h3>크게 움직인 지표와 확인된 이유</h3><ul class="wk-news">{% for m in moves %}<li><b>{{ m.display }}</b><span>{{ m.reason_ko }} <a href="{{ m.source_url }}" rel="noopener">{{ m.source_name }}</a></span></li>{% endfor %}</ul>{% endif %}
   {% if news %}{% if moves %}<h3>그 밖의 소식</h3>{% endif %}<ul class="wk-news">{% for e in news %}<li><b>{{ e.title_ko }}<small>{{ e.date }} · {{ e.category }}</small></b><span>{{ e.summary_ko }} <a href="{{ e.source_url }}" rel="noopener">{{ e.source_name }}</a></span></li>{% endfor %}</ul>{% endif %}
 </section>{% endif %}
