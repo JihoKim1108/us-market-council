@@ -1,6 +1,6 @@
 # us-market-council
 
-AI 투자위원 7명이 모의 자산을 굴리는 프로젝트. 개요는 `README.md`, 설계는 `docs/fund/DESIGN.md`, 결정과 이유는 `docs/DECISIONS.md`(D-036).
+AI 투자위원 7명이 모의 자산을 굴리는 프로젝트. 개요는 `README.md`, 설계는 `docs/fund/DESIGN.md`, 결정과 이유는 `docs/DECISIONS.md`(D-036, D-037).
 
 ## 작업 규칙
 
@@ -10,7 +10,7 @@ AI 투자위원 7명이 모의 자산을 굴리는 프로젝트. 개요는 `READ
 - 화면 문장은 쉬운 한국어로 쓴다.
 - 위원은 실존 투자자의 공개 글에 나온 판단 방식을 적용한 AI다. "본인의 실제 견해가 아니다"라는 표기를 지우지 않는다.
 - 모의 실행(mock) 결과는 공개하지 않는다.
-- 지난 기록(`data/fund/`, `data/runs/`)은 고치거나 지우지 않는다. 모의 성과를 믿을 수 있는 이유가 이것이다.
+- 지난 기록(`data/fund/`, `data/runs/`, `data/reports/`, `data/views/`)은 고치거나 지우지 않는다. 모의 성과를 믿을 수 있는 이유가 이것이다.
 - 결과를 본 뒤 운용 규칙을 바꾸면 `docs/fund/DESIGN.md` 변경 기록에 이유를 남긴다.
 - AI 문장에는 비중(%)·종목·매매 지시를 쓰지 않는다. 비중은 코드만 정한다.
 - 원격 브랜치 `backup/v1-council`은 되돌림 지점이다. 지우거나 고치지 않는다.
@@ -26,8 +26,11 @@ AI 투자위원 7명이 모의 자산을 굴리는 프로젝트. 개요는 `READ
 
 서로 다른 프로젝트이고 랜딩페이지가 카드로 모아 보여준다. 공통 이름은 "투자 노트"다.
 
+위쪽 메뉴는 네 레포가 같다: 홈 · 포트폴리오(`/portfolio/`, 비중 자료와 성과·지난 비중 화면은 `kr-analyst-weekly`가 만든다) · 투자 분석(한국, 미국. 첫 화면은 주간 보고서) · 부동산. 메뉴를 바꾸려면 `partials/site-header.html`을 고치고 네 레포에 모두 복사한다.
+
 ## 명령
 
+- 매주 순서: `python -m council report`(사실만 주간 보고서) → `views`(위원 7명의 해석) → `fund`(모의 비중). 보고서에는 의견을 넣지 않는다
 - 사이트 만들고 검사: `python -m council site --check` (결과는 `site_dist/`)
 - 테스트: `python -m pytest -q`
 - 비밀값 검사: `python scripts/leak_scan.py`

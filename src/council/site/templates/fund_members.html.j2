@@ -1,9 +1,10 @@
 {% extends "base.html.j2" %}
 {% import "_fund.html.j2" as f %}
-{% block title %}위원 7명 · 미국 증시 모의 운용{% endblock %}
+{% block title %}위원 7명 · 미국 위원회 분석 · 투자 노트{% endblock %}
 {% block bodyclass %}fund{% if is_mock %} is-mock{% endif %}{% endblock %}
 {% block content %}
-<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 모의 운용</span><span class="us-eyebrow-date">{{ com.decided_on }} 결정</span></p>
+{{ f.sub(page_kind) }}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 · 위원회 분석</span><span class="us-eyebrow-date">{{ com.decided_on }} 결정</span></p>
 <h1 class="ru-title">위원 7명은 어떻게 결정하나</h1>
 <p class="ru-lede">위원마다 자기 방식으로 모의 자산을 굴립니다. 비중은 코드가 계산하고, AI는 숫자가 놓치는 한 가지만 판단합니다.</p>{{ f.legend(seg) }}</header>
 {% for m in members %}

@@ -11,9 +11,9 @@ on:
         options: [claude_cli, anthropic_api, data_only]
         default: claude_cli
       mode:
-        description: "full = run the council; site_only = rebuild and redeploy the site from committed data"
+        description: "full = run the council; report_only = weekly report and committee reading, no paper-fund decision; site_only = rebuild and redeploy from committed data"
         type: choice
-        options: [full, site_only]
+        options: [full, report_only, site_only]
         default: full
 
 permissions:
@@ -96,8 +96,16 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          python -m council fund --backend ${{ steps.backend.outputs.backend }}
-          code=$?
+          B=${{ steps.backend.outputs.backend }}
+          day=$(TZ=Asia/Seoul date +%F)      # 세 단계가 자정을 넘겨도 같은 회차로 묶는다
+          python -m council report --backend "$B" --date "$day"; report=$?
+          python -m council views --backend "$B" --date "$day"; views=$?
+          fund=0
+          if [ "${{ github.event.inputs.mode }}" != "report_only" ]; then
+            python -m council fund --backend "$B" --date "$day"; fund=$?
+          fi
+          echo "report=$report views=$views fund=$fund" >> "$GITHUB_STEP_SUMMARY"
+          code=$(( fund != 0 ? fund : report != 0 ? report : views ))
           echo "code=$code" >> "$GITHUB_OUTPUT"
           exit $code
 
@@ -106,7 +114,7 @@ jobs:
         run: |
           git config user.name "us-market-council-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fund data/history data/council.sqlite
+          git add data/fund data/history data/council.sqlite data/reports data/views data/indicators.json
           if git diff --cached --quiet; then
             echo "no data changes"
           else

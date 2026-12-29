@@ -239,7 +239,7 @@ def test_pages_build_and_pass_the_site_check(tmp_path):
     build_site(RunStore(engine.ROOT / "data/runs", engine.ROOT / "data/council.sqlite"), out, f)
     assert check_site(out) == []
     import re
-    for n in ("index", "members", "performance", "rules", "history"):
+    for n in ("index", "council", "members", "performance", "rules", "history"):
         t = (out / f"{n}.html").read_text()
         nav = t.split('class="ru-bar"')[1].split("</nav>")[0]
         ids = re.findall(r'href="#([^"]+)"', nav)

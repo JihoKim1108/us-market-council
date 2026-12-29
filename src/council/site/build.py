@@ -706,7 +706,8 @@ def _write_html(path: Path, page: str, encoding: str = "utf-8") -> None:
     path.write_text(tidy_text(page), encoding=encoding)
 
 
-def build_site(store: RunStore, out: Path, fund_dir: Path | None = None) -> list[Path]:
+def build_site(store: RunStore, out: Path, fund_dir: Path | None = None, week: dict | None = None) -> list[Path]:
+    """week: council.weekly.page.load()의 결과. 없으면 위원회 분석이 첫 화면이 된다."""
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -782,26 +783,52 @@ def build_site(store: RunStore, out: Path, fund_dir: Path | None = None) -> list
         encoding="utf-8")
     pages.append(p)
     if fund:
-        pages += build_fund(e, fund, fund_dir, out, last)
+        pages += build_fund(e, fund, fund_dir, out, last, week)
     return pages
 
 
-def build_fund(e: Environment, fund: dict, fund_dir: Path, out: Path, last: str) -> list[Path]:
-    """New first page and its siblings; the debate-era pages stay under runs/, agents/ and archive.html."""
+def build_fund(e: Environment, fund: dict, fund_dir: Path, out: Path, last: str, week: dict | None = None) -> list[Path]:
+    """주간 보고서(첫 화면), 경제지표, 위원회 분석과 그 아래 화면. 토론형 시절 페이지는 runs/, agents/, archive.html에 그대로 있다."""
     from council.fund import page as fp
-    v = fp.view(fund)
-    doc = fund["doc"]
-    old = [(i, f"{last}{page}#{i}") for page, links in MOVED.items() for i, _ in links] + [(i, f"{last}index.html#{i}") for i in ("sec-glance", "sec-debate", "sec-next", "sec-calendar", "sec-assets")]
-    gen = (f"<p>{html.escape(fmt_kst(doc['finished_at_utc']))}</p><p>매주 토요일</p>")
-    ctx = {**v, "bt": fp.backtest_vm(), "base": "", "run_base": last, "fund_page": True, "old_links": old if last else [], "last_old": last, "footer_generated": gen,
-           "og_title": v["headline"], "page_description": "실존 투자자 7명의 공개 글에 나온 방식을 규칙으로 옮긴 AI 위원들이 모의 자산을 굴린다. 투자 권유 아님."}
+    from council.weekly import indicators
+    from council.weekly import page as wp
+    v, doc = fp.view(fund), fund["doc"]
+    old = [(i, f"{last}{page}#{i}") for page, links in MOVED.items() for i, _ in links] + [(i, f"{last}index.html#{i}") for i in ("sec-glance", "sec-debate", "sec-next", "sec-assets")]
+    old = (old if last else []) + [(i, f"council.html#{i}") for i in ("sec-mix", "sec-why", "sec-how", "sec-members", "sec-change", "sec-perf")]
+    gen = lambda t: f"<p>{html.escape(fmt_kst(t))}</p><p>매주 토요일</p>"  # noqa: E731
+    common = {"run_base": last, "fund_page": True, "last_old": last}
     made = []
-    for kind, tpl in (("index", "fund_index"), ("members", "fund_members"), ("performance", "fund_performance"), ("rules", "fund_rules"), ("history", "fund_history")):
-        p = out / f"{kind}.html"
-        _write_html(p, e.get_template(f"{tpl}.html.j2").render(page_kind=kind, jump=fp.jump(kind, v), page_url=site_url() + ("" if kind == "index" else f"{kind}.html"), **ctx), encoding="utf-8")
+
+    def page(name: str, tpl: str, kind: str, base: str = "", **ctx) -> None:
+        p = out / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        _write_html(p, e.get_template(f"{tpl}.html.j2").render(page_kind=kind, base=base, page_url=site_url() + ("" if name == "index.html" else name), **{**common, **ctx}), encoding="utf-8")
         made.append(p)
+
+    w = None
+    if week:
+        w = wp.views_vm(week["views"][max(week["views"])]) if week["views"] else None
+        for d in week["docs"]:
+            r, new = wp.report_vm(d), d is week["docs"][-1]
+            c = {**r, "council": wp.views_vm(week["views"].get(d["run_date"])) if new else None, "jump": wp.report_jump(r), "footer_generated": gen(d["finished_at_utc"]), "old_links": old,
+                 "og_title": r["t"]["headline_ko"], "page_description": r["t"]["lead_ko"]}
+            (out / "data" / "reports").mkdir(parents=True, exist_ok=True)
+            (out / "data" / "reports" / f"{d['run_date']}.json").write_text(json.dumps({k: d[k] for k in ("run_date", "text", "rows", "brief", "events")}, ensure_ascii=False), encoding="utf-8")
+            page(f"w/{d['run_date']}.html", "weekly", "history", "../", is_latest=False, **c)
+            if new:
+                page("index.html", "weekly", "index", is_latest=True, **c)
+                (out / "latest.json").write_text(json.dumps(wp.latest_json(r, site_url(), published_kst(d)), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        page("explore.html", "explore", "explore", xp=indicators.dump(indicators.payload(week["ind"])), jump=[("xp", "비교 차트"), ("sec-all", "전체 지표")], footer_generated=gen(week["docs"][-1]["finished_at_utc"]),
+             og_title="미국 경제지표", page_description="S&P 500과 금리, 물가, 고용, 신용을 2006년부터 나란히 봅니다.")
+    since = next((d["committee"]["decided_on"] for d in fund["docs"] if d.get("report")), None)
+    ctx = {**v, "w": w, "bt": fp.backtest_vm(), "footer_generated": gen(doc["finished_at_utc"]), "report_since": since, "reports": wp.history_vm(week) if week else [], "og_title": v["headline"],
+           "page_description": "AI 위원 7명이 같은 주간 보고서를 읽고 각자 해석합니다. 투자 권유 아님."}
+    for kind, tpl in (("council", "council"), ("members", "fund_members"), ("performance", "fund_performance"), ("rules", "fund_rules"), ("history", "fund_history")):
+        page(f"{kind}.html", tpl, kind, jump=fp.jump(kind, {**ctx}), **ctx)
+    if not week:
+        page("index.html", "council", "council", jump=fp.jump("council", ctx), old_links=[x for x in old if not x[1].startswith("council.html")], **ctx)
+        (out / "latest.json").write_text(json.dumps(fp.latest_json(v, site_url(), published_kst(doc)), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     shutil.copytree(fund_dir, out / "data" / "fund", dirs_exist_ok=True)
-    (out / "latest.json").write_text(json.dumps(fp.latest_json(v, site_url(), published_kst(doc)), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return made
 
 
@@ -995,7 +1022,7 @@ def style_render_problems(page: str, name: str = "index.html") -> list[str]:
 
 def shell_skeleton() -> list:
     """Header/footer skeleton of the vendored partials (kept identical to the hub's by the hash check)."""
-    return shell_dom.skeleton(shell_dom.fill_partials(ui.partial("site-header.html", CUR_HOME="", CUR_US="", CUR_KR="", CUR_APT=""),
+    return shell_dom.skeleton(shell_dom.fill_partials(ui.partial("site-header.html", CUR_HOME="", CUR_PF="", CUR_INV="", CUR_APT=""),
                                                       ui.partial("site-footer.html", SOURCES="<p>x</p>",
                                                                  DISCLAIMER="<p>x</p>", GENERATED="<p>x</p>")))
 
@@ -1008,7 +1035,10 @@ def check_site(out: Path) -> list[str]:
     fund = (out / "data" / "fund").exists()
     if fund:
         from council.fund.page import FUND_IDS, FUND_PAGES
-        probs += check_page(out / "index.html", FUND_IDS)
+        from council.weekly.page import REPORT_IDS
+        probs += check_page(out / "council.html", FUND_IDS)
+        for p in [out / "index.html", *sorted((out / "w").glob("*.html"))] if (out / "explore.html").exists() else []:
+            probs += check_page(p, REPORT_IDS)
         for n in (*FUND_PAGES, "history"):
             probs += check_page(out / f"{n}.html", ["site-header", "report-head", "site-footer", "disclaimer"])
     for d in [*([] if fund else [out]), *sorted((out / "runs").glob("*"))]:
@@ -1021,6 +1051,8 @@ def check_site(out: Path) -> list[str]:
     allowed: set[str] = set()
     for af in out.glob("data/runs/*/anchors.json"):
         allowed |= {a.get("display") or "" for a in json.loads(af.read_text(encoding="utf-8")).get("anchors", [])} - {""}
+    for rf in out.glob("data/reports/*.json"):          # 보고서 표에 보이는 값(자릿수를 지표마다 고정한다)
+        allowed |= {r[k] for rs in json.loads(rf.read_text(encoding="utf-8"))["rows"].values() for r in rs for k in ("now", "prev", "chg", "y1")}
     for page in sorted(out.rglob("*.html")):
         txt = page.read_text(encoding="utf-8")
         rel = str(page.relative_to(out))

@@ -23,6 +23,7 @@ from council.schemas import FundJudgement, FundReview, PlainText
 from council.store import read_json, write_json
 from council.timing import TimingContext, annotate_released
 from council.validate import anchor_id_problems
+from council.weekly import report as weekly
 
 log = logging.getLogger(__name__)
 FUND_DIR = ROOT / "data" / "fund"
@@ -70,7 +71,8 @@ def _direction(new: dict[str, float], base: dict[str, float]) -> str:
 
 def run(run_date: str, backend_name: str, folder: Path = FUND_DIR, backend: Any = None, fetcher: Callable | None = None,
         hist_dir: Path = history.HIST_DIR, refresh_history: bool = True, earnings_kw: dict | None = None,
-        db_path: Path | None = None) -> dict[str, Any]:
+        db_path: Path | None = None, report: dict | None = None, views: dict | None = None) -> dict[str, Any]:
+    """report, views: 같은 날의 주간 보고서와 위원 해석(council.weekly). 있으면 위원이 함께 읽고, 뉴스는 다시 찾지 않는다."""
     started, asof, c = now_utc(), date.fromisoformat(run_date), members.cfg()
     if backend is None:
         backend = get_backend(backend_name)
@@ -130,7 +132,9 @@ def run(run_date: str, backend_name: str, folder: Path = FUND_DIR, backend: Any 
 
     if deciding:
         x = members.Inputs(months, sp, history._fred("cpi", hist_dir), [v for _, v in extra["BAA10Y"]], [v for _, v in extra["VIXCLS"]], avals)
-        if backend is not None:
+        if report is not None:
+            brief = report["brief"]
+        elif backend is not None:
             try:
                 brief, _u = make_brief(backend, run_date, anchors, ctx.models["brief"])
             except AuthError:
@@ -142,7 +146,7 @@ def run(run_date: str, backend_name: str, folder: Path = FUND_DIR, backend: Any 
             old, code = pm.get(i), members.plan(i, x, 0.0)
             j: dict | None = None
             if backend is not None:
-                j = _ask_member(ctx, i, code, old, ledger, brief, c)
+                j = _ask_member(ctx, i, code, old, ledger, brief, c, report, ((views or {}).get("members") or {}).get(i))
             dial = j["dial"] if j else (old or {}).get("dial", 0)
             full = members.plan(i, x, dial)
             rec = {"decided_on": run_date, "why": why[i], "dial": dial, "ai": bool(j), "code_weights": code.weights, "weights": full.weights,
@@ -189,6 +193,7 @@ def run(run_date: str, backend_name: str, folder: Path = FUND_DIR, backend: Any 
 
     doc = {"run_date": run_date, "backend": backend_name, "status": "missing_data" if missing else status, "started_at_utc": started,
            "finished_at_utc": now_utc(), "commit_sha": commit_sha(), "decided": deciding, "marked": ledger["marked"], "committee": com,
+           "report": report["run_date"] if deciding and report is not None else None,
            "members": outs, "note": note, "review": review, "brief": brief, "history_status": hist_status, "earnings_status": earn["status"],
            "events": calmod.upcoming(asof, cal), "warnings": ctx.warnings,
            "usage": ctx.usage, "validation": ctx.numbers}
@@ -203,7 +208,8 @@ def _step_numbers(steps: list[dict]) -> list[dict]:
     return [{"threshold": s["value"], "anchor_id": "step"} for s in steps if isinstance(s["value"], (int, float))]
 
 
-def _ask_member(ctx: Ctx, i: str, code: members.Plan, old: dict | None, ledger: dict, brief: dict, c: dict) -> dict | None:
+def _ask_member(ctx: Ctx, i: str, code: members.Plan, old: dict | None, ledger: dict, brief: dict, c: dict,
+                report: dict | None = None, view: dict | None = None) -> dict | None:
     card, proc, mc = all_cards()[i], procedures()[i], c["members"][i]
     acc, base = book.perf(ledger["accounts"][i]), book.perf(ledger["accounts"]["base"])
     if acc and base:
@@ -223,9 +229,10 @@ def _ask_member(ctx: Ctx, i: str, code: members.Plan, old: dict | None, ledger: 
         ctx, "fund_member", i, render("fund_member_system", card=card, card_text=card_prompt_text(card), procedure=proc["text"],
                                       dial_ko=mc["dial_ko"], plus_ko=mc["plus_ko"]),
         render("fund_member", run_date=ctx.run_date, steps=code.steps, anchors_table=ctx.table, brief_text=brief_text(brief),
-               account_text=account, previous_text=previous),
+               account_text=account, previous_text=previous, report_text=weekly.report_text(report) if report else "",
+               view_text=f"{view['tone']}: {view['read_ko']} {view['focus_ko']} 틀릴 수 있는 점: {view['worry_ko']}" if view else ""),
         FundJudgement, ctx.models["agent"], meta={"card": card, "anchors": ctx.anchors}, semantic=sem,
-        extra_thresholds=_step_numbers(code.steps), enums={"anchor_id": ctx.anchor_ids, "evidence_anchor_ids": ctx.anchor_ids})
+        extra_thresholds=_step_numbers(code.steps) + (weekly.thresholds(report) if report else []), enums={"anchor_id": ctx.anchor_ids, "evidence_anchor_ids": ctx.anchor_ids})
     return parsed.model_dump() if parsed else None
 
 

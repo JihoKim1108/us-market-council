@@ -25,6 +25,7 @@ make verify                # 테스트·스텁 검사·mock 실행·사이트 �
 make serve                 # http://localhost:8765 에서 site_dist 미리보기
 ```
 - 날짜 지정: `.venv/bin/python -m council fund --backend claude_cli --date 2027-01-02`
+- 보고서와 위원회 해석만: `-m council report`, `-m council views` (Actions에서는 `mode=report_only`)
 - 이전 토론형 회차 실행: `-m council run`(사이트의 첫 화면에는 나오지 않는다)
 - 데이터만: `--backend data_only`
 

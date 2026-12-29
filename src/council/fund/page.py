@@ -15,7 +15,7 @@ from council.personas import all_cards
 from council.store import read_json
 
 FUND_PAGES = ("members", "performance", "rules")
-FUND_IDS = ["site-header", "report-head", "sec-mix", "sec-calc", "sec-why", "sec-how", "sec-members", "sec-split", "sec-change", "sec-perf",
+FUND_IDS = ["site-header", "report-head", "sec-mix", "sec-calc", "sec-why", "sec-how", "sec-members", "sec-change", "sec-perf",
             "site-footer", "disclaimer"]
 OP_KO = {">": "넘으면", "<": "밑돌면", ">=": "이상이면", "<=": "이하면"}
 ACCOUNT_KO = {"committee": "최종 포트폴리오", "code_only": "AI 판단을 뺀 포트폴리오", "base": "기본 포트폴리오", "sixty_forty": "주식 60·채권 40", "sp500": "S&P 500"}
@@ -25,9 +25,7 @@ FRAME_KO = {"sonders": "경제 지표와 시장의 폭", "yardeni": "기업 이�
             "marks": "신용과 투자 심리", "dalio": "빚과 통화", "grantham": "비싸면 결국 내려온다"}
 PLAIN_KO = (("하이일드 스프레드(OAS)", "신용 낮은 회사채의 가산금리"), ("선행 EPS 4주 변화율(이익 수정 방향 대용치)", "이익 전망의 4주 변화"), ("S&P 500 선행 12개월 P/E", "S&P 500 PER(앞으로 1년 이익 기준)"),
             ("S&P 500 분기 EPS 증가율(Q4 2026 추정)", "S&P 500 분기 이익 증가율(추정)"), ("10년 실질금리(TIPS)", "물가를 뺀 10년 금리"), ("달러 지수(광의)", "달러 지수"))
-JUMP = {"index": [("sec-mix", "지금 비중"), ("sec-why", "왜 이렇게 담았나"), ("sec-how", "비중을 정한 과정"), ("sec-members", "위원 7명의 비중"), ("sec-split", "크게 갈린 지점"), ("sec-change", "다시 결정할 조건"), ("sec-perf", "성과")],
-        "rules": [("r-flow", "매주 하는 일"), ("r-base", "기본 포트폴리오"), ("r-limits", "AI 위원회의 권한"), ("r-ai", "AI가 정하는 것"), ("r-limit", "실제 돈에 쓰기 전에")],
-        "history": [("h-list", "모의 운용"), ("h-old", "이전 방식(토론형)")]}
+JUMP = {"rules": [("r-flow", "매주 하는 일"), ("r-base", "기본 포트폴리오"), ("r-limits", "AI 위원회의 권한"), ("r-ai", "AI가 정하는 것"), ("r-limit", "실제 돈에 쓰기 전에")]}
 
 
 def plain(label: str) -> str:
@@ -43,6 +41,11 @@ def jump(kind: str, v: dict) -> list[tuple[str, str]]:
     if kind == "performance":
         live, rest = [("sec-live", "모의 운용 기록")], [("sec-backtest", "과거 검증"), ("sec-caveats", "그대로 믿으면 안 되는 이유")]
         return live + rest if v["live"]["since"] else rest + live
+    if kind == "council":
+        week = ([("sec-split", "가장 크게 갈린 점")] if v["w"]["note"] else []) + [("sec-views", "위원 7명의 해석")] if v.get("w") else []
+        return week + [("sec-mix", "모의 비중"), ("sec-why", "왜 이렇게 담았나"), ("sec-how", "비중을 정한 과정"), ("sec-members", "위원 7명의 모의 비중"), ("sec-change", "다시 결정할 조건"), ("sec-perf", "성과")]
+    if kind == "history":
+        return ([("h-reports", "주간 보고서")] if v.get("reports") else []) + [("h-list", "모의 포트폴리오"), ("h-old", "이전 방식(토론형)")]
     return JUMP[kind]
 
 

@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% block title %}미국 경제지표 · 투자 노트{% endblock %}
+{% block bodyclass %}fund{% endblock %}
+{% block content %}
+<header class="ru-report-head" id="report-head"><p class="ru-eyebrow"><span class="ru-badge us-badge">미국 시장</span></p><h1 class="ru-title">경제지표</h1></header>
+<section id="xp">
+  <noscript><p class="muted">비교 차트는 자바스크립트가 필요합니다. 최신 값은 주간 보고서의 표에 있습니다.</p></noscript>
+  <div class="xp-ctl"><div class="xp-sets" role="group" aria-label="비교 묶음"></div><div class="xp-range" role="group" aria-label="기간"></div></div>
+  <div class="xp-box">
+    <h2 class="xp-name"></h2><p class="xp-why"></p>
+    <figure class="xp-fig"><svg role="img"></svg></figure>
+    <p class="xp-cap"><i></i>경기침체 기간(NBER)</p>
+    <table class="xp-table xp-stat"><thead><tr><th scope="col">지표</th><th scope="col" class="num">최신</th><th scope="col" class="num">3개월 변화</th><th scope="col" class="num">1년 변화</th><th scope="col">위치</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+<section id="sec-all" class="ru-section card-section">
+  <h2 class="ru-h2">전체 지표</h2>
+  <p class="muted">지표 이름을 누르면 위 차트에 나옵니다. 이어서 누르면 세 개까지 함께 볼 수 있습니다.</p>
+  <table class="xp-table xp-all" id="xp-all"></table>
+  <p class="muted">일별 자료는 한 주에 한 번 값으로 줄였습니다. S&amp;P 500은 최근 10년, 하이일드 가산금리는 최근 3년만 공개됩니다. PER은 FactSet 주간 보고서에서 모은 값이라 2026년 9월부터 있습니다.</p>
+</section>
+<script id="xp-data" type="application/json">{{ xp|safe }}</script>
+<script src="{{ base }}vendor/research-ui/v2/explorer.js" defer></script>
+{% endblock %}

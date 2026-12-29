@@ -50,6 +50,7 @@ def test_overdue_boundaries():
 
 def test_overdue_command_exit_code(monkeypatch, capsys):
     monkeypatch.setattr("council.fund.engine.list_decisions", lambda *a: [])      # the repo's own fund issues must not matter
+    monkeypatch.setattr("council.weekly.report.list_reports", lambda *a: [])
     class S:
         def list_runs(self):
             return ["2020-01-04"]

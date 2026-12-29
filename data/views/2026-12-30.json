@@ -1,0 +1,231 @@
+{
+  "run_date": "2026-12-30",
+  "backend": "claude_cli",
+  "status": "ok",
+  "started_at_utc": "2026-12-29T15:16:41Z",
+  "finished_at_utc": "2026-12-29T15:17:01Z",
+  "commit_sha": "fafa809c8c7517e46a7e7ce94b96b7dcb27ca402",
+  "members": {
+    "yardeni": {
+      "tone": "긍정",
+      "read_ko": "이익이 받치는 강세, 금리는 경계할 변수입니다",
+      "focus_ko": "앞으로 1년 주당이익 예상치가 4주 동안 1.0% 높아지고 3분기 성장률도 4.3%여서, '광란의 20년대'라는 성장 중심의 기본 그림은 살아 있다고 봅니다. 다만 주가 수준 16.9배는 최근 급등 전인 12월 18일 값이므로, 주가가 이익보다 계속 빠르게 오르면 과열 뒤 급락(멜트업 뒤 멜트다운) 위험이 커질 수 있습니다.",
+      "worry_ko": "10년 국채 금리가 5.04%에서 더 치솟아 주가 수준을 누르고 일자리 감소까지 이어져 이익 전망이 꺾인다면, 이 낙관적인 해석은 틀릴 수 있습니다.",
+      "evidence_anchor_ids": [
+        "fwd_eps_chg_4w_pct",
+        "gdp_real_saar",
+        "ust10y"
+      ]
+    },
+    "sonders": {
+      "tone": "중립",
+      "read_ko": "해고는 적지만 채용이 식어 낙관은 조심스럽습니다",
+      "focus_ko": "새 실업수당 신청 4주 평균은 18.4만 건으로 매우 낮지만, 일자리는 11월에 6천 명 줄어 해고는 적어도 새로 뽑는 힘은 약해진 모습입니다. 근원 PCE 물가까지 3.4%로 높아져, 주가가 한 주 동안 크게 올랐어도 더 많은 업종과 종목이 함께 오르는지 확인하기 전에는 경기와 시장이 모두 튼튼하다고 보기 이릅니다.",
+      "worry_ko": "실업수당 신청이 계속 낮고 소비가 버티는 가운데 고용이 다시 늘고 상승이 여러 업종으로 넓게 퍼진다면, 지금의 신중한 해석은 지나친 것이 됩니다.",
+      "evidence_anchor_ids": [
+        "claims_4wk",
+        "payrolls_chg",
+        "core_pce_yoy"
+      ]
+    },
+    "mauboussin": {
+      "tone": "경계",
+      "read_ko": "낮아 보이는 PER만으로 싸다고 보기 어렵습니다",
+      "focus_ko": "12월 18일 기준 주가는 예상 이익의 16.9배로 낮아 보이지만, 여기에는 이익이 계속 잘 늘 것이라는 기대가 깔려 있어 4분기 증가율 추정치 29.1% 같은 빠른 속도가 오래가지 못하면 싸다는 판단도 약해질 수 있습니다. 게다가 물가를 뺀 10년 금리가 2.87%로 매우 높아 먼 미래에 벌 돈의 현재 가치가 줄어들기 때문에, 주가가 정당화되려면 기업이 투자한 돈으로 자본비용(돈을 쓰는 대가)보다 더 많이 벌어야 합니다.",
+      "worry_ko": "AI 관련 대규모 투자가 자본비용을 확실히 웃도는 수익을 내고 이익 전망이 계속 높아진다면, 과거의 일반적인 확률(기저율)을 중시한 이 해석은 지나치게 조심스러운 것이 될 수 있습니다.",
+      "evidence_anchor_ids": [
+        "fwd_pe",
+        "eps_growth_q",
+        "real10y"
+      ]
+    },
+    "elerian": {
+      "tone": "경계",
+      "read_ko": "주가 반등보다 끈적한 물가와 금리 부담이 큽니다.",
+      "focus_ko": "근원 PCE가 1년 전보다 3.4%로 다시 높아졌고 10년 국채 금리는 5.04%여서, 금리가 높게 머물며 기업과 가계의 돈 빌리는 부담을 키우는 역풍이 될 수 있습니다. 여기에 유가까지 1주 새 +11.5% 올라, 물가는 더 오르고 경기는 약해지는 조합에 대비해 한쪽에 치우치지 않는 태도가 필요해 보입니다.",
+      "worry_ko": "호르무즈 공급 불안이 풀려 유가와 물가가 함께 내려가고 장기금리가 안정된다면, 탄탄한 기업 이익과 낮아진 하이일드 가산금리가 보여주듯 제가 시장의 버티는 힘을 과소평가한 것일 수 있습니다.",
+      "evidence_anchor_ids": [
+        "core_pce_yoy",
+        "ust10y",
+        "wti_chg_1w_pct"
+      ]
+    },
+    "marks": {
+      "tone": "경계",
+      "read_ko": "높은 금리에 비해 시장의 위험 경계는 느슨해 보입니다",
+      "focus_ko": "10년 국채 금리가 5.04%로 높은데도 하이일드 가산금리는 3.53%p로 1주 전보다 내려, 돈을 빌려주는 쪽이 위험의 대가를 덜 요구한 모습입니다. 도취라고 단정할 정도는 아니지만, 안전한 국채의 이자가 이만큼 높으면 주식에는 더 넉넉한 보상을 따져 보며 종목을 가려 보는 신중함이 필요하다고 봅니다.",
+      "worry_ko": "4분기 이익이 29.1% 늘 것이라는 추정처럼 기업 이익이 계속 강하고 주가 수준도 10년 평균보다 낮게 유지된다면, 이 신중론은 너무 이른 것일 수 있습니다.",
+      "evidence_anchor_ids": [
+        "ust10y",
+        "hy_oas",
+        "erp_proxy"
+      ]
+    },
+    "dalio": {
+      "tone": "경계",
+      "read_ko": "주가는 올랐지만 높은 장기금리가 부담입니다",
+      "focus_ko": "30년 국채 금리가 5.43%이고 4주 동안 +19bp 올랐는데, 보도는 10년 금리 상승 이유로 국채 입찰 수요 부진과 대규모 발행을 들었습니다. 달러가 아직 크게 약해지지 않아 신뢰가 무너진 단계로 보기는 이르지만, 나라가 빚을 내는 비용이 커지면 이자와 빚이 서로 불어나는 고리가 생겨 주식에도 부담이 될 수 있습니다.",
+      "worry_ko": "국채를 사려는 수요가 다시 튼튼해져 장기금리가 안정되고 기업 이익이 계속 빠르게 늘면, 이 경계는 지나친 것이 될 수 있습니다.",
+      "evidence_anchor_ids": [
+        "ust30y",
+        "ust30y_chg_4w_bp",
+        "usd_broad_chg_4w_pct"
+      ]
+    },
+    "grantham": {
+      "tone": "경계",
+      "read_ko": "낮아 보이는 PER보다 높은 실질금리가 더 무겁습니다",
+      "focus_ko": "선행 P/E는 16.9배로 10년 평균 19.1배보다 낮지만, 이 배수는 4분기 이익이 29.1% 늘 것이라는 식의 강한 이익 전망에 기대고 있어 싸다고 안심하기 어렵습니다. 물가를 뺀 10년 금리가 2.87%로 높아 미래 이익의 현재 가치를 깎는 힘이 커졌고, 과거 거품처럼 이익이 꺾이면 이익과 배수가 함께 내려갈 수 있다고 봅니다.",
+      "worry_ko": "AI 투자가 높은 이익률을 오래 유지해 주는 것으로 확인된다면, 평균으로 되돌아간다는 제 가정과 경계가 지나친 것이 될 수 있습니다.",
+      "evidence_anchor_ids": [
+        "real10y",
+        "fwd_pe",
+        "eps_growth_q"
+      ]
+    }
+  },
+  "note": {
+    "headline_ko": "이익 전망은 강하지만 높은 금리가 부담이라는 경계가 우세합니다",
+    "common_ko": "야데니, 모부신, 엘 에리언, 막스, 달리오, 그랜섬 위원은 높은 금리가 주식이나 경제에 부담이 될 수 있다고 함께 보았습니다. 다만 야데니 위원은 이를 강세 속에서 경계할 변수로 보았고, 나머지 위원은 더 무거운 부담으로 보았습니다.",
+    "question_ko": "강한 이익 전망을 믿고 지금의 주가 흐름을 긍정적으로 볼 수 있습니까?",
+    "side_a_ko": "앞으로 1년 주당이익 예상치가 4주 동안 1.0% 높아지고 3분기 성장률도 4.3%여서, 성장 중심의 강세 그림이 살아 있다고 봅니다. 다만 주가가 이익보다 계속 빠르게 오르면 과열 뒤 급락할 위험이 커질 수 있다고 덧붙였습니다.",
+    "side_a_agents": [
+      "yardeni"
+    ],
+    "side_b_ko": "주가가 예상 이익의 16.9배로 낮아 보여도 강한 이익 전망에 기댄 값이라 싸다고 안심하기 어렵다고 봅니다. 물가를 뺀 10년 금리가 2.87%로 높아 미래 이익의 현재 가치도 줄어든다고 설명합니다.",
+    "side_b_agents": [
+      "mauboussin",
+      "grantham"
+    ]
+  },
+  "warnings": [],
+  "usage": [
+    {
+      "call_id": "weekly_view:sonders:0",
+      "stage": "weekly_view",
+      "agent": "sonders",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 740,
+      "cache_read_tokens": 3321,
+      "cache_creation_tokens": 9297,
+      "cost_usd": 0.0449241,
+      "duration_ms": 5177,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:yardeni:0",
+      "stage": "weekly_view",
+      "agent": "yardeni",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1096,
+      "cache_read_tokens": 3286,
+      "cache_creation_tokens": 9296,
+      "cost_usd": 0.0484766,
+      "duration_ms": 7571,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:mauboussin:0",
+      "stage": "weekly_view",
+      "agent": "mauboussin",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 1284,
+      "cache_read_tokens": 3335,
+      "cache_creation_tokens": 9295,
+      "cost_usd": 0.0503575,
+      "duration_ms": 8775,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:elerian:0",
+      "stage": "weekly_view",
+      "agent": "elerian",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 500,
+      "cache_read_tokens": 3350,
+      "cache_creation_tokens": 9297,
+      "cost_usd": 0.042526999999999995,
+      "duration_ms": 3373,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:marks:0",
+      "stage": "weekly_view",
+      "agent": "marks",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 471,
+      "cache_read_tokens": 3693,
+      "cache_creation_tokens": 9296,
+      "cost_usd": 0.0422673,
+      "duration_ms": 3148,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:dalio:0",
+      "stage": "weekly_view",
+      "agent": "dalio",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 472,
+      "cache_read_tokens": 3332,
+      "cache_creation_tokens": 9296,
+      "cost_usd": 0.0422412,
+      "duration_ms": 3110,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_view:grantham:0",
+      "stage": "weekly_view",
+      "agent": "grantham",
+      "model": "sonnet",
+      "model_reported": "claude-sonnet-5-6",
+      "input_tokens": 2,
+      "output_tokens": 477,
+      "cache_read_tokens": 3556,
+      "cache_creation_tokens": 9296,
+      "cost_usd": 0.0423136,
+      "duration_ms": 3112,
+      "attempts": 1,
+      "ok": true
+    },
+    {
+      "call_id": "weekly_council:-:0",
+      "stage": "weekly_council",
+      "agent": "",
+      "model": "opus",
+      "model_reported": "claude-opus-5-6",
+      "input_tokens": 2,
+      "output_tokens": 682,
+      "cache_read_tokens": 893,
+      "cache_creation_tokens": 7200,
+      "cost_usd": 0.07142659999999999,
+      "duration_ms": 5425,
+      "attempts": 1,
+      "ok": true
+    }
+  ],
+  "validation": {
+    "initial_violations": 0,
+    "final_violations": 0,
+    "regenerations": 0,
+    "quotes_removed": 0,
+    "schema_retries": 0
+  }
+}
