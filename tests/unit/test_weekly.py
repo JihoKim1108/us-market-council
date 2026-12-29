@@ -112,8 +112,10 @@ def test_members_read_the_same_report(made):
 
 def test_fund_members_get_the_report(made, tmp_path, monkeypatch):
     from council.fund import engine
+    from council.data.earnings import add_earnings_anchors
     _, doc, v = made
     seen = []
+    add_earnings_anchors([], date(2026, 11, 28), tmp_path / "c.sqlite", get=fixture_earnings_get, text_of=fixture_earnings_text)      # 4주 전 자료
 
     class Spy(MockBackend):
         def raw_call(self, system, user, *a, **k):
