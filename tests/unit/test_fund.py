@@ -238,6 +238,14 @@ def test_pages_build_and_pass_the_site_check(tmp_path):
         _run(d, f, b, tmp_path)
     build_site(RunStore(engine.ROOT / "data/runs", engine.ROOT / "data/council.sqlite"), out, f)
     assert check_site(out) == []
+    import re
+    for n in ("index", "members", "performance", "rules", "history"):
+        t = (out / f"{n}.html").read_text()
+        nav = t.split('class="ru-bar"')[1].split("</nav>")[0]
+        ids = re.findall(r'href="#([^"]+)"', nav)
+        assert nav.count('aria-current="page"') == 1 and ids and all(f'id="{i}"' in t for i in ids), n
+    idx = (out / "index.html").read_text()
+    assert "jihokim1108.github.io/portfolio/" in idx and "data-asset" not in idx      # 계산기는 한 곳에만 둔다
     idx = (out / "index.html").read_text()
     assert "본인의 실제 견해가 아닙니다" in idx and "테스트 데이터" in idx and 'id="sec-scorecard"' in idx
     assert "투자 권유" in (out / "rules.html").read_text() and "S&amp;P 500보다 낮았습니다" in (out / "performance.html").read_text().replace("S&P", "S&amp;P")
@@ -249,3 +257,12 @@ def test_pages_build_and_pass_the_site_check(tmp_path):
 
 def test_next_decision_is_the_first_saturday():
     assert page.next_saturday_month("2026-12-28") == "2027-01-02" and page.next_saturday_month("2027-01-02") == "2027-02-06"
+
+
+def test_headline_is_built_from_the_numbers():
+    com = {"weights": {"equity": 0.54, "bond": 0.19, "gold": 0.08, "cash": 0.19}, "base": {"equity": 0.6, "bond": 0.125, "gold": 0.075, "cash": 0.2},
+           "code_only": {"equity": 0.55, "bond": 0.19, "gold": 0.08, "cash": 0.18}}
+    head, ans = page.headline(com)
+    assert head == "기본보다 미국 주식은 6%p 적게, 미 국채는 6.5%p 많이 담았습니다" and "최대 1%p" in ans
+    same = {**com, "weights": com["base"], "code_only": com["base"]}
+    assert "거의 그대로" in page.headline(same)[0] and "바꾸지 않았습니다" in page.headline(same)[1]

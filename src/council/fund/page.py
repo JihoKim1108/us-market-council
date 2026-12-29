@@ -15,10 +15,47 @@ from council.personas import all_cards
 from council.store import read_json
 
 FUND_PAGES = ("members", "performance", "rules")
-FUND_IDS = ["site-header", "report-head", "sec-mix", "sec-calc", "sec-why", "sec-members", "sec-split", "sec-change", "sec-perf",
+FUND_IDS = ["site-header", "report-head", "sec-mix", "sec-calc", "sec-why", "sec-how", "sec-members", "sec-split", "sec-change", "sec-perf",
             "site-footer", "disclaimer"]
 OP_KO = {">": "넘으면", "<": "밑돌면", ">=": "이상이면", "<=": "이하면"}
 ACCOUNT_KO = {"committee": "최종 포트폴리오", "code_only": "AI 판단을 뺀 포트폴리오", "base": "기본 포트폴리오", "sixty_forty": "주식 60·채권 40", "sp500": "S&P 500"}
+
+
+FRAME_KO = {"sonders": "경제 지표와 시장의 폭", "yardeni": "기업 이익과 성장", "elerian": "금리와 중앙은행", "mauboussin": "주가에 담긴 기대",
+            "marks": "신용과 투자 심리", "dalio": "빚과 통화", "grantham": "비싸면 결국 내려온다"}
+PLAIN_KO = (("하이일드 스프레드(OAS)", "신용 낮은 회사채의 가산금리"), ("선행 EPS 4주 변화율(이익 수정 방향 대용치)", "이익 전망의 4주 변화"), ("S&P 500 선행 12개월 P/E", "S&P 500 PER(앞으로 1년 이익 기준)"),
+            ("S&P 500 분기 EPS 증가율(Q4 2026 추정)", "S&P 500 분기 이익 증가율(추정)"), ("10년 실질금리(TIPS)", "물가를 뺀 10년 금리"), ("달러 지수(광의)", "달러 지수"))
+JUMP = {"index": [("sec-mix", "지금 비중"), ("sec-why", "왜 이렇게 담았나"), ("sec-how", "비중을 정한 과정"), ("sec-members", "위원 7명의 비중"), ("sec-split", "크게 갈린 지점"), ("sec-change", "다시 결정할 조건"), ("sec-perf", "성과")],
+        "rules": [("r-flow", "매주 하는 일"), ("r-base", "기본 포트폴리오"), ("r-limits", "AI 위원회의 권한"), ("r-ai", "AI가 정하는 것"), ("r-limit", "실제 돈에 쓰기 전에")],
+        "history": [("h-list", "모의 운용"), ("h-old", "이전 방식(토론형)")]}
+
+
+def plain(label: str) -> str:
+    for a, b in PLAIN_KO:
+        label = label.replace(a, b)
+    return label
+
+
+def jump(kind: str, v: dict) -> list[tuple[str, str]]:
+    """이동 바의 목차."""
+    if kind == "members":
+        return [(m["id"], m["short"]) for m in v["members"]]
+    if kind == "performance":
+        live, rest = [("sec-live", "모의 운용 기록")], [("sec-backtest", "과거 검증"), ("sec-caveats", "그대로 믿으면 안 되는 이유")]
+        return live + rest if v["live"]["since"] else rest + live
+    return JUMP[kind]
+
+
+def headline(com: dict) -> tuple[str, str]:
+    """제목과 답은 AI가 아니라 숫자로 만든다. 기본 비중보다 2%p 이상 달라진 자산만 말한다."""
+    c = members.cfg()["assets"]
+    d = {a: round(com["weights"][a] * 100) - com["base"][a] * 100 for a in ASSETS}
+    say = lambda a: f"{josa(c[a]['label_ko'], '은', '는')} {num(round(abs(d[a]), 1))}%p {'많이' if d[a] > 0 else '적게'}"  # noqa: E731
+    big = sorted((a for a in ASSETS if abs(d[a]) >= 2), key=lambda a: d[a])
+    head = f"기본보다 {', '.join(say(a) for a in ([big[0], big[-1]] if len(big) > 1 else big))} 담았습니다" if big else "기본 비중을 거의 그대로 따릅니다"
+    ai = max(abs(com["weights"][a] - com["code_only"][a]) for a in ASSETS) * 100
+    tail = f"AI의 판단이 바꾼 폭은 자산마다 최대 {num(round(ai, 1))}%p이고, 나머지는 코드가 계산했습니다." if ai >= 0.5 else "AI의 판단은 비중을 바꾸지 않았습니다. 모두 코드가 계산한 값입니다."
+    return head, ", ".join(f"{c[a]['label_ko']} {round(com['weights'][a] * 100)}%" for a in ASSETS) + "입니다. " + tail
 
 
 def pct(x: float, d: int = 1, sign: bool = False) -> str:
@@ -77,7 +114,7 @@ def exits_vm(doc: dict, amap: dict) -> list[dict]:
             if not a or a["value"] is None:
                 continue
             gap = abs(a["value"] - e["threshold"]) / max(abs(e["threshold"]), 1e-6)
-            out.append({"who": short(i), "id": i, "cond": f"{a['label_ko']} {fmt_threshold(e['threshold'], a)} {OP_KO[e['op']]}",
+            out.append({"who": short(i), "id": i, "cond": f"{plain(a['label_ko'])} {fmt_threshold(e['threshold'], a)} {OP_KO[e['op']]}",
                         "now": a["display"], "why": e["meaning_ko"], "gap": gap})
     return sorted(out, key=lambda x: x["gap"])
 
@@ -89,10 +126,10 @@ def member_vm(i: str, doc: dict, ledger: dict, amap: dict) -> dict:
     d = m["dial"]
     dial = ("AI 판단 없음(코드 계산만)" if not m["ai"] else "더한 판단 없음" if d == 0 else
             f"{mc['dial_ko']} {'+' if d > 0 else '−'}{abs(d):g}: {mc['plus_ko'] if d > 0 else mc['minus_ko']}")
-    return {"id": i, "short": short(i), "name_en": card["name_en"], "frame": card["framework_ko"], "seg": seg(m["weights"]), "code_seg": seg(m["code_weights"]),
+    return {"id": i, "short": short(i), "name_en": card["name_en"], "frame": FRAME_KO.get(i, card["framework_ko"]), "ai_short": "코드 계산만" if not m["ai"] else "AI 조정 없음" if d == 0 else "AI가 조정", "seg": seg(m["weights"]), "code_seg": seg(m["code_weights"]),
             "equity": round(m["weights"]["equity"] * 100), "steps": [{**s, "value": num(s["value"])} for s in m["steps"]], "dial": dial, "dial_v": d, "ai": m["ai"],
             "moved": seg(m["weights"]) != seg(m["code_weights"]), "reason": m["reason_ko"], "against": m["against_ko"], "lesson": m["lesson_ko"], "decided_on": m["decided_on"], "why": m["why"],
-            "evidence": [f"{amap[a]['label_ko']} {amap[a]['display']}" for a in m["evidence_anchor_ids"] if a in amap],
+            "evidence": [f"{plain(amap[a]['label_ko'])} {amap[a]['display']}" for a in m["evidence_anchor_ids"] if a in amap],
             "exits": [e for e in exits_vm({"members": {i: m}}, amap)], "proc": proc, "docs": card["sources"],
             "share": pct(doc["committee"]["shares"][i], 0), "ret": pct(p["ret"], 1, True) if p else None,
             "vs": pct(p["ret"] - b["ret"], 1, True).replace("%", "%p") if p and b else None,
@@ -205,6 +242,7 @@ def view(f: dict) -> dict:
     if com["authority_ko"].startswith("기록이"):      # wording stored with the 2026-12-28 issue; the record itself is not edited
         com = {**com, "authority_ko": f"첫 {c['authority']['review_months']}개월은 {com['authority']['share']:.0%}로 고정합니다."}
     note = doc.get("note") or fallback_note(com)
+    head, ans = headline(com)
     prev = com.get("previous")
     ms = sorted((member_vm(i, doc, ledger, amap) for i in agent_ids()), key=lambda m: -m["equity"])
     rows = [{"id": a, "label": c["assets"][a]["label_ko"], "meaning": c["assets"][a]["meaning_ko"], "etf": ", ".join(c["assets"][a]["etf"]), "now": round(com["weights"][a] * 100),
@@ -212,17 +250,18 @@ def view(f: dict) -> dict:
              "code": round(com["code_only"][a] * 100)} for a in ASSETS]
     hist = [{"date": d["run_date"], "decided": d["decided"], "seg": seg(d["committee"]["weights"]), "head": (d.get("note") or fallback_note(d["committee"]))["headline_ko"],
              "why": ", ".join(sorted({m["why"] for m in d["members"].values() if m["decided_on"] == d["run_date"]}))} for d in reversed(f["docs"]) if d["committee"]]
-    return {"doc": doc, "com": com, "note": note, "rows": rows, "members": ms, "exits": exits_vm(doc, amap)[:4], "exits_n": sum(len(m["exits"]) for m in ms), "seg": seg(com["weights"]),
+    moved = sum(m["ai"] and m["dial_v"] != 0 for m in ms)
+    ai_text = f"7명 중 {moved}명은 AI가 코드 계산을 조정했고, {7 - moved}명은 계산대로 두었습니다." if moved else "이번에는 7명 모두 코드가 계산한 비중 그대로입니다."
+    return {"doc": doc, "com": com, "note": note, "headline": head, "answer": ans, "ai_text": ai_text, "rows": rows, "members": ms, "exits": exits_vm(doc, amap)[:4], "exits_n": sum(len(m["exits"]) for m in ms), "seg": seg(com["weights"]),
             "share_pct": pct(com["authority"]["share"], 0), "cap": pct(com["authority"]["cap"], 0).replace("%", "%p"), "next": next_saturday_month(com["decided_on"]), "live": live_vm(ledger), "history": hist, "is_mock": doc["backend"] == "mock",
-            "ai_any": any(m["ai"] for m in ms), "ai_n": sum(m["ai"] for m in ms), "cfg": c, "review": doc.get("review"), "weak": [r["label"] for r in rows if r["down"]],
-            "calc": json.dumps([{"id": r["id"], "label": r["label"], "w": com["weights"][r["id"]], "etf": r["etf"]} for r in rows], ensure_ascii=False)}
+            "ai_any": any(m["ai"] for m in ms), "ai_n": sum(m["ai"] for m in ms), "cfg": c, "review": doc.get("review"), "weak": [r["label"] for r in rows if r["down"]]}
 
 
 def latest_json(v: dict, url: str, published: str | None) -> dict:
     prev = v["com"].get("previous")
     diff = [f"{r['label']} {r['prev']}% → {r['now']}%" for r in v["rows"] if prev and r["prev"] != r["now"]]
     w = {r["id"]: r["now"] for r in v["rows"]}
-    return {"title": "테스트 데이터(mock) — 공개용 아님" if v["is_mock"] else f"미국 증시 모의 운용: {v['note']['headline_ko']}", "headline": v["note"]["headline_ko"],
-            "date": v["doc"]["run_date"], "label": "미국 · AI 투자위원 7명의 모의 운용", "summary": v["note"]["summary_ko"], "url": url, "status": v["doc"]["status"], "published": published,
+    return {"title": "테스트 데이터(mock) — 공개용 아님" if v["is_mock"] else f"미국 증시 모의 운용: {v['headline']}", "headline": v["headline"],
+            "date": v["doc"]["run_date"], "label": "미국 · AI 투자위원 7명의 모의 운용", "summary": v["answer"], "url": url, "status": v["doc"]["status"], "published": published,
             "facts": [{"label": "주식 비중", "value": f"{w['equity']}%"}, {"label": "현금 비중", "value": f"{w['cash']}%"}],
             "change": ("비중 그대로" if prev and not diff else ", ".join(diff[:2]) if prev else "첫 결정")}
